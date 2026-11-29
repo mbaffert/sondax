@@ -93,6 +93,13 @@ jobs:
           rm -f _site/data/historique.json
           rm -f _site/data/historique_europeennes.json
 
+      # Sitemap actuellement en ligne, AVANT le déploiement : IndexNow ne notifie
+      # que les URL nouvelles ou dont le lastmod a changé. ?t= contourne le cache
+      # du CDN de GitHub Pages. Ne doit jamais faire échouer le build.
+      - name: Télécharger le sitemap en ligne
+        if: github.event_name == 'push'
+        run: curl -fsS "https://sondax.fr/sitemap.xml?t=$(date +%s)" -o "$RUNNER_TEMP/sitemap_en_ligne.xml" || true
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
@@ -106,4 +113,4 @@ jobs:
       - name: Notifier IndexNow
         if: github.event_name == 'push'
         continue-on-error: true
-        run: python scripts/indexnow.py _site/sitemap.xml
+        run: python scripts/indexnow.py _site/sitemap.xml "$RUNNER_TEMP/sitemap_en_ligne.xml"

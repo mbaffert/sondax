@@ -268,7 +268,7 @@ def liste_derniers(cid):
             '</div></section>')
 
 
-# ---------- sûreté du choix (Elabe) ----------
+# ---------- sûreté du choix (source unique, cf. data/surete_choix.json) ----------
 
 # None quand la vague la plus récente a plus de dix semaines : aucune fiche n'affiche rien.
 SURETE = surete_choix.vue(candidats=candidats)

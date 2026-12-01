@@ -16,15 +16,11 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 CANDIDATS = json.loads((ROOT / "data" / "candidats.json").read_text(encoding="utf-8"))
 REEL = sc.charger()
 
-# Évolutions affichées par Elabe lui-même sur sa slide (contrôle d'intégrité).
-ECARTS_ELABE = {"le-pen": 3, "melenchon": -1, "zemmour": -2, "glucksmann": 5,
-                "retailleau": -1, "tondelier": 3, "philippe": -10, "villepin": -9,
-                "ensemble": 1}
 FICHES = ["attal", "glucksmann", "le-pen", "melenchon", "philippe",
           "retailleau", "roussel", "tondelier", "zemmour"]
 
 
-def vague(id_="v1", fin="2026-11-13", cands=None, ensemble=50, config="premier-tour-1", **extra):
+def vague(id_="v1", fin="2026-11-16", cands=None, ensemble=50, config="premier-tour-1", **extra):
     v = copy.deepcopy(REEL["vagues"][-1])
     v.update({"id": id_, "terrain_debut": fin, "terrain_fin": fin, "publiee_le": fin,
               "configuration": config, "ensemble": ensemble,
@@ -53,18 +49,23 @@ def rejette(data, morceau):
 
 def test_donnees_reelles_valides():
     assert sc.valider(REEL, CANDIDATS)
-    assert [v["id"] for v in REEL["vagues"]] == ["elabe-2026-10-16", "elabe-2026-11-13"]
-    assert REEL["vagues"][0]["effectifs_utiles"] is None
-
-
-def test_ecarts_identiques_a_ceux_d_elabe():
-    ev = sc.evolutions(REEL["vagues"])[1]
-    assert ev == ECARTS_ELABE, {k: (ev.get(k), ECARTS_ELABE[k]) for k in ECARTS_ELABE if ev.get(k) != ECARTS_ELABE[k]}
+    assert [v["id"] for v in REEL["vagues"]] == ["ifop-2026-11-16"]
+    v = REEL["vagues"][0]
+    assert v["institut"] == "ifop" and v["commanditaires"] == ["tf1", "lci", "le-figaro", "sud-radio"]
+    assert (v["terrain_debut"], v["terrain_fin"], v["publiee_le"]) == ("2026-11-13", "2026-11-16", "2026-11-18")
+    assert (v["echantillon"], v["dont_inscrits"], v["ensemble"]) == (1823, 1690, 69)
+    assert v["effectifs_utiles"] is None and v["base"] is None and v["notice"] is None
+    assert v["nb_configurations_t1"] == 6 and v["page_pdf"] == 14
+    assert v["omis"] == ["arthaud"]
+    assert v["candidats"] == {"zemmour": 95, "le-pen": 88, "melenchon": 85, "retailleau": 59,
+                              "dupont-aignan": 52, "attal": 47, "philippe": 47, "lisnard": 44,
+                              "glucksmann": 41, "tondelier": 35, "roussel": 29}
 
 
 def test_aucune_evolution_stockee():
     for v in REEL["vagues"]:
         assert not any("evol" in k for k in v), "une évolution est stockée dans le JSON"
+    assert not any(k in REEL for k in ("question", "items", "base")), "ces champs sont par vague"
 
 
 # --- validation ---------------------------------------------------------------
@@ -89,7 +90,21 @@ def test_effectifs_utiles_null_accepte():
     d = fichier(vague(effectifs_utiles=None))
     assert sc.valider(d, CANDIDATS)
     assert sc.vue(d, dt.date(2026, 11, 20), CANDIDATS)["vague"]["effectifs_utiles"] is None
-    assert "effectifs utiles" not in sc.mentions_html(d["vagues"][0], d["base"])
+    assert "effectifs utiles" not in sc.mentions_html(d["vagues"][0])
+
+
+def test_base_null_acceptee_et_dite_non_precisee():
+    d = fichier(vague(base=None, notice=None))
+    assert sc.valider(d, CANDIDATS)
+    assert "Base non précisée par l’institut" in sc.mentions_html(d["vagues"][0])
+    d = fichier(vague(base="En % des intentions de vote"))
+    assert "Base&nbsp;: en % des intentions de vote" in sc.mentions_html(d["vagues"][0])
+
+
+def test_champs_de_vague_valides():
+    rejette(fichier(vague(question="")), "question")
+    rejette(fichier(vague(items=[])), "items")
+    rejette(fichier(vague(nb_configurations_t1=0)), "nb_configurations_t1")
 
 
 def test_valeur_hors_bornes_rejetee():
@@ -97,7 +112,7 @@ def test_valeur_hors_bornes_rejetee():
 
 
 def test_commanditaire_inconnu_rejete():
-    rejette(fichier(vague(commanditaires=["bfmtv", "nulle-part"])), "nulle-part")
+    rejette(fichier(vague(commanditaires=["tf1", "nulle-part"])), "nulle-part")
 
 
 # --- évolutions ---------------------------------------------------------------
@@ -144,6 +159,9 @@ def test_peremption_dix_semaines():
 def test_peremption_regarde_la_vague_la_plus_recente():
     # une vague ancienne ne masque rien tant qu'une vague récente existe
     assert not sc.est_perimee(REEL, dt.date(2026, 11, 22))
+    a = vague("a", "2026-01-10", {"le-pen": 70})
+    b = vague("b", "2026-11-13", {"le-pen": 80})
+    assert not sc.est_perimee(fichier(a, b), dt.date(2026, 11, 22))
 
 
 # --- fiches ---------------------------------------------------------------------
@@ -152,22 +170,25 @@ def test_phrase_fiche_et_accord_genre():
     vue = sc.vue(REEL, dt.date(2026, 11, 22), CANDIDATS)
     f = sc.ligne_fiche(vue, "le-pen", CANDIDATS["le-pen"]["genre"])
     m = sc.ligne_fiche(vue, "melenchon", CANDIDATS["melenchon"]["genre"])
-    assert f == ("Parmi les électeurs qui la placent en tête au 1er tour, 82 % "
-                 "se disent sûrs de leur choix (+3 en un mois)."), f
-    assert "qui le placent en tête" in m and "75 %" in m and "(−1 en un mois)" in m, m
+    assert f == ("Parmi les électeurs qui la placent en tête au 1er tour, 88\u00a0% "
+                 "se disent sûrs de leur choix."), f
+    assert "qui le placent en tête" in m and "85\u00a0%" in m and "(" not in m, m
 
 
-def test_sept_fiches_sur_neuf():
+def test_neuf_fiches_sur_neuf():
     vue = sc.vue(REEL, dt.date(2026, 11, 22), CANDIDATS)
     avec = [c for c in FICHES if sc.ligne_fiche(vue, c, CANDIDATS[c].get("genre", "m"))]
-    assert len(avec) == 7, avec
-    assert set(FICHES) - set(avec) == {"attal", "roussel"}
+    assert avec == FICHES, avec
+    assert set(FICHES) - set(avec) == set()
 
 
 def test_candidat_non_mesure_n_affiche_rien():
     vue = sc.vue(REEL, dt.date(2026, 11, 22), CANDIDATS)
-    for cid in ("attal", "roussel"):
-        assert sc.ligne_fiche(vue, cid) == "", f"{cid} : ni ligne, ni tiret, ni zéro"
+    assert sc.ligne_fiche(vue, "arthaud") == "", "omis : ni ligne, ni tiret, ni zéro"
+    d = fichier(vague(cands={"le-pen": 80}, omis=["philippe"]))
+    vue = sc.vue(d, dt.date(2026, 11, 20), CANDIDATS)
+    assert sc.ligne_fiche(vue, "philippe") == ""
+    assert "Philippe" not in bi.generate_bloc(vue, CANDIDATS)
 
 
 def test_fiches_masquees_si_perime():
@@ -204,22 +225,72 @@ def test_bloc_place_apres_modele_avant_second_tour():
     assert i_modele < i_bloc < page.index(bi.END_MARKER) < i_t2
 
 
-def test_mention_source_dans_le_bloc():
+def _bloc():
     vue = sc.vue(REEL, dt.date(2026, 11, 22), CANDIDATS)
-    bloc = bi.generate_bloc(vue, CANDIDATS)
-    assert "Sondage Elabe pour BFMTV et La Tribune Dimanche" in bloc
-    assert "pas une moyenne Sondax" in bloc
-    assert "certitude d’aller voter" in bloc
-    assert bloc.index("Sondage Elabe pour BFMTV") < bloc.index("<table"), "la source se lit avant le tableau"
+    return bi.generate_bloc(vue, CANDIDATS)
 
 
-def test_bloc_huit_candidats_tries_avec_ensemble():
+def test_bloc_reduit_au_titre_au_tableau_et_a_la_source():
+    bloc = _bloc()
+    for absent in ("Diriez-vous", "certitude d’aller voter", "moyenne Sondax",
+                   "Question posée", "Base ", "Configuration", "<caption", "sc-mentions",
+                   "sc-def", "sc-question"):
+        assert absent not in bloc, absent
+    assert bloc.count("<p") == 1, "une seule ligne de texte : la source"
+    assert "Sûreté du choix</div>" in bloc and "<h2>Les électeurs de chaque candidat" in bloc
+    assert bloc.index("<h2>") < bloc.index("<table") < bloc.index('class="sc-source"')
+
+
+def test_ligne_de_source_avec_les_deux_liens():
+    bloc = _bloc()
+    v = REEL["vagues"][0]
+    assert (f'<a href="{v["url_rapport"]}" rel="noopener" target="_blank">Ifop</a> '
+            "pour TF1, LCI, Le Figaro et Sud Radio, 13-16 nov. · "
+            '<a href="methodologie.html#surete-choix">Méthode</a>') in bloc
+
+
+def test_pas_de_colonne_evolution_avec_une_seule_vague():
+    bloc = _bloc()
+    assert "Évolution" not in bloc
+    assert bloc.count('<td class="sc-num">') == 12  # 11 candidats + ensemble : pourcentages seuls
+    assert bloc.count("<td") == 12 + 12            # + la colonne des barres
+
+
+def test_aucun_elabe_dans_la_rubrique():
+    assert "elabe" not in _bloc().lower()
     vue = sc.vue(REEL, dt.date(2026, 11, 22), CANDIDATS)
-    bloc = bi.generate_bloc(vue, CANDIDATS)
-    assert bloc.count('<th scope="row">') == 9  # 8 candidats + ensemble
-    parts = [int(x) for x in __import__("re").findall(r'<td class="sc-num">(\d+) %</td>', bloc)]
-    assert parts == [82, 75, 65, 44, 36, 31, 28, 26, 55], parts
-    assert "Ensemble des électeurs" in bloc
+    for cid in FICHES:
+        ligne = sc.ligne_fiche(vue, cid, "m") + sc.mentions_html(vue["vague"], prefix="/")
+        assert "elabe" not in ligne.lower(), cid
+
+
+def test_mentions_fiche_generiques():
+    m = sc.mentions_html(REEL["vagues"][0], prefix="/")
+    assert "Ces chiffres sont ceux d’Ifop, pas une moyenne Sondax" in m
+    assert ">Rapport Ifop</a>" in m and "page&nbsp;14" in m
+    assert "Base non précisée par l’institut" in m and "effectifs utiles" not in m
+    assert ("11 candidats sur 12, Arthaud n’étant pas publié par l’institut, et une seule des "
+            "6 hypothèses de 1er tour&nbsp;; aucune pour le 2nd tour.") in m
+
+
+def test_bloc_onze_candidats_tries_avec_ensemble():
+    # le lien dépend des pages présentes dans site/ : on fixe cet état (pas de fiche
+    # pour lisnard ni dupont-aignan)
+    import tempfile
+    avec_fiche = [c for c in REEL["vagues"][0]["candidats"] if c not in ("lisnard", "dupont-aignan")]
+    with tempfile.TemporaryDirectory() as d:
+        for c in avec_fiche:
+            (pathlib.Path(d) / f"{c}.html").write_text("")
+        site, bi.SITE = bi.SITE, pathlib.Path(d)
+        try:
+            bloc = _bloc()
+        finally:
+            bi.SITE = site
+    assert bloc.count('<th scope="row">') == 12  # 11 candidats + ensemble
+    parts = [int(x) for x in __import__("re").findall(r'<td class="sc-num">(\d+)\s%</td>', bloc)]
+    assert parts == [95, 88, 85, 59, 52, 47, 47, 44, 41, 35, 29, 69], parts
+    assert "Lisnard</th>" in bloc and "Dupont-Aignan</th>" in bloc, "sans fiche : nom sans lien"
+    assert ">Ensemble</th>" in bloc
 
 
 def test_bloc_masque_sans_trou():

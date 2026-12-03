@@ -20,6 +20,7 @@ HISTORIQUE_PATH = ROOT / "data" / "historique.json"
 PAGE_PATH = ROOT / "site" / "methodologie.html"
 
 BEGIN, END = "<!-- BEGIN:methode-modele -->", "<!-- END:methode-modele -->"
+BEGIN_SIM, END_SIM = "<!-- BEGIN:methode-simulateur -->", "<!-- END:methode-simulateur -->"
 JEUX = {"presidentielles": "Présidentielles", "europeennes": "Européennes", "ensemble": "Ensemble"}
 TRANCHES = {"plus_20": "plus de 20 %", "10_20": "10 à 20 %", "moins_10": "moins de 10 %"}
 
@@ -267,6 +268,41 @@ publiés à chaque date.</p>
 </style>'''
 
 
+def section_simulateur():
+    """Section « Comment fonctionne le simulateur de second tour ? » (page /simulateur.html)."""
+    from build_simulateur import INSCRITS, BN_T1, MESURES_REFERENCE
+    n = f"{INSCRITS:,}".replace(",", "\u202f")
+    return f'''<section id="simulateur" class="methode-modele">
+<h2>Comment fonctionne le simulateur de second tour&nbsp;?</h2>
+<p>Le <a href="simulateur.html">simulateur</a> ne prédit rien&nbsp;: il calcule le second tour
+qui découle des hypothèses que vous réglez.</p>
+<p><strong>Premier tour.</strong> Les scores par défaut sont ceux de l'hypothèse principale du
+dernier sondage, la même que le bloc «&nbsp;Dernier sondage&nbsp;» de l'accueil, arrondis à
+l'entier pour totaliser 100&nbsp;%. Les deux premiers sont les qualifiés.</p>
+<p><strong>Reports de voix.</strong> Par défaut, plus un électeur est proche d'un finaliste sur l'axe
+gauche-droite, plus il vote et plus il vote pour lui. Pour un duel déjà sondé, le report est calé pour
+que le scénario par défaut redonne la moyenne des {MESURES_REFERENCE} dernières mesures du duel&nbsp;;
+ce calage est conservé quand vous modifiez le premier tour. Pour un duel jamais sondé, aucun calage
+n'est appliqué.</p>
+<p><strong>Hypothèses.</strong> Les électeurs des deux qualifiés votent pour eux au second tour. Les
+blancs et nuls du premier tour ({fr(BN_T1 * 100, 1)}&nbsp;% des votants) restent blancs et nuls. Les
+abstentionnistes du premier tour se répartissent selon vos réglages.</p>
+<p><strong>Corps électoral.</strong> {n} inscrits (Insee, corps électoral au 11 février 2026&nbsp;: listes
+principales, listes consulaires et Nouvelle-Calédonie, hors ressortissants de l'Union européenne, qui
+ne votent pas à la présidentielle).</p>
+</section>'''
+
+
+def injecter(contenu, debut, fin, bloc, apres=None):
+    """Remplace le bloc entre `debut` et `fin` ; à défaut de marqueurs, l'insère
+    après `apres` (ou avant </main>)."""
+    if debut not in contenu:
+        i = contenu.index(apres) + len(apres) if apres else contenu.index("</main>")
+        contenu = contenu[:i] + f"\n{debut}\n{fin}\n" + contenu[i:]
+    i, j = contenu.index(debut), contenu.index(fin)
+    return contenu[:i] + debut + "\n" + bloc + "\n" + contenu[j:]
+
+
 def main():
     if not CALIBRATION_PATH.exists() or not BACKTEST_PATH.exists():
         sys.exit("build_methode_modele : lancer calibration.py et backtest.py d'abord")
@@ -276,11 +312,8 @@ def main():
     bloc = baliser_dates(section(cal, bt, reglages, noms_candidats()))
 
     contenu = PAGE_PATH.read_text(encoding="utf-8")
-    if BEGIN not in contenu:
-        i = contenu.index("</main>")
-        contenu = contenu[:i] + f"{BEGIN}\n{END}\n" + contenu[i:]
-    i, j = contenu.index(BEGIN), contenu.index(END)
-    contenu = contenu[:i] + BEGIN + "\n" + bloc + "\n" + contenu[j:]
+    contenu = injecter(contenu, BEGIN, END, bloc)
+    contenu = injecter(contenu, BEGIN_SIM, END_SIM, baliser_dates(section_simulateur()), apres=END)
     PAGE_PATH.write_text(contenu, encoding="utf-8")
     print(f"Section #modele écrite dans {PAGE_PATH.relative_to(ROOT)}")
 

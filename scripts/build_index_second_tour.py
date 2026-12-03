@@ -497,6 +497,7 @@ def generate_bloc(duels, candidats):
         f'{selector}\n'
         '    <p class="voir-tous-sondages" style="margin:18px 0 0;">'
         '<a href="second-tour/">Tous les duels de second tour \u2192</a></p>\n'
+        '    <p style="margin:8px 0 0;"><a href="simulateur.html">Simulez le second tour \u2192</a></p>\n'
         '  </div>'
     )
 

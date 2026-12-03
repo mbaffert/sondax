@@ -228,6 +228,7 @@ NAV_ITEMS = [
     ("Candidats", None, [], None),
     ("Tous les sondages", "sondages.html", ["sondages.html"], None),
     ("Modèle Sondax", "modele-sondax.html", ["modele-sondax.html"], None),
+    ("Simulateur", "simulateur.html", ["simulateur.html"], None),
     ("Instituts", "instituts.html", ["instituts.html"], None),
     ("Élections passées", "precedentes-elections.html", ["precedentes-elections.html"], "presidentielle-"),
     ("Méthode", "methodologie.html", ["methodologie.html"], None),

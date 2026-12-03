@@ -7,7 +7,8 @@ Utilise generer.py (fonction page()) avec les données de :
 - data/croisements.json
 - scripts/bios.json (fiches biographiques)
 - data/photos.json (portraits)
-- data/duels.json (duels de second tour)
+- data/sondages.json (duels de second tour, via pages_second_tour.load_duels,
+  même source que la home et les pages /second-tour/)
 
 generer.page() renvoie un document HTML autonome. Ce script en extrait
 le contenu <main> et les balises SEO du <head>, puis les injecte dans
@@ -37,7 +38,23 @@ candidats = json.loads((ROOT / "data" / "candidats.json").read_text())
 bios = json.loads((SCRIPTS / "bios.json").read_text())
 croisements_raw = json.loads((ROOT / "data" / "croisements.json").read_text())
 photos_meta = json.loads((ROOT / "data" / "photos.json").read_text())
-duels = json.loads((ROOT / "data" / "duels.json").read_text())
+
+
+def duels_pour_generer():
+    """Duels de sondages.json au format de generer.py : clé « a|b » triée,
+    mesures en ordre chronologique [{d, inst, n, s}]. La clé est tirée des
+    scores (les identifiants peuvent contenir « - », donc pas du slug « a-b »)."""
+    from pages_second_tour import load_duels
+    res = {}
+    for entries in load_duels()[0].values():
+        cle = "|".join(sorted(entries[0]["scores"]))
+        res[cle] = [{"d": e["terrain_fin"], "inst": e["institut"],
+                     "n": e["echantillon"], "s": e["scores"]}
+                    for e in sorted(entries, key=lambda e: e["terrain_fin"])]
+    return res
+
+
+duels = duels_pour_generer()
 
 # Duels face à Jordan Bardella (testé par les instituts de mars à mai 2026,
 # avant que Marine Le Pen ne redevienne la candidate du RN) : écartés des pages

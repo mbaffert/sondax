@@ -7,14 +7,14 @@
   // Le module « Explorer les sondages » a quitté l'accueil pour sondages.html
   if (location.hash === '#bloc-fiche') location.replace('sondages.html' + location.search + '#bloc-fiche');
 </script>
-<title>Sondages présidentielle 2027 : dernier sondage, premier et second tour — Sondax</title>
-<meta name="description" content="Moyenne des sondages pour la présidentielle 2027, dernier sondage publié, duels de second tour et cotes des marchés de prédiction. Mise à jour quotidienne.">
+<title>Sondage présidentielle 2027 : moyenne et derniers sondages (màj 03/12) — Sondax</title>
+<meta name="description" content="Moyenne des sondages présidentielle 2027, dernier sondage Ifop du 30 novembre, duels de second tour et cotes des marchés de prédiction. Mise à jour quotidienne.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sondax">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:url" content="https://sondax.fr/">
-<meta property="og:title" content="Sondages présidentielle 2027 : dernier sondage, premier et second tour">
-<meta property="og:description" content="Moyenne des sondages pour la présidentielle 2027, dernier sondage publié, duels de second tour et cotes des marchés de prédiction. Mise à jour quotidienne.">
+<meta property="og:title" content="Sondage présidentielle 2027 : moyenne et derniers sondages (màj 03/12)">
+<meta property="og:description" content="Moyenne des sondages présidentielle 2027, dernier sondage Ifop du 30 novembre, duels de second tour et cotes des marchés de prédiction. Mise à jour quotidienne.">
 <meta property="og:image" content="https://sondax.fr/assets/og-default.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -32,8 +32,71 @@
 <link rel="stylesheet" href="assets/fonts.css?v=1">
 <link rel="ard" href="/.well-known/ard.json">
 <link rel="stylesheet" href="assets/header.css?v=5">
-<link rel="stylesheet" href="assets/bloc-chart.css?v=1">
-<link rel="stylesheet" href="assets/bloc-retro.css?v=1">
+<style data-inline="bloc-chart.css">
+/* Graphique du premier tour et liste de candidats à cocher,
+   partagés par la home et les pages institut (voir bloc-chart.js). */
+.chart-wrap { position: relative; width: 100%; height: 500px; }
+.candidats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.3em 0.5em; margin-top: 1em; font-size: 0.82em; }
+.candidat-cb { min-height: 24px; display: grid; grid-template-columns: auto 1fr auto 4.5em; align-items: center; gap: 0 0.3em; cursor: pointer; user-select: none; }
+.candidat-cb input { accent-color: var(--col); }
+.candidat-cb .cb-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: flex; align-items: center; gap: 0.3em; }
+.candidat-cb .cb-name .pastille { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+.candidat-cb .cb-avg { font-size: 0.85em; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.candidat-cb .cb-delta { font-size: 0.8em; text-align: right; color: var(--gris); white-space: nowrap; }
+.cb-page-link { text-decoration: none; color: var(--gris); font-weight: 600; font-size: 1.1em; line-height: 1; padding: 0 2px;
+  display: inline-flex; align-items: center; justify-content: center; min-width: 24px; min-height: 24px; }
+.cb-page-link:hover { color: var(--bleu-vif, #2563eb); }
+.candidat-cb.no-delta { grid-template-columns: auto 1fr; }
+.cb-col-header { display: grid; grid-template-columns: auto 1fr auto 4.5em; align-items: end; gap: 0 0.3em; }
+.cb-col-header .cb-avg-header { font-size: 0.75em; color: var(--gris); text-align: right; }
+.cb-col-header .cb-delta-header { font-size: 0.75em; color: var(--gris);
+  text-align: right; cursor: help; border-bottom: 1px dotted var(--gris); }
+.candidats .cb-extra { display: contents; }
+.candidats .cb-extra.collapsed { display: none; }
+.candidats .show-more { grid-column: 1 / -1; font-family: var(--corps); font-size: 0.82em;
+  color: var(--bleu-vif); background: none; border: none; cursor: pointer; padding: 0.4em 0;
+  text-align: left; }
+
+@media (max-width: 600px) {
+  .chart-wrap { height: 265px; }
+  .candidats { grid-template-columns: repeat(2, 1fr); }
+}
+</style>
+<style data-inline="bloc-retro.css">
+/* Bloc Rétro-Sondax de la home (#retro-sondax), rendu par build_retro.py.
+   Cellules calquées sur le bloc « Dernier sondage » (.ds-cand). */
+.rs-grille { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0;
+  padding-top: 14px; border-top: 1px solid #EDEEEA; }
+.rs-col { padding: 0 16px; min-width: 0; }
+.rs-col:first-child { padding-left: 0; }
+.rs-col:last-child { padding-right: 0; }
+.rs-col:not(:last-child) { border-right: 1px solid #EDEEEA; }
+.rs-annee { font-family: var(--titre); font-size: 20px; font-weight: 600; color: #0B2E6F; margin-bottom: 6px; }
+.rs-cell { padding: 6px 0 0; }
+.rs-nom { font-family: var(--titre); font-size: 15px; font-weight: 600; color: var(--texte);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rs-score { font-family: var(--corps); font-size: 20px; font-weight: 700;
+  font-variant-numeric: tabular-nums; line-height: 1.15; color: var(--texte); }
+.rs-score .pct { font-size: 12px; font-weight: 600; }
+.rs-bar-wrap { height: 4px; background: #F2F3F0; border-radius: 2px; margin: 5px 0 3px; }
+.rs-bar { height: 100%; border-radius: 2px; }
+/* Candidat non désigné (type: parti) : en gris, personne testée dessous. */
+.rs-parti .rs-nom, .rs-parti .rs-score { color: var(--gris); }
+.rs-parti .rs-bar { background: #B8BDC4; }
+/* Hauteur réservée dans toutes les cellules : les lignes restent alignées. */
+.rs-note { font-size: 12px; line-height: 16px; height: 16px; color: var(--gris);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+@media (max-width: 600px) {
+  .rs-grille { grid-template-columns: repeat(2, 1fr); row-gap: 16px; }
+  .rs-col, .rs-col:first-child, .rs-col:last-child { padding: 0 12px; }
+  .rs-col:nth-child(odd) { padding-left: 0; border-right: 1px solid #EDEEEA; }
+  .rs-col:nth-child(even) { padding-right: 0; border-right: none; }
+  .rs-annee { font-size: 17px; }
+  .rs-nom { font-size: 14px; }
+  .rs-score { font-size: 17px; }
+}
+</style>
 <style>
   :root {
     --bleu-vif: #0A62DC;
@@ -241,12 +304,55 @@
     .ds-others b { font-weight: 600; }
   }
 </style>
-<script type="application/ld+json" id="jsonld-dataset-polymarket">{"@context": "https://schema.org", "@type": "Dataset", "name": "Cotes Polymarket de l’élection présidentielle française 2027", "description": "Probabilités implicites issues des marchés de prédiction Polymarket pour la présidentielle 2027 : victoire et accès au second tour, par candidat, historique quotidien. Ce sont des prix de marché, pas des intentions de vote.", "url": "https://sondax.fr/#bloc-polymarket", "isBasedOn": {"@type": "CreativeWork", "name": "Polymarket"}, "creator": {"@type": "Organization", "name": "Sondax", "url": "https://sondax.fr"}, "temporalCoverage": "2025-11-14/2026-09-21", "dateModified": "2026-09-21", "distribution": [{"@type": "DataDownload", "contentUrl": "https://sondax.fr/data/polymarket.json", "encodingFormat": "application/json", "name": "Cotes Polymarket (JSON)"}]}</script>
+<script type="application/ld+json" id="jsonld-dataset-polymarket">{"@context": "https://schema.org", "@type": "Dataset", "name": "Cotes Polymarket de l’élection présidentielle française 2027", "description": "Probabilités implicites issues des marchés de prédiction Polymarket pour la présidentielle 2027 : victoire et accès au second tour, par candidat, historique quotidien. Ce sont des prix de marché, pas des intentions de vote.", "url": "https://sondax.fr/#bloc-polymarket", "isBasedOn": {"@type": "CreativeWork", "name": "Polymarket"}, "creator": {"@type": "Organization", "name": "Sondax", "url": "https://sondax.fr"}, "temporalCoverage": "2025-11-14/2026-12-03", "dateModified": "2026-12-03", "distribution": [{"@type": "DataDownload", "contentUrl": "https://sondax.fr/data/polymarket.json", "encodingFormat": "application/json", "name": "Cotes Polymarket (JSON)"}]}</script>
 <script type="application/ld+json" id="jsonld-website">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "Sondax", "alternateName": "Sondax — sondages présidentielle 2027", "url": "https://sondax.fr/", "inLanguage": "fr-FR"}, {"@type": "Organization", "name": "Sondax", "url": "https://sondax.fr/", "logo": "https://sondax.fr/assets/logo-sondax.svg", "sameAs": ["https://www.data.gouv.fr/organizations/sondax/", "https://github.com/mbaffert/sondax"]}]}</script>
+<style data-inline="partage-premier-tour.css">
+/* Bloc « Partager / Reprendre » du graphique du premier tour (accueil et
+   /partage/premier-tour.html). Généré par scripts/partage_premier_tour.py. */
+.pt-source { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between;
+  gap: 4px 16px; margin-top: 4px; }
+.bloc .pt-source .subtitle { margin: 0 0 8px; }
+.pt-partage { margin-left: auto; font-size: 13px; }
+.pt-partage[open] { flex-basis: 100%; }
+.pt-partage > summary { display: block; width: fit-content; margin-left: auto; cursor: pointer;
+  list-style: none; padding: 5px 11px; border: 1px solid #DDDFDA; border-radius: 8px; background: #fff;
+  color: var(--texte, #202632); font-weight: 500; }
+.pt-partage > summary::-webkit-details-marker { display: none; }
+.pt-partage > summary:hover { border-color: var(--bleu-vif, #0C6CF2); }
+.pt-partage > summary:focus-visible, .pt-bouton:focus-visible, .pt-code:focus-visible {
+  outline: 2px solid var(--bleu-vif, #0C6CF2); outline-offset: 2px; }
+.pt-partage-icone { vertical-align: -2px; margin-right: 6px; }
+.pt-partage-corps { margin-top: 10px; padding: 14px 16px; background: #F7F8F5; border: 1px solid #E3E5E0;
+  border-radius: 12px; }
+.pt-partage-corps p { margin: 0 0 10px; color: var(--gris, #66707D); }
+.pt-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 12px; }
+.pt-bouton { font: inherit; font-weight: 500; cursor: pointer; padding: 8px 14px; border: 1px solid #DDDFDA;
+  border-radius: 8px; background: #fff; color: var(--texte, #202632); text-decoration: none; }
+.pt-bouton:hover { border-color: var(--bleu-vif, #0C6CF2); text-decoration: none; }
+.pt-bouton[hidden] { display: none; }
+.pt-etiquette { display: block; font-weight: 600; margin-bottom: 4px; }
+.pt-code { display: block; width: 100%; resize: vertical; margin-bottom: 8px; padding: 10px;
+  font: 12px/1.5 var(--mono, monospace); color: var(--texte, #202632); background: #fff;
+  border: 1px solid #DDDFDA; border-radius: 8px; }
+.pt-etat { color: var(--gris, #66707D); }
+
+/* Page /partage/premier-tour.html */
+.pt-page { max-width: 860px; }
+.pt-page .pt-lecture { font-size: 16px; margin-bottom: 20px; }
+.pt-figure { margin: 0 0 14px; }
+.pt-figure img { display: block; width: 100%; height: auto; border: 1px solid #E3E5E0; border-radius: 12px; }
+.pt-figure figcaption { font-size: 13px; color: var(--gris, #66707D); margin-top: 6px; }
+.pt-page .pt-licence { font-size: 13.5px; color: var(--gris, #66707D); margin: 18px 0 10px; }
+
+@media (max-width: 600px) {
+  .pt-partage-corps { padding: 12px; }
+  .pt-bouton { padding: 10px 14px; }
+}
+</style>
 </head>
 <body>
 
-<div id="site-header" class="sh"></div>
+<div id="site-header" class="sh"><div class="sh-inner"><a class="sh-logo" href="/" aria-label="Sondax — accueil"><svg viewBox="0 0 44 24" aria-hidden="true"><path d="M4 7 C 12 7, 14 17, 22 17 C 30 17, 32 7, 40 7" fill="none" stroke="#0C6CF2" stroke-width="5.5" stroke-linecap="round"/><path d="M4 17 C 12 17, 14 7, 22 7 C 30 7, 32 17, 40 17" fill="none" stroke="#F23D5B" stroke-width="5.5" stroke-linecap="round"/></svg><span class="sh-wordmark">sondax</span></a><nav class="sh-nav" aria-label="Navigation principale"><a href="/" class="is-active" aria-current="page">Accueil</a><div class="menu-candidats"><a href="candidats/" class="menu-candidats-label">Candidats</a><div class="menu-panneau"><a href="le-pen.html">Marine Le Pen</a><a href="philippe.html">Édouard Philippe</a><a href="melenchon.html">Jean-Luc Mélenchon</a><a href="glucksmann.html">Raphaël Glucksmann</a><a href="hollande.html">François Hollande</a><a href="lisnard.html">David Lisnard</a><a href="attal.html">Gabriel Attal</a><a href="retailleau.html">Bruno Retailleau</a><a href="tondelier.html">Marine Tondelier</a><a href="zemmour.html">Éric Zemmour</a><a href="roussel.html">Fabien Roussel</a><a href="riner.html">Teddy Riner</a><a href="polony.html">Natacha Polony</a><a href="dupont-aignan.html">Nicolas Dupont-Aignan</a><a href="ruffin.html">François Ruffin</a><a href="arthaud.html">Nathalie Arthaud</a><a href="asselineau.html">François Asselineau</a></div></div><a href="sondages.html">Tous les sondages</a><a href="modele-sondax.html">Modèle Sondax</a><a href="simulateur.html">Simulateur</a><a href="instituts.html">Instituts</a><a href="precedentes-elections.html">Élections passées</a><a href="methodologie.html">Méthode</a><a href="donnees.html">Données</a></nav><div class="sh-sub-slot"></div><div class="sh-cd"><span class="sh-cd-big">J−136</span><span class="sh-cd-date sh-cd-date-longue">1<sup>er</sup> tour · 18 avril 2027</span><span class="sh-cd-date sh-cd-date-courte">18 avril</span></div><button type="button" class="sh-menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="sh-panel"><span class="sh-menu-bars" aria-hidden="true"><span></span><span></span><span></span></span><span class="sh-menu-txt" aria-hidden="true">Menu</span></button></div><nav class="sh-panel" id="sh-panel" aria-label="Navigation principale"><a href="/" class="is-active" aria-current="page">Accueil</a><div class="menu-candidats"><a href="candidats/" class="menu-candidats-label">Candidats</a><div class="menu-panneau"><a href="le-pen.html">Marine Le Pen</a><a href="philippe.html">Édouard Philippe</a><a href="melenchon.html">Jean-Luc Mélenchon</a><a href="glucksmann.html">Raphaël Glucksmann</a><a href="hollande.html">François Hollande</a><a href="lisnard.html">David Lisnard</a><a href="attal.html">Gabriel Attal</a><a href="retailleau.html">Bruno Retailleau</a><a href="tondelier.html">Marine Tondelier</a><a href="zemmour.html">Éric Zemmour</a><a href="roussel.html">Fabien Roussel</a><a href="riner.html">Teddy Riner</a><a href="polony.html">Natacha Polony</a><a href="dupont-aignan.html">Nicolas Dupont-Aignan</a><a href="ruffin.html">François Ruffin</a><a href="arthaud.html">Nathalie Arthaud</a><a href="asselineau.html">François Asselineau</a></div></div><a href="sondages.html">Tous les sondages</a><a href="modele-sondax.html">Modèle Sondax</a><a href="simulateur.html">Simulateur</a><a href="instituts.html">Instituts</a><a href="precedentes-elections.html">Élections passées</a><a href="methodologie.html">Méthode</a><a href="donnees.html">Données</a></nav></div>
 <script defer src="assets/header-data.js?v=3"></script>
 <script defer src="assets/header.js?v=8"></script>
 <script src="assets/bloc-retro.js?v=1" defer></script>
@@ -257,50 +363,69 @@
   <a href="#second-tour">Second tour</a>
   <a href="#bloc-polymarket">Prédictions</a>
   <!-- BEGIN:nav-faq -->
-  <!-- END:nav-faq -->
+  <a href="#bloc-faq">Questions</a>
+<!-- END:nav-faq -->
 </nav>
 
 <main>
   <h1 style="font-family:var(--titre);font-size:28px;font-weight:700;letter-spacing:-0.02em;margin:0 0 4px;">Tous les sondages de la présidentielle 2027</h1>
   <p class="intro-accueil">La moyenne des sondages des présidentielles 2027, le dernier sondage publié, les duels de second tour et les cotes des marchés de prédiction.</p>
-  <p id="compteur-sondages"></p>
+  <p id="compteur-sondages">59 sondages · 9 instituts · mis à jour le <time datetime="2026-12-03">3 décembre 2026</time></p>
   <!-- BEGIN:bloc-dernier-sondage -->
 <div class="bloc" id="dernier-sondage" style="padding:22px 28px 20px;">
   <div class="ds-header">
     <div class="section-label">Dernier sondage</div>
-    <span class="ds-institut"><a href="instituts/toluna-harris-interactive.html">Harris</a></span>
-    <span class="ds-meta">22–24 septembre 2026 · 1 974 personnes</span>
-    <a href="sondages/harris-2026-09-24.html" class="ds-fiche">Voir la fiche →</a>
+    <span class="ds-institut"><a href="instituts/ifop.html">Ifop</a></span>
+    <span class="ds-meta"><time datetime="2026-11-27">27</time>–<time datetime="2026-11-30">30 novembre 2026</time> · 1 694 personnes</span>
+    <a href="sondages/ifop-2026-11-30.html" class="ds-fiche">Voir la fiche →</a>
   </div>
   <div class="ds-top4">
     <div class="ds-cand">
-      <div class="ds-cand-name">Le Pen</div>
-      <div class="ds-cand-score">36.0<span class="pct"> %</span></div>
+      <a class="ds-lien" href="le-pen.html">
+        <div class="ds-ph"><img class="ds-photo" style="--c:#0D378A" src="photos/le-pen.jpg" srcset="photos/le-pen-96.webp 96w, photos/le-pen-240.webp 240w" sizes="46px" alt="" width="46" height="46" loading="lazy"></div>
+        <div class="ds-cand-name">Le Pen</div>
+        <div class="ds-cand-score">34.0<span class="pct"> %</span></div>
+      </a>
       <div class="ds-bar-wrap"><div class="ds-bar" style="width:100%;background:#0D378A"></div></div>
     </div>
     <div class="ds-cand">
-      <div class="ds-cand-name">Mélenchon</div>
-      <div class="ds-cand-score">17.0<span class="pct"> %</span></div>
-      <div class="ds-bar-wrap"><div class="ds-bar" style="width:47%;background:#CC2443"></div></div>
+      <a class="ds-lien" href="melenchon.html">
+        <div class="ds-ph"><img class="ds-photo" style="--c:#CC2443" src="photos/melenchon.jpg" srcset="photos/melenchon-96.webp 96w, photos/melenchon-240.webp 240w" sizes="46px" alt="" width="46" height="46" loading="lazy"></div>
+        <div class="ds-cand-name">Mélenchon</div>
+        <div class="ds-cand-score">17.0<span class="pct"> %</span></div>
+      </a>
+      <div class="ds-bar-wrap"><div class="ds-bar" style="width:50%;background:#CC2443"></div></div>
     </div>
     <div class="ds-cand">
-      <div class="ds-cand-name">Attal</div>
-      <div class="ds-cand-score">13.0<span class="pct"> %</span></div>
-      <div class="ds-bar-wrap"><div class="ds-bar" style="width:36%;background:#7E57C2"></div></div>
+      <a class="ds-lien" href="lisnard.html">
+        <div class="ds-ph"><img class="ds-photo" style="--c:#3399FF" src="photos/lisnard.jpg" srcset="photos/lisnard-96.webp 96w, photos/lisnard-240.webp 240w" sizes="46px" alt="" width="46" height="46" loading="lazy"></div>
+        <div class="ds-cand-name">Lisnard</div>
+        <div class="ds-cand-score">15.0<span class="pct"> %</span></div>
+      </a>
+      <div class="ds-bar-wrap"><div class="ds-bar" style="width:44%;background:#3399FF"></div></div>
     </div>
     <div class="ds-cand">
-      <div class="ds-cand-name">Retailleau</div>
-      <div class="ds-cand-score">10.0<span class="pct"> %</span></div>
-      <div class="ds-bar-wrap"><div class="ds-bar" style="width:28%;background:#0066CC"></div></div>
+      <a class="ds-lien" href="glucksmann.html">
+        <div class="ds-ph"><img class="ds-photo" style="--c:#FF7043" src="photos/glucksmann.jpg" srcset="photos/glucksmann-96.webp 96w, photos/glucksmann-240.webp 240w" sizes="46px" alt="" width="46" height="46" loading="lazy"></div>
+        <div class="ds-cand-name">Glucksmann</div>
+        <div class="ds-cand-score">8.0<span class="pct"> %</span></div>
+      </a>
+      <div class="ds-bar-wrap"><div class="ds-bar" style="width:24%;background:#FF7043"></div></div>
     </div>
   </div>
   <div class="ds-others">
-    <span><span class="ds-other-dot" style="background:#FF8080"></span>Hollande <b>8.0 %</b></span>
-    <span><span class="ds-other-dot" style="background:#00C853"></span>Tondelier <b>5.0 %</b></span>
-    <span><span class="ds-other-dot" style="background:#1A1A2E"></span>Zemmour <b>5.0 %</b></span>
-    <span><span class="ds-other-dot" style="background:#DD1111"></span>Roussel <b>3.0 %</b></span>
-    <span><span class="ds-other-dot" style="background:#0055A4"></span>Dupont-Aignan <b>2.0 %</b></span>
-    <span><span class="ds-other-dot" style="background:#8B0000"></span>Arthaud <b>1.0 %</b></span>
+    <span><a class="ds-lien" href="philippe.html"><span class="ds-other-dot" style="background:#00B7FF"></span>Philippe <b>8.0 %</b></a></span>
+    <span><a class="ds-lien" href="attal.html"><span class="ds-other-dot" style="background:#7E57C2"></span>Attal <b>3.0 %</b></a></span>
+    <span><a class="ds-lien" href="retailleau.html"><span class="ds-other-dot" style="background:#0066CC"></span>Retailleau <b>3.0 %</b></a></span>
+    <span><a class="ds-lien" href="tondelier.html"><span class="ds-other-dot" style="background:#00C853"></span>Tondelier <b>2.0 %</b></a></span>
+    <span><span class="ds-other-dot" style="background:#8B6914"></span>de Villepin <b>2.0 %</b></span>
+    <span><a class="ds-lien" href="zemmour.html"><span class="ds-other-dot" style="background:#1A1A2E"></span>Zemmour <b>2.0 %</b></a></span>
+    <span><a class="ds-lien" href="roussel.html"><span class="ds-other-dot" style="background:#DD1111"></span>Roussel <b>1.5 %</b></a></span>
+    <span><a class="ds-lien" href="dupont-aignan.html"><span class="ds-other-dot" style="background:#0055A4"></span>Dupont-Aignan <b>1.5 %</b></a></span>
+    <span><a class="ds-lien" href="riner.html"><span class="ds-other-dot" style="background:#7A8A99"></span>Riner <b>1.5 %</b></a></span>
+    <span><a class="ds-lien" href="polony.html"><span class="ds-other-dot" style="background:#6E7B8B"></span>Polony <b>1.0 %</b></a></span>
+    <span><a class="ds-lien" href="arthaud.html"><span class="ds-other-dot" style="background:#8B0000"></span>Arthaud <b>0.5 %</b></a></span>
+    <span><span class="ds-other-dot" style="background:#C2185B"></span>Bouamrane <b>0.0 %</b></span>
   </div>
 </div>
 <!-- END:bloc-dernier-sondage -->
@@ -310,8 +435,8 @@
     <div class="section-label">Agrégation</div>
     <h2>Sondages du premier tour de la présidentielle 2027</h2>
     <!-- BEGIN:premier-tour -->
-    <p class="subtitle">Marine Le Pen arrive en tête des sondages du premier tour de la présidentielle 2027 avec 33,6 % des intentions de vote, devant Jean-Luc Mélenchon (16,8 %) et Édouard Philippe (14,9 %). Cette moyenne pondère les 12 sondages publiés depuis le 25 août 2026 par 6 instituts : Cluster17, Elabe, Harris, Ifop, Ipsos et OpinionWay. Le Pen gagne 1,6 point en trois mois.</p>
-    <p class="subtitle">Le premier tour de l’élection présidentielle se tient le dimanche 18 avril 2027. Les deux candidats arrivés en tête s’affrontent au second tour, sauf si l’un obtient la majorité absolue des suffrages exprimés dès le premier tour — ce qui n’est jamais arrivé sous la Vᵉ République. La liste officielle des candidats ne sera connue qu’après la clôture des parrainages, le 12 mars 2027 : les instituts testent d’ici là des hypothèses de candidatures, qui varient d’un sondage à l’autre.</p>
+    <p class="subtitle">Marine Le Pen arrive en tête des sondages du premier tour de la présidentielle 2027 avec 32,2 % des intentions de vote, devant Jean-Luc Mélenchon (17,6 %) et David Lisnard (12,2 %). Cette moyenne pondère les 12 sondages publiés depuis le <time datetime="2026-10-31">31 octobre 2026</time> par 6 instituts : Cluster17, Elabe, Harris, Ifop, OpinionWay et YouGov. Le Pen perd 0,4 point en trois mois.</p>
+    <p class="subtitle">Le premier tour de l’élection présidentielle se tient le dimanche <time datetime="2027-04-18">18 avril 2027</time>. Les deux candidats arrivés en tête s’affrontent au second tour, sauf si l’un obtient la majorité absolue des suffrages exprimés dès le premier tour — ce qui n’est jamais arrivé sous la Vᵉ République. La liste officielle des candidats ne sera connue qu’après la clôture des parrainages, le <time datetime="2027-03-12">12 mars 2027</time> : les instituts testent d’ici là des hypothèses de candidatures, qui varient d’un sondage à l’autre.</p>
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Event", "name": "Élection présidentielle française 2027 — premier tour", "startDate": "2027-04-18", "location": {"@type": "Country", "name": "France"}}</script>
 <!-- END:premier-tour -->
     <div class="periode" data-bloc="sondages">
@@ -325,19 +450,40 @@
     </div>
     <div class="chart-wrap"><canvas id="chart-sondages"></canvas></div>
     <!-- BEGIN:source-premier-tour -->
-    <!-- END:source-premier-tour -->
+<div class="pt-source">
+  <p class="subtitle">Source : Sondax, agrégation de 12 sondages · mis à jour le <time datetime="2026-11-30">30 novembre 2026</time> · <a href="methodologie.html" style="font-weight:500;">méthode</a></p>
+<details class="pt-partage" id="partage-premier-tour">
+  <summary><svg class="pt-partage-icone" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="4" cy="8" r="2"/><circle cx="12" cy="3.5" r="2"/><circle cx="12" cy="12.5" r="2"/><path d="M5.8 7l4.4-2.5M5.8 9l4.4 2.5"/></svg>Partager / Reprendre</summary>
+  <div class="pt-partage-corps">
+    <p>Reprenez ce graphique dans un article ou sur un site : l’image est mise à jour automatiquement et le lien renvoie vers Sondax.</p>
+    <div class="pt-actions">
+      <button type="button" class="pt-bouton" data-copier="https://sondax.fr/partage/premier-tour.html" hidden>Copier le lien</button>
+      <a class="pt-bouton" href="partage/premier-tour.png" download="sondax-premier-tour.png">Image</a>
+      <a class="pt-bouton" href="partage/premier-tour.html">Page de partage</a>
+    </div>
+    <label class="pt-etiquette" for="pt-code">Code HTML à copier</label>
+    <textarea id="pt-code" class="pt-code" readonly rows="6" spellcheck="false">&lt;figure&gt;&lt;a href="https://sondax.fr/partage/premier-tour.html"&gt;&lt;img src="https://sondax.fr/partage/premier-tour.png" alt="Courbes des intentions de vote au premier tour de la présidentielle 2027, moyenne des sondages"&gt;&lt;/a&gt;&lt;figcaption&gt;Source : &lt;a href="https://sondax.fr/"&gt;Sondax&lt;/a&gt;, agrégation de sondages&lt;/figcaption&gt;&lt;/figure&gt;</textarea>
+    <div class="pt-actions">
+      <button type="button" class="pt-bouton" data-copier-cible="pt-code" hidden>Copier le code</button>
+      <span class="pt-etat" role="status" aria-live="polite"></span>
+    </div>
+  </div>
+</details>
+<script src="assets/partage-premier-tour.js?v=2" defer></script>
+</div>
+<!-- END:source-premier-tour -->
     <div class="candidats" id="cb-sondages"></div>
   </div>
 
   <!-- BEGIN:bloc-retro -->
 <div class="bloc" id="retro-sondax">
   <h2>Rétro-Sondax</h2>
-  <p class="subtitle">À J-201 de la présidentielle, qui était en tête des sondages ?</p>
+  <p class="subtitle">À J-136 de la présidentielle, qui était en tête des sondages ?</p>
   <div class="rs-grille">
-    <div class="rs-col"><div class="rs-annee">2022</div><div class="rs-cell"><div class="rs-nom">Macron</div><div class="rs-score">24,2<span class="pct"> %</span></div><div class="rs-bar-wrap"><div class="rs-bar" style="width:100%;background:#7E57C2"></div></div><div class="rs-note">&nbsp;</div></div><div class="rs-cell"><div class="rs-nom">Le Pen</div><div class="rs-score">19,8<span class="pct"> %</span></div><div class="rs-bar-wrap"><div class="rs-bar" style="width:82%;background:#0D378A"></div></div><div class="rs-note">&nbsp;</div></div><div class="rs-cell rs-parti"><div class="rs-nom">Candidat LR</div><div class="rs-score">14,6<span class="pct"> %</span></div><div class="rs-bar-wrap"><div class="rs-bar" style="width:60%"></div></div><div class="rs-note">Bertrand testé</div></div><div class="rs-cell"><div class="rs-nom">Mélenchon</div><div class="rs-score">9,8<span class="pct"> %</span></div><div class="rs-bar-wrap"><div class="rs-bar" style="width:40%;background:#CC2443"></div></div><div class="rs-note">&nbsp;</div></div></div>
-    <div class="rs-col"><div class="rs-annee">2017</div><div class="rs-cell"><div class="rs-nom">Le Pen</div><div class="rs-score">26,6<span class="pct"> %</span></div><div class="rs-bar-wrap"><div class="rs-bar" style="width:100%;background:#0D378A"></div></div><div class="rs-note">&nbsp;</div></div><div class="rs-cell rs-parti"><div class="rs-nom">Candidat LR</div><div class="rs-score">22,0<span class="pct"> %</span></div><div class="rs-bar-wrap"><div class="rs-bar" style="width:83%"></div></div><div class="rs-note">Juppé testé</div></div><div class="rs-cell"><div class="rs-nom">Macron</div><div class="rs-score">14,6<span class="pct"> %</span></div><div class="rs-bar-wrap"><div class="rs-bar" style="width:55%;background:#7E57C2"></div></div><div class="rs-note">&nbsp;</div></div><div class="rs-cell"><div class="rs-nom">Mélenchon</div><div class="rs-score">12,1<span class="pct"> %</span></div><div class="rs-bar-wrap"><div class="rs-bar" style="width:45%;background:#CC2443"></div></div><div class="rs-note">&nbsp;</div></div></div>
-    <div class="rs-col"><div class="rs-annee">2012</div><div class="rs-cell rs-parti"><div class="rs-nom">Candidat PS</div><div class="rs-score">30,5<span class="pct"> %</span></div><div class="rs-bar-wrap"><div class="rs-bar" style="width:100%"></div></div><div class="rs-note">Hollande testé</div></div><div class="rs-cell"><div class="rs-nom">Sarkozy</div><div class="rs-score">21,9<span class="pct"> %</span></div><div class="rs-bar-wrap"><div class="rs-bar" style="width:72%;background:#2F80ED"></div></div><div class="rs-note">&nbsp;</div></div><div class="rs-cell"><div class="rs-nom">Le Pen</div><div class="rs-score">16,2<span class="pct"> %</span></div><div class="rs-bar-wrap"><div class="rs-bar" style="width:53%;background:#0D378A"></div></div><div class="rs-note">&nbsp;</div></div><div class="rs-cell"><div class="rs-nom">Mélenchon</div><div class="rs-score">7,1<span class="pct"> %</span></div><div class="rs-bar-wrap"><div class="rs-bar" style="width:23%;background:#CC2443"></div></div><div class="rs-note">&nbsp;</div></div></div>
-    <div class="rs-col"><div class="rs-annee">2007</div><div class="rs-cell rs-parti"><div class="rs-nom">Candidat UMP</div><div class="rs-score">33,5<span class="pct"> %</span></div><div class="rs-bar-wrap"><div class="rs-bar" style="width:100%"></div></div><div class="rs-note">Sarkozy testé</div></div><div class="rs-cell rs-parti"><div class="rs-nom">Candidat PS</div><div class="rs-score">30,5<span class="pct"> %</span></div><div class="rs-bar-wrap"><div class="rs-bar" style="width:91%"></div></div><div class="rs-note">Royal testée</div></div><div class="rs-cell"><div class="rs-nom">J.-M. Le Pen</div><div class="rs-score">12,4<span class="pct"> %</span></div><div class="rs-bar-wrap"><div class="rs-bar" style="width:37%;background:#0D378A"></div></div><div class="rs-note">&nbsp;</div></div><div class="rs-cell"><div class="rs-nom">Bayrou</div><div class="rs-score">6,3<span class="pct"> %</span></div><div class="rs-bar-wrap"><div class="rs-bar" style="width:19%;background:#F9A825"></div></div><div class="rs-note">&nbsp;</div></div></div>
+    <div class="rs-col"><div class="rs-annee">2022</div><div class="rs-cell"><div class="rs-nom">Macron</div><div class="rs-score">24,4<span class="pct"> %</span></div><div class="rs-bar-wrap"><div class="rs-bar" style="width:100%;background:#7E57C2"></div></div><div class="rs-note">&nbsp;</div></div><div class="rs-cell"><div class="rs-nom">Le Pen</div><div class="rs-score">18,3<span class="pct"> %</span></div><div class="rs-bar-wrap"><div class="rs-bar" style="width:75%;background:#0D378A"></div></div><div class="rs-note">&nbsp;</div></div><div class="rs-cell"><div class="rs-nom">Zemmour</div><div class="rs-score">14,2<span class="pct"> %</span></div><div class="rs-bar-wrap"><div class="rs-bar" style="width:58%;background:#1A1A2E"></div></div><div class="rs-note">&nbsp;</div></div><div class="rs-cell rs-parti"><div class="rs-nom">Candidat LR</div><div class="rs-score">12,2<span class="pct"> %</span></div><div class="rs-bar-wrap"><div class="rs-bar" style="width:50%"></div></div><div class="rs-note">Bertrand testé</div></div></div>
+    <div class="rs-col"><div class="rs-annee">2017</div><div class="rs-cell"><div class="rs-nom">Fillon</div><div class="rs-score">26,7<span class="pct"> %</span></div><div class="rs-bar-wrap"><div class="rs-bar" style="width:100%;background:#2F80ED"></div></div><div class="rs-note">&nbsp;</div></div><div class="rs-cell"><div class="rs-nom">Le Pen</div><div class="rs-score">23,9<span class="pct"> %</span></div><div class="rs-bar-wrap"><div class="rs-bar" style="width:90%;background:#0D378A"></div></div><div class="rs-note">&nbsp;</div></div><div class="rs-cell"><div class="rs-nom">Macron</div><div class="rs-score">14,3<span class="pct"> %</span></div><div class="rs-bar-wrap"><div class="rs-bar" style="width:54%;background:#7E57C2"></div></div><div class="rs-note">&nbsp;</div></div><div class="rs-cell"><div class="rs-nom">Mélenchon</div><div class="rs-score">12,7<span class="pct"> %</span></div><div class="rs-bar-wrap"><div class="rs-bar" style="width:48%;background:#CC2443"></div></div><div class="rs-note">&nbsp;</div></div></div>
+    <div class="rs-col"><div class="rs-annee">2012</div><div class="rs-cell"><div class="rs-nom">Hollande</div><div class="rs-score">32,2<span class="pct"> %</span></div><div class="rs-bar-wrap"><div class="rs-bar" style="width:100%;background:#FF8080"></div></div><div class="rs-note">&nbsp;</div></div><div class="rs-cell"><div class="rs-nom">Sarkozy</div><div class="rs-score">25,7<span class="pct"> %</span></div><div class="rs-bar-wrap"><div class="rs-bar" style="width:80%;background:#2F80ED"></div></div><div class="rs-note">&nbsp;</div></div><div class="rs-cell"><div class="rs-nom">Le Pen</div><div class="rs-score">17,4<span class="pct"> %</span></div><div class="rs-bar-wrap"><div class="rs-bar" style="width:54%;background:#0D378A"></div></div><div class="rs-note">&nbsp;</div></div><div class="rs-cell"><div class="rs-nom">Bayrou</div><div class="rs-score">7,8<span class="pct"> %</span></div><div class="rs-bar-wrap"><div class="rs-bar" style="width:24%;background:#F9A825"></div></div><div class="rs-note">&nbsp;</div></div></div>
+    <div class="rs-col"><div class="rs-annee">2007</div><div class="rs-cell rs-parti"><div class="rs-nom">Candidat UMP</div><div class="rs-score">32,3<span class="pct"> %</span></div><div class="rs-bar-wrap"><div class="rs-bar" style="width:100%"></div></div><div class="rs-note">Sarkozy testé</div></div><div class="rs-cell"><div class="rs-nom">Royal</div><div class="rs-score">31,8<span class="pct"> %</span></div><div class="rs-bar-wrap"><div class="rs-bar" style="width:98%;background:#FF8080"></div></div><div class="rs-note">&nbsp;</div></div><div class="rs-cell"><div class="rs-nom">J.-M. Le Pen</div><div class="rs-score">12,3<span class="pct"> %</span></div><div class="rs-bar-wrap"><div class="rs-bar" style="width:38%;background:#0D378A"></div></div><div class="rs-note">&nbsp;</div></div><div class="rs-cell"><div class="rs-nom">Bayrou</div><div class="rs-score">8,2<span class="pct"> %</span></div><div class="rs-bar-wrap"><div class="rs-bar" style="width:25%;background:#F9A825"></div></div><div class="rs-note">&nbsp;</div></div></div>
   </div>
 </div>
 <!-- END:bloc-retro -->
@@ -407,9 +553,10 @@
   .mo-barre span { display: block; height: 100%; border-radius: 5px; }
   .mo-verdict { font-size: 13px; color: var(--gris); }
   .mo-evo { white-space: normal; }
-  .mo-partage { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 4px 0 12px; }
+  .mo-partage { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 18px 0 12px; }
   .mo-bouton { border: 0; cursor: pointer; font-family: var(--corps); }
   .mo-partage-menu { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 13.5px; }
+  .mo-partage-menu[hidden] { display: none; }
   .mo-partage-menu button, .mo-partage-menu a { background: #fff; border: 1px solid #DDDFDA; border-radius: 8px;
     padding: 7px 12px; cursor: pointer; font: 500 13.5px var(--corps); color: var(--texte); }
   .mo-partage-ok { color: var(--gris); }
@@ -482,6 +629,7 @@
   .mo-rangs > summary::after { content: ' ▾'; color: var(--gris); font-size: 14px; }
   .mo-rangs:not([open]) > summary::after { content: ' ▸'; }
   .mo-petit { font-size: 13px; color: var(--gris); margin-top: 10px; }
+  .page-modele .mo-calcul { font-size: 12.5px; color: var(--gris); margin: -12px 0 18px; }
   .mo-lien-methode a { font-weight: 600; }
   .mo-explication p { max-width: 46em; margin: 0 0 12px; line-height: 1.6; }
   .mo-explication h2 { scroll-margin-top: 68px; }
@@ -529,48 +677,132 @@
   <p class="mo-phrase">Le Pen – Mélenchon reste, au vu des sondages les plus récents, le second tour le plus plausible.</p>
   <div class="mo-seconds-tours mo-seconds-accueil">
     <div class="mo-duels">
-      <div class="mo-grille" aria-hidden="true"><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#00B7FF"></span><span style="background:#00B7FF"></span><span style="background:#00B7FF"></span><span style="background:#00B7FF"></span><span style="background:#00B7FF"></span><span style="background:#00B7FF"></span><span style="background:#00B7FF"></span><span style="background:#00B7FF"></span><span style="background:#00B7FF"></span><span style="background:#00B7FF"></span><span style="background:#00B7FF"></span><span style="background:#00B7FF"></span><span style="background:#00B7FF"></span><span style="background:#00B7FF"></span><span style="background:#00B7FF"></span><span style="background:#00B7FF"></span><span style="background:#00B7FF"></span><span style="background:#00B7FF"></span><span style="background:#00B7FF"></span><span style="background:#00B7FF"></span><span style="background:#00B7FF"></span><span style="background:#00B7FF"></span><span style="background:#00B7FF"></span><span style="background:#00B7FF"></span><span style="background:#00B7FF"></span><span style="background:#00B7FF"></span><span style="background:#FF7043"></span><span style="background:#FF7043"></span><span style="background:#D5D9DE"></span></div>
-      <ul class="mo-duels-liste"><li><span class="mo-pastille" style="background:#CC2443"></span><span class="mo-duel-nom">Le Pen – Mélenchon</span><span class="mo-duel-chance">71&nbsp;chances sur&nbsp;100</span><span class="mo-duel-var">+13 depuis le 22/9</span></li><li><span class="mo-pastille" style="background:#00B7FF"></span><span class="mo-duel-nom">Le Pen – Philippe</span><span class="mo-duel-chance">26&nbsp;chances sur&nbsp;100</span><span class="mo-duel-var">−12 depuis le 22/9</span></li><li><span class="mo-pastille" style="background:#FF7043"></span><span class="mo-duel-nom">Le Pen – Glucksmann</span><span class="mo-duel-chance">2&nbsp;chances sur&nbsp;100</span><span class="mo-duel-var">stable</span></li><li class="mo-duel-autres"><span class="mo-pastille" style="background:#D5D9DE"></span><span class="mo-duel-nom">Autres scénarios · 1&nbsp;chance sur&nbsp;100</span></li></ul>
+      <div class="mo-grille" aria-hidden="true"><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#CC2443"></span><span style="background:#3399FF"></span><span style="background:#3399FF"></span><span style="background:#3399FF"></span><span style="background:#3399FF"></span><span style="background:#3399FF"></span><span style="background:#3399FF"></span><span style="background:#FF7043"></span><span style="background:#D5D9DE"></span></div>
+      <ul class="mo-duels-liste"><li><span class="mo-pastille" style="background:#CC2443"></span><span class="mo-duel-nom">Le Pen – Mélenchon</span><span class="mo-duel-chance">93&nbsp;chances sur&nbsp;100</span><span class="mo-duel-var">−2 depuis le 26/11</span></li><li><span class="mo-pastille" style="background:#3399FF"></span><span class="mo-duel-nom">Le Pen – Lisnard</span><span class="mo-duel-chance">6&nbsp;chances sur&nbsp;100</span><span class="mo-duel-var">+4 depuis le 26/11</span></li><li><span class="mo-pastille" style="background:#FF7043"></span><span class="mo-duel-nom">Le Pen – Glucksmann</span><span class="mo-duel-chance">1&nbsp;chance sur&nbsp;100</span><span class="mo-duel-var">−1 depuis le 26/11</span></li><li class="mo-duel-autres"><span class="mo-pastille" style="background:#D5D9DE"></span><span class="mo-duel-nom">Autres scénarios · 1&nbsp;chance sur&nbsp;100</span></li></ul>
     </div>
   </div>
+  <div class="mo-partage" id="partage" data-gabarit="duel"
+       data-phrase="Le second tour se stabilise. Le Pen – Mélenchon est aujourd’hui le second tour le plus plausible : les deux premiers ont une nette avance sur leurs poursuivants." data-image="partage/modele-2026-12-03-carre.png">
+    <button type="button" class="mo-bouton" id="partager">Partager</button>
+    <div class="mo-partage-menu" hidden>
+      <button type="button" data-action="phrase">Copier la phrase</button>
+      <button type="button" data-action="lien">Copier le lien</button>
+      <a href="partage/modele-2026-12-03-carre.png" download data-action="image">Télécharger l’image</a>
+      <span class="mo-partage-ok" aria-live="polite"></span>
+    </div>
+  </div>
+<script>
+(function () {
+  var z = document.getElementById('partage');
+  if (!z) return;
+  var url = 'https://sondax.fr/modele-sondax.html';
+  var phrase = z.dataset.phrase, menu = z.querySelector('.mo-partage-menu');
+  var ok = z.querySelector('.mo-partage-ok');
+  function compter(m) { window.goatcounter?.count({ path: 'partage/' + z.dataset.gabarit + '/' + m, event: true }); }
+  function copier(t, m) {
+    navigator.clipboard.writeText(t).then(function () { ok.textContent = 'Copié.'; compter(m); });
+  }
+  document.getElementById('partager').addEventListener('click', async function () {
+    if (navigator.share) {
+      var donnees = { title: 'Le modèle Sondax', text: phrase, url: url };
+      try {
+        var r = await fetch(z.dataset.image);
+        var f = new File([await r.blob()], 'sondax.png', { type: 'image/png' });
+        if (navigator.canShare && navigator.canShare({ files: [f] })) donnees.files = [f];
+      } catch (err) {}
+      try { await navigator.share(donnees); compter('natif'); return; } catch (err) { if (err.name === 'AbortError') return; }
+    }
+    menu.hidden = !menu.hidden;
+  });
+  menu.addEventListener('click', function (ev) {
+    var a = ev.target.dataset.action;
+    if (a === 'phrase') copier(phrase + ' ' + url, 'phrase');
+    if (a === 'lien') copier(url, 'lien');
+    if (a === 'image') compter('image');
+  });
+})();
+</script>
   <p class="mo-lien-accueil"><a href="modele-sondax.html#comment-fonctionne">Comment ces probabilités sont-elles calculées&nbsp;? →</a></p>
 </div>
 <!-- END:bloc-modele -->
+
+  <!-- BEGIN:surete-choix -->
+  <div class="bloc" id="surete-choix">
+    <style>
+  #surete-choix .sc-table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  #surete-choix .sc-table th, #surete-choix .sc-table td { border-bottom: 1px solid #e2e4e0; padding: 7px 8px; text-align: left; vertical-align: middle; }
+  #surete-choix .sc-table thead th { padding: 0; border: 0; height: 0; overflow: hidden; }
+  #surete-choix .sc-table tbody th { font-weight: 400; }
+  #surete-choix .sc-vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  #surete-choix .sc-num { text-align: right !important; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  #surete-choix .sc-piste { width: 38%; }
+  #surete-choix .sc-barre { display: block; height: 8px; border-radius: 4px; background: #0A62DC; opacity: .75; }
+  #surete-choix .sc-ensemble th, #surete-choix .sc-ensemble td { background: #f5f5f3; font-weight: 600; }
+  #surete-choix .sc-source { font-size: 12px; line-height: 1.5; color: var(--gris); margin: 10px 0 0; }
+  @media (max-width: 620px) {
+    #surete-choix .sc-table { font-size: 13px; }
+    #surete-choix .sc-piste { display: none; }
+  }
+</style>
+    <div class="section-label">Sûreté du choix</div>
+    <h2>Les électeurs de chaque candidat sont-ils sûrs de leur choix ?</h2>
+    <table class="sc-table">
+      <thead><tr><th scope="col"><span class="sc-vh">Candidat</span></th><th scope="col" class="sc-piste"><span class="sc-vh">Part</span></th><th scope="col" class="sc-num"><span class="sc-vh">Sûrs de leur choix</span></th></tr></thead>
+      <tbody>
+      <tr><th scope="row"><a href="zemmour.html">Zemmour</a></th><td class="sc-piste"><span class="sc-barre" style="width:95%" aria-hidden="true"></span></td><td class="sc-num">95 %</td></tr>
+      <tr><th scope="row"><a href="le-pen.html">Le Pen</a></th><td class="sc-piste"><span class="sc-barre" style="width:88%" aria-hidden="true"></span></td><td class="sc-num">88 %</td></tr>
+      <tr><th scope="row"><a href="melenchon.html">Mélenchon</a></th><td class="sc-piste"><span class="sc-barre" style="width:85%" aria-hidden="true"></span></td><td class="sc-num">85 %</td></tr>
+      <tr><th scope="row"><a href="retailleau.html">Retailleau</a></th><td class="sc-piste"><span class="sc-barre" style="width:59%" aria-hidden="true"></span></td><td class="sc-num">59 %</td></tr>
+      <tr><th scope="row"><a href="dupont-aignan.html">Dupont-Aignan</a></th><td class="sc-piste"><span class="sc-barre" style="width:52%" aria-hidden="true"></span></td><td class="sc-num">52 %</td></tr>
+      <tr><th scope="row"><a href="attal.html">Attal</a></th><td class="sc-piste"><span class="sc-barre" style="width:47%" aria-hidden="true"></span></td><td class="sc-num">47 %</td></tr>
+      <tr><th scope="row"><a href="philippe.html">Philippe</a></th><td class="sc-piste"><span class="sc-barre" style="width:47%" aria-hidden="true"></span></td><td class="sc-num">47 %</td></tr>
+      <tr><th scope="row"><a href="lisnard.html">Lisnard</a></th><td class="sc-piste"><span class="sc-barre" style="width:44%" aria-hidden="true"></span></td><td class="sc-num">44 %</td></tr>
+      <tr><th scope="row"><a href="glucksmann.html">Glucksmann</a></th><td class="sc-piste"><span class="sc-barre" style="width:41%" aria-hidden="true"></span></td><td class="sc-num">41 %</td></tr>
+      <tr><th scope="row"><a href="tondelier.html">Tondelier</a></th><td class="sc-piste"><span class="sc-barre" style="width:35%" aria-hidden="true"></span></td><td class="sc-num">35 %</td></tr>
+      <tr><th scope="row"><a href="roussel.html">Roussel</a></th><td class="sc-piste"><span class="sc-barre" style="width:29%" aria-hidden="true"></span></td><td class="sc-num">29 %</td></tr>
+      <tr class="sc-ensemble"><th scope="row">Ensemble</th><td class="sc-piste"></td><td class="sc-num">69 %</td></tr>
+      </tbody>
+    </table>
+    <p class="sc-source"><a href="https://www.ifopgroup.com/wp-content/uploads/2026/11/122919-petit-dejeuner-electoral-intentions-de-vote-et-determinants-du-vote.pdf" rel="noopener" target="_blank">Ifop</a> pour TF1, LCI, Le Figaro et Sud Radio, 13-16 nov. · <a href="methodologie.html#surete-choix">Méthode</a></p>
+  </div>
+<!-- END:surete-choix -->
 
   <!-- BEGIN:second-tour -->
   <div class="bloc" id="second-tour">
     <div class="section-label">Second tour</div>
     <h2>Second tour de l’élection présidentielle 2027</h2>
-    <p class="subtitle">Le second tour se tient le dimanche 2 mai 2027. Est élu le candidat qui obtient le plus de voix parmi les suffrages exprimés, les votes blancs et nuls étant décomptés à part et sans effet sur le résultat.</p>
+    <p class="subtitle">Le second tour se tient le dimanche <time datetime="2027-05-02">2 mai 2027</time>. Est élu le candidat qui obtient le plus de voix parmi les suffrages exprimés, les votes blancs et nuls étant décomptés à part et sans effet sur le résultat.</p>
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Event", "name": "Élection présidentielle française 2027 — second tour", "startDate": "2027-05-02", "location": {"@type": "Country", "name": "France"}}</script>
-    <p class="subtitle">6 duels de second tour testés dans 13 sondages, pour un total de 44 mesures. Le Pen l’emporte dans les six duels où elle est testée. Philippe menait le duel Le Pen – Philippe en mars ; Le Pen l’emporte dans toutes les mesures depuis mai.</p>
+    <p class="subtitle">8 duels de second tour testés dans 29 sondages, pour un total de 102 mesures. Le Pen l’emporte dans les sept duels où elle est testée. Philippe menait le duel Le Pen – Philippe en <time datetime="2026-03">mars</time> ; Le Pen l’emporte dans toutes les mesures depuis <time datetime="2026-05">mai</time>.</p>
     <table class="t2-table t2-duels">
       <tr><th scope="col">En tête</th><th scope="col" class="t2-score-col" aria-label="Score du candidat en tête">Score</th><th scope="col">Face à</th><th scope="col" class="t2-score-col" aria-label="Score du candidat adverse">Score</th><th scope="col">Sondages</th><th scope="col">Dernière mesure</th></tr>
-      <tr><td>Le Pen</td><td class="t2-score-cell">57,0 %</td><td>Philippe</td><td class="t2-score-cell">43,0 %</td><td>13</td><td>24/09/2026 (<a href="instituts/toluna-harris-interactive.html">Harris</a>)</td></tr>
+      <tr><td><a href="second-tour/le-pen-melenchon.html">Le Pen</a></td><td class="t2-score-cell">68,0 %</td><td><a href="second-tour/le-pen-melenchon.html">Mélenchon</a></td><td class="t2-score-cell">32,0 %</td><td>28</td><td><time datetime="2026-11-30">30/11/2026</time> (<a href="instituts/ifop.html">Ifop</a>)</td></tr>
     </table>
     <details class="duels-repli">
       <summary>Voir les autres duels</summary>
-      <p class="duels-libelle">Les cinq autres duels testés</p>
+      <p class="duels-libelle">Les sept autres duels testés</p>
       <table class="t2-table t2-duels">
         <tr><th scope="col">En tête</th><th scope="col" class="t2-score-col" aria-label="Score du candidat en tête">Score</th><th scope="col">Face à</th><th scope="col" class="t2-score-col" aria-label="Score du candidat adverse">Score</th><th scope="col">Sondages</th><th scope="col">Dernière mesure</th></tr>
-      <tr><td>Le Pen</td><td class="t2-score-cell">69,0 %</td><td>Mélenchon</td><td class="t2-score-cell">31,0 %</td><td>12</td><td>24/09/2026 (<a href="instituts/toluna-harris-interactive.html">Harris</a>)</td></tr>
-      <tr><td>Le Pen</td><td class="t2-score-cell">56,0 %</td><td>Attal</td><td class="t2-score-cell">44,0 %</td><td>11</td><td>10/09/2026 (<a href="instituts/toluna-harris-interactive.html">Harris</a>)</td></tr>
-      <tr><td>Le Pen</td><td class="t2-score-cell">57,0 %</td><td>Glucksmann</td><td class="t2-score-cell">43,0 %</td><td>4</td><td>28/08/2026 (<a href="instituts/elabe.html">Elabe</a>)</td></tr>
-      <tr><td>Le Pen</td><td class="t2-score-cell">58,0 %</td><td>Retailleau</td><td class="t2-score-cell">42,0 %</td><td>3</td><td>25/08/2026 (<a href="instituts/ifop.html">Ifop</a>)</td></tr>
-      <tr><td>Le Pen</td><td class="t2-score-cell">54,0 %</td><td>Hollande</td><td class="t2-score-cell">46,0 %</td><td>1</td><td>25/08/2026 (<a href="instituts/ifop.html">Ifop</a>)</td></tr>
+      <tr><td><a href="second-tour/le-pen-philippe.html">Le Pen</a></td><td class="t2-score-cell">57,0 %</td><td><a href="second-tour/le-pen-philippe.html">Philippe</a></td><td class="t2-score-cell">43,0 %</td><td>28</td><td><time datetime="2026-11-30">30/11/2026</time> (<a href="instituts/ifop.html">Ifop</a>)</td></tr>
+      <tr><td><a href="second-tour/glucksmann-le-pen.html">Le Pen</a></td><td class="t2-score-cell">59,0 %</td><td><a href="second-tour/glucksmann-le-pen.html">Glucksmann</a></td><td class="t2-score-cell">41,0 %</td><td>17</td><td><time datetime="2026-11-30">30/11/2026</time> (<a href="instituts/ifop.html">Ifop</a>)</td></tr>
+      <tr><td><a href="second-tour/attal-le-pen.html">Le Pen</a></td><td class="t2-score-cell">60,0 %</td><td><a href="second-tour/attal-le-pen.html">Attal</a></td><td class="t2-score-cell">40,0 %</td><td>16</td><td><time datetime="2026-11-30">30/11/2026</time> (<a href="instituts/ifop.html">Ifop</a>)</td></tr>
+      <tr><td><a href="second-tour/le-pen-retailleau.html">Le Pen</a></td><td class="t2-score-cell">61,0 %</td><td><a href="second-tour/le-pen-retailleau.html">Retailleau</a></td><td class="t2-score-cell">39,0 %</td><td>4</td><td><time datetime="2026-11-30">30/11/2026</time> (<a href="instituts/ifop.html">Ifop</a>)</td></tr>
+      <tr><td><a href="second-tour/le-pen-lisnard.html">Le Pen</a></td><td class="t2-score-cell">53,0 %</td><td><a href="second-tour/le-pen-lisnard.html">Lisnard</a></td><td class="t2-score-cell">47,0 %</td><td>2</td><td><time datetime="2026-11-30">30/11/2026</time> (<a href="instituts/ifop.html">Ifop</a>)</td></tr>
+      <tr><td><a href="second-tour/melenchon-philippe.html">Philippe</a></td><td class="t2-score-cell">61,0 %</td><td><a href="second-tour/melenchon-philippe.html">Mélenchon</a></td><td class="t2-score-cell">39,0 %</td><td>3</td><td><time datetime="2026-11-17">17/11/2026</time> (<a href="instituts/yougov.html">YouGov</a>)</td></tr>
+      <tr><td><a href="second-tour/hollande-le-pen.html">Le Pen</a></td><td class="t2-score-cell">59,0 %</td><td><a href="second-tour/hollande-le-pen.html">Hollande</a></td><td class="t2-score-cell">41,0 %</td><td>4</td><td><time datetime="2026-10-19">19/10/2026</time> (<a href="instituts/ifop.html">Ifop</a>)</td></tr>
       </table>
-      <p class="duels-libelle">Duels testés avec Jordan Bardella (mars – mai 2026)</p>
-      <p class="subtitle" style="font-size:13px;margin:0 0 6px;">Les instituts testaient alors Bardella comme candidat du RN. Marine Le Pen l’a remplacé à partir de juillet 2026.</p>
+      <p class="duels-libelle">Duels testés avec Jordan Bardella (<time datetime="2026-03">mars</time> – <time datetime="2026-05">mai 2026</time>)</p>
+      <p class="subtitle" style="font-size:13px;margin:0 0 6px;">Les instituts testaient alors Bardella comme candidat du RN. Marine Le Pen l’a remplacé à partir de <time datetime="2026-07">juillet 2026</time>.</p>
       <table class="t2-table t2-duels">
         <tr><th scope="col">En tête</th><th scope="col" class="t2-score-col" aria-label="Score du candidat en tête">Score</th><th scope="col">Face à</th><th scope="col" class="t2-score-col" aria-label="Score du candidat adverse">Score</th><th scope="col">Sondages</th><th scope="col">Dernière mesure</th></tr>
-      <tr><td>Bardella</td><td class="t2-score-cell">54,0 %</td><td>Philippe</td><td class="t2-score-cell">46,0 %</td><td>4</td><td>27/05/2026 (<a href="instituts/toluna-harris-interactive.html">Harris</a>)</td></tr>
-      <tr><td>Bardella</td><td class="t2-score-cell">68,0 %</td><td>Mélenchon</td><td class="t2-score-cell">32,0 %</td><td>2</td><td>27/05/2026 (<a href="instituts/toluna-harris-interactive.html">Harris</a>)</td></tr>
-      <tr><td>Bardella</td><td class="t2-score-cell">57,0 %</td><td>Attal</td><td class="t2-score-cell">43,0 %</td><td>1</td><td>27/05/2026 (<a href="instituts/toluna-harris-interactive.html">Harris</a>)</td></tr>
-      <tr><td>Bardella</td><td class="t2-score-cell">58,5 %</td><td>Glucksmann</td><td class="t2-score-cell">41,5 %</td><td>1</td><td>27/03/2026 (<a href="instituts/elabe.html">Elabe</a>)</td></tr>
-      <tr><td>Bardella</td><td class="t2-score-cell">58,0 %</td><td>Retailleau</td><td class="t2-score-cell">42,0 %</td><td>1</td><td>27/03/2026 (<a href="instituts/elabe.html">Elabe</a>)</td></tr>
+      <tr><td>Bardella</td><td class="t2-score-cell">54,0 %</td><td>Philippe</td><td class="t2-score-cell">46,0 %</td><td>4</td><td><time datetime="2026-05-27">27/05/2026</time> (<a href="instituts/toluna-harris-interactive.html">Harris</a>)</td></tr>
+      <tr><td>Bardella</td><td class="t2-score-cell">68,0 %</td><td>Mélenchon</td><td class="t2-score-cell">32,0 %</td><td>2</td><td><time datetime="2026-05-27">27/05/2026</time> (<a href="instituts/toluna-harris-interactive.html">Harris</a>)</td></tr>
+      <tr><td>Bardella</td><td class="t2-score-cell">57,0 %</td><td>Attal</td><td class="t2-score-cell">43,0 %</td><td>1</td><td><time datetime="2026-05-27">27/05/2026</time> (<a href="instituts/toluna-harris-interactive.html">Harris</a>)</td></tr>
+      <tr><td>Bardella</td><td class="t2-score-cell">58,5 %</td><td>Glucksmann</td><td class="t2-score-cell">41,5 %</td><td>1</td><td><time datetime="2026-03-27">27/03/2026</time> (<a href="instituts/elabe.html">Elabe</a>)</td></tr>
+      <tr><td>Bardella</td><td class="t2-score-cell">58,0 %</td><td>Retailleau</td><td class="t2-score-cell">42,0 %</td><td>1</td><td><time datetime="2026-03-27">27/03/2026</time> (<a href="instituts/elabe.html">Elabe</a>)</td></tr>
       </table>
     </details>
-    <div class="t2-selector" style="margin-top:18px;">
+    <div class="t2-selector" data-duels-actifs="attal|le-pen,glucksmann|le-pen,hollande|le-pen,le-pen|lisnard,le-pen|melenchon,le-pen|philippe,le-pen|retailleau,melenchon|philippe" style="margin-top:18px;">
       <h3 style="font-family:var(--titre);font-size:18px;font-weight:600;margin-bottom:12px;">Explorer un duel</h3>
       <div class="duel-select">
         <label for="duel-cand1" style="color:var(--gris);">Candidat :</label>
@@ -580,6 +812,8 @@
       </div>
       <div id="t2-content"></div>
     </div>
+    <p class="voir-tous-sondages" style="margin:18px 0 0;"><a href="second-tour/">Tous les duels de second tour →</a></p>
+    <p style="margin:8px 0 0;"><a href="simulateur.html">Simulez le second tour →</a></p>
   </div>
 <!-- END:second-tour -->
 
@@ -618,12 +852,49 @@
     <a href="methodologie.html" style="color:var(--bleu-vif);text-decoration:underline;text-underline-offset:2px;">En savoir plus.</a></p>
     <div class="pt-source">
     <!-- BEGIN:partage-polymarket -->
-    <!-- END:partage-polymarket -->
+<details class="pt-partage" id="partage-polymarket">
+  <summary><svg class="pt-partage-icone" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="4" cy="8" r="2"/><circle cx="12" cy="3.5" r="2"/><circle cx="12" cy="12.5" r="2"/><path d="M5.8 7l4.4-2.5M5.8 9l4.4 2.5"/></svg>Partager / Reprendre</summary>
+  <div class="pt-partage-corps">
+    <p>Reprenez ce graphique dans un article ou sur un site : l’image est mise à jour automatiquement et le lien renvoie vers Sondax. Ce sont des prix de marché, pas des intentions de vote.</p>
+    <div class="pt-actions">
+      <button type="button" class="pt-bouton" data-copier="https://sondax.fr/#bloc-polymarket" hidden>Copier le lien</button>
+      <a class="pt-bouton" href="partage/polymarket.png" download="sondax-polymarket.png">Image</a>
+    </div>
+    <label class="pt-etiquette" for="pm-code">Code HTML à copier</label>
+    <textarea id="pm-code" class="pt-code" readonly rows="6" spellcheck="false">&lt;figure&gt;&lt;a href="https://sondax.fr/#bloc-polymarket"&gt;&lt;img src="https://sondax.fr/partage/polymarket.png" alt="Courbes des cotes Polymarket pour l’accès au second tour de la présidentielle 2027 : probabilités de marché, pas des intentions de vote"&gt;&lt;/a&gt;&lt;figcaption&gt;Source : &lt;a href="https://sondax.fr/"&gt;Sondax&lt;/a&gt;, d’après Polymarket&lt;/figcaption&gt;&lt;/figure&gt;</textarea>
+    <div class="pt-actions">
+      <button type="button" class="pt-bouton" data-copier-cible="pm-code" hidden>Copier le code</button>
+      <span class="pt-etat" role="status" aria-live="polite"></span>
+    </div>
+  </div>
+</details>
+<script src="assets/partage-premier-tour.js?v=2" defer></script>
+<!-- END:partage-polymarket -->
     </div>
   </div>
 
   <!-- BEGIN:bloc-faq -->
-  <!-- END:bloc-faq -->
+  <section class="bloc bloc-faq" id="bloc-faq">
+    <h2>Questions fréquentes sur la présidentielle 2027</h2>
+    <details>
+      <summary>Qui est en tête des sondages de la présidentielle 2027 ?</summary>
+      <p>Au <time datetime="2026-12-03">3 décembre 2026</time>, Marine Le Pen est en tête de la moyenne des sondages du premier tour de la présidentielle 2027 avec 32,2 % des intentions de vote, devant Jean-Luc Mélenchon (17,6 %) et David Lisnard (12,2 %). Cette moyenne pondère les 12 sondages publiés depuis le <time datetime="2026-10-31">31 octobre 2026</time> par 6 instituts. <a href="#bloc-sondages">Voir la moyenne du premier tour</a></p>
+    </details>
+    <details>
+      <summary>Quel est le dernier sondage sur la présidentielle 2027 ?</summary>
+      <p>Au <time datetime="2026-12-03">3 décembre 2026</time>, le dernier sondage publié sur la présidentielle 2027 est un sondage <a href="instituts/ifop.html">Ifop</a>, réalisé du <time datetime="2026-11-27">27</time> au <time datetime="2026-11-30">30 novembre 2026</time> auprès de 1 694 personnes. Il mesure Marine Le Pen à 34,0 %, Jean-Luc Mélenchon à 17,0 %, David Lisnard à 15,0 % et Raphaël Glucksmann à 8,0 %. <a href="sondages/ifop-2026-11-30.html">Voir la fiche du sondage</a></p>
+    </details>
+    <details>
+      <summary>Qui gagnerait au second tour d’après les sondages ?</summary>
+      <p>Au <time datetime="2026-12-03">3 décembre 2026</time>, Marine Le Pen l’emporte dans les sept duels de second tour où elle est testée. Parmi les six duels mesurés le plus récemment, le plus testé oppose Le Pen à Jean-Luc Mélenchon (28 sondages) : la dernière mesure donne 68,0 % à Le Pen contre 32,0 % à Mélenchon (<a href="instituts/ifop.html">Ifop</a>, <time datetime="2026-11-30">30 novembre 2026</time>). Au total, les instituts ont testé 8 duels, pour 102 mesures. <a href="second-tour/">Voir tous les duels de second tour</a></p>
+    </details>
+    <details>
+      <summary>Combien de sondages ont été publiés sur la présidentielle 2027 ?</summary>
+      <p>Au <time datetime="2026-12-03">3 décembre 2026</time>, Sondax intègre 59 sondages publiés sur la présidentielle 2027, réalisés par 9 instituts. Le terrain du plus ancien s’est terminé le <time datetime="2026-02-27">27 février 2026</time>. <a href="sondages.html">Voir tous les sondages</a></p>
+    </details>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Qui est en tête des sondages de la présidentielle 2027 ?", "acceptedAnswer": {"@type": "Answer", "text": "Au 3 décembre 2026, Marine Le Pen est en tête de la moyenne des sondages du premier tour de la présidentielle 2027 avec 32,2 % des intentions de vote, devant Jean-Luc Mélenchon (17,6 %) et David Lisnard (12,2 %). Cette moyenne pondère les 12 sondages publiés depuis le 31 octobre 2026 par 6 instituts. Voir la moyenne du premier tour"}}, {"@type": "Question", "name": "Quel est le dernier sondage sur la présidentielle 2027 ?", "acceptedAnswer": {"@type": "Answer", "text": "Au 3 décembre 2026, le dernier sondage publié sur la présidentielle 2027 est un sondage Ifop, réalisé du 27 au 30 novembre 2026 auprès de 1 694 personnes. Il mesure Marine Le Pen à 34,0 %, Jean-Luc Mélenchon à 17,0 %, David Lisnard à 15,0 % et Raphaël Glucksmann à 8,0 %. Voir la fiche du sondage"}}, {"@type": "Question", "name": "Qui gagnerait au second tour d’après les sondages ?", "acceptedAnswer": {"@type": "Answer", "text": "Au 3 décembre 2026, Marine Le Pen l’emporte dans les sept duels de second tour où elle est testée. Parmi les six duels mesurés le plus récemment, le plus testé oppose Le Pen à Jean-Luc Mélenchon (28 sondages) : la dernière mesure donne 68,0 % à Le Pen contre 32,0 % à Mélenchon (Ifop, 30 novembre 2026). Au total, les instituts ont testé 8 duels, pour 102 mesures. Voir tous les duels de second tour"}}, {"@type": "Question", "name": "Combien de sondages ont été publiés sur la présidentielle 2027 ?", "acceptedAnswer": {"@type": "Answer", "text": "Au 3 décembre 2026, Sondax intègre 59 sondages publiés sur la présidentielle 2027, réalisés par 9 instituts. Le terrain du plus ancien s’est terminé le 27 février 2026. Voir tous les sondages"}}]}</script>
+  </section>
+<!-- END:bloc-faq -->
 </main>
 
 <footer>
@@ -653,7 +924,7 @@
     </div>
     <div class="footer-meta">
       <div class="footer-col-title" style="font-family:var(--corps);">État de la collecte</div>
-      <div id="footer-run">Dernier sondage intégré : 10 septembre 2026 · Données vérifiées le 21 septembre 2026 · revid : <a href="https://fr.wikipedia.org/w/index.php?oldid=239484326" target="_blank" style="color:inherit">239484326</a></div>
+      <div id="footer-run">59 sondages agrégés · Dernier sondage intégré : <time datetime="2026-11-30">30 novembre 2026</time> · Données vérifiées le <time datetime="2026-12-03">3 décembre 2026</time> · revid : <a href="https://fr.wikipedia.org/w/index.php?oldid=241888037" target="_blank" style="color:inherit">241888037</a></div>
       <div><a href="mailto:contact@sondax.fr">Contact</a></div>
       <div>Hébergeur · <a href="https://pages.github.com" target="_blank">GitHub Pages</a></div>
     </div>

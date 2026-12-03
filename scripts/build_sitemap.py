@@ -18,7 +18,7 @@ la date du build. Une page qui ne relève d'aucune règle fait échouer le build
   scripts/bios.json ;
 - page duel : dernier sondage testant ce duel, dernier sondage du modèle si la
   page affiche son bloc ;
-- pages de liste (sondages, instituts, candidats, second tour, données) :
+- pages de liste (sondages, instituts, candidats, second tour, données) et simulateur :
   dernier sondage qu'elles listent ;
 - accueil : dernier sondage, modèle, dernière collecte Polymarket ;
 - pages rédigées à la main : dernier commit de leur fichier et des données
@@ -183,7 +183,7 @@ def date_page(rel):
         return dernier((date_sondage(s) for s in sondages
                         if any(h["tour"] == 1 for h in s["hypotheses"])), rel)
 
-    if rel in ("sondages.html", "instituts.html", "donnees.html"):
+    if rel in ("sondages.html", "instituts.html", "donnees.html", "simulateur.html"):
         return tous
 
     if rel == "modele-sondax.html":

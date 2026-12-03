@@ -95,6 +95,7 @@ const voixT1 = (i, tot) => mv((+S.t1[i] || 0) / (tot || 1) * INSCRITS * S.part /
 const miniW = i => (+S.t1[i] || 0) / Math.max(1, ...IDS.map(j => +S.t1[j] || 0)) * 100;
 function renderTotal() {
   const tot = total(S.t1), ok = tot === 100;
+  if (ok) $("err").hidden = true;
   $("total").innerHTML = `<span${ok ? "" : ` class="warn"`}>Total : ${tot} %${ok ? "" : tot < 100 ? ` — il manque ${100 - tot} point${100 - tot > 1 ? "s" : ""}` : ` — ${tot - 100} point${tot - 100 > 1 ? "s" : ""} de trop`}</span>` +
     `${ok ? "" : `<button class="btn" id="adj" type="button">Ajuster à 100 %</button>`}<button class="lnk" id="rT1" type="button">Revenir au dernier sondage</button>`;
   if (!ok) $("adj").onclick = () => { S.t1 = arrondi100(S.t1); S.custom = {}; all(); };
@@ -170,9 +171,8 @@ function renderHyp() {
 
 /* ---- étape 4 ---- */
 function renderResult() {
-  const R = calc(), { A, B } = R, exprT2 = (R.VA + R.VB) / INSCRITS * 100, [pa, pb] = pp(R.pA), tot = total(S.t1);
+  const R = calc(), { A, B } = R, exprT2 = (R.VA + R.VB) / INSCRITS * 100, [pa, pb] = pp(R.pA);
   $("result").innerHTML =
-    `${tot !== 100 ? `<p class="alerte">Le premier tour fait ${tot} % au lieu de 100 % : les scores sont recalés proportionnellement pour le calcul.</p>` : ""}` +
     `<div class="duo"><div>${av(A, 96)}<div class="n">${esc(full(A))}</div><div class="p">${pa} %</div></div><div>${av(B, 96)}<div class="n">${esc(full(B))}</div><div class="p">${pb} %</div></div></div>` +
     `<div class="bar"><i style="width:${R.pA}%;background:${C[A].couleur}"></i><i style="width:${100 - R.pA}%;background:${C[B].couleur}"></i><span class="mid"></span></div>` +
     `<div class="absbig"><b>${Math.round(100 - exprT2)} %</b><span>d'abstention, blancs et nuls</span></div>` +
@@ -261,6 +261,11 @@ async function partager() {
 
 /* ---- navigation ---- */
 function go(p) {
+  if (+p.slice(1) > 1 && total(S.t1) !== 100) {     // le total du premier tour doit faire exactement 100 %
+    const t = total(S.t1);
+    $("err").textContent = `Le total fait ${t} % : il doit faire exactement 100 % pour passer à l'étape suivante.`;
+    $("err").hidden = false; p = "p1";
+  }
   S.tab = p; const n = +p.slice(1); S.max = Math.max(S.max, n);
   document.querySelectorAll("#sim .stepper button").forEach(x => {
     const k = +x.dataset.p.slice(1);
@@ -279,7 +284,8 @@ function reset() {
 function all() { renderT1(); renderDuel(); renderReps(); renderHyp(); renderResult(); }
 
 const partage = new URLSearchParams(location.search).get("s");
-const charge = partage && decoder(partage);
+const charge = partage && decoder(partage) && total(S.t1) === 100;
+if (!charge) Object.assign(S, { t1: { ...BASE }, custom: {}, part: D.defaut.participation, mob: D.defaut.mob, split: D.defaut.split });
 all();
 if (charge) { S.max = 4; go("p4"); } else go("p1");
 })();

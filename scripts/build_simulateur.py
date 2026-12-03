@@ -161,6 +161,7 @@ def corps(source):
         <input type="range" id="part" min="55" max="90" step="1"></div>
       <div id="t1"></div>
       <div class="total" id="total"></div>
+      <p class="alerte" id="err" role="alert" hidden></p>
       <p class="sub">Par défaut, scores du dernier sondage : {source}.</p>
       <div class="next"><button class="btn" type="button" data-go="p2">Étape suivante : les reports de voix →</button></div>
     </div>

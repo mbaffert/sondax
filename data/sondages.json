@@ -232,7 +232,7 @@
   "terrain_debut": "2026-11-25",
   "terrain_fin": "2026-11-26",
   "echantillon": 912.0,
-  "url_source": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10400-pres-iv-vague-5-opinionway-26-novembre.pdf",
+  "url_source": "https://www.commission-des-sondages.fr/notices/files/notices/2026/decembre/10406-pres-barometre-de-l-election-vague-1-opinionway-2-decembre.pdf",
   "hypotheses": [
    {
     "tour": 1,
@@ -320,9 +320,45 @@
      "philippe": 41.0,
      "le-pen": 59.0
     }
+   },
+   {
+    "tour": 1,
+    "echantillon": null,
+    "candidats": [
+     "arthaud",
+     "attal",
+     "dupont-aignan",
+     "glucksmann",
+     "le-pen",
+     "lisnard",
+     "melenchon",
+     "philippe",
+     "retailleau",
+     "riner",
+     "roussel",
+     "tondelier",
+     "villepin",
+     "zemmour"
+    ],
+    "scores": {
+     "arthaud": 1.0,
+     "melenchon": 16.0,
+     "roussel": 2.0,
+     "tondelier": 2.0,
+     "glucksmann": 10.0,
+     "attal": 5.0,
+     "philippe": 7.0,
+     "villepin": 3.0,
+     "retailleau": 4.0,
+     "lisnard": 11.0,
+     "dupont-aignan": 1.0,
+     "le-pen": 33.0,
+     "zemmour": 3.0,
+     "riner": 2.0
+    }
    }
   ],
-  "revid": 241718263,
+  "revid": 241888037,
   "integre_le": "2026-11-26"
  },
  {

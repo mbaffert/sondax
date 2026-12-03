@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Qui serait au second tour si on votait dimanche&nbsp;? — Modèle Sondax</title>
-<meta name="description" content="Le Pen – Mélenchon reste aujourd’hui le second tour le plus plausible. Philippe a 27 chances sur 100 d’y être, contre 39 il y a une semaine. Chances d’être au second tour si on votait dimanche.">
+<title>Qui au second tour si on votait dimanche&nbsp;? — Sondax</title>
+<meta name="description" content="Le second tour se stabilise. Le Pen – Mélenchon est aujourd’hui le second tour le plus plausible : les deux premiers ont une nette avance sur leurs poursuivants. Chances d’être au second tour si on votait dimanche.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sondax">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:url" content="https://sondax.fr/modele-sondax.html">
-<meta property="og:title" content="Qui serait au second tour si on votait dimanche&nbsp;? — Modèle Sondax">
-<meta property="og:description" content="Le Pen – Mélenchon reste aujourd’hui le second tour le plus plausible. Philippe a 27 chances sur 100 d’y être, contre 39 il y a une semaine. Chances d’être au second tour si on votait dimanche.">
-<meta property="og:image" content="https://sondax.fr/partage/modele-2026-09-29-og.png">
+<meta property="og:title" content="Qui au second tour si on votait dimanche&nbsp;? — Sondax">
+<meta property="og:description" content="Le second tour se stabilise. Le Pen – Mélenchon est aujourd’hui le second tour le plus plausible : les deux premiers ont une nette avance sur leurs poursuivants. Chances d’être au second tour si on votait dimanche.">
+<meta property="og:image" content="https://sondax.fr/partage/modele-2026-12-03-og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -22,13 +22,14 @@
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
 <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts.css?v=1">
+<link rel="ard" href="/.well-known/ard.json">
 <link rel="stylesheet" href="assets/header.css?v=5">
 <style>
   :root {
-    --bleu-vif: #0C6CF2;
+    --bleu-vif: #0A62DC;
     --bleu-nuit: #0B2E6F;
     --fond: #F7F8F5;
     --carte: #fff;
@@ -68,6 +69,7 @@
   footer.site-footer .footer-col-title { color: #fff; font-weight: 600; margin-bottom: 9px; font-size: 12.5px; }
   footer.site-footer a { color: rgba(255,255,255,0.72); text-decoration: none; }
   footer.site-footer a:hover { color: #fff; text-decoration: none; }
+  footer.site-footer a[href^="mailto:"] { display: inline-block; padding: 2px 0; }
   footer.site-footer .disclaimer { font-size: 12.5px; line-height: 1.6; }
   @media (max-width: 900px) {
     footer.site-footer { padding: 24px 16px; }
@@ -92,9 +94,10 @@
   .mo-barre span { display: block; height: 100%; border-radius: 5px; }
   .mo-verdict { font-size: 13px; color: var(--gris); }
   .mo-evo { white-space: normal; }
-  .mo-partage { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 4px 0 12px; }
+  .mo-partage { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 18px 0 12px; }
   .mo-bouton { border: 0; cursor: pointer; font-family: var(--corps); }
   .mo-partage-menu { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 13.5px; }
+  .mo-partage-menu[hidden] { display: none; }
   .mo-partage-menu button, .mo-partage-menu a { background: #fff; border: 1px solid #DDDFDA; border-radius: 8px;
     padding: 7px 12px; cursor: pointer; font: 500 13.5px var(--corps); color: var(--texte); }
   .mo-partage-ok { color: var(--gris); }
@@ -167,6 +170,7 @@
   .mo-rangs > summary::after { content: ' ▾'; color: var(--gris); font-size: 14px; }
   .mo-rangs:not([open]) > summary::after { content: ' ▸'; }
   .mo-petit { font-size: 13px; color: var(--gris); margin-top: 10px; }
+  .page-modele .mo-calcul { font-size: 12.5px; color: var(--gris); margin: -12px 0 18px; }
   .mo-lien-methode a { font-weight: 600; }
   .mo-explication p { max-width: 46em; margin: 0 0 12px; line-height: 1.6; }
   .mo-explication h2 { scroll-margin-top: 68px; }
@@ -218,12 +222,13 @@
 </head>
 <body>
 
-<div id="site-header" class="sh"></div>
-<script src="assets/header-data.js?v=3"></script>
-<script src="assets/header.js?v=8"></script>
+<div id="site-header" class="sh"><div class="sh-inner"><a class="sh-logo" href="/" aria-label="Sondax — accueil"><svg viewBox="0 0 44 24" aria-hidden="true"><path d="M4 7 C 12 7, 14 17, 22 17 C 30 17, 32 7, 40 7" fill="none" stroke="#0C6CF2" stroke-width="5.5" stroke-linecap="round"/><path d="M4 17 C 12 17, 14 7, 22 7 C 30 7, 32 17, 40 17" fill="none" stroke="#F23D5B" stroke-width="5.5" stroke-linecap="round"/></svg><span class="sh-wordmark">sondax</span></a><nav class="sh-nav" aria-label="Navigation principale"><a href="/">Accueil</a><div class="menu-candidats"><a href="candidats/" class="menu-candidats-label">Candidats</a><div class="menu-panneau"><a href="le-pen.html">Marine Le Pen</a><a href="philippe.html">Édouard Philippe</a><a href="melenchon.html">Jean-Luc Mélenchon</a><a href="glucksmann.html">Raphaël Glucksmann</a><a href="hollande.html">François Hollande</a><a href="lisnard.html">David Lisnard</a><a href="attal.html">Gabriel Attal</a><a href="retailleau.html">Bruno Retailleau</a><a href="tondelier.html">Marine Tondelier</a><a href="zemmour.html">Éric Zemmour</a><a href="roussel.html">Fabien Roussel</a><a href="riner.html">Teddy Riner</a><a href="polony.html">Natacha Polony</a><a href="dupont-aignan.html">Nicolas Dupont-Aignan</a><a href="ruffin.html">François Ruffin</a><a href="arthaud.html">Nathalie Arthaud</a><a href="asselineau.html">François Asselineau</a></div></div><a href="sondages.html">Tous les sondages</a><a href="modele-sondax.html" class="is-active" aria-current="page">Modèle Sondax</a><a href="simulateur.html">Simulateur</a><a href="instituts.html">Instituts</a><a href="precedentes-elections.html">Élections passées</a><a href="methodologie.html">Méthode</a><a href="donnees.html">Données</a></nav><div class="sh-sub-slot"></div><div class="sh-cd"><span class="sh-cd-big">J−136</span><span class="sh-cd-date sh-cd-date-longue">1<sup>er</sup> tour · 18 avril 2027</span><span class="sh-cd-date sh-cd-date-courte">18 avril</span></div><button type="button" class="sh-menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="sh-panel"><span class="sh-menu-bars" aria-hidden="true"><span></span><span></span><span></span></span><span class="sh-menu-txt" aria-hidden="true">Menu</span></button></div><nav class="sh-panel" id="sh-panel" aria-label="Navigation principale"><a href="/">Accueil</a><div class="menu-candidats"><a href="candidats/" class="menu-candidats-label">Candidats</a><div class="menu-panneau"><a href="le-pen.html">Marine Le Pen</a><a href="philippe.html">Édouard Philippe</a><a href="melenchon.html">Jean-Luc Mélenchon</a><a href="glucksmann.html">Raphaël Glucksmann</a><a href="hollande.html">François Hollande</a><a href="lisnard.html">David Lisnard</a><a href="attal.html">Gabriel Attal</a><a href="retailleau.html">Bruno Retailleau</a><a href="tondelier.html">Marine Tondelier</a><a href="zemmour.html">Éric Zemmour</a><a href="roussel.html">Fabien Roussel</a><a href="riner.html">Teddy Riner</a><a href="polony.html">Natacha Polony</a><a href="dupont-aignan.html">Nicolas Dupont-Aignan</a><a href="ruffin.html">François Ruffin</a><a href="arthaud.html">Nathalie Arthaud</a><a href="asselineau.html">François Asselineau</a></div></div><a href="sondages.html">Tous les sondages</a><a href="modele-sondax.html" class="is-active" aria-current="page">Modèle Sondax</a><a href="simulateur.html">Simulateur</a><a href="instituts.html">Instituts</a><a href="precedentes-elections.html">Élections passées</a><a href="methodologie.html">Méthode</a><a href="donnees.html">Données</a></nav></div>
+<script defer src="assets/header-data.js?v=3"></script>
+<script defer src="assets/header.js?v=8"></script>
 
 <main class="page-modele">
   <h1>Le modèle Sondax</h1>
+  <p class="mo-calcul">Calculé le <time datetime="2026-12-03">3 décembre 2026</time> à partir de 12&nbsp;sondages</p>
 
   <section class="bloc mo-explication">
     <h2 id="comment-fonctionne">Comment fonctionne ce modèle&nbsp;?</h2>
@@ -241,7 +246,7 @@
     <p class="subtitle">Pour chaque candidat, sur 100.</p>
     <ul class="mo-liste">
       <li class="mo-ligne">
-      <img class="mo-photo" src="photos/le-pen.jpg" alt="" width="40" height="40" loading="lazy" style="--c:#0D378A">
+      <img class="mo-photo" src="photos/le-pen.jpg" srcset="photos/le-pen-96.webp 96w, photos/le-pen-240.webp 240w" sizes="40px" alt="" width="40" height="40" loading="lazy" style="--c:#0D378A">
       <div class="mo-corps">
         <div class="mo-tete"><span class="mo-nom"><a href="le-pen.html">Marine Le Pen</a></span><span class="mo-chance">plus de 99&nbsp;sur&nbsp;100</span></div>
         <div class="mo-barre" aria-hidden="true"><span style="width:99.9%;background:#0D378A"></span></div>
@@ -249,31 +254,39 @@
       </div>
     </li>
       <li class="mo-ligne">
-      <img class="mo-photo" src="photos/melenchon.jpg" alt="" width="40" height="40" loading="lazy" style="--c:#CC2443">
+      <img class="mo-photo" src="photos/melenchon.jpg" srcset="photos/melenchon-96.webp 96w, photos/melenchon-240.webp 240w" sizes="40px" alt="" width="40" height="40" loading="lazy" style="--c:#CC2443">
       <div class="mo-corps">
-        <div class="mo-tete"><span class="mo-nom"><a href="melenchon.html">Jean-Luc Mélenchon</a></span><span class="mo-chance">71&nbsp;sur&nbsp;100</span></div>
-        <div class="mo-barre" aria-hidden="true"><span style="width:71.0%;background:#CC2443"></span></div>
-        <div class="mo-verdict">Bien placé · <span class="mo-evo">+12 en 7&nbsp;jours, après le sondage Harris du 24 septembre</span></div>
+        <div class="mo-tete"><span class="mo-nom"><a href="melenchon.html">Jean-Luc Mélenchon</a></span><span class="mo-chance">93&nbsp;sur&nbsp;100</span></div>
+        <div class="mo-barre" aria-hidden="true"><span style="width:92.6%;background:#CC2443"></span></div>
+        <div class="mo-verdict">Quasi sûr d’y être · <span class="mo-evo">−2 en 7&nbsp;jours</span></div>
       </div>
     </li>
       <li class="mo-ligne">
-      <img class="mo-photo" src="photos/philippe.jpg" alt="" width="40" height="40" loading="lazy" style="--c:#00B7FF">
+      <img class="mo-photo" src="photos/lisnard.jpg" srcset="photos/lisnard-96.webp 96w, photos/lisnard-240.webp 240w" sizes="40px" alt="" width="40" height="40" loading="lazy" style="--c:#3399FF">
       <div class="mo-corps">
-        <div class="mo-tete"><span class="mo-nom"><a href="philippe.html">Édouard Philippe</a></span><span class="mo-chance">27&nbsp;sur&nbsp;100</span></div>
-        <div class="mo-barre" aria-hidden="true"><span style="width:26.5%;background:#00B7FF"></span></div>
-        <div class="mo-verdict">Rien n’est joué · <span class="mo-evo">−13 en 7&nbsp;jours, après le sondage Harris du 24 septembre</span></div>
+        <div class="mo-tete"><span class="mo-nom"><a href="lisnard.html">David Lisnard</a></span><span class="mo-chance">6&nbsp;sur&nbsp;100</span></div>
+        <div class="mo-barre" aria-hidden="true"><span style="width:5.8%;background:#3399FF"></span></div>
+        <div class="mo-verdict">Très improbable aujourd’hui · <span class="mo-evo">+4 en 7&nbsp;jours</span></div>
       </div>
     </li>
       <li class="mo-ligne">
-      <img class="mo-photo" src="photos/glucksmann.jpg" alt="" width="40" height="40" loading="lazy" style="--c:#FF7043">
+      <img class="mo-photo" src="photos/glucksmann.jpg" srcset="photos/glucksmann-96.webp 96w, photos/glucksmann-240.webp 240w" sizes="40px" alt="" width="40" height="40" loading="lazy" style="--c:#FF7043">
       <div class="mo-corps">
-        <div class="mo-tete"><span class="mo-nom"><a href="glucksmann.html">Raphaël Glucksmann</a></span><span class="mo-chance">2&nbsp;sur&nbsp;100</span></div>
-        <div class="mo-barre" aria-hidden="true"><span style="width:1.9%;background:#FF7043"></span></div>
-        <div class="mo-verdict">Très improbable aujourd’hui · <span class="mo-evo">stable</span></div>
+        <div class="mo-tete"><span class="mo-nom"><a href="glucksmann.html">Raphaël Glucksmann</a></span><span class="mo-chance">1&nbsp;sur&nbsp;100</span></div>
+        <div class="mo-barre" aria-hidden="true"><span style="width:0.9%;background:#FF7043"></span></div>
+        <div class="mo-verdict">Très improbable aujourd’hui</div>
       </div>
     </li>
       <li class="mo-ligne">
-      <img class="mo-photo" src="photos/attal.jpg" alt="" width="40" height="40" loading="lazy" style="--c:#7E57C2">
+      <img class="mo-photo" src="photos/philippe.jpg" srcset="photos/philippe-96.webp 96w, photos/philippe-240.webp 240w" sizes="40px" alt="" width="40" height="40" loading="lazy" style="--c:#00B7FF">
+      <div class="mo-corps">
+        <div class="mo-tete"><span class="mo-nom"><a href="philippe.html">Édouard Philippe</a></span><span class="mo-chance">1&nbsp;sur&nbsp;100</span></div>
+        <div class="mo-barre" aria-hidden="true"><span style="width:0.6%;background:#00B7FF"></span></div>
+        <div class="mo-verdict">Très improbable aujourd’hui</div>
+      </div>
+    </li>
+      <li class="mo-ligne">
+      <img class="mo-photo" src="photos/attal.jpg" srcset="photos/attal-96.webp 96w, photos/attal-240.webp 240w" sizes="40px" alt="" width="40" height="40" loading="lazy" style="--c:#7E57C2">
       <div class="mo-corps">
         <div class="mo-tete"><span class="mo-nom"><a href="attal.html">Gabriel Attal</a></span><span class="mo-chance">moins de 1&nbsp;sur&nbsp;100</span></div>
         <div class="mo-barre" aria-hidden="true"><span style="width:0.6%;background:#7E57C2"></span></div>
@@ -281,7 +294,7 @@
       </div>
     </li>
       <li class="mo-ligne">
-      <img class="mo-photo" src="photos/retailleau.jpg" alt="" width="40" height="40" loading="lazy" style="--c:#0066CC">
+      <img class="mo-photo" src="photos/retailleau.jpg" srcset="photos/retailleau-96.webp 96w, photos/retailleau-240.webp 240w" sizes="40px" alt="" width="40" height="40" loading="lazy" style="--c:#0066CC">
       <div class="mo-corps">
         <div class="mo-tete"><span class="mo-nom"><a href="retailleau.html">Bruno Retailleau</a></span><span class="mo-chance">moins de 1&nbsp;sur&nbsp;100</span></div>
         <div class="mo-barre" aria-hidden="true"><span style="width:0.6%;background:#0066CC"></span></div>
@@ -289,31 +302,7 @@
       </div>
     </li>
       <li class="mo-ligne">
-      <img class="mo-photo" src="photos/tondelier.jpg" alt="" width="40" height="40" loading="lazy" style="--c:#00C853">
-      <div class="mo-corps">
-        <div class="mo-tete"><span class="mo-nom"><a href="tondelier.html">Marine Tondelier</a></span><span class="mo-chance">moins de 1&nbsp;sur&nbsp;100</span></div>
-        <div class="mo-barre" aria-hidden="true"><span style="width:0.6%;background:#00C853"></span></div>
-        <div class="mo-verdict">Très improbable aujourd’hui</div>
-      </div>
-    </li>
-      <li class="mo-ligne">
-      <img class="mo-photo" src="photos/zemmour.jpg" alt="" width="40" height="40" loading="lazy" style="--c:#1A1A2E">
-      <div class="mo-corps">
-        <div class="mo-tete"><span class="mo-nom"><a href="zemmour.html">Éric Zemmour</a></span><span class="mo-chance">moins de 1&nbsp;sur&nbsp;100</span></div>
-        <div class="mo-barre" aria-hidden="true"><span style="width:0.6%;background:#1A1A2E"></span></div>
-        <div class="mo-verdict">Très improbable aujourd’hui</div>
-      </div>
-    </li>
-      <li class="mo-ligne">
-      <span class="mo-photo mo-initiales" style="--c:#0055A4">ND</span>
-      <div class="mo-corps">
-        <div class="mo-tete"><span class="mo-nom">Nicolas Dupont-Aignan</span><span class="mo-chance">moins de 1&nbsp;sur&nbsp;100</span></div>
-        <div class="mo-barre" aria-hidden="true"><span style="width:0.6%;background:#0055A4"></span></div>
-        <div class="mo-verdict">Très improbable aujourd’hui</div>
-      </div>
-    </li>
-      <li class="mo-ligne">
-      <img class="mo-photo" src="photos/roussel.jpg" alt="" width="40" height="40" loading="lazy" style="--c:#DD1111">
+      <img class="mo-photo" src="photos/roussel.jpg" srcset="photos/roussel-96.webp 96w, photos/roussel-240.webp 240w" sizes="40px" alt="" width="40" height="40" loading="lazy" style="--c:#DD1111">
       <div class="mo-corps">
         <div class="mo-tete"><span class="mo-nom"><a href="roussel.html">Fabien Roussel</a></span><span class="mo-chance">moins de 1&nbsp;sur&nbsp;100</span></div>
         <div class="mo-barre" aria-hidden="true"><span style="width:0.6%;background:#DD1111"></span></div>
@@ -321,9 +310,49 @@
       </div>
     </li>
       <li class="mo-ligne">
-      <span class="mo-photo mo-initiales" style="--c:#8B0000">NA</span>
+      <span class="mo-photo mo-initiales" style="--c:#8B6914">Dd</span>
       <div class="mo-corps">
-        <div class="mo-tete"><span class="mo-nom">Nathalie Arthaud</span><span class="mo-chance">moins de 1&nbsp;sur&nbsp;100</span></div>
+        <div class="mo-tete"><span class="mo-nom">Dominique de Villepin</span><span class="mo-chance">moins de 1&nbsp;sur&nbsp;100</span></div>
+        <div class="mo-barre" aria-hidden="true"><span style="width:0.6%;background:#8B6914"></span></div>
+        <div class="mo-verdict">Très improbable aujourd’hui</div>
+      </div>
+    </li>
+      <li class="mo-ligne">
+      <img class="mo-photo" src="photos/riner.jpg" srcset="photos/riner-96.webp 96w, photos/riner-240.webp 240w" sizes="40px" alt="" width="40" height="40" loading="lazy" style="--c:#7A8A99">
+      <div class="mo-corps">
+        <div class="mo-tete"><span class="mo-nom"><a href="riner.html">Teddy Riner</a></span><span class="mo-chance">moins de 1&nbsp;sur&nbsp;100</span></div>
+        <div class="mo-barre" aria-hidden="true"><span style="width:0.6%;background:#7A8A99"></span></div>
+        <div class="mo-verdict">Très improbable aujourd’hui</div>
+      </div>
+    </li>
+      <li class="mo-ligne">
+      <img class="mo-photo" src="photos/zemmour.jpg" srcset="photos/zemmour-96.webp 96w, photos/zemmour-240.webp 240w" sizes="40px" alt="" width="40" height="40" loading="lazy" style="--c:#1A1A2E">
+      <div class="mo-corps">
+        <div class="mo-tete"><span class="mo-nom"><a href="zemmour.html">Éric Zemmour</a></span><span class="mo-chance">moins de 1&nbsp;sur&nbsp;100</span></div>
+        <div class="mo-barre" aria-hidden="true"><span style="width:0.6%;background:#1A1A2E"></span></div>
+        <div class="mo-verdict">Très improbable aujourd’hui</div>
+      </div>
+    </li>
+      <li class="mo-ligne">
+      <img class="mo-photo" src="photos/dupont-aignan.jpg" srcset="photos/dupont-aignan-96.webp 96w, photos/dupont-aignan-240.webp 240w" sizes="40px" alt="" width="40" height="40" loading="lazy" style="--c:#0055A4">
+      <div class="mo-corps">
+        <div class="mo-tete"><span class="mo-nom"><a href="dupont-aignan.html">Nicolas Dupont-Aignan</a></span><span class="mo-chance">moins de 1&nbsp;sur&nbsp;100</span></div>
+        <div class="mo-barre" aria-hidden="true"><span style="width:0.6%;background:#0055A4"></span></div>
+        <div class="mo-verdict">Très improbable aujourd’hui</div>
+      </div>
+    </li>
+      <li class="mo-ligne">
+      <img class="mo-photo" src="photos/tondelier.jpg" srcset="photos/tondelier-96.webp 96w, photos/tondelier-240.webp 240w" sizes="40px" alt="" width="40" height="40" loading="lazy" style="--c:#00C853">
+      <div class="mo-corps">
+        <div class="mo-tete"><span class="mo-nom"><a href="tondelier.html">Marine Tondelier</a></span><span class="mo-chance">moins de 1&nbsp;sur&nbsp;100</span></div>
+        <div class="mo-barre" aria-hidden="true"><span style="width:0.6%;background:#00C853"></span></div>
+        <div class="mo-verdict">Très improbable aujourd’hui</div>
+      </div>
+    </li>
+      <li class="mo-ligne">
+      <img class="mo-photo" src="photos/arthaud.jpg" srcset="photos/arthaud-96.webp 96w, photos/arthaud-240.webp 240w" sizes="40px" alt="" width="40" height="40" loading="lazy" style="--c:#8B0000">
+      <div class="mo-corps">
+        <div class="mo-tete"><span class="mo-nom"><a href="arthaud.html">Nathalie Arthaud</a></span><span class="mo-chance">moins de 1&nbsp;sur&nbsp;100</span></div>
         <div class="mo-barre" aria-hidden="true"><span style="width:0.6%;background:#8B0000"></span></div>
         <div class="mo-verdict">Très improbable aujourd’hui</div>
       </div>
@@ -335,9 +364,9 @@
     <h2>Évolution des chances d’être au second tour</h2>
     <p class="subtitle">Sur 100. Ce ne sont pas des intentions de vote : ce sont les chances de chacun d’être au second tour, recalculées à chaque nouveau sondage.</p>
     <div class="mo-periodes" role="group" aria-label="Période"><button type="button" data-periode="7j">7 jours</button><button type="button" data-periode="30j" class="active">30 jours</button><button type="button" data-periode="tout">Depuis le début</button></div>
-    <div class="mo-periode" data-periode="7j" hidden><svg class="mo-courbe" viewBox="0 0 720 250" role="img" aria-label="Évolution des chances d’être au second tour, sur 100"><line x1="34" x2="708" y1="224.0" y2="224.0" class="grille"/><text x="28" y="228.0" class="axe" text-anchor="end">0</text><line x1="34" x2="708" y1="170.5" y2="170.5" class="grille"/><text x="28" y="174.5" class="axe" text-anchor="end">25</text><line x1="34" x2="708" y1="117.0" y2="117.0" class="grille mi"/><text x="28" y="121.0" class="axe" text-anchor="end">50</text><line x1="34" x2="708" y1="63.5" y2="63.5" class="grille"/><text x="28" y="67.5" class="axe" text-anchor="end">75</text><line x1="34" x2="708" y1="10.0" y2="10.0" class="grille"/><text x="28" y="14.0" class="axe" text-anchor="end">100</text><text x="34.0" y="244" class="axe" text-anchor="start">22 sept.</text><text x="202.5" y="244" class="axe" text-anchor="middle">24 sept.</text><text x="371.0" y="244" class="axe" text-anchor="middle">26 sept.</text><text x="539.5" y="244" class="axe" text-anchor="middle">28 sept.</text><text x="708.0" y="244" class="axe" text-anchor="end">29 sept.</text><path d="M34.0,10.4H202.6V10.3H708.0V10.3" data-c="le-pen" class="ligne" stroke="#0D378A"/><path d="M34.0,98.8H202.6V72.1H708.0V72.1" data-c="melenchon" class="ligne" stroke="#CC2443"/><path d="M34.0,140.4H202.6V167.2H708.0V167.2" data-c="philippe" class="ligne" stroke="#00B7FF"/><path d="M34.0,220.8H202.6V220.0H708.0V220.0" data-c="glucksmann" class="ligne" stroke="#FF7043"/><path d="M34.0,222.3H202.6V223.3H708.0V223.3" data-c="attal" class="ligne cache" stroke="#7E57C2"/></svg></div><div class="mo-periode" data-periode="30j"><svg class="mo-courbe" viewBox="0 0 720 250" role="img" aria-label="Évolution des chances d’être au second tour, sur 100"><line x1="34" x2="708" y1="224.0" y2="224.0" class="grille"/><text x="28" y="228.0" class="axe" text-anchor="end">0</text><line x1="34" x2="708" y1="170.5" y2="170.5" class="grille"/><text x="28" y="174.5" class="axe" text-anchor="end">25</text><line x1="34" x2="708" y1="117.0" y2="117.0" class="grille mi"/><text x="28" y="121.0" class="axe" text-anchor="end">50</text><line x1="34" x2="708" y1="63.5" y2="63.5" class="grille"/><text x="28" y="67.5" class="axe" text-anchor="end">75</text><line x1="34" x2="708" y1="10.0" y2="10.0" class="grille"/><text x="28" y="14.0" class="axe" text-anchor="end">100</text><text x="34.0" y="244" class="axe" text-anchor="start">30 août</text><text x="168.8" y="244" class="axe" text-anchor="middle">5 sept.</text><text x="303.6" y="244" class="axe" text-anchor="middle">11 sept.</text><text x="438.4" y="244" class="axe" text-anchor="middle">17 sept.</text><text x="573.2" y="244" class="axe" text-anchor="middle">23 sept.</text><text x="708.0" y="244" class="axe" text-anchor="end">29 sept.</text><path d="M34.0,10.3H73.3V10.5H95.8V10.4H118.3V10.4H140.7V10.4H253.1V10.3H275.5V10.4H410.3V10.4H590.1V10.3H708.0V10.3" data-c="le-pen" class="ligne" stroke="#0D378A"/><path d="M34.0,125.5H73.3V124.0H95.8V122.4H118.3V105.7H140.7V102.7H253.1V100.5H275.5V86.4H410.3V98.8H590.1V72.1H708.0V72.1" data-c="melenchon" class="ligne" stroke="#CC2443"/><path d="M34.0,116.3H73.3V117.1H95.8V119.3H118.3V135.8H140.7V139.3H253.1V141.1H275.5V152.5H410.3V140.4H590.1V167.2H708.0V167.2" data-c="philippe" class="ligne" stroke="#00B7FF"/><path d="M34.0,217.2H73.3V218.8H95.8V218.1H118.3V217.9H140.7V217.2H253.1V217.6H275.5V220.4H410.3V220.8H590.1V220.0H708.0V220.0" data-c="glucksmann" class="ligne" stroke="#FF7043"/><path d="M34.0,223.1H73.3V222.1H95.8V222.4H118.3V222.7H140.7V223.0H253.1V223.3H275.5V223.2H410.3V222.3H590.1V223.3H708.0V223.3" data-c="attal" class="ligne cache" stroke="#7E57C2"/></svg></div><div class="mo-periode" data-periode="tout" hidden><svg class="mo-courbe" viewBox="0 0 720 250" role="img" aria-label="Évolution des chances d’être au second tour, sur 100"><line x1="34" x2="708" y1="224.0" y2="224.0" class="grille"/><text x="28" y="228.0" class="axe" text-anchor="end">0</text><line x1="34" x2="708" y1="170.5" y2="170.5" class="grille"/><text x="28" y="174.5" class="axe" text-anchor="end">25</text><line x1="34" x2="708" y1="117.0" y2="117.0" class="grille mi"/><text x="28" y="121.0" class="axe" text-anchor="end">50</text><line x1="34" x2="708" y1="63.5" y2="63.5" class="grille"/><text x="28" y="67.5" class="axe" text-anchor="end">75</text><line x1="34" x2="708" y1="10.0" y2="10.0" class="grille"/><text x="28" y="14.0" class="axe" text-anchor="end">100</text><text x="34.0" y="244" class="axe" text-anchor="start">27 mai</text><text x="168.8" y="244" class="axe" text-anchor="middle">21 juin</text><text x="303.6" y="244" class="axe" text-anchor="middle">16 juil.</text><text x="438.4" y="244" class="axe" text-anchor="middle">10 août</text><text x="573.2" y="244" class="axe" text-anchor="middle">4 sept.</text><text x="708.0" y="244" class="axe" text-anchor="end">29 sept.</text><path d="M260.0,10.3H265.4V10.3H270.8V10.3H346.1V10.3H486.0V10.3H518.3V10.3H534.5V10.3H556.0V10.5H561.4V10.4H566.7V10.4H572.1V10.4H599.0V10.3H604.4V10.4H636.7V10.4H679.8V10.3H708.0V10.3" data-c="le-pen" class="ligne" stroke="#0D378A"/><path d="M34.0,144.2H39.4V141.8H114.7V180.4H184.7V171.3H260.0V160.3H265.4V179.3H270.8V163.1H346.1V149.9H486.0V81.5H518.3V79.8H534.5V125.5H556.0V124.0H561.4V122.4H566.7V105.7H572.1V102.7H599.0V100.5H604.4V86.4H636.7V98.8H679.8V72.1H708.0V72.1" data-c="melenchon" class="ligne" stroke="#CC2443"/><path d="M34.0,102.0H39.4V105.6H114.7V72.1H184.7V77.1H260.0V86.2H265.4V62.6H270.8V77.2H346.1V90.8H486.0V158.0H518.3V160.4H534.5V116.3H556.0V117.1H561.4V119.3H566.7V135.8H572.1V139.3H599.0V141.1H604.4V152.5H636.7V140.4H679.8V167.2H708.0V167.2" data-c="philippe" class="ligne" stroke="#00B7FF"/><path d="M34.0,217.9H39.4V216.4H114.7V214.4H184.7V216.1H260.0V218.7H265.4V220.2H270.8V220.5H346.1V221.3H486.0V220.9H518.3V219.4H534.5V217.2H556.0V218.8H561.4V218.1H566.7V217.9H572.1V217.2H599.0V217.6H604.4V220.4H636.7V220.8H679.8V220.0H708.0V220.0" data-c="glucksmann" class="ligne" stroke="#FF7043"/><path d="M34.0,219.6H39.4V220.1H114.7V216.4H184.7V219.1H260.0V217.7H265.4V221.0H270.8V222.2H346.1V220.7H486.0V222.0H518.3V222.6H534.5V223.1H556.0V222.1H561.4V222.4H566.7V222.7H572.1V223.0H599.0V223.3H604.4V223.2H636.7V222.3H679.8V223.3H708.0V223.3" data-c="attal" class="ligne cache" stroke="#7E57C2"/></svg></div>
-    <div class="mo-cases"><label style="--c:#0D378A"><input type="checkbox" data-c="le-pen" checked> Le Pen</label><label style="--c:#CC2443"><input type="checkbox" data-c="melenchon" checked> Mélenchon</label><label style="--c:#00B7FF"><input type="checkbox" data-c="philippe" checked> Philippe</label><label style="--c:#FF7043"><input type="checkbox" data-c="glucksmann" checked> Glucksmann</label><label style="--c:#7E57C2"><input type="checkbox" data-c="attal"> Attal</label></div>
-    <p class="mo-petit">Les points sont recalculés après coup, avec les sondages publiés à chaque date.</p>
+    <div class="mo-periode" data-periode="7j" hidden><svg class="mo-courbe" viewBox="0 0 720 250" role="img" aria-label="Évolution des chances d’être au second tour, sur 100"><line x1="34" x2="708" y1="224.0" y2="224.0" class="grille"/><text x="28" y="228.0" class="axe" text-anchor="end">0</text><line x1="34" x2="708" y1="170.5" y2="170.5" class="grille"/><text x="28" y="174.5" class="axe" text-anchor="end">25</text><line x1="34" x2="708" y1="117.0" y2="117.0" class="grille mi"/><text x="28" y="121.0" class="axe" text-anchor="end">50</text><line x1="34" x2="708" y1="63.5" y2="63.5" class="grille"/><text x="28" y="67.5" class="axe" text-anchor="end">75</text><line x1="34" x2="708" y1="10.0" y2="10.0" class="grille"/><text x="28" y="14.0" class="axe" text-anchor="end">100</text><text x="34.0" y="244" class="axe" text-anchor="start">26 nov.</text><text x="202.5" y="244" class="axe" text-anchor="middle">28 nov.</text><text x="371.0" y="244" class="axe" text-anchor="middle">30 nov.</text><text x="539.5" y="244" class="axe" text-anchor="middle">2 déc.</text><text x="708.0" y="244" class="axe" text-anchor="end">3 déc.</text><path d="M34.0,10.3H101.3V10.3H214.2V10.3H289.4V10.3H312.0V10.3H358.5V10.3H494.2V10.3H526.7V10.3H642.2V10.2H675.4V10.2H708.0V10.2" data-c="le-pen" class="ligne" stroke="#0D378A"/><path d="M34.0,20.9H101.3V20.9H214.2V20.9H289.4V20.9H312.0V20.9H358.5V18.0H494.2V24.8H526.7V24.8H642.2V25.8H675.4V25.8H708.0V25.8" data-c="melenchon" class="ligne" stroke="#CC2443"/><path d="M34.0,220.2H101.3V220.2H214.2V220.2H289.4V220.2H312.0V220.2H358.5V219.9H494.2V212.3H526.7V212.3H642.2V211.6H675.4V211.6H708.0V211.6" data-c="lisnard" class="ligne" stroke="#3399FF"/><path d="M34.0,220.1H101.3V220.1H214.2V220.1H289.4V220.1H312.0V220.1H358.5V221.5H494.2V222.1H526.7V222.1H642.2V222.1H675.4V222.1H708.0V222.1" data-c="glucksmann" class="ligne" stroke="#FF7043"/><path d="M34.0,221.0H101.3V221.0H214.2V221.0H289.4V221.0H312.0V221.0H358.5V222.7H494.2V222.9H526.7V222.9H642.2V222.7H675.4V222.7H708.0V222.7" data-c="philippe" class="ligne cache" stroke="#00B7FF"/><path d="M34.0,223.9H101.3V223.9H214.2V223.9H289.4V223.9H312.0V223.9H358.5V223.9H494.2V223.9H526.7V223.9H642.2V223.9H675.4V223.9H708.0V223.9" data-c="attal" class="ligne cache" stroke="#7E57C2"/></svg></div><div class="mo-periode" data-periode="30j"><svg class="mo-courbe" viewBox="0 0 720 250" role="img" aria-label="Évolution des chances d’être au second tour, sur 100"><line x1="34" x2="708" y1="224.0" y2="224.0" class="grille"/><text x="28" y="228.0" class="axe" text-anchor="end">0</text><line x1="34" x2="708" y1="170.5" y2="170.5" class="grille"/><text x="28" y="174.5" class="axe" text-anchor="end">25</text><line x1="34" x2="708" y1="117.0" y2="117.0" class="grille mi"/><text x="28" y="121.0" class="axe" text-anchor="end">50</text><line x1="34" x2="708" y1="63.5" y2="63.5" class="grille"/><text x="28" y="67.5" class="axe" text-anchor="end">75</text><line x1="34" x2="708" y1="10.0" y2="10.0" class="grille"/><text x="28" y="14.0" class="axe" text-anchor="end">100</text><text x="34.0" y="244" class="axe" text-anchor="start">3 nov.</text><text x="168.8" y="244" class="axe" text-anchor="middle">9 nov.</text><text x="303.6" y="244" class="axe" text-anchor="middle">15 nov.</text><text x="438.4" y="244" class="axe" text-anchor="middle">21 nov.</text><text x="573.2" y="244" class="axe" text-anchor="middle">27 nov.</text><text x="708.0" y="244" class="axe" text-anchor="end">3 déc.</text><path d="M34.0,10.2H97.6V10.2H113.7V10.2H136.5V10.2H141.1V10.2H156.4V10.3H167.9V10.3H204.8V10.3H210.9V10.3H232.3V10.2H254.6V10.2H276.2V10.2H280.0V10.1H294.3V10.1H299.3V10.1H358.0V10.2H367.6V10.1H391.1V10.1H413.2V10.2H425.2V10.3H452.1V10.3H457.4V10.3H478.0V10.3H484.1V10.3H500.1V10.3H504.9V10.3H522.0V10.3H526.9V10.3H544.2V10.3H566.4V10.3H592.8V10.3H610.3V10.3H615.6V10.3H626.4V10.3H658.1V10.3H665.7V10.3H692.7V10.2H700.4V10.2H708.0V10.2" data-c="le-pen" class="ligne" stroke="#0D378A"/><path d="M34.0,33.3H97.6V33.3H113.7V33.3H136.5V33.3H141.1V33.3H156.4V32.2H167.9V32.2H204.8V32.2H210.9V19.2H232.3V19.9H254.6V19.0H276.2V19.0H280.0V18.8H294.3V18.8H299.3V18.8H358.0V17.3H367.6V14.9H391.1V14.9H413.2V16.0H425.2V18.6H452.1V18.6H457.4V18.6H478.0V18.6H484.1V18.6H500.1V18.6H504.9V18.6H522.0V18.6H526.9V18.6H544.2V20.9H566.4V20.9H592.8V20.9H610.3V20.9H615.6V20.9H626.4V18.0H658.1V24.8H665.7V24.8H692.7V25.8H700.4V25.8H708.0V25.8" data-c="melenchon" class="ligne" stroke="#CC2443"/><path d="M425.2,221.5H452.1V221.5H457.4V221.5H478.0V221.5H484.1V221.5H500.1V221.5H504.9V221.5H522.0V221.5H526.9V221.5H544.2V220.2H566.4V220.2H592.8V220.2H610.3V220.2H615.6V220.2H626.4V219.9H658.1V212.3H665.7V212.3H692.7V211.6H700.4V211.6H708.0V211.6" data-c="lisnard" class="ligne" stroke="#3399FF"/><path d="M34.0,214.5H97.6V214.5H113.7V214.5H136.5V214.5H141.1V214.5H156.4V215.9H167.9V215.9H204.8V215.9H210.9V220.0H232.3V219.5H254.6V220.6H276.2V220.6H280.0V220.1H294.3V220.1H299.3V220.1H358.0V221.4H367.6V221.9H391.1V221.9H413.2V221.6H425.2V220.9H452.1V220.9H457.4V220.9H478.0V220.9H484.1V220.9H500.1V220.9H504.9V220.9H522.0V220.9H526.9V220.9H544.2V220.1H566.4V220.1H592.8V220.1H610.3V220.1H615.6V220.1H626.4V221.5H658.1V222.1H665.7V222.1H692.7V222.1H700.4V222.1H708.0V222.1" data-c="glucksmann" class="ligne" stroke="#FF7043"/><path d="M34.0,210.8H97.6V210.8H113.7V210.8H136.5V210.8H141.1V210.8H156.4V210.3H167.9V210.3H204.8V210.3H210.9V219.1H232.3V218.8H254.6V218.5H276.2V218.5H280.0V219.3H294.3V219.3H299.3V219.3H358.0V219.5H367.6V221.5H391.1V221.5H413.2V220.7H425.2V221.1H452.1V221.1H457.4V221.1H478.0V221.1H484.1V221.1H500.1V221.1H504.9V221.1H522.0V221.1H526.9V221.1H544.2V221.0H566.4V221.0H592.8V221.0H610.3V221.0H615.6V221.0H626.4V222.7H658.1V222.9H665.7V222.9H692.7V222.7H700.4V222.7H708.0V222.7" data-c="philippe" class="ligne cache" stroke="#00B7FF"/><path d="M34.0,223.7H97.6V223.7H113.7V223.7H136.5V223.7H141.1V223.7H156.4V223.7H167.9V223.7H204.8V223.7H210.9V223.8H232.3V223.9H254.6V223.9H276.2V223.9H280.0V223.9H294.3V223.9H299.3V223.9H358.0V223.9H367.6V223.9H391.1V223.9H413.2V223.8H425.2V223.9H452.1V223.9H457.4V223.9H478.0V223.9H484.1V223.9H500.1V223.9H504.9V223.9H522.0V223.9H526.9V223.9H544.2V223.9H566.4V223.9H592.8V223.9H610.3V223.9H615.6V223.9H626.4V223.9H658.1V223.9H665.7V223.9H692.7V223.9H700.4V223.9H708.0V223.9" data-c="attal" class="ligne cache" stroke="#7E57C2"/></svg></div><div class="mo-periode" data-periode="tout" hidden><svg class="mo-courbe" viewBox="0 0 720 250" role="img" aria-label="Évolution des chances d’être au second tour, sur 100"><line x1="34" x2="708" y1="224.0" y2="224.0" class="grille"/><text x="28" y="228.0" class="axe" text-anchor="end">0</text><line x1="34" x2="708" y1="170.5" y2="170.5" class="grille"/><text x="28" y="174.5" class="axe" text-anchor="end">25</text><line x1="34" x2="708" y1="117.0" y2="117.0" class="grille mi"/><text x="28" y="121.0" class="axe" text-anchor="end">50</text><line x1="34" x2="708" y1="63.5" y2="63.5" class="grille"/><text x="28" y="67.5" class="axe" text-anchor="end">75</text><line x1="34" x2="708" y1="10.0" y2="10.0" class="grille"/><text x="28" y="14.0" class="axe" text-anchor="end">100</text><text x="34.0" y="244" class="axe" text-anchor="start">27 mai</text><text x="168.8" y="244" class="axe" text-anchor="middle">4 juil.</text><text x="303.6" y="244" class="axe" text-anchor="middle">11 août</text><text x="438.4" y="244" class="axe" text-anchor="middle">18 sept.</text><text x="573.2" y="244" class="axe" text-anchor="middle">26 oct.</text><text x="708.0" y="244" class="axe" text-anchor="end">3 déc.</text><path d="M182.8,10.3H186.3V10.3H189.9V10.3H239.5V10.3H331.6V10.3H352.8V10.3H363.5V10.3H377.6V10.5H381.2V10.4H384.7V10.4H388.3V10.4H406.0V10.3H409.5V10.4H430.8V10.4H459.1V10.3H476.1V10.3H477.1V10.3H480.5V10.2H483.3V10.2H486.7V10.2H490.1V10.2H490.9V10.2H493.7V10.2H497.6V10.2H501.8V10.3H504.5V10.3H508.2V10.3H511.6V10.3H512.4V10.3H515.8V10.3H519.4V10.3H521.8V10.3H521.8V10.2H525.9V10.2H526.7V10.2H529.1V10.2H530.0V10.2H533.5V10.2H533.6V10.2H536.1V10.2H539.6V10.2H540.4V10.2H542.9V10.3H543.2V10.3H543.9V10.2H547.0V10.2H547.9V10.2H550.3V10.2H551.2V10.2H554.8V10.2H558.3V10.2H558.5V10.2H560.3V10.2H561.8V10.2H565.1V10.3H565.2V10.3H568.0V10.3H571.9V10.3H593.1V10.3H600.8V10.2H611.8V10.2H614.3V10.2H617.9V10.2H618.6V10.2H621.0V10.3H622.8V10.3H628.7V10.3H629.6V10.3H633.0V10.2H636.5V10.2H639.9V10.2H640.5V10.1H642.8V10.1H643.5V10.1H652.8V10.2H654.3V10.1H658.0V10.1H661.5V10.2H663.4V10.3H667.7V10.3H668.5V10.3H671.7V10.3H672.7V10.3H675.2V10.3H676.0V10.3H678.7V10.3H679.4V10.3H682.2V10.3H685.7V10.3H689.8V10.3H692.6V10.3H693.4V10.3H695.1V10.3H700.1V10.3H701.3V10.3H705.6V10.2H706.8V10.2H708.0V10.2" data-c="le-pen" class="ligne" stroke="#0D378A"/><path d="M34.0,144.2H37.5V141.8H87.1V180.4H133.2V171.3H182.8V160.3H186.3V179.3H189.9V163.1H239.5V149.9H331.6V81.5H352.8V79.8H363.5V125.5H377.6V124.0H381.2V122.4H384.7V105.7H388.3V102.7H406.0V100.5H409.5V86.4H430.8V98.8H459.1V72.1H476.1V72.1H477.1V57.7H480.5V78.4H483.3V78.4H486.7V78.4H490.1V78.4H490.9V78.4H493.7V78.4H497.6V78.4H501.8V76.5H504.5V76.5H508.2V76.5H511.6V76.5H512.4V76.5H515.8V76.5H519.4V76.5H521.8V76.5H521.8V55.7H525.9V55.7H526.7V55.7H529.1V55.7H530.0V53.6H533.5V53.8H533.6V59.1H536.1V54.0H539.6V54.0H540.4V54.0H542.9V71.7H543.2V71.7H543.9V70.8H547.0V70.8H547.9V70.8H550.3V70.8H551.2V67.0H554.8V67.0H558.3V67.0H558.5V62.2H560.3V62.5H561.8V62.5H565.1V59.3H565.2V59.3H568.0V59.3H571.9V59.4H593.1V59.5H600.8V33.3H611.8V33.3H614.3V33.3H617.9V33.3H618.6V33.3H621.0V32.2H622.8V32.2H628.7V32.2H629.6V19.2H633.0V19.9H636.5V19.0H639.9V19.0H640.5V18.8H642.8V18.8H643.5V18.8H652.8V17.3H654.3V14.9H658.0V14.9H661.5V16.0H663.4V18.6H667.7V18.6H668.5V18.6H671.7V18.6H672.7V18.6H675.2V18.6H676.0V18.6H678.7V18.6H679.4V18.6H682.2V20.9H685.7V20.9H689.8V20.9H692.6V20.9H693.4V20.9H695.1V18.0H700.1V24.8H701.3V24.8H705.6V25.8H706.8V25.8H708.0V25.8" data-c="melenchon" class="ligne" stroke="#CC2443"/><path d="M663.4,221.5H667.7V221.5H668.5V221.5H671.7V221.5H672.7V221.5H675.2V221.5H676.0V221.5H678.7V221.5H679.4V221.5H682.2V220.2H685.7V220.2H689.8V220.2H692.6V220.2H693.4V220.2H695.1V219.9H700.1V212.3H701.3V212.3H705.6V211.6H706.8V211.6H708.0V211.6" data-c="lisnard" class="ligne" stroke="#3399FF"/><path d="M34.0,217.9H37.5V216.4H87.1V214.4H133.2V216.1H182.8V218.7H186.3V220.2H189.9V220.5H239.5V221.3H331.6V220.9H352.8V219.4H363.5V217.2H377.6V218.8H381.2V218.1H384.7V217.9H388.3V217.2H406.0V217.6H409.5V220.4H430.8V220.8H459.1V220.0H476.1V220.0H477.1V221.4H480.5V221.4H483.3V221.4H486.7V221.4H490.1V221.4H490.9V221.4H493.7V221.4H497.6V221.4H501.8V221.5H504.5V221.5H508.2V221.5H511.6V221.5H512.4V221.5H515.8V221.5H519.4V221.5H521.8V221.5H521.8V221.5H525.9V221.5H526.7V221.5H529.1V221.5H530.0V220.2H533.5V220.2H533.6V215.7H536.1V216.7H539.6V216.7H540.4V216.7H542.9V194.0H543.2V194.0H543.9V204.8H547.0V204.8H547.9V204.8H550.3V204.8H551.2V203.3H554.8V203.3H558.3V203.3H558.5V200.5H560.3V205.3H561.8V205.3H565.1V204.9H565.2V204.9H568.0V204.9H571.9V207.5H593.1V207.5H600.8V214.5H611.8V214.5H614.3V214.5H617.9V214.5H618.6V214.5H621.0V215.9H622.8V215.9H628.7V215.9H629.6V220.0H633.0V219.5H636.5V220.6H639.9V220.6H640.5V220.1H642.8V220.1H643.5V220.1H652.8V221.4H654.3V221.9H658.0V221.9H661.5V221.6H663.4V220.9H667.7V220.9H668.5V220.9H671.7V220.9H672.7V220.9H675.2V220.9H676.0V220.9H678.7V220.9H679.4V220.9H682.2V220.1H685.7V220.1H689.8V220.1H692.6V220.1H693.4V220.1H695.1V221.5H700.1V222.1H701.3V222.1H705.6V222.1H706.8V222.1H708.0V222.1" data-c="glucksmann" class="ligne" stroke="#FF7043"/><path d="M34.0,102.0H37.5V105.6H87.1V72.1H133.2V77.1H182.8V86.2H186.3V62.6H189.9V77.2H239.5V90.8H331.6V158.0H352.8V160.4H363.5V116.3H377.6V117.1H381.2V119.3H384.7V135.8H388.3V139.3H406.0V141.1H409.5V152.5H430.8V140.4H459.1V167.2H476.1V167.2H477.1V180.4H480.5V159.4H483.3V159.4H486.7V159.4H490.1V159.4H490.9V159.4H493.7V159.4H497.6V159.4H501.8V161.3H504.5V161.3H508.2V161.3H511.6V161.3H512.4V161.3H515.8V161.3H519.4V161.3H521.8V161.3H521.8V181.8H525.9V181.8H526.7V181.8H529.1V181.8H530.0V184.9H533.5V184.8H533.6V184.2H536.1V188.0H539.6V188.0H540.4V188.0H542.9V192.9H543.2V192.9H543.9V183.5H547.0V183.5H547.9V183.5H550.3V183.5H551.2V188.4H554.8V188.4H558.3V188.4H558.5V195.9H560.3V190.8H561.8V190.8H565.1V194.3H565.2V194.3H568.0V194.3H571.9V191.7H593.1V191.7H600.8V210.8H611.8V210.8H614.3V210.8H617.9V210.8H618.6V210.8H621.0V210.3H622.8V210.3H628.7V210.3H629.6V219.1H633.0V218.8H636.5V218.5H639.9V218.5H640.5V219.3H642.8V219.3H643.5V219.3H652.8V219.5H654.3V221.5H658.0V221.5H661.5V220.7H663.4V221.1H667.7V221.1H668.5V221.1H671.7V221.1H672.7V221.1H675.2V221.1H676.0V221.1H678.7V221.1H679.4V221.1H682.2V221.0H685.7V221.0H689.8V221.0H692.6V221.0H693.4V221.0H695.1V222.7H700.1V222.9H701.3V222.9H705.6V222.7H706.8V222.7H708.0V222.7" data-c="philippe" class="ligne cache" stroke="#00B7FF"/><path d="M34.0,219.6H37.5V220.1H87.1V216.4H133.2V219.1H182.8V217.7H186.3V221.0H189.9V222.2H239.5V220.7H331.6V222.0H352.8V222.6H363.5V223.1H377.6V222.1H381.2V222.4H384.7V222.7H388.3V223.0H406.0V223.3H409.5V223.2H430.8V222.3H459.1V223.3H476.1V223.3H477.1V223.1H480.5V223.1H483.3V223.1H486.7V223.1H490.1V223.1H490.9V223.1H493.7V223.1H497.6V223.1H501.8V223.2H504.5V223.2H508.2V223.2H511.6V223.2H512.4V223.2H515.8V223.2H519.4V223.2H521.8V223.2H521.8V223.4H525.9V223.4H526.7V223.4H529.1V223.4H530.0V223.6H533.5V223.5H533.6V223.4H536.1V223.6H539.6V223.6H540.4V223.6H542.9V223.8H543.2V223.8H543.9V223.1H547.0V223.1H547.9V223.1H550.3V223.1H551.2V223.6H554.8V223.6H558.3V223.6H558.5V223.6H560.3V223.8H561.8V223.8H565.1V223.7H565.2V223.7H568.0V223.7H571.9V223.8H593.1V223.6H600.8V223.7H611.8V223.7H614.3V223.7H617.9V223.7H618.6V223.7H621.0V223.7H622.8V223.7H628.7V223.7H629.6V223.8H633.0V223.9H636.5V223.9H639.9V223.9H640.5V223.9H642.8V223.9H643.5V223.9H652.8V223.9H654.3V223.9H658.0V223.9H661.5V223.8H663.4V223.9H667.7V223.9H668.5V223.9H671.7V223.9H672.7V223.9H675.2V223.9H676.0V223.9H678.7V223.9H679.4V223.9H682.2V223.9H685.7V223.9H689.8V223.9H692.6V223.9H693.4V223.9H695.1V223.9H700.1V223.9H701.3V223.9H705.6V223.9H706.8V223.9H708.0V223.9" data-c="attal" class="ligne cache" stroke="#7E57C2"/></svg></div>
+    <div class="mo-cases"><label style="--c:#0D378A"><input type="checkbox" data-c="le-pen" checked> Le Pen</label><label style="--c:#CC2443"><input type="checkbox" data-c="melenchon" checked> Mélenchon</label><label style="--c:#3399FF"><input type="checkbox" data-c="lisnard" checked> Lisnard</label><label style="--c:#FF7043"><input type="checkbox" data-c="glucksmann" checked> Glucksmann</label><label style="--c:#00B7FF"><input type="checkbox" data-c="philippe"> Philippe</label><label style="--c:#7E57C2"><input type="checkbox" data-c="attal"> Attal</label></div>
+    <p class="mo-petit">Avant le <time datetime="2026-09-29">29 septembre 2026</time>, les points sont recalculés après coup, avec les sondages publiés à chaque date.</p>
   </section>
 </main>
 <script>
@@ -364,7 +393,7 @@
   <div class="footer-inner">
     <div>
       <div style="margin-bottom:10px;">
-        <img src="assets/logo-sondax-blanc.svg" alt="Sondax" style="height:22px;">
+        <img src="assets/logo-sondax-blanc.svg" alt="Sondax" width="71" height="22" style="height:22px;">
       </div>
     </div>
     <div>
@@ -380,12 +409,13 @@
         <a href="modele-sondax.html">Modèle Sondax</a>
         <a href="methodologie.html">Méthode</a>
         <a href="sondages.html">Tous les sondages</a>
+        <a href="second-tour/">Second tour</a>
         <a href="donnees.html">Données</a>
         <a href="a-propos.html">À propos</a>
       </div>
     </div>
     <div>
-      <div id="footer-run"></div>
+      <div id="footer-run">59 sondages agrégés · Dernier sondage intégré : <time datetime="2026-11-30">30 novembre 2026</time> · Données vérifiées le <time datetime="2026-12-03">3 décembre 2026</time> · revid : <a href="https://fr.wikipedia.org/w/index.php?oldid=241888037" target="_blank" style="color:inherit">241888037</a></div>
       <div><a href="mailto:contact@sondax.fr">Contact</a></div>
       <div>Hébergeur · <a href="https://pages.github.com" target="_blank">GitHub Pages</a></div>
     </div>

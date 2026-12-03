@@ -22,13 +22,14 @@
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
 <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/fonts.css?v=1">
+<link rel="ard" href="/.well-known/ard.json">
 <link rel="stylesheet" href="../assets/header.css?v=5">
 <style>
   :root {
-    --bleu-vif: #0C6CF2;
+    --bleu-vif: #0A62DC;
     --bleu-nuit: #0B2E6F;
     --fond: #F7F8F5;
     --carte: #fff;
@@ -68,6 +69,7 @@
   footer.site-footer .footer-col-title { color: #fff; font-weight: 600; margin-bottom: 9px; font-size: 12.5px; }
   footer.site-footer a { color: rgba(255,255,255,0.72); text-decoration: none; }
   footer.site-footer a:hover { color: #fff; text-decoration: none; }
+  footer.site-footer a[href^="mailto:"] { display: inline-block; padding: 2px 0; }
   footer.site-footer .disclaimer { font-size: 12.5px; line-height: 1.6; }
   @media (max-width: 900px) {
     footer.site-footer { padding: 24px 16px; }
@@ -75,35 +77,43 @@
   }
 </style>
 
+<script type="application/ld+json" id="jsonld-breadcrumb">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Sondax", "item": "https://sondax.fr/"}, {"@type": "ListItem", "position": 2, "name": "Candidats", "item": "https://sondax.fr/candidats/"}]}</script>
 </head>
 <body>
 
-<div id="site-header" class="sh"></div>
-<script src="../assets/header-data.js?v=3"></script>
-<script src="../assets/header.js?v=8"></script>
+<div id="site-header" class="sh"><div class="sh-inner"><a class="sh-logo" href="/" aria-label="Sondax — accueil"><svg viewBox="0 0 44 24" aria-hidden="true"><path d="M4 7 C 12 7, 14 17, 22 17 C 30 17, 32 7, 40 7" fill="none" stroke="#0C6CF2" stroke-width="5.5" stroke-linecap="round"/><path d="M4 17 C 12 17, 14 7, 22 7 C 30 7, 32 17, 40 17" fill="none" stroke="#F23D5B" stroke-width="5.5" stroke-linecap="round"/></svg><span class="sh-wordmark">sondax</span></a><nav class="sh-nav" aria-label="Navigation principale"><a href="/">Accueil</a><div class="menu-candidats"><a href="../candidats/" class="menu-candidats-label">Candidats</a><div class="menu-panneau"><a href="../le-pen.html">Marine Le Pen</a><a href="../philippe.html">Édouard Philippe</a><a href="../melenchon.html">Jean-Luc Mélenchon</a><a href="../glucksmann.html">Raphaël Glucksmann</a><a href="../hollande.html">François Hollande</a><a href="../lisnard.html">David Lisnard</a><a href="../attal.html">Gabriel Attal</a><a href="../retailleau.html">Bruno Retailleau</a><a href="../tondelier.html">Marine Tondelier</a><a href="../zemmour.html">Éric Zemmour</a><a href="../roussel.html">Fabien Roussel</a><a href="../riner.html">Teddy Riner</a><a href="../polony.html">Natacha Polony</a><a href="../dupont-aignan.html">Nicolas Dupont-Aignan</a><a href="../ruffin.html">François Ruffin</a><a href="../arthaud.html">Nathalie Arthaud</a><a href="../asselineau.html">François Asselineau</a></div></div><a href="../sondages.html">Tous les sondages</a><a href="../modele-sondax.html">Modèle Sondax</a><a href="../simulateur.html">Simulateur</a><a href="../instituts.html">Instituts</a><a href="../precedentes-elections.html">Élections passées</a><a href="../methodologie.html">Méthode</a><a href="../donnees.html">Données</a></nav><div class="sh-sub-slot"></div><div class="sh-cd"><span class="sh-cd-big">J−136</span><span class="sh-cd-date sh-cd-date-longue">1<sup>er</sup> tour · 18 avril 2027</span><span class="sh-cd-date sh-cd-date-courte">18 avril</span></div><button type="button" class="sh-menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="sh-panel"><span class="sh-menu-bars" aria-hidden="true"><span></span><span></span><span></span></span><span class="sh-menu-txt" aria-hidden="true">Menu</span></button></div><nav class="sh-panel" id="sh-panel" aria-label="Navigation principale"><a href="/">Accueil</a><div class="menu-candidats"><a href="../candidats/" class="menu-candidats-label">Candidats</a><div class="menu-panneau"><a href="../le-pen.html">Marine Le Pen</a><a href="../philippe.html">Édouard Philippe</a><a href="../melenchon.html">Jean-Luc Mélenchon</a><a href="../glucksmann.html">Raphaël Glucksmann</a><a href="../hollande.html">François Hollande</a><a href="../lisnard.html">David Lisnard</a><a href="../attal.html">Gabriel Attal</a><a href="../retailleau.html">Bruno Retailleau</a><a href="../tondelier.html">Marine Tondelier</a><a href="../zemmour.html">Éric Zemmour</a><a href="../roussel.html">Fabien Roussel</a><a href="../riner.html">Teddy Riner</a><a href="../polony.html">Natacha Polony</a><a href="../dupont-aignan.html">Nicolas Dupont-Aignan</a><a href="../ruffin.html">François Ruffin</a><a href="../arthaud.html">Nathalie Arthaud</a><a href="../asselineau.html">François Asselineau</a></div></div><a href="../sondages.html">Tous les sondages</a><a href="../modele-sondax.html">Modèle Sondax</a><a href="../simulateur.html">Simulateur</a><a href="../instituts.html">Instituts</a><a href="../precedentes-elections.html">Élections passées</a><a href="../methodologie.html">Méthode</a><a href="../donnees.html">Données</a></nav></div>
+<script defer src="../assets/header-data.js?v=3"></script>
+<script defer src="../assets/header.js?v=8"></script>
 
 <main>
   <p class="fil"><a href="/">Sondax</a> › Candidats</p>
   <h1>Candidats</h1>
     <table>
       <tr><th>Candidat</th><th>Parti</th><th style="text-align:right;">Score</th><th>Dernière mesure</th></tr>
-      <tr><td><a href="../le-pen.html">Marine Le Pen</a></td><td>RN</td><td style="text-align:right;font-variant-numeric:tabular-nums;">34,0 %</td><td>10 septembre 2026</td></tr>
-      <tr><td><a href="../melenchon.html">Jean-Luc Mélenchon</a></td><td>LFI</td><td style="text-align:right;font-variant-numeric:tabular-nums;">17,0 %</td><td>10 septembre 2026</td></tr>
-      <tr><td><a href="../philippe.html">Édouard Philippe</a></td><td>HOR</td><td style="text-align:right;font-variant-numeric:tabular-nums;">15,0 %</td><td>10 septembre 2026</td></tr>
-      <tr><td><a href="../glucksmann.html">Raphaël Glucksmann</a></td><td>PP</td><td style="text-align:right;font-variant-numeric:tabular-nums;">9,0 %</td><td>10 septembre 2026</td></tr>
-      <tr><td><a href="../attal.html">Gabriel Attal</a></td><td>RE</td><td style="text-align:right;font-variant-numeric:tabular-nums;">7,0 %</td><td>10 septembre 2026</td></tr>
-      <tr><td><a href="../retailleau.html">Bruno Retailleau</a></td><td>LR</td><td style="text-align:right;font-variant-numeric:tabular-nums;">7,0 %</td><td>10 septembre 2026</td></tr>
-      <tr><td><a href="../tondelier.html">Marine Tondelier</a></td><td>LE</td><td style="text-align:right;font-variant-numeric:tabular-nums;">3,0 %</td><td>10 septembre 2026</td></tr>
-      <tr><td>David Lisnard</td><td>LR</td><td style="text-align:right;font-variant-numeric:tabular-nums;">2,0 %</td><td>10 septembre 2026</td></tr>
-      <tr><td><a href="../roussel.html">Fabien Roussel</a></td><td>PCF</td><td style="text-align:right;font-variant-numeric:tabular-nums;">2,0 %</td><td>10 septembre 2026</td></tr>
-      <tr><td>Nicolas Dupont-Aignan</td><td>DLF</td><td style="text-align:right;font-variant-numeric:tabular-nums;">2,0 %</td><td>10 septembre 2026</td></tr>
-      <tr><td><a href="../zemmour.html">Éric Zemmour</a></td><td>REC</td><td style="text-align:right;font-variant-numeric:tabular-nums;">2,0 %</td><td>10 septembre 2026</td></tr>
-      <tr><td>Karim Bouamrane</td><td>PS</td><td style="text-align:right;font-variant-numeric:tabular-nums;">1,0 %</td><td>10 septembre 2026</td></tr>
-      <tr><td>Nathalie Arthaud</td><td>LO</td><td style="text-align:right;font-variant-numeric:tabular-nums;">1,0 %</td><td>10 septembre 2026</td></tr>
+      <tr><td><a href="../le-pen.html">Marine Le Pen</a></td><td>RN</td><td style="text-align:right;font-variant-numeric:tabular-nums;">34,0 %</td><td><time datetime="2026-11-30">30 novembre 2026</time></td></tr>
+      <tr><td><a href="../melenchon.html">Jean-Luc Mélenchon</a></td><td>LFI</td><td style="text-align:right;font-variant-numeric:tabular-nums;">17,0 %</td><td><time datetime="2026-11-30">30 novembre 2026</time></td></tr>
+      <tr><td><a href="../lisnard.html">David Lisnard</a></td><td>LR</td><td style="text-align:right;font-variant-numeric:tabular-nums;">15,0 %</td><td><time datetime="2026-11-30">30 novembre 2026</time></td></tr>
+      <tr><td><a href="../glucksmann.html">Raphaël Glucksmann</a></td><td>PP</td><td style="text-align:right;font-variant-numeric:tabular-nums;">8,0 %</td><td><time datetime="2026-11-30">30 novembre 2026</time></td></tr>
+      <tr><td><a href="../philippe.html">Édouard Philippe</a></td><td>HOR</td><td style="text-align:right;font-variant-numeric:tabular-nums;">8,0 %</td><td><time datetime="2026-11-30">30 novembre 2026</time></td></tr>
+      <tr><td><a href="../attal.html">Gabriel Attal</a></td><td>RE</td><td style="text-align:right;font-variant-numeric:tabular-nums;">3,0 %</td><td><time datetime="2026-11-30">30 novembre 2026</time></td></tr>
+      <tr><td><a href="../retailleau.html">Bruno Retailleau</a></td><td>LR</td><td style="text-align:right;font-variant-numeric:tabular-nums;">3,0 %</td><td><time datetime="2026-11-30">30 novembre 2026</time></td></tr>
+      <tr><td><a href="../tondelier.html">Marine Tondelier</a></td><td>LE</td><td style="text-align:right;font-variant-numeric:tabular-nums;">2,0 %</td><td><time datetime="2026-11-30">30 novembre 2026</time></td></tr>
+      <tr><td>Dominique de Villepin</td><td>LFH</td><td style="text-align:right;font-variant-numeric:tabular-nums;">2,0 %</td><td><time datetime="2026-11-30">30 novembre 2026</time></td></tr>
+      <tr><td><a href="../zemmour.html">Éric Zemmour</a></td><td>REC</td><td style="text-align:right;font-variant-numeric:tabular-nums;">2,0 %</td><td><time datetime="2026-11-30">30 novembre 2026</time></td></tr>
+      <tr><td><a href="../dupont-aignan.html">Nicolas Dupont-Aignan</a></td><td>DLF</td><td style="text-align:right;font-variant-numeric:tabular-nums;">1,5 %</td><td><time datetime="2026-11-30">30 novembre 2026</time></td></tr>
+      <tr><td><a href="../riner.html">Teddy Riner</a></td><td>SE</td><td style="text-align:right;font-variant-numeric:tabular-nums;">1,5 %</td><td><time datetime="2026-11-30">30 novembre 2026</time></td></tr>
+      <tr><td><a href="../roussel.html">Fabien Roussel</a></td><td>PCF</td><td style="text-align:right;font-variant-numeric:tabular-nums;">1,5 %</td><td><time datetime="2026-11-30">30 novembre 2026</time></td></tr>
+      <tr><td><a href="../polony.html">Natacha Polony</a></td><td>SE</td><td style="text-align:right;font-variant-numeric:tabular-nums;">1,0 %</td><td><time datetime="2026-11-30">30 novembre 2026</time></td></tr>
+      <tr><td><a href="../arthaud.html">Nathalie Arthaud</a></td><td>LO</td><td style="text-align:right;font-variant-numeric:tabular-nums;">0,5 %</td><td><time datetime="2026-11-30">30 novembre 2026</time></td></tr>
+      <tr><td>Karim Bouamrane</td><td>PS</td><td style="text-align:right;font-variant-numeric:tabular-nums;">0,0 %</td><td><time datetime="2026-11-30">30 novembre 2026</time></td></tr>
       <tr><td colspan="4" style="padding:0;"><hr style="border:none;border-top:1px solid var(--bord);"></td></tr>
-      <tr><td>Dominique de Villepin</td><td>LFH</td><td style="text-align:right;font-variant-numeric:tabular-nums;">3,5 %</td><td>1 septembre 2026</td></tr>
-      <tr><td>Jordan Bardella</td><td>RN</td><td style="text-align:right;font-variant-numeric:tabular-nums;">36,0 %</td><td>24 juin 2026</td></tr>
-      <tr><td>Sarah Knafo</td><td>REC</td><td style="text-align:right;font-variant-numeric:tabular-nums;">5,0 %</td><td>26 mars 2026</td></tr>
+      <tr><td><a href="../asselineau.html">François Asselineau</a></td><td>UPR</td><td style="text-align:right;font-variant-numeric:tabular-nums;">1,5 %</td><td><time datetime="2026-11-26">26 novembre 2026</time></td></tr>
+      <tr><td><a href="../ruffin.html">François Ruffin</a></td><td>Debout !</td><td style="text-align:right;font-variant-numeric:tabular-nums;">2,0 %</td><td><time datetime="2026-11-16">16 novembre 2026</time></td></tr>
+      <tr><td>Christine Lagarde</td><td>SE</td><td style="text-align:right;font-variant-numeric:tabular-nums;">8,0 %</td><td><time datetime="2026-11-10">10 novembre 2026</time></td></tr>
+      <tr><td><a href="../hollande.html">François Hollande</a></td><td>PS</td><td style="text-align:right;font-variant-numeric:tabular-nums;">4,0 %</td><td><time datetime="2026-09-21">21 septembre 2026</time></td></tr>
+      <tr><td>Xavier Bertrand</td><td>LR</td><td style="text-align:right;font-variant-numeric:tabular-nums;">1,0 %</td><td><time datetime="2026-09-21">21 septembre 2026</time></td></tr>
+      <tr><td>Jordan Bardella</td><td>RN</td><td style="text-align:right;font-variant-numeric:tabular-nums;">36,0 %</td><td><time datetime="2026-06-24">24 juin 2026</time></td></tr>
+      <tr><td>Sarah Knafo</td><td>REC</td><td style="text-align:right;font-variant-numeric:tabular-nums;">5,0 %</td><td><time datetime="2026-03-26">26 mars 2026</time></td></tr>
     </table>
 </main>
 
@@ -111,7 +121,7 @@
   <div class="footer-inner">
     <div>
       <div style="margin-bottom:10px;">
-        <img src="../assets/logo-sondax-blanc.svg" alt="Sondax" style="height:22px;">
+        <img src="../assets/logo-sondax-blanc.svg" alt="Sondax" width="71" height="22" style="height:22px;">
       </div>
     </div>
     <div>
@@ -124,14 +134,16 @@
     <div>
       <div class="footer-col-title">Le site</div>
       <div style="display:flex;flex-direction:column;gap:5px;">
+        <a href="../modele-sondax.html">Modèle Sondax</a>
         <a href="../methodologie.html">Méthode</a>
         <a href="../sondages.html">Tous les sondages</a>
+        <a href="../second-tour/">Second tour</a>
         <a href="../donnees.html">Données</a>
         <a href="../a-propos.html">À propos</a>
       </div>
     </div>
     <div>
-      <div id="footer-run"></div>
+      <div id="footer-run">59 sondages agrégés · Dernier sondage intégré : <time datetime="2026-11-30">30 novembre 2026</time> · Données vérifiées le <time datetime="2026-12-03">3 décembre 2026</time> · revid : <a href="https://fr.wikipedia.org/w/index.php?oldid=241888037" target="_blank" style="color:inherit">241888037</a></div>
       <div><a href="mailto:contact@sondax.fr">Contact</a></div>
       <div>Hébergeur · <a href="https://pages.github.com" target="_blank">GitHub Pages</a></div>
     </div>

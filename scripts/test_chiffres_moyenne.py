@@ -1,0 +1,106 @@
+"""Tests des chiffres de la moyenne dans les extraits Google (chiffres_moyenne.py,
+build_dates.description_accueil, maj_datagouv.py).
+
+Même convention que test_modele.py : fonctions test_* sans dépendance, sortie 1
+au premier échec. Lancé par `python scripts/test_chiffres_moyenne.py`.
+"""
+
+import datetime as dt, pathlib, sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+
+import build_dates as bd
+import chiffres_moyenne as cm
+import maj_datagouv as md
+
+TOP = [("Le Pen", 32), ("Mélenchon", 18), ("Lisnard", 12)]
+LONGS = [("Dupont-Aignan de la République", 32), ("Mélenchon-Villepin Saint-Germain", 18),
+         ("Retailleau-Lagarde du Sud-Ouest", 12)]
+DATES = ["30 septembre", "30 sept.", "30/09"]
+SERIES = {"date_fin": "2026-11-30", "fenetre_jours": 30,
+          "points_bruts": [{"d": "2026-11-30", "scores": {"a": 1, "b": 1, "c": 1, "d": 1}}],
+          "series": {"a": [{"v": 31.5}], "b": [{"v": 17.4}], "c": [{"v": 12.49}],
+                     "d": [{"v": 3.0}], "vieux": [{"v": 40.0}]}}
+CANDIDATS = {"a": {"nom": "Le Pen", "prenom": "Marine"}, "b": {"nom": "Mélenchon"},
+             "c": {"nom": "Lisnard"}, "d": {"nom": "Attal"}}
+
+
+def test_top_moyenne():
+    top = cm.top_moyenne(SERIES, CANDIDATS)
+    assert top == [("Le Pen", 32), ("Mélenchon", 17), ("Lisnard", 12)], top   # nom seul, 3 premiers, arrondi
+    assert "vieux" not in dict(top)            # hors fenêtre de 30 jours : écarté
+    assert cm.phrase_chiffres(top) == "Le Pen 32 %, Mélenchon 17 %, Lisnard 12 %"
+
+
+def test_description_accueil_normale():
+    t = bd.description_accueil(TOP, "4/12", "Ifop", ["30 novembre", "30 nov.", "30/11"])
+    assert t.startswith("Sondage présidentielle 2027 : Le Pen 32 %, Mélenchon 18 %, Lisnard 12 %"), t
+    assert "(moyenne Sondax au 4/12)" in t and t.endswith("seconds tours, marchés."), t
+    assert len(t) <= bd.DESCRIPTION_MAX, len(t)
+
+
+def test_description_accueil_jamais_trop_longue_ni_tronquee():
+    for top in (TOP, LONGS):
+        for maxi in range(95, 161):
+            t = bd.description_accueil(top, "30/12", "Harris Interactive", DATES, maxi)
+            chiffres = cm.phrase_chiffres(top)
+            assert chiffres in t, (maxi, t)                      # chiffres jamais tronqués
+            if maxi >= len(f"Sondage présidentielle 2027 : {chiffres} (moyenne Sondax au 30/12)."):
+                assert len(t) <= maxi, (maxi, len(t), t)
+
+
+def test_description_accueil_ordre_des_concessions():
+    long = bd.description_accueil(TOP, "4/12", "Ifop", DATES)
+    sans_suite = bd.description_accueil(TOP, "4/12", "Ifop", DATES, len(long) - 1)
+    assert ", seconds tours, marchés" not in sans_suite and "30 septembre" in sans_suite, sans_suite
+    court = bd.description_accueil(TOP, "4/12", "Ifop", DATES, len(sans_suite) - 1)
+    assert "30 sept." in court, court
+    assert cm.phrase_chiffres(TOP) in court
+
+
+def test_description_courte_datagouv():
+    t = md.description_courte(TOP, dt.date(2026, 12, 4))
+    assert t == ("En tête au 4 décembre 2026 (moyenne Sondax) : Le Pen 32 %, Mélenchon 18 %, "
+                 "Lisnard 12 %. Tous les sondages de la présidentielle 2027, mis à jour chaque jour, "
+                 "sur sondax.fr."), t
+    for top in (TOP, LONGS):
+        for jour in (dt.date(2026, 12, 1), dt.date(2026, 9, 30)):
+            t = md.description_courte(top, jour)
+            assert "sondax.fr" in t and cm.phrase_chiffres(top) in t and len(t) <= md.SHORT_MAX, t
+    assert md.date_lettres(dt.date(2027, 1, 1)) == "1er janvier 2027"
+    assert "sondax.fr" in md.description_courte([], dt.date(2026, 12, 4))      # veille : sans chiffres
+
+
+def test_remplacement_entre_marqueurs():
+    bloc1 = md.bloc_chiffres(TOP, dt.date(2026, 12, 4))
+    bloc2 = md.bloc_chiffres([("X", 40), ("Y", 20), ("Z", 10)], dt.date(2026, 12, 5))
+    reste = "## Les données\n\nLiens vers [sondax.fr](https://sondax.fr), candidats, instituts.\n"
+    # sans marqueurs : bloc inséré au tout début, le reste intact
+    d1 = md.remplacer_bloc(reste, bloc1)
+    assert d1.startswith(md.DEBUT) and d1.endswith(reste), d1
+    # avec marqueurs : seul le bloc change
+    d2 = md.remplacer_bloc(d1, bloc2)
+    assert d2.endswith(reste) and "X 40" in d2 and "Le Pen" not in d2, d2
+    assert d2.count(md.DEBUT) == 1 and d2.count(md.FIN) == 1
+    # idempotent
+    assert md.remplacer_bloc(d2, bloc2) == d2
+    # texte de part et d'autre des marqueurs conservé
+    milieu = "avant\n" + bloc1 + "\naprès"
+    assert md.remplacer_bloc(milieu, bloc2) == "avant\n" + bloc2 + "\naprès"
+    assert md.remplacer_bloc("", bloc1).startswith(md.DEBUT)
+
+
+def test_bloc_veille_sans_chiffres():
+    bloc = md.bloc_chiffres([], dt.date(2026, 12, 4))
+    assert "En tête" not in bloc and "sondax.fr" in bloc and bloc.startswith(md.DEBUT)
+
+
+if __name__ == "__main__":
+    for nom, f in sorted(globals().items()):
+        if nom.startswith("test_") and callable(f):
+            try:
+                f()
+            except AssertionError as e:
+                print(f"ÉCHEC {nom} : {e}")
+                sys.exit(1)
+            print(f"OK    {nom}")

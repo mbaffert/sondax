@@ -2,7 +2,8 @@
 """Met à jour les chiffres de la moyenne Sondax sur la fiche data.gouv.fr du jeu
 des sondages (jeu 6ab6292e71cdcf398a7d62ed, organisation Sondax).
 
-Ne modifie que deux champs, jamais le titre, les ressources, les tags ni la licence :
+Ne modifie que deux champs, jamais le titre, les ressources, les tags ni la licence
+(le PUT renvoie la valeur actuelle des autres champs : voir CHAMPS_CONSERVES) :
 - description_short (texte brut, c'est elle qui sort dans Google) ;
 - description (Markdown) : seul le bloc entre <!-- CHIFFRES:DEBUT --> et
   <!-- CHIFFRES:FIN --> est réécrit, le reste est conservé à l'identique ; sans
@@ -85,6 +86,33 @@ def remplacer_bloc(description, bloc):
     return bloc + "\n\n" + description if description else bloc + "\n"
 
 
+# Champs de la fiche renvoyés tels quels dans le PUT. L'API remet à zéro les champs
+# de type liste absents du corps (constaté : les tags avaient été effacés par un PUT
+# qui n'envoyait que les deux descriptions) : on renvoie donc la valeur actuelle.
+CHAMPS_CONSERVES = ("title", "acronym", "tags", "license", "frequency", "private",
+                    "extras", "temporal_coverage")
+# Champs comparés avant/après le PUT : tout écart fait échouer l'étape (non bloquante).
+CHAMPS_CONTROLES = CHAMPS_CONSERVES + ("slug", "spatial", "contact_points", "organization")
+
+
+def corps_put(fiche, court, description):
+    """Corps du PUT : les deux descriptions, plus la valeur actuelle des autres
+    champs modifiables de la fiche (jamais None)."""
+    corps = {k: fiche[k] for k in CHAMPS_CONSERVES if fiche.get(k) is not None}
+    corps.update({"description_short": court, "description": description})
+    return corps
+
+
+def ecarts(avant, apres):
+    """Champs contrôlés qui diffèrent entre deux lectures de la fiche, ressources
+    comprises (identifiants et nombre)."""
+    diff = [k for k in CHAMPS_CONTROLES if avant.get(k) != apres.get(k)]
+    ids = lambda f: [r.get("id") for r in f.get("resources", [])]
+    if ids(avant) != ids(apres):
+        diff.append("resources")
+    return diff
+
+
 def requete(methode="GET", corps=None, cle=None):
     en_tetes = {"Accept": "application/json", "User-Agent": "sondax-maj-datagouv"}
     donnees = None
@@ -133,18 +161,14 @@ def main():
         print("Fiche data.gouv.fr déjà à jour")
         return 0
     try:
-        requete("PUT", {"description_short": court, "description": description}, cle)
+        requete("PUT", corps_put(fiche, court, description), cle)
         apres = requete()
     except (urllib.error.URLError, OSError) as e:
         print(f"ERREUR maj_datagouv : mise à jour impossible ({e})")
         return 1
-    # Garde-fou : le PUT ne doit toucher que les deux champs.
-    for champ in ("title", "tags", "license"):
-        if apres.get(champ) != fiche.get(champ):
-            print(f"ATTENTION maj_datagouv : le champ « {champ} » a changé pendant la mise à jour")
-            return 1
-    if len(apres.get("resources", [])) != len(fiche.get("resources", [])):
-        print("ATTENTION maj_datagouv : le nombre de ressources a changé pendant la mise à jour")
+    diff = ecarts(fiche, apres)      # garde-fou : seules les deux descriptions doivent changer
+    if diff:
+        print(f"ATTENTION maj_datagouv : champs modifiés pendant la mise à jour : {', '.join(diff)}")
         return 1
     print("Fiche data.gouv.fr mise à jour : " + court)
     return 0

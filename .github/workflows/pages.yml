@@ -83,6 +83,14 @@ jobs:
           python scripts/build_faq.py --verifier
           python scripts/validate_urls.py
 
+      # Chiffres de la moyenne dans la fiche data.gouv.fr (extraits Google). Non bloquant :
+      # un échec côté data.gouv ne doit jamais empêcher le déploiement du site.
+      - name: Mettre à jour la fiche data.gouv.fr
+        continue-on-error: true
+        env:
+          DATAGOUV_API_KEY: ${{ secrets.DATAGOUV_API_KEY }}
+        run: python scripts/maj_datagouv.py
+
       - name: Préparer l'artefact
         run: |
           mkdir -p _site/data/derived

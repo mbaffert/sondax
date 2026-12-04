@@ -1,0 +1,154 @@
+#!/usr/bin/env python3
+"""Met à jour les chiffres de la moyenne Sondax sur la fiche data.gouv.fr du jeu
+des sondages (jeu 6ab6292e71cdcf398a7d62ed, organisation Sondax).
+
+Ne modifie que deux champs, jamais le titre, les ressources, les tags ni la licence :
+- description_short (texte brut, c'est elle qui sort dans Google) ;
+- description (Markdown) : seul le bloc entre <!-- CHIFFRES:DEBUT --> et
+  <!-- CHIFFRES:FIN --> est réécrit, le reste est conservé à l'identique ; sans
+  marqueurs, le bloc est inséré au tout début.
+
+Les chiffres viennent de chiffres_moyenne.top_moyenne (même source que le bloc
+premier tour de l'accueil et que sa meta description). Pendant la veille
+électorale (loi de 1977), aucun chiffre n'est publié.
+
+Le PUT n'est envoyé que si le texte a changé. Sans DATAGOUV_API_KEY, l'API n'est
+pas appelée en écriture et le script se termine sans erreur.
+
+Usage : python scripts/maj_datagouv.py [--dry-run]
+  --dry-run : affiche les deux textes générés, n'envoie rien (lit la fiche en
+  lecture publique pour construire la description).
+"""
+
+import datetime
+import json
+import os
+import pathlib
+import re
+import sys
+import urllib.error
+import urllib.request
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+
+from chiffres_moyenne import top_moyenne, phrase_chiffres  # noqa: E402
+import veille  # noqa: E402
+
+DATASET_ID = "6ab6292e71cdcf398a7d62ed"
+URL = f"https://www.data.gouv.fr/api/1/datasets/{DATASET_ID}/"
+SERIES_PATH = ROOT / "data" / "derived" / "series-t1.json"
+CANDIDATS_PATH = ROOT / "data" / "candidats.json"
+
+DEBUT, FIN = "<!-- CHIFFRES:DEBUT -->", "<!-- CHIFFRES:FIN -->"
+SHORT_MAX = 200          # limite de description_short côté data.gouv.fr
+MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août",
+        "septembre", "octobre", "novembre", "décembre"]
+SUITE_SHORT = " Tous les sondages de la présidentielle 2027, mis à jour chaque jour, sur sondax.fr."
+SUITE_SHORT_COURTE = " Tous les sondages de la présidentielle 2027 sur sondax.fr."
+LIGNE_LIENS = "Courbes, derniers sondages et seconds tours : [sondax.fr](https://sondax.fr)"
+
+
+def date_lettres(jour):
+    return f"{'1er' if jour.day == 1 else jour.day} {MOIS[jour.month - 1]} {jour.year}"
+
+
+def description_courte(top, jour):
+    """description_short : chiffres d'abord, « sondax.fr » toujours présent, au plus
+    SHORT_MAX caractères. Sans chiffres (veille), texte neutre."""
+    if not top:
+        return "Tous les sondages de la présidentielle 2027, mis à jour chaque jour, sur sondax.fr."
+    tete = f"En tête au {date_lettres(jour)} (moyenne Sondax) : {phrase_chiffres(top)}."
+    for suite in (SUITE_SHORT, SUITE_SHORT_COURTE):
+        if len(tete + suite) <= SHORT_MAX:
+            return tete + suite
+    return tete + " sondax.fr"
+
+
+def bloc_chiffres(top, jour):
+    """Bloc Markdown encadré par les marqueurs : une ligne de chiffres en gras
+    (absente en veille) et une ligne de liens, en deux paragraphes."""
+    lignes = []
+    if top:
+        lignes.append(f"**En tête au {date_lettres(jour)} (moyenne Sondax) : {phrase_chiffres(top)}.**")
+    lignes.append(LIGNE_LIENS)
+    return DEBUT + "\n" + "\n\n".join(lignes) + "\n" + FIN
+
+
+def remplacer_bloc(description, bloc):
+    """Remplace ce qui est entre les marqueurs (marqueurs compris) ; sans
+    marqueurs, insère le bloc au tout début. Le reste est conservé à l'identique."""
+    description = description or ""
+    i, j = description.find(DEBUT), description.find(FIN)
+    if i != -1 and j > i:
+        return description[:i] + bloc + description[j + len(FIN):]
+    return bloc + "\n\n" + description if description else bloc + "\n"
+
+
+def requete(methode="GET", corps=None, cle=None):
+    en_tetes = {"Accept": "application/json", "User-Agent": "sondax-maj-datagouv"}
+    donnees = None
+    if cle:
+        en_tetes["X-API-KEY"] = cle
+    if corps is not None:
+        donnees = json.dumps(corps, ensure_ascii=False).encode("utf-8")
+        en_tetes["Content-Type"] = "application/json"
+    req = urllib.request.Request(URL, data=donnees, headers=en_tetes, method=methode)
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return json.loads(r.read().decode("utf-8"))
+
+
+def textes(jour=None):
+    jour = jour or datetime.date.today()
+    top = [] if veille.en_veille() else top_moyenne(
+        json.loads(SERIES_PATH.read_text(encoding="utf-8")),
+        json.loads(CANDIDATS_PATH.read_text(encoding="utf-8")))
+    return description_courte(top, jour), bloc_chiffres(top, jour)
+
+
+def main():
+    dry = "--dry-run" in sys.argv[1:]
+    cle = os.environ.get("DATAGOUV_API_KEY")
+    if not cle and not dry:
+        print("DATAGOUV_API_KEY absente : fiche data.gouv.fr non mise à jour")
+        return 0
+    court, bloc = textes()
+    try:
+        fiche = requete()
+    except (urllib.error.URLError, OSError) as e:
+        if dry:       # sans accès à la fiche, on montre les textes générés
+            print(f"(fiche inaccessible : {e})\n")
+            print("=== description_short ===\n" + court + "\n")
+            print("=== bloc de description (entre les marqueurs) ===\n" + bloc)
+            return 0
+        print(f"ERREUR maj_datagouv : lecture de la fiche impossible ({e})")
+        return 1
+    description = remplacer_bloc(fiche.get("description"), bloc)
+    if dry:
+        print("=== description_short ===\n" + court + "\n")
+        print("=== description (début) ===\n" + description[:900])
+        print(f"\n[description : {len(description)} caractères, dont {len(fiche.get('description') or '')} avant]")
+        return 0
+    if court == fiche.get("description_short") and description == fiche.get("description"):
+        print("Fiche data.gouv.fr déjà à jour")
+        return 0
+    try:
+        requete("PUT", {"description_short": court, "description": description}, cle)
+        apres = requete()
+    except (urllib.error.URLError, OSError) as e:
+        print(f"ERREUR maj_datagouv : mise à jour impossible ({e})")
+        return 1
+    # Garde-fou : le PUT ne doit toucher que les deux champs.
+    for champ in ("title", "tags", "license"):
+        if apres.get(champ) != fiche.get(champ):
+            print(f"ATTENTION maj_datagouv : le champ « {champ} » a changé pendant la mise à jour")
+            return 1
+    if len(apres.get("resources", [])) != len(fiche.get("resources", [])):
+        print("ATTENTION maj_datagouv : le nombre de ressources a changé pendant la mise à jour")
+        return 1
+    print("Fiche data.gouv.fr mise à jour : " + court)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

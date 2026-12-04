@@ -25,7 +25,9 @@ import json, pathlib, datetime, re, html as html_mod
 from instituts import charger_referentiel, compter_instituts, slug_institut
 from balise_time import time_tag
 from build_header import load_all_sondages
-from build_index_premier_tour import sondage_affiche, load_json, CANDIDATS_PATH, MOIS_ABBREV
+from build_index_premier_tour import sondage_affiche, load_json, CANDIDATS_PATH, SERIES_PATH, MOIS_ABBREV
+from chiffres_moyenne import top_moyenne, phrase_chiffres
+import veille
 from sondages_io import charger as charger_sondages
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -121,9 +123,30 @@ def inject_accueil(html_content, textes):
 
 TITRE_ACCUEIL = "Sondage présidentielle 2027 : moyenne et derniers sondages (màj {maj}) — Sondax"
 DESCRIPTION_MAX = 160
-DESCRIPTION_ACCUEIL = ("Moyenne des sondages présidentielle 2027, dernier sondage {dernier}, "
-                       "duels de second tour et cotes des marchés de prédiction. "
-                       "Mise à jour quotidienne.")
+# Gabarit de la description : les chiffres de la moyenne Sondax d'abord, jamais retirés.
+DESCRIPTION_ACCUEIL = ("Sondage présidentielle 2027 : {chiffres} (moyenne Sondax au {maj}). "
+                       "Dernier sondage {dernier}")
+SUITE_ACCUEIL = ", seconds tours, marchés"
+# Pendant la veille électorale (loi de 1977), aucun chiffre n'est publié.
+DESCRIPTION_ACCUEIL_VEILLE = ("Moyenne des sondages présidentielle 2027, dernier sondage {dernier}, "
+                              "duels de second tour et cotes des marchés de prédiction. "
+                              "Mise à jour quotidienne.")
+
+
+def description_accueil(top, maj, institut, dates, maxi=DESCRIPTION_MAX):
+    """Meta description de l'accueil, au plus `maxi` caractères, chiffres toujours
+    présents. Ordre des concessions : on retire d'abord « , seconds tours, marchés »,
+    puis on raccourcit la date du dernier sondage (`dates`, de la plus longue à la
+    plus courte) ; en dernier recours, on retire la mention du dernier sondage."""
+    chiffres = phrase_chiffres(top)
+    def texte(date, suite):
+        return DESCRIPTION_ACCUEIL.format(chiffres=chiffres, maj=maj,
+                                          dernier=f"{institut} du {date}") + suite + "."
+    essais = [texte(dates[0], SUITE_ACCUEIL)] + [texte(d, "") for d in dates]
+    for t in essais:
+        if len(t) <= maxi:
+            return t
+    return f"Sondage présidentielle 2027 : {chiffres} (moyenne Sondax au {maj})."
 
 
 def dates_courtes(iso):
@@ -135,13 +158,15 @@ def dates_courtes(iso):
             f"{int(d):02d}/{m}"]
 
 
-def accueil_textes(sondages, candidats, referentiel, build_date):
+def accueil_textes(sondages, candidats, referentiel, build_date, top=None):
     """Textes de index.html qui portent le dernier sondage, ou None sans sondage.
 
     Le titre est fixe, seule la date de mise à jour (build_date, celle du
     compteur sous le H1) varie. La description porte le dernier sondage, celui du
     bloc « Dernier sondage » ; sa date est raccourcie pour tenir en
-    DESCRIPTION_MAX.
+    DESCRIPTION_MAX. Elle commence par les chiffres de la moyenne Sondax (`top`,
+    de chiffres_moyenne.top_moyenne) ; sans eux, ou en veille électorale, elle
+    reprend le texte sans chiffres.
     """
     choix = sondage_affiche(sondages, candidats)
     if not choix:
@@ -160,7 +185,10 @@ def accueil_textes(sondages, candidats, referentiel, build_date):
 
     _, m, d = build_date.split("-")
     titre = TITRE_ACCUEIL.format(maj=f"{d}/{m}").removesuffix(" — Sondax")
-    description = premier_qui_tient(DESCRIPTION_ACCUEIL, DESCRIPTION_MAX)
+    if top and not veille.en_veille():
+        description = description_accueil(top, f"{int(d)}/{m}", institut, dates)
+    else:
+        description = premier_qui_tient(DESCRIPTION_ACCUEIL_VEILLE, DESCRIPTION_MAX)
     titre, description = html_mod.escape(titre), html_mod.escape(description)
     return {
         r'<title>.*?</title>': f'<title>{titre} — Sondax</title>',
@@ -188,8 +216,10 @@ def main():
     footer_text = footer_html(**stats)
     compteur_text = compteur_html(**stats)
     textes_sondages = sondages_page_textes(**stats)
-    textes_accueil = accueil_textes(load_all_sondages(), load_json(CANDIDATS_PATH),
-                                    charger_referentiel(), stats["build_date"])
+    candidats = load_json(CANDIDATS_PATH)
+    top = top_moyenne(load_json(SERIES_PATH), candidats)
+    textes_accueil = accueil_textes(load_all_sondages(), candidats,
+                                    charger_referentiel(), stats["build_date"], top)
 
     # Injecter dans toutes les pages HTML du site
     count = 0

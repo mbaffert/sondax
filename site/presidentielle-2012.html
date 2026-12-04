@@ -29,6 +29,33 @@
 <link rel="ard" href="/.well-known/ard.json">
 <link rel="stylesheet" href="assets/header.css?v=5">
 <link rel="stylesheet" href="assets/historique.css?v=3">
+<style data-inline="alertes.css">
+/* Formulaire d'alertes du pied de page (scripts/build_alertes.py ; intégré en <style> par inline_css.py) */
+@media (min-width: 901px) {
+  footer .footer-inner.al-grille { grid-template-columns: .9fr 1.3fr 1fr 1.3fr 1.2fr; }
+}
+.footer-alertes { min-width: 0; }
+.footer-alertes .footer-col-title { color: #fff; font-weight: 600; margin-bottom: 9px; font-size: 12.5px; }
+.footer-alertes .al-intro { margin: 0 0 9px; }
+.footer-alertes .al-ligne { display: flex; flex-wrap: wrap; gap: 6px; }
+.footer-alertes input[type="email"] { flex: 1 1 130px; min-width: 0; height: 34px; padding: 0 10px;
+  border: 1px solid transparent; border-radius: 6px; background: #fff; color: #202632;
+  font: inherit; font-size: 13.5px; }
+.footer-alertes input[type="email"]::placeholder { color: #66707D; opacity: 1; }
+.footer-alertes button { height: 34px; padding: 0 14px; border: 0; border-radius: 6px; background: #E8EEFB;
+  color: #0B2E6F; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+.footer-alertes button:hover { background: #fff; }
+.footer-alertes button:disabled { opacity: .6; cursor: default; }
+.footer-alertes input:focus-visible, .footer-alertes button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.footer-alertes .al-opt { display: flex; gap: 8px; align-items: flex-start; margin-top: 9px;
+  font-size: 12.5px; line-height: 1.4; color: rgba(255,255,255,0.72); cursor: pointer; }
+.footer-alertes .al-opt input { flex: none; width: 16px; height: 16px; margin: 1px 0 0; accent-color: #fff; }
+.footer-alertes .al-piege { display: none; }
+.footer-alertes .al-msg { margin: 7px 0 0; font-size: 12.5px; color: #FFD0D6; }
+.footer-alertes .al-ok { margin: 0; color: #fff; }
+.footer-alertes [hidden] { display: none; }
+footer .footer-inner:not(.al-grille) .footer-alertes { max-width: 340px; margin-top: 14px; }
+</style>
 </head>
 <body>
 
@@ -203,6 +230,23 @@
     <p>Résultats · Ministère de l’Intérieur via <a href="https://www.data.gouv.fr/datasets/6481e741d4cf002ec0efec9d" target="_blank">data.gouv.fr</a> (Licence Ouverte).</p>
     <div id="footer-run">59 sondages agrégés · Dernier sondage intégré : <time datetime="2026-11-30">30 novembre 2026</time> · Données vérifiées le <time datetime="2026-12-03">3 décembre 2026</time> · revid : <a href="https://fr.wikipedia.org/w/index.php?oldid=241888037" target="_blank" style="color:inherit">241888037</a></div>
     <p><a href="mailto:contact@sondax.fr">Contact</a> · <a href="a-propos.html">À propos</a> · Hébergeur : <a href="https://pages.github.com" target="_blank">GitHub Pages</a></p>
+    <!-- BEGIN:alertes -->
+    <div class="footer-alertes" id="alertes">
+      <div class="footer-col-title">Alertes</div>
+      <p class="al-intro">Un mail à chaque nouveau sondage.</p>
+      <form action="https://0e3faef2.sibforms.com/serve/MUIFAGNvXYmZf3bC18apYwOWxNKLCys-kx8g8ML-mjRZDhxWNhD1eM50QnwVAiQQ1pnQciwdQl6cCllE1c8NiTVNv3OQtnsfna9DDkQ7d5iSW6__T7qfaUmf7Y96qq-4nAZ7NKmLq6WjHS_P887jcPq7rQSzjxE2N1xYEEC_XM7HtpQ5SHXPIEr98UrCBXbvikMUtb1FuFoQcWT89g==" method="post">
+        <div class="al-ligne">
+          <input type="email" name="EMAIL" placeholder="votre e-mail" aria-label="Votre adresse e-mail" autocomplete="email" required>
+          <button type="submit">M’abonner</button>
+        </div>
+        <label class="al-opt"><input type="checkbox" name="OPT_IN" value="1" required> J’accepte de recevoir des e-mails de Sondax</label>
+        <div class="al-piege" aria-hidden="true"><input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off"></div>
+        <input type="hidden" name="locale" value="fr">
+        <input type="hidden" name="html_type" value="simple">
+        <p class="al-msg" role="alert" hidden></p>
+      </form>
+    </div>
+    <!-- END:alertes -->
   </div>
 </footer>
 
@@ -212,5 +256,6 @@
 <script src="assets/historique.js?v=4"></script>
 <script>initHistorique('2012');</script>
 
+<script defer src="assets/alertes.js?v=1"></script>
 </body>
 </html>

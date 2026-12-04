@@ -73,6 +73,8 @@ jobs:
           python scripts/build_faq.py
           # Bandeau statique dans toutes les pages, une fois celles-ci générées
           python scripts/build_header.py --injecter
+          # Colonne « Alertes » (formulaire Brevo) dans le pied de page de toutes les pages
+          python scripts/build_alertes.py --injecter
           # Petites feuilles CSS intégrées en <style> dans chaque page (après toute écriture de page)
           python scripts/inline_css.py
           python scripts/build_sitemap.py
@@ -115,3 +117,14 @@ jobs:
         if: github.event_name == 'push'
         continue-on-error: true
         run: python scripts/indexnow.py _site/sitemap.xml "$RUNNER_TEMP/sitemap_en_ligne.xml"
+
+      # Mail d'alerte aux abonnés (Brevo) pour les sondages nouvellement arrivés dans
+      # data/sondages.json. Seulement sur push (merge d'une collecte) : jamais sur le cron
+      # quotidien ni sur workflow_dispatch. Un échec d'envoi ne doit jamais faire échouer
+      # le déploiement.
+      - name: Alerter les abonnés
+        if: github.event_name == 'push'
+        continue-on-error: true
+        run: python scripts/alertes_mail.py --avant "${{ github.event.before }}"
+        env:
+          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}

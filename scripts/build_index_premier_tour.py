@@ -394,6 +394,9 @@ def generate_bloc_dernier_sondage(sondages, candidats, series_data):
             lines.append(f"    <span>{contenu}</span>")
         lines.append("  </div>")
 
+    # Lien discret vers le formulaire d'alertes du pied de page (build_alertes.py)
+    lines.append('  <div class="ds-alerte"><a href="#alertes">Recevoir un mail à chaque nouveau sondage \u2193</a></div>')
+
     lines.append("</div>")
     return "\n".join(lines)
 

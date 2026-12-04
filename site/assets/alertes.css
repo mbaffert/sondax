@@ -1,0 +1,25 @@
+/* Formulaire d'alertes du pied de page (scripts/build_alertes.py ; intégré en <style> par inline_css.py) */
+@media (min-width: 901px) {
+  footer .footer-inner.al-grille { grid-template-columns: .9fr 1.3fr 1fr 1.3fr 1.2fr; }
+}
+.footer-alertes { min-width: 0; }
+.footer-alertes .footer-col-title { color: #fff; font-weight: 600; margin-bottom: 9px; font-size: 12.5px; }
+.footer-alertes .al-intro { margin: 0 0 9px; }
+.footer-alertes .al-ligne { display: flex; flex-wrap: wrap; gap: 6px; }
+.footer-alertes input[type="email"] { flex: 1 1 130px; min-width: 0; height: 34px; padding: 0 10px;
+  border: 1px solid transparent; border-radius: 6px; background: #fff; color: #202632;
+  font: inherit; font-size: 13.5px; }
+.footer-alertes input[type="email"]::placeholder { color: #66707D; opacity: 1; }
+.footer-alertes button { height: 34px; padding: 0 14px; border: 0; border-radius: 6px; background: #E8EEFB;
+  color: #0B2E6F; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+.footer-alertes button:hover { background: #fff; }
+.footer-alertes button:disabled { opacity: .6; cursor: default; }
+.footer-alertes input:focus-visible, .footer-alertes button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.footer-alertes .al-opt { display: flex; gap: 8px; align-items: flex-start; margin-top: 9px;
+  font-size: 12.5px; line-height: 1.4; color: rgba(255,255,255,0.72); cursor: pointer; }
+.footer-alertes .al-opt input { flex: none; width: 16px; height: 16px; margin: 1px 0 0; accent-color: #fff; }
+.footer-alertes .al-piege { display: none; }
+.footer-alertes .al-msg { margin: 7px 0 0; font-size: 12.5px; color: #FFD0D6; }
+.footer-alertes .al-ok { margin: 0; color: #fff; }
+.footer-alertes [hidden] { display: none; }
+footer .footer-inner:not(.al-grille) .footer-alertes { max-width: 340px; margin-top: 14px; }

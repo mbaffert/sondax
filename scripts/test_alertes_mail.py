@@ -70,30 +70,49 @@ def test_garde_fou_des_5():
 
 
 def test_objet_un_sondage():
-    s = sondage("x2")
-    assert am.objet([s], CANDIDATS) == "Nouveau sondage Ifop : Alpha 30 %, Bravo 25,5 %, Charlie 20 %"
+    assert am.objet([sondage("x2")]) == "Nouveau sondage sur Sondax"
 
 
 def test_objet_plusieurs_sondages():
-    assert am.objet([sondage("x2"), sondage("x3")], CANDIDATS) == "2 nouveaux sondages sur Sondax"
+    assert am.objet([sondage("x2"), sondage("x3")]) == "2 nouveaux sondages sur Sondax"
 
 
-def test_hypothese_principale_sinon_second_tour():
-    s = sondage("x2")
-    s["hypotheses"] = [{"tour": 2, "scores": {"a": 52.0, "b": 48.0}}]
-    assert am.objet([s], CANDIDATS) == "Nouveau sondage Ifop : Alpha 52 %, Bravo 48 %"
-    s["hypotheses"] = []
-    assert am.objet([s], CANDIDATS) == "Nouveau sondage Ifop"
-
-
-def test_corps_mail():
+def test_corps_un_sondage():
     s = sondage("ifop-2026-12-01", commanditaire="Le <Figaro>")
-    html = am.corps_html([s], CANDIDATS, am.objet([s], CANDIDATS))
-    assert "{{ unsubscribe }}" in html and "https://sondax.fr/sondages/ifop-2026-12-01.html" in html
-    assert "Le &lt;Figaro&gt;" in html and "<img" not in html
-    assert "Echo" in html and "Foxtrot" not in html, "5 candidats au plus"
-    texte = am.corps_texte([s], CANDIDATS)
-    assert "Alpha : 30 %" in texte and "{{ unsubscribe }}" in texte
+    sujet = am.objet([s])
+    html = am.corps_html([s], sujet)
+    texte = am.corps_texte([s])
+    assert "Un nouveau sondage Ifop vient d’être publié sur Sondax." in html
+    assert "Voir les résultats" in html
+    assert 'href="https://sondax.fr/sondages/ifop-2026-12-01.html"' in html
+    assert "{{ unsubscribe }}" in html and "<img" not in html
+    assert texte == ("Un nouveau sondage Ifop vient d’être publié sur Sondax.\n\n"
+                     "Voir les résultats : https://sondax.fr/sondages/ifop-2026-12-01.html\n\n"
+                     "Se désabonner : {{ unsubscribe }}\n")
+
+
+def test_corps_plusieurs_sondages():
+    s = [sondage("x2"), sondage("x3", institut="Elabe")]
+    html = am.corps_html(s, am.objet(s))
+    assert "2 nouveaux sondages viennent d’être publiés sur Sondax (Ifop, Elabe)." in html
+    assert 'href="https://sondax.fr/"' in html and "/sondages/" not in html
+    assert "https://sondax.fr/\n" in am.corps_texte(s)
+
+
+def test_aucun_resultat_dans_le_mail():
+    """Ni chiffre, ni nom de candidat, ni commanditaire, ni date, ni échantillon."""
+    import re
+    for sondages in ([sondage("x2", commanditaire="Le Figaro")],
+                     [sondage("x2", commanditaire="Le Figaro"), sondage("x3")]):
+        sujet = am.objet(sondages)
+        textes = [sujet, am.corps_texte(sondages),
+                  re.sub(r"<[^>]+>", " ", am.corps_html(sondages, sujet))]
+        for t in textes:
+            sans_liens = re.sub(r"https?://\S+", "", t)
+            sans_n = re.sub(r"\b\d+ nouveaux sondages", "", sans_liens)
+            assert not re.search(r"\d", sans_n.replace("{{ unsubscribe }}", "")), t
+            for mot in ("Alpha", "Bravo", "Charlie", "Figaro", "personnes", "décembre", "%"):
+                assert mot not in t, (mot, t)
 
 
 def test_sha_vide():

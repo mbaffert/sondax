@@ -90,6 +90,27 @@ def test_remplacement_entre_marqueurs():
     assert md.remplacer_bloc("", bloc1).startswith(md.DEBUT)
 
 
+FICHE = {"title": "Sondax", "acronym": None, "tags": ["sondages", "présidentielle"], "license": "cc-by-sa",
+         "frequency": "daily", "private": False, "extras": {"a": 1}, "temporal_coverage": None,
+         "slug": "sondax", "resources": [{"id": "r1"}, {"id": "r2"}], "description": "x", "description_short": "y"}
+
+
+def test_put_conserve_les_tags_et_autres_champs():
+    corps = md.corps_put(FICHE, "court", "longue")
+    assert corps["tags"] == ["sondages", "présidentielle"]            # jamais effacés
+    assert corps["title"] == "Sondax" and corps["license"] == "cc-by-sa" and corps["extras"] == {"a": 1}
+    assert "acronym" not in corps and "temporal_coverage" not in corps  # None : non envoyés
+    assert corps["description_short"] == "court" and corps["description"] == "longue"
+    assert "resources" not in corps
+
+
+def test_garde_fou_ecarts():
+    apres = dict(FICHE, description="z", description_short="w")
+    assert md.ecarts(FICHE, apres) == []                               # seules les descriptions changent
+    assert md.ecarts(FICHE, dict(apres, tags=[])) == ["tags"]
+    assert md.ecarts(FICHE, dict(apres, resources=[{"id": "r1"}])) == ["resources"]
+
+
 def test_bloc_veille_sans_chiffres():
     bloc = md.bloc_chiffres([], dt.date(2026, 12, 4))
     assert "En tête" not in bloc and "sondax.fr" in bloc and bloc.startswith(md.DEBUT)

@@ -151,6 +151,13 @@ def calculer_series(sondages_raw, candidats=None, jusqu_au=None):
     nb_jours = (date_fin - date_debut).days + 1
 
     serie_par_candidat = {c: [] for c in sorted(all_candidats)}
+    # Candidats retirés (SPEC §6) : la série s'arrête à la dernière mesure, sinon la
+    # fenêtre glissante les ferait survivre un mois de plus (artefact de calcul).
+    derniere_mesure = {
+        c: points_par_candidat[c][-1]["date"]
+        for c in all_candidats
+        if (candidats or {}).get(c, {}).get("retrait") and points_par_candidat[c]
+    }
     demi_vies_par_date = []
     points_bruts = []
 
@@ -188,6 +195,9 @@ def calculer_series(sondages_raw, candidats=None, jusqu_au=None):
 
         # Moyenne pondérée par candidat (fenêtre extensible)
         for c in serie_par_candidat:
+            if c in derniere_mesure and jour > derniere_mesure[c]:
+                serie_par_candidat[c].append({"d": jour.isoformat(), "v": None, "n": 0, "ref": True})
+                continue
             # D'abord les sondages dans la fenêtre fixe de 30 jours
             pts_fenetre = []
             for p in points_par_candidat[c]:

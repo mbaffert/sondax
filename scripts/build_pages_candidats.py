@@ -56,6 +56,9 @@ def duels_pour_generer():
 
 duels = duels_pour_generer()
 
+MOIS_FR = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août",
+           "septembre", "octobre", "novembre", "décembre"]
+
 # Duels face à Jordan Bardella (testé par les instituts de mars à mai 2026,
 # avant que Marine Le Pen ne redevienne la candidate du RN) : écartés des pages
 # candidat, où ils côtoieraient des mesures bien plus récentes. Ils restent sur
@@ -511,6 +514,18 @@ for slug, fiche in bios.items():
             "ecart_devant": ecart_devant, "derniers": derniers_sondages(slug),
         }),
     )
+
+    retrait = c_data.get("retrait")
+    if retrait:
+        # Candidat retiré (SPEC §6) : la page reste en ligne, avec la date et le motif.
+        d = datetime.date.fromisoformat(retrait["date"])
+        bandeau = (f'<p class="retrait" role="note" style="margin:0 0 16px;padding:10px 14px;'
+                   f'border-left:4px solid {c_data.get("couleur", "#888")};background:rgba(128,128,128,.12);">'
+                   f'<strong>{html_mod.escape(fiche["nom"])} n’est plus candidat</strong> '
+                   f'({html_mod.escape(retrait["motif"])}, {d.day}{"er" if d.day == 1 else ""} '
+                   f'{MOIS_FR[d.month - 1]} {d.year}). Les courbes s’arrêtent à son dernier sondage ; '
+                   f'l’historique est conservé.</p>')
+        raw_html = raw_html.replace('<section class="carte hero">', bandeau + '<section class="carte hero">', 1)
 
     final_html = wrap_in_site_template(slug, fiche, raw_html)
 

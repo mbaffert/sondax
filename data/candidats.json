@@ -319,7 +319,11 @@
     },
     "declare_le": null,
     "prenom": "François",
-    "genre": "m"
+    "genre": "m",
+    "retrait": {
+      "date": "2026-12-04",
+      "motif": "renoncement annoncé"
+    }
   },
   "tondelier": {
     "nom": "Tondelier",

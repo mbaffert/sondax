@@ -186,6 +186,14 @@ function renderResult() {
   $("partager").onclick = partager; $("reset").onclick = reset;
 }
 
+/* ---- mesure (Umami) : sans effet si Umami est absent ou bloqué ---- */
+function suivre(nom, donnees) {
+  const essai = () => { try { if (window.umami && typeof window.umami.track === "function") { window.umami.track(nom, donnees); return true; } } catch (e) { /* mesure facultative */ } return false; };
+  if (!essai()) window.addEventListener("load", essai, { once: true });
+}
+const vainqueur = R => R.pA >= 50 ? R.A : R.B;
+let dernierEnvoi = null, chargement = true;
+
 /* ---- partage : lien ?s=part.mob.split_id:score,…_id:ab:sh,… ---- */
 function encoder() {
   const sc = IDS.filter(i => +S.t1[i] > 0).map(i => `${i}:${Math.round(S.t1[i])}`).join(",");
@@ -242,6 +250,9 @@ async function image() {
 }
 async function partager() {
   const url = lienScenario(), b = $("partager"), R = calc(), [pa, pb] = pp(R.pA);
+  const mode = matchMedia("(pointer:coarse)").matches && navigator.share ? "natif" : "lien";
+  const evt = { duel: `${R.A}|${R.B}`, vainqueur: vainqueur(R), scenario: encoder(), mode };
+  if (mode === "lien") suivre("simulation_partage", evt);
   const texte = `Mon second tour : ${nom(R.A)} ${pa} %, ${nom(R.B)} ${pb} %`;
   let blob = null; try { blob = await image(); } catch (e) { /* image facultative */ }
   if (blob) { const dl = $("dl"); dl.href = URL.createObjectURL(blob); dl.classList.add("on"); }
@@ -251,8 +262,8 @@ async function partager() {
       const data = { title: "Simulez le second tour", text: texte, url };
       const f = blob && new File([blob], "simulateur-sondax.png", { type: "image/png" });
       if (f && navigator.canShare && navigator.canShare({ files: [f] })) data.files = [f];
-      await navigator.share(data); return;
-    } catch (e) { if (e.name === "AbortError") return; }
+      await navigator.share(data); suivre("simulation_partage", evt); return;
+    } catch (e) { if (e.name === "AbortError") return; suivre("simulation_partage", { ...evt, mode: "lien" }); }
   }
   const l = $("lien"); l.value = url;
   try { await navigator.clipboard.writeText(url); b.textContent = "Lien copié"; }
@@ -268,6 +279,18 @@ function go(p) {
     x.setAttribute("aria-selected", k === n); x.closest("li").classList.toggle("past", k < n);
   });
   document.querySelectorAll("#sim .pane").forEach(x => x.classList.toggle("on", x.id === p));
+  if (p === "p4") {
+    const sc = encoder();
+    if (sc !== dernierEnvoi) {
+      dernierEnvoi = sc;
+      const R = calc(), [pa, pb] = pp(R.pA);
+      suivre("simulation_resultat", {
+        duel: `${R.A}|${R.B}`, finaliste_1: R.A, finaliste_2: R.B, score_1: +pa, score_2: +pb, vainqueur: vainqueur(R),
+        abstention_t2: Math.round(100 - (R.VA + R.VB) / INSCRITS * 100), reports_modifies: Object.keys(S.custom).length,
+        origine: chargement && charge ? "lien_partage" : "simulation", scenario: sc
+      });
+    }
+  }
   const w = $("sim"); if (w.getBoundingClientRect().top < 0) w.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
 }
 document.querySelectorAll("#sim .stepper button").forEach(b => b.onclick = () => go(b.dataset.p));
@@ -282,4 +305,5 @@ const partage = new URLSearchParams(location.search).get("s");
 const charge = partage && decoder(partage);
 all();
 if (charge) { S.max = 4; go("p4"); } else go("p1");
+chargement = false;
 })();

@@ -191,7 +191,7 @@ def page(data, source):
              f'<meta property="og:image:alt" content="Simulez le second tour de la présidentielle 2027">')
     body = (corps(source)
             + f'\n<script type="application/json" id="sim-data">{payload}</script>'
-            + '\n<script defer src="assets/simulateur.js?v=1"></script>')
+            + '\n<script defer src="assets/simulateur.js?v=2"></script>')
     return render_page(title=TITRE, meta_description=html_mod.escape(DESCRIPTION), canonical=URL_PAGE,
                        body_content=body, extra_head=extra, og_image=URL_OG)
 

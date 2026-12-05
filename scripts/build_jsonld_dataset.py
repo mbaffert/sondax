@@ -32,7 +32,8 @@ def compute_dataset():
         },
         "creator": {
             "@type": "Organization",
-            "name": "Sondax",
+            "name": "sondax.fr",
+            "alternateName": "Sondax",
             "url": "https://sondax.fr",
         },
         "temporalCoverage": f"{first}/{last}",
@@ -73,7 +74,8 @@ def compute_dataset_polymarket():
         },
         "creator": {
             "@type": "Organization",
-            "name": "Sondax",
+            "name": "sondax.fr",
+            "alternateName": "Sondax",
             "url": "https://sondax.fr",
         },
         "temporalCoverage": f"{min(dates)}/{max(dates)}",

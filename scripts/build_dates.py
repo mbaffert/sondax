@@ -92,7 +92,7 @@ def sondages_page_textes(n_sondages, n_instituts, last_date, **_):
                    f"et par date, avec le détail de chaque sondage : scores, marges "
                    f"d’erreur et configurations testées.")
     return {
-        r'<title>.*?</title>': f'<title>{titre} — Sondax</title>',
+        r'<title>.*?</title>': f'<title>{titre} — sondax.fr</title>',
         r'<meta name="description" content="[^"]*">': f'<meta name="description" content="{description}">',
         r'<meta property="og:title" content="[^"]*">': f'<meta property="og:title" content="{titre}">',
         r'<meta property="og:description" content="[^"]*">': f'<meta property="og:description" content="{description}">',
@@ -121,7 +121,7 @@ def inject_accueil(html_content, textes):
     return inject_textes(html_content, textes, "index.html")
 
 
-TITRE_ACCUEIL = "Sondage présidentielle 2027 : moyenne et derniers sondages (màj {maj}) — Sondax"
+TITRE_ACCUEIL = "Sondage présidentielle 2027 : moyenne et derniers sondages (màj {maj}) — sondax.fr"
 DESCRIPTION_MAX = 160
 # Gabarit de la description : les chiffres de la moyenne Sondax d'abord, jamais retirés.
 DESCRIPTION_ACCUEIL = ("Sondage présidentielle 2027 : {chiffres} (moyenne Sondax au {maj}). "
@@ -184,14 +184,14 @@ def accueil_textes(sondages, candidats, referentiel, build_date, top=None):
         return modele.format(dernier=f"{institut} du {dates[-1]}")
 
     _, m, d = build_date.split("-")
-    titre = TITRE_ACCUEIL.format(maj=f"{d}/{m}").removesuffix(" — Sondax")
+    titre = TITRE_ACCUEIL.format(maj=f"{d}/{m}").removesuffix(" — sondax.fr")
     if top and not veille.en_veille():
         description = description_accueil(top, f"{int(d)}/{m}", institut, dates)
     else:
         description = premier_qui_tient(DESCRIPTION_ACCUEIL_VEILLE, DESCRIPTION_MAX)
     titre, description = html_mod.escape(titre), html_mod.escape(description)
     return {
-        r'<title>.*?</title>': f'<title>{titre} — Sondax</title>',
+        r'<title>.*?</title>': f'<title>{titre} — sondax.fr</title>',
         r'<meta name="description" content="[^"]*">': f'<meta name="description" content="{description}">',
         r'<meta property="og:title" content="[^"]*">': f'<meta property="og:title" content="{titre}">',
         r'<meta property="og:description" content="[^"]*">': f'<meta property="og:description" content="{description}">',

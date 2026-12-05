@@ -123,14 +123,14 @@ def chapeau(inst, liste):
     fin = max(s["terrain_fin"] for s in liste)
 
     if n == 1:
-        phrases = [f"Sondax recense un sondage {nom} sur la présidentielle 2027, "
+        phrases = [f"Le site sondax.fr recense un sondage {nom} sur la présidentielle 2027, "
                    f"dont le terrain s’est achevé le {time_tag(fin, date_lettres(fin))}."]
     else:
         jours = (datetime.date.fromisoformat(fin) - datetime.date.fromisoformat(debut)).days
         intervalle = round(jours / (n - 1))
         frequence = (f", soit en moyenne un sondage tous les {intervalle}\u00a0jours"
                      if intervalle >= 1 else "")
-        phrases = [f"Sondax recense {n}\u00a0sondages {nom} sur la présidentielle 2027, "
+        phrases = [f"Le site sondax.fr recense {n}\u00a0sondages {nom} sur la présidentielle 2027, "
                    f"dont les terrains se sont achevés {periode(debut, fin, balise=True)}{frequence}."]
 
     comm = Counter(c for c in (nom_commanditaire(s) for s in liste) if c)
@@ -409,7 +409,7 @@ def build_page_index(slugs):
     debut = min(s["terrain_fin"] for sl in slugs for s in par_institut[sl])
     fin = max(s["terrain_fin"] for sl in slugs for s in par_institut[sl])
 
-    intro = (f"Sondax recense {total}\u00a0sondages d’intentions de vote pour la "
+    intro = (f"Le site sondax.fr recense {total}\u00a0sondages d’intentions de vote pour la "
              f"présidentielle 2027, publiés par {len(slugs)}\u00a0instituts. "
              f"Leurs terrains se sont achevés {periode(debut, fin, balise=True)}.")
 

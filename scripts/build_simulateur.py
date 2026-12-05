@@ -56,7 +56,7 @@ BN_T1 = 0.022
 PARTICIPATION, MOB, SPLIT = 74, 6, 50      # défauts : participation T1 (%), part des abstentionnistes qui votent (%), partage A/B (%)
 MESURES_REFERENCE = 4                      # duels sondés : moyenne des 4 dernières mesures
 
-TITRE = "Simulez le second tour de la présidentielle 2027 — Sondax"
+TITRE = "Simulez le second tour de la présidentielle 2027 — sondax.fr"
 DESCRIPTION = ("Réglez le premier tour, les reports de voix et l'abstention, puis découvrez "
                "le second tour de la présidentielle 2027 que vous avez construit.")
 CHAPO = ("À vous de tester différentes hypothèses d'abstention et de report de voix "

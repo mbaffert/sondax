@@ -392,7 +392,7 @@ def tete_page(titre, description, og_titre, url, extra_css=()):
 <title>{titre}</title>
 <meta name="description" content="{description}">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Sondax">
+<meta property="og:site_name" content="sondax.fr">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:url" content="https://sondax.fr/{url}">
 <meta property="og:title" content="{og_titre}">
@@ -425,7 +425,7 @@ def page_election(e, elections):
     a = e.annee
     description = (f"Résultats de la présidentielle {a} : voix et pourcentages par candidat aux deux tours, "
                    f"et évolution des sondages.")
-    tete = tete_page(f"Présidentielle {a} : résultats et sondages — Sondax",
+    tete = tete_page(f"Présidentielle {a} : résultats et sondages — sondax.fr",
                      description, f"Résultats et sondages de la présidentielle {a}",
                      f"presidentielle-{a}.html", ["historique.css?v=3"])
     corps = f"""<main>
@@ -486,7 +486,7 @@ def carte_election(e):
 
 def page_precedentes(elections, retro):
     tete = tete_page(
-        "Sondages des présidentielles de 2002 à 2022 — Sondax",
+        "Sondages des présidentielles de 2002 à 2022 — sondax.fr",
         "Sondages des présidentielles de 2002 à 2022 comparés à 2027, au même nombre de jours avant le scrutin.",
         "Sondages des présidentielles de 2002 à 2022", "precedentes-elections.html",
         ["bloc-retro.css?v=1", "historique.css?v=3"])

@@ -106,9 +106,9 @@ def lecture(f):
 
 
 def texte_source(f):
-    """« Source : Sondax, agrégation de N sondages » (brut, sans balise)."""
+    """« Source : sondax.fr, agrégation de N sondages » (brut, sans balise)."""
     n = f["n_sondages"]
-    return f"Source : Sondax, agrégation de {n} sondage{'s' if n > 1 else ''}"
+    return f"Source : sondax.fr, agrégation de {n} sondage{'s' if n > 1 else ''}"
 
 
 # ---------- bloc « Partager / Reprendre » ----------
@@ -121,7 +121,7 @@ ICONE = ('<svg class="pt-partage-icone" viewBox="0 0 16 16" width="14" height="1
 
 def code_html():
     return (f'<figure><a href="{URL_PAGE}"><img src="{URL_IMAGE}" alt="{ALT_CODE}"></a>'
-            f'<figcaption>Source : <a href="{BASE}/">Sondax</a>, agrégation de sondages</figcaption></figure>')
+            f'<figcaption>Source : <a href="{BASE}/">sondax.fr</a>, agrégation de sondages</figcaption></figure>')
 
 
 def bloc_partage(prefix, ouvert=False, lien_page=True):
@@ -134,7 +134,7 @@ def bloc_partage(prefix, ouvert=False, lien_page=True):
 <details class="pt-partage" id="partage-premier-tour"{" open" if ouvert else ""}>
   <summary>{ICONE}Partager / Reprendre</summary>
   <div class="pt-partage-corps">
-    <p>Reprenez ce graphique dans un article ou sur un site : l’image est mise à jour automatiquement et le lien renvoie vers Sondax.</p>
+    <p>Reprenez ce graphique dans un article ou sur un site : l’image est mise à jour automatiquement et le lien renvoie vers sondax.fr.</p>
     <div class="pt-actions">
       <button type="button" class="pt-bouton" data-copier="{URL_PAGE}" hidden>Copier le lien</button>
       <a class="pt-bouton" href="{prefix}partage/premier-tour.png" download="sondax-premier-tour.png">Image</a>{page}
@@ -243,7 +243,7 @@ def licence_url():
 def jsonld(f, titre, description, image_datee):
     from build_jsonld_dataset import compute_dataset
     jeu = compute_dataset()
-    org = {"@type": "Organization", "name": "Sondax", "url": f"{BASE}/"}
+    org = {"@type": "Organization", "name": "sondax.fr", "alternateName": "Sondax", "url": f"{BASE}/"}
     return {
         "@context": "https://schema.org", "@type": "ImageObject",
         "name": titre, "description": description,
@@ -260,7 +260,7 @@ def jsonld(f, titre, description, image_datee):
 def page(f, image_datee):
     from site_template import render_page
     esc = html_mod.escape
-    titre = "Sondages premier tour 2027 : graphique à reprendre — Sondax"
+    titre = "Sondages premier tour 2027 : graphique à reprendre — sondax.fr"
     (a, va), (b, vb) = f["classement"][:2]
     description = (f"{f['candidats'][a]['nom']} ({f['pct'](va)}) devant {f['candidats'][b]['nom']} "
                    f"({f['pct'](vb)}) au premier tour de la présidentielle 2027, au {f['jour_lettres']}. "

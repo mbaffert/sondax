@@ -128,7 +128,7 @@ def tracer(f):
 
     d.line((m, h - 62, w - m, h - 62), fill=RAIL, width=2)
     d.text((m, h - 32),
-           f"Source : Polymarket, via Sondax · {date_lettres(f['jour'])} · prix de marché, pas des intentions de vote",
+           f"Source : Polymarket, via sondax.fr · {date_lettres(f['jour'])} · prix de marché, pas des intentions de vote",
            font=police("corps", 20), fill=GRIS, anchor="lm")
     d.text((w - m, h - 32), "sondax.fr", font=police("titre", 26), fill=BLEU, anchor="rm")
     return img
@@ -136,7 +136,7 @@ def tracer(f):
 
 def code_html():
     return (f'<figure><a href="{URL_LIEN}"><img src="{URL_IMAGE}" alt="{ALT_CODE}"></a>'
-            f'<figcaption>Source : <a href="{BASE}/">Sondax</a>, d’après Polymarket</figcaption></figure>')
+            f'<figcaption>Source : <a href="{BASE}/">sondax.fr</a>, d’après Polymarket</figcaption></figure>')
 
 
 def bloc_partage():
@@ -144,7 +144,7 @@ def bloc_partage():
 <details class="pt-partage" id="partage-polymarket">
   <summary>{ICONE}Partager / Reprendre</summary>
   <div class="pt-partage-corps">
-    <p>Reprenez ce graphique dans un article ou sur un site : l’image est mise à jour automatiquement et le lien renvoie vers Sondax. Ce sont des prix de marché, pas des intentions de vote.</p>
+    <p>Reprenez ce graphique dans un article ou sur un site : l’image est mise à jour automatiquement et le lien renvoie vers sondax.fr. Ce sont des prix de marché, pas des intentions de vote.</p>
     <div class="pt-actions">
       <button type="button" class="pt-bouton" data-copier="{URL_LIEN}" hidden>Copier le lien</button>
       <a class="pt-bouton" href="partage/polymarket.png" download="sondax-polymarket.png">Image</a>

@@ -34,14 +34,15 @@ WEBSITE = {
     "@graph": [
         {
             "@type": "WebSite",
-            "name": "Sondax",
-            "alternateName": "Sondax — sondages présidentielle 2027",
+            "name": "sondax.fr",
+            "alternateName": ["Sondax", "Sondax — sondages présidentielle 2027"],
             "url": BASE,
             "inLanguage": "fr-FR",
         },
         {
             "@type": "Organization",
-            "name": "Sondax",
+            "name": "sondax.fr",
+            "alternateName": "Sondax",
             "url": BASE,
             "logo": urljoin(BASE, "assets/logo-sondax.svg"),
             "sameAs": [
@@ -76,6 +77,8 @@ def etapes_fil(contenu, canonical, chemin):
         else:
             sys.exit(f"build_jsonld_navigation : étape « {nom} » sans lien dans le fil "
                      f"de {chemin} (à ajouter à ETAPES_SANS_LIEN)")
+        if i == 0 and nom == "Sondax":
+            nom = "sondax.fr"  # le nom du site, tel que lu par les machines
         etapes.append((nom, url))
     return etapes
 

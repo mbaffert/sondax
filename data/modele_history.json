@@ -15599,5 +15599,184 @@
    "lisnard": 3.0,
    "glucksmann": 7.2
   }
+ },
+ {
+  "date": "2026-12-05T21:16:46Z",
+  "reconstitue": false,
+  "jour_moyenne": "2026-12-03",
+  "configuration": [
+   "arthaud",
+   "attal",
+   "dupont-aignan",
+   "glucksmann",
+   "le-pen",
+   "lisnard",
+   "melenchon",
+   "philippe",
+   "retailleau",
+   "riner",
+   "roussel",
+   "tondelier",
+   "villepin",
+   "zemmour"
+  ],
+  "sondages_utilises": [
+   "cluster17-2026-11-10",
+   "cluster17-2026-11-26",
+   "elabe-2026-11-13",
+   "harris-2026-11-05",
+   "harris-2026-11-19",
+   "harris-2026-12-03",
+   "ifop-2026-11-04",
+   "ifop-2026-11-16",
+   "ifop-2026-11-30",
+   "opinionway-2026-11-10",
+   "opinionway-2026-11-12",
+   "opinionway-2026-11-26",
+   "yougov-2026-11-17"
+  ],
+  "moyennes": {
+   "le-pen": 31.87,
+   "melenchon": 17.42,
+   "lisnard": 13.82,
+   "glucksmann": 9.02,
+   "philippe": 7.44,
+   "zemmour": 3.46,
+   "attal": 4.04,
+   "retailleau": 3.99,
+   "villepin": 2.09,
+   "roussel": 1.43,
+   "tondelier": 1.53,
+   "riner": 1.68,
+   "arthaud": 0.79,
+   "dupont-aignan": 1.43
+  },
+  "qualification": {
+   "le-pen": 99.84,
+   "melenchon": 85.67,
+   "lisnard": 13.11,
+   "glucksmann": 0.87,
+   "philippe": 0.32,
+   "zemmour": 0.05,
+   "attal": 0.05,
+   "retailleau": 0.03,
+   "villepin": 0.02,
+   "roussel": 0.01,
+   "tondelier": 0.01,
+   "riner": 0.01,
+   "arthaud": 0.01,
+   "dupont-aignan": 0.0
+  },
+  "rangs": {
+   "le-pen": {
+    "1": 99.07,
+    "2": 0.77,
+    "3plus": 0.16
+   },
+   "melenchon": {
+    "1": 0.61,
+    "2": 85.06,
+    "3plus": 14.33
+   },
+   "lisnard": {
+    "1": 0.21,
+    "2": 12.9,
+    "3plus": 86.89
+   },
+   "glucksmann": {
+    "1": 0.04,
+    "2": 0.82,
+    "3plus": 99.13
+   },
+   "philippe": {
+    "1": 0.03,
+    "2": 0.29,
+    "3plus": 99.68
+   },
+   "zemmour": {
+    "1": 0.01,
+    "2": 0.04,
+    "3plus": 99.95
+   },
+   "attal": {
+    "1": 0.01,
+    "2": 0.04,
+    "3plus": 99.95
+   },
+   "retailleau": {
+    "1": 0.01,
+    "2": 0.03,
+    "3plus": 99.97
+   },
+   "villepin": {
+    "1": 0.0,
+    "2": 0.01,
+    "3plus": 99.98
+   },
+   "roussel": {
+    "1": 0.0,
+    "2": 0.01,
+    "3plus": 99.99
+   },
+   "tondelier": {
+    "1": 0.0,
+    "2": 0.01,
+    "3plus": 99.99
+   },
+   "riner": {
+    "1": 0.01,
+    "2": 0.0,
+    "3plus": 99.99
+   },
+   "arthaud": {
+    "1": 0.0,
+    "2": 0.01,
+    "3plus": 99.99
+   },
+   "dupont-aignan": {
+    "1": 0.0,
+    "2": 0.0,
+    "3plus": 100.0
+   }
+  },
+  "duels": {
+   "le-pen+melenchon": 85.54,
+   "le-pen+lisnard": 12.99,
+   "glucksmann+le-pen": 0.84,
+   "le-pen+philippe": 0.31,
+   "lisnard+melenchon": 0.09,
+   "attal+le-pen": 0.04,
+   "le-pen+zemmour": 0.04,
+   "le-pen+retailleau": 0.03,
+   "glucksmann+melenchon": 0.02,
+   "arthaud+le-pen": 0.01,
+   "glucksmann+lisnard": 0.01,
+   "le-pen+riner": 0.01,
+   "le-pen+roussel": 0.01,
+   "le-pen+tondelier": 0.01,
+   "le-pen+villepin": 0.01,
+   "melenchon+philippe": 0.01,
+   "attal+glucksmann": 0.0,
+   "attal+melenchon": 0.0,
+   "attal+philippe": 0.0,
+   "attal+zemmour": 0.0,
+   "dupont-aignan+le-pen": 0.0,
+   "glucksmann+roussel": 0.0,
+   "glucksmann+zemmour": 0.0,
+   "lisnard+philippe": 0.0,
+   "lisnard+retailleau": 0.0,
+   "lisnard+riner": 0.0,
+   "lisnard+villepin": 0.0,
+   "lisnard+zemmour": 0.0,
+   "melenchon+retailleau": 0.0,
+   "melenchon+roussel": 0.0,
+   "melenchon+tondelier": 0.0,
+   "melenchon+villepin": 0.0,
+   "melenchon+zemmour": 0.0
+  },
+  "delta_bascule": {
+   "lisnard": 3.0,
+   "glucksmann": 7.2
+  }
  }
 ]

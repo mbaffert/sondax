@@ -168,6 +168,124 @@
   "integre_le": "2026-12-05"
  },
  {
+  "id": "ipsos-2026-12-03",
+  "institut": "Ipsos",
+  "commanditaire": "CEVIPOF, Fondation Jean Jaurès, Institut Montaigne et Le Monde",
+  "terrain_debut": "2026-11-26",
+  "terrain_fin": "2026-12-03",
+  "echantillon": 12490,
+  "url_source": "https://www.ipsos.com/fr-fr/presidentielle-2027-intentions-de-vote-enquete-electorale-decembre-2026",
+  "source": "manuel",
+  "saisi_le": "2026-12-06",
+  "revid": null,
+  "hypotheses": [
+   {
+    "tour": 1,
+    "libelle": "Attal, Philippe, Retailleau et Lisnard",
+    "echantillon": 9376,
+    "principale": true,
+    "scores": {
+     "arthaud": 0.5,
+     "melenchon": 17.5,
+     "roussel": 2.0,
+     "tondelier": 2.5,
+     "glucksmann": 11.0,
+     "polony": 1.0,
+     "riner": 1.5,
+     "villepin": 2.5,
+     "attal": 3.0,
+     "philippe": 7.5,
+     "retailleau": 3.0,
+     "lisnard": 13.5,
+     "dupont-aignan": 2.0,
+     "le-pen": 29.5,
+     "zemmour": 3.0
+    }
+   },
+   {
+    "tour": 1,
+    "libelle": "Philippe / Lisnard",
+    "echantillon": 9265,
+    "principale": false,
+    "scores": {
+     "arthaud": 0.5,
+     "melenchon": 17.5,
+     "roussel": 2.0,
+     "tondelier": 3.0,
+     "glucksmann": 12.0,
+     "riner": 2.0,
+     "villepin": 3.0,
+     "philippe": 9.5,
+     "lisnard": 15.5,
+     "dupont-aignan": 2.0,
+     "le-pen": 30.0,
+     "zemmour": 3.0
+    }
+   },
+   {
+    "tour": 1,
+    "libelle": "Attal / Lisnard",
+    "echantillon": 9247,
+    "principale": false,
+    "scores": {
+     "arthaud": 0.5,
+     "melenchon": 17.5,
+     "roussel": 2.0,
+     "tondelier": 3.0,
+     "glucksmann": 13.0,
+     "riner": 2.0,
+     "villepin": 3.5,
+     "attal": 6.0,
+     "lisnard": 17.0,
+     "dupont-aignan": 2.0,
+     "le-pen": 30.5,
+     "zemmour": 3.0
+    }
+   },
+   {
+    "tour": 1,
+    "libelle": "Philippe / Retailleau",
+    "echantillon": 9165,
+    "principale": false,
+    "scores": {
+     "arthaud": 0.5,
+     "melenchon": 17.5,
+     "roussel": 2.0,
+     "tondelier": 3.0,
+     "glucksmann": 13.0,
+     "riner": 2.5,
+     "villepin": 3.5,
+     "philippe": 12.0,
+     "retailleau": 7.0,
+     "dupont-aignan": 2.0,
+     "le-pen": 33.5,
+     "zemmour": 3.5
+    }
+   },
+   {
+    "tour": 1,
+    "libelle": "Attal / Retailleau",
+    "echantillon": 9102,
+    "principale": false,
+    "scores": {
+     "arthaud": 0.5,
+     "melenchon": 17.5,
+     "roussel": 2.0,
+     "tondelier": 3.0,
+     "glucksmann": 14.0,
+     "riner": 3.0,
+     "villepin": 4.0,
+     "attal": 7.5,
+     "retailleau": 9.0,
+     "dupont-aignan": 2.0,
+     "le-pen": 34.0,
+     "zemmour": 3.5
+    }
+   }
+  ],
+  "integre_le": "2026-12-06"
+ },
+ {
   "id": "ifop-2026-11-30",
   "institut": "Ifop",
   "commanditaire": "LCI, Le Figaro et Sud Radio",

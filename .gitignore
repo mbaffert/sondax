@@ -14,3 +14,6 @@ site/donnees.html
 site/partage/
 site/llms.txt
 site/.well-known/
+
+# Réglages Claude Code locaux
+.claude/settings.local.json

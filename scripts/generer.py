@@ -7,7 +7,7 @@ from site_template import head_commun, photo_attrs
 from pages_second_tour import page_duel, terrain_court, fmt_score
 import html as html_mod
 
-HYP_CROIS = "R. Glucksmann, G. Attal, E. Philippe"
+HYP_CROIS = "G. Attal, E. Philippe, B. Retailleau, D. Lisnard"
 AUJ = dt.date(2026, 9, 19)
 ORDRE_PCS = ["Cadres","Prof. intermédiaires","Employés","Ouvriers",
              "Agriculteurs et prof. indépendantes","Retraités CSP+","Retraités CSP-"]

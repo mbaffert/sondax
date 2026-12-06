@@ -96,7 +96,7 @@ if sondage is None:
 cands_crois = {cid for dim, groupes in crois.items() if not dim.startswith("_")
                for scores in groupes.values() for cid in scores}
 hyps = [h for h in sondage["hypotheses"]
-        if h.get("tour") == 1 and cands_crois <= set(h["candidats"])]
+        if h.get("tour") == 1 and cands_crois <= set(h.get("candidats") or h["scores"])]
 if len(hyps) != 1:
     sys.exit(f"sondage « {source_id} » : {len(hyps)} hypothèse(s) de premier tour contenant "
              f"les candidats des croisements « {generer.HYP_CROIS} » "

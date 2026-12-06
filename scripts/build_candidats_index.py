@@ -148,7 +148,7 @@ body_content = f"""<main>
 </main>"""
 
 html = render_page(
-    title="Candidats — Sondax",
+    title="Candidats — sondax.fr",
     meta_description=(
         "Liste de tous les candidats à l'élection présidentielle française de 2027 "
         "avec leurs derniers scores dans les sondages du premier tour."

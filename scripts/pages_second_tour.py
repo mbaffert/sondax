@@ -14,7 +14,7 @@ SONDAGES_PATH = ROOT / "data" / "sondages.json"
 CANDIDATS_PATH = ROOT / "data" / "candidats.json"
 DEFAULT_OUT = ROOT / "site" / "second-tour"
 
-TITRE_MAX = 51  # longueur max du <title> « dernier sondage », hors suffixe « — Sondax » (60 au total)
+TITRE_MAX = 48  # longueur max du <title> « dernier sondage », hors suffixe « — sondax.fr » (12 caractères ; 60 au total)
 
 SEUIL = 5  # mesures à partir desquelles un duel a un graphique (et une carte sur l'index)
 
@@ -459,7 +459,7 @@ def generate_duel_page(slug, entries, candidats, out_dir):
 <html lang="fr">
 <head>
 {HEAD_COMMON.format(prefix=prefix, polices=head_commun(prefix))}
-<title>{html_mod.escape(title_seo)} — Sondax</title>
+<title>{html_mod.escape(title_seo)} — sondax.fr</title>
 <meta name="description" content="{html_mod.escape(description)}">
 <link rel="canonical" href="{canonical}">
 <style>
@@ -575,7 +575,7 @@ def generate_index_page(duels, candidats, out_dir):
 <html lang="fr">
 <head>
 {HEAD_COMMON.format(prefix=prefix, polices=head_commun(prefix))}
-<title>Sondages second tour présidentielle 2027 — Sondax</title>
+<title>Sondages second tour présidentielle 2027 — sondax.fr</title>
 <meta name="description" content="Tous les duels de second tour testés par les sondages de la présidentielle 2027 : courbes, tableaux par institut et sources. Mis à jour chaque jour.">
 <link rel="canonical" href="{canonical}">
 <style>

@@ -3,7 +3,7 @@
 Usage :
     from site_template import render_page
     html = render_page(
-        title="Mon titre — Sondax",
+        title="Mon titre — sondax.fr",
         meta_description="Description pour le SEO.",
         canonical="https://sondax.fr/ma-page.html",
         body_content="<main>...</main>",
@@ -69,7 +69,7 @@ def render_page(*, title, meta_description, canonical, body_content,
 <title>{title}</title>
 <meta name="description" content="{meta_description}">
 <meta property="og:type" content="{og_type}">
-<meta property="og:site_name" content="Sondax">
+<meta property="og:site_name" content="sondax.fr">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:url" content="{canonical}">
 <meta property="og:title" content="{title}">

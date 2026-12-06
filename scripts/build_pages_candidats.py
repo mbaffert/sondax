@@ -366,7 +366,7 @@ def wrap_in_site_template(slug, fiche, raw_html):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {seo_tags}
-<meta property="og:site_name" content="Sondax">
+<meta property="og:site_name" content="sondax.fr">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:image" content="https://sondax.fr/assets/og-default.png">
 <meta property="og:image:width" content="1200">

@@ -257,7 +257,7 @@ def faq_accueil(d):
     premier = min(s["terrain_fin"] for s in d["sondages"]) if d["sondages"] else None
     if n and premier:
         qr.append(QR(f"Combien de sondages ont été publiés sur la présidentielle 2027{NBSP}?",
-                     f"Au {maj}, Sondax intègre {n}{NBSP}sondages publiés sur la présidentielle "
+                     f"Au {maj}, sondax.fr intègre {n}{NBSP}sondages publiés sur la présidentielle "
                      f"2027, réalisés par {m}{NBSP}instituts. Le terrain du plus ancien s’est "
                      f"terminé le {date_lettres(premier)}. "
                      + lien("sondages.html", "Voir tous les sondages")))

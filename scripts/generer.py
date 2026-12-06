@@ -409,7 +409,7 @@ def page(slug, fiche, serie, bruts, n_sondages, crois, base, rangs, ecart_devant
     meta_desc, og_desc = descriptions_meta(nom, dernier)
     return f'''<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{nom} : sondages présidentielle 2027 — Sondax</title>
+<title>{nom} : sondages présidentielle 2027 — sondax.fr</title>
 <meta name="description" content="{meta_desc}">
 <link rel="canonical" href="https://sondax.fr/{slug}.html">
 <meta property="og:title" content="{nom} — sondages présidentielle 2027">

@@ -283,7 +283,8 @@ HEAD_COMMON = """\
 <link rel="stylesheet" href="{prefix}assets/header.css?v=5">
 <script data-goatcounter="https://sondax.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
-<script defer src="https://cloud.umami.is/script.js" data-website-id="205c9a15-ea11-4c8f-a575-e932120d1306"></script>"""
+<script defer src="https://cloud.umami.is/script.js" data-website-id="205c9a15-ea11-4c8f-a575-e932120d1306"></script>
+<script defer src="{prefix}assets/premiere-visite.js"></script>"""
 
 
 # ---------------------------------------------------------------------------

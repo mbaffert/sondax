@@ -872,5 +872,130 @@
     }
    }
   ]
+ },
+ {
+  "id": "odoxa-2026-12-03",
+  "institut": "Odoxa",
+  "commanditaire": "la Presse Régionale, Public Sénat et le Nouvel Obs",
+  "terrain_debut": "2026-12-02",
+  "terrain_fin": "2026-12-03",
+  "echantillon": 1302,
+  "url_source": "https://www.odoxa.fr/sondage/aujourdhui-david-lisnard-battrait-marine-le-pen-au-second-tour/",
+  "source": "manuel",
+  "saisi_le": "2026-12-08",
+  "revid": null,
+  "hypotheses": [
+   {
+    "tour": 1,
+    "libelle": "Philippe / Lisnard",
+    "echantillon": 929,
+    "principale": true,
+    "scores": {
+     "arthaud": 0.5,
+     "roussel": 1.0,
+     "melenchon": 19.5,
+     "tondelier": 2.0,
+     "glucksmann": 11.5,
+     "riner": 3.0,
+     "philippe": 9.0,
+     "lisnard": 17.5,
+     "dupont-aignan": 2.0,
+     "le-pen": 30.5,
+     "zemmour": 3.5
+    }
+   },
+   {
+    "tour": 1,
+    "libelle": "Philippe candidat unique de la droite et du centre",
+    "echantillon": 881,
+    "principale": false,
+    "scores": {
+     "arthaud": 1.0,
+     "roussel": 1.0,
+     "melenchon": 21.0,
+     "tondelier": 1.5,
+     "glucksmann": 13.0,
+     "riner": 3.0,
+     "philippe": 15.5,
+     "dupont-aignan": 2.0,
+     "le-pen": 37.0,
+     "zemmour": 5.0
+    }
+   },
+   {
+    "tour": 1,
+    "libelle": "Lisnard candidat unique de la droite et du centre",
+    "echantillon": 889,
+    "principale": false,
+    "scores": {
+     "arthaud": 1.0,
+     "roussel": 1.0,
+     "melenchon": 21.0,
+     "tondelier": 1.5,
+     "glucksmann": 14.0,
+     "riner": 3.5,
+     "lisnard": 20.0,
+     "dupont-aignan": 2.0,
+     "le-pen": 31.5,
+     "zemmour": 4.5
+    }
+   },
+   {
+    "tour": 2,
+    "libelle": "Le Pen / Mélenchon",
+    "echantillon": 770,
+    "principale": false,
+    "candidats": [
+     "le-pen",
+     "melenchon"
+    ],
+    "scores": {
+     "le-pen": 64.0,
+     "melenchon": 36.0
+    }
+   },
+   {
+    "tour": 2,
+    "libelle": "Le Pen / Lisnard",
+    "echantillon": 774,
+    "principale": false,
+    "candidats": [
+     "le-pen",
+     "lisnard"
+    ],
+    "scores": {
+     "le-pen": 47.0,
+     "lisnard": 53.0
+    }
+   },
+   {
+    "tour": 2,
+    "libelle": "Le Pen / Philippe",
+    "echantillon": 841,
+    "principale": false,
+    "candidats": [
+     "le-pen",
+     "philippe"
+    ],
+    "scores": {
+     "le-pen": 53.5,
+     "philippe": 46.5
+    }
+   },
+   {
+    "tour": 2,
+    "libelle": "Le Pen / Glucksmann",
+    "echantillon": 868,
+    "principale": false,
+    "candidats": [
+     "le-pen",
+     "glucksmann"
+    ],
+    "scores": {
+     "le-pen": 54.0,
+     "glucksmann": 46.0
+    }
+   }
+  ]
  }
 ]

@@ -4800,3 +4800,555 @@ date,query,page,clicks,impressions,ctr,position
 2026-12-06,élections 2002,https://sondax.fr/presidentielle-2002.html,0,2,0,51.5
 2026-12-06,élections présidentielles 2002,https://sondax.fr/presidentielle-2002.html,0,1,0,73
 2026-12-06,élections présidentielles 2007,https://sondax.fr/presidentielle-2007.html,0,1,0,82
+2026-12-07,1er tour présidentielle 2012,https://sondax.fr/presidentielle-2012.html,0,1,0,78
+2026-12-07,2017 sondage,https://sondax.fr/presidentielle-2017.html,0,1,0,51
+2026-12-07,2017 sondages,https://sondax.fr/presidentielle-2017.html,0,1,0,37
+2026-12-07,2027 présidentielle.fr,https://sondax.fr/,0,1,0,7
+2026-12-07,a qui appartient ifop,https://sondax.fr/instituts/ifop.html,0,1,0,45
+2026-12-07,agrégateur de sondages,https://sondax.fr/,0,1,0,10
+2026-12-07,asselineau presidentielle 2027,https://sondax.fr/,0,1,0,88
+2026-12-07,au premier tour,https://sondax.fr/sondages.html,0,1,0,9
+2026-12-07,bva sondage,https://sondax.fr/instituts/ipsos-bva.html,0,1,0,25
+2026-12-07,bva sondages,https://sondax.fr/instituts/ipsos-bva.html,0,1,0,11
+2026-12-07,candidat presidentielle 2002,https://sondax.fr/presidentielle-2002.html,0,1,0,63
+2026-12-07,candidat présidentielle 2007,https://sondax.fr/presidentielle-2007.html,0,1,0,80
+2026-12-07,candidat présidentielle 2027 intention de vote,https://sondax.fr/second-tour/,0,1,0,1
+2026-12-07,candidat présidentielle 2027 sondage,https://sondax.fr/,0,1,0,1
+2026-12-07,candidats présidentielle 2002,https://sondax.fr/presidentielle-2002.html,0,1,0,61
+2026-12-07,candidats présidentielles 2002,https://sondax.fr/presidentielle-2002.html,0,1,0,69
+2026-12-07,candidats présidentielles 2007,https://sondax.fr/presidentielle-2007.html,0,1,0,79
+2026-12-07,candidats élections présidentielles 2017,https://sondax.fr/presidentielle-2017.html,0,1,0,33
+2026-12-07,classement presidentielle 2027,https://sondax.fr/,0,1,0,2
+2026-12-07,cluster 17 fiabilité,https://sondax.fr/instituts/cluster17.html,0,1,0,51
+2026-12-07,cluster 17 presidentielle,https://sondax.fr/sondages/cluster-17-2026-10-22.html,0,1,0,56
+2026-12-07,cluster 17 sondage,https://sondax.fr/instituts/cluster17.html,0,1,0,36
+2026-12-07,cluster 17 sondage,https://sondax.fr/sondages/cluster17-2026-11-10.html,0,1,0,66
+2026-12-07,cluster 17 wikipédia,https://sondax.fr/instituts/cluster17.html,0,1,0,6
+2026-12-07,cote popularité marine le pen,https://sondax.fr/le-pen.html,0,1,0,30
+2026-12-07,couleur politique?,https://sondax.fr/instituts/ifop.html,0,1,0,3
+2026-12-07,david lisnard,https://sondax.fr/lisnard.html,0,1,0,257
+2026-12-07,david lisnard sondage,https://sondax.fr/lisnard.html,0,1,0,8
+2026-12-07,dernier sondage,https://sondax.fr/,0,2,0,8
+2026-12-07,dernier sondage,https://sondax.fr/instituts/toluna-harris-interactive.html,0,1,0,12
+2026-12-07,dernier sondage,https://sondax.fr/sondages.html,0,5,0,4.4
+2026-12-07,dernier sondage aujourd'hui,https://sondax.fr/,0,1,0,29
+2026-12-07,dernier sondage de la presidentielle,https://sondax.fr/,0,1,0,7
+2026-12-07,dernier sondage election 2027,https://sondax.fr/sondages.html,0,1,0,4
+2026-12-07,dernier sondage harris,https://sondax.fr/sondages/harris-2026-12-03.html,0,11,0,8.09090909090909
+2026-12-07,dernier sondage harris presidentielle,https://sondax.fr/sondages/harris-2026-12-03.html,1,2,0.5,7
+2026-12-07,dernier sondage harris présidentielle 2027,https://sondax.fr/sondages/harris-2026-12-03.html,1,9,0.1111111111111111,4.777777777777778
+2026-12-07,dernier sondage ifop,https://sondax.fr/instituts/ifop.html,0,1,0,17
+2026-12-07,dernier sondage ifop,https://sondax.fr/sondages/ifop-2026-11-30.html,0,1,0,9
+2026-12-07,dernier sondage mélenchon,https://sondax.fr/melenchon.html,0,1,0,28
+2026-12-07,dernier sondage odoxa,https://sondax.fr/,0,1,0,69
+2026-12-07,dernier sondage odoxa,https://sondax.fr/instituts/odoxa.html,0,1,0,35
+2026-12-07,dernier sondage odoxa,https://sondax.fr/sondages/odoxa-2026-10-07.html,0,1,0,87
+2026-12-07,dernier sondage pour la présidentielle de 2027,https://sondax.fr/second-tour/,0,1,0,3
+2026-12-07,dernier sondage pour les présidentielles 2027,https://sondax.fr/,0,1,0,3
+2026-12-07,dernier sondage presidentielle 2027,https://sondax.fr/,0,1,0,13
+2026-12-07,dernier sondage présidentiel,https://sondax.fr/,0,5,0,10.6
+2026-12-07,dernier sondage présidentiel 2027,https://sondax.fr/le-pen.html,0,1,0,5
+2026-12-07,dernier sondage présidentielle,https://sondax.fr/,0,5,0,5.2
+2026-12-07,dernier sondage présidentielle,https://sondax.fr/sondages.html,0,1,0,4
+2026-12-07,dernier sondage présidentielle 2027,https://sondax.fr/,0,25,0,7.12
+2026-12-07,dernier sondage présidentielle 2027,https://sondax.fr/le-pen.html,0,9,0,3.4444444444444446
+2026-12-07,dernier sondage présidentielle 2027,https://sondax.fr/second-tour/,0,1,0,1
+2026-12-07,dernier sondage présidentielle 2027,https://sondax.fr/sondages.html,1,7,0.14285714285714285,5.714285714285714
+2026-12-07,dernier sondage présidentielle 2027 aujourd hui,https://sondax.fr/le-pen.html,0,1,0,1
+2026-12-07,dernier sondage présidentielle 2027 aujourd'hui,https://sondax.fr/sondages/ipsos-2026-12-03.html,0,1,0,12
+2026-12-07,dernier sondage élection,https://sondax.fr/sondages.html,0,1,0,1
+2026-12-07,dernier sondage élections 2027,https://sondax.fr/,0,1,0,1
+2026-12-07,dernier sondage élections présidentielles,https://sondax.fr/,1,1,1,1
+2026-12-07,dernier sondages présidentielles 2027,https://sondax.fr/,0,1,0,32
+2026-12-07,derniers sondages,https://sondax.fr/sondages/harris-2026-12-03.html,0,1,0,1
+2026-12-07,derniers sondages elections presidentielles 2027,https://sondax.fr/sondages.html,0,1,0,1
+2026-12-07,derniers sondages glucksmann,https://sondax.fr/glucksmann.html,0,1,0,10
+2026-12-07,derniers sondages ifop,https://sondax.fr/,0,1,0,100
+2026-12-07,derniers sondages ifop,https://sondax.fr/instituts/ifop.html,0,3,0,39.333333333333336
+2026-12-07,derniers sondages presidentielles,https://sondax.fr/,0,1,0,1
+2026-12-07,derniers sondages presidentielles 2027,https://sondax.fr/,0,1,0,23
+2026-12-07,derniers sondages presidentielles 2027,https://sondax.fr/sondages.html,0,2,0,1
+2026-12-07,derniers sondages présidentielle 2027,https://sondax.fr/,0,2,0,1
+2026-12-07,derniers sondages présidentielle 2027,https://sondax.fr/sondages/harris-2026-12-03.html,0,1,0,8
+2026-12-07,derniers sondages présidentielles,https://sondax.fr/sondages.html,0,1,0,9
+2026-12-07,derniers sondages présidentielles 2027,https://sondax.fr/,0,1,0,20
+2026-12-07,derniers sondages présidentielles 2027,https://sondax.fr/donnees.html,0,1,0,3
+2026-12-07,derniers sondages présidentielles 2027,https://sondax.fr/sondages.html,0,3,0,1.6666666666666665
+2026-12-07,dominique de villepin wikipedia,https://sondax.fr/sondages/ipsos-2026-12-03.html,0,1,0,86
+2026-12-07,dynamique,https://sondax.fr/glucksmann.html,0,1,0,1
+2026-12-07,dynamique,https://sondax.fr/sondages/odoxa-2026-12-03.html,0,1,0,8
+2026-12-07,elabe conflit d intérêt,https://sondax.fr/instituts/elabe.html,0,1,0,30
+2026-12-07,election presidentielle 2027 sondage,https://sondax.fr/le-pen.html,0,1,0,1
+2026-12-07,election presidentielle 2027 sondage,https://sondax.fr/sondages.html,0,2,0,1
+2026-12-07,election presidentielle 2027 sondages,https://sondax.fr/,0,1,0,2
+2026-12-07,election presidentielle 2027 sondages,https://sondax.fr/le-pen.html,0,1,0,1
+2026-12-07,election presidentielle france,https://sondax.fr/,0,1,0,8
+2026-12-07,election presidentielle france 2027 sondage,https://sondax.fr/sondages.html,0,1,0,1
+2026-12-07,elections 2027,https://sondax.fr/second-tour/,0,1,0,5
+2026-12-07,elections derniers sondages,https://sondax.fr/,0,1,0,2
+2026-12-07,elections presidentielles france 2027,https://sondax.fr/,0,2,0,5
+2026-12-07,elections presidentielles sondages 2027,https://sondax.fr/,0,1,0,1
+2026-12-07,en 2027,https://sondax.fr/,0,1,0,1
+2026-12-07,en graphique,https://sondax.fr/,0,1,0,2
+2026-12-07,en graphique,https://sondax.fr/sondages/ipsos-2026-12-03.html,0,1,0,5
+2026-12-07,enquete ifop,https://sondax.fr/instituts/ifop.html,0,1,0,96
+2026-12-07,eric zemmour intention de vote 2027,https://sondax.fr/zemmour.html,0,1,0,1
+2026-12-07,estimation elections presidentielles 2027,https://sondax.fr/sondages.html,0,1,0,2
+2026-12-07,estimation presidentielle 2027,https://sondax.fr/second-tour/,0,2,0,1.5
+2026-12-07,estimation presidentielles,https://sondax.fr/sondages.html,0,1,0,2
+2026-12-07,estimation second tour,https://sondax.fr/simulateur.html,1,2,0.5,3.5
+2026-12-07,estimation second tour 2027,https://sondax.fr/second-tour/,0,1,0,1
+2026-12-07,et david lisnar,https://sondax.fr/lisnard.html,0,1,0,1
+2026-12-07,et gluskman,https://sondax.fr/glucksmann.html,0,1,0,4
+2026-12-07,et les autres ?,https://sondax.fr/,0,1,0,10
+2026-12-07,et les autres ?,https://sondax.fr/candidats/,0,1,0,3
+2026-12-07,et les autres ?,https://sondax.fr/sondages.html,0,1,0,9
+2026-12-07,et les autres candidats,https://sondax.fr/sondages/ipsos-2026-12-03.html,0,1,0,1
+2026-12-07,et melanchon?,https://sondax.fr/sondages/ifop-2026-11-30.html,0,1,0,4
+2026-12-07,et reconquete,https://sondax.fr/,0,1,0,8
+2026-12-07,et tondelier,https://sondax.fr/sondages/ipsos-2026-12-03.html,0,1,0,2
+2026-12-07,et zemmour?,https://sondax.fr/zemmour.html,0,2,0,4
+2026-12-07,et à gauche ?,https://sondax.fr/,0,1,0,6
+2026-12-07,et à gauche ?,https://sondax.fr/sondages/ipsos-2026-12-03.html,0,1,0,2
+2026-12-07,et édouard philippe,https://sondax.fr/philippe.html,0,1,0,2
+2026-12-07,et édouard philippe ?,https://sondax.fr/philippe.html,0,1,0,1
+2026-12-07,etude ifop,https://sondax.fr/instituts/ifop.html,0,1,0,75
+2026-12-07,evolution sondage david lisnard,https://sondax.fr/lisnard.html,0,1,0,30
+2026-12-07,exporter les données du sondage,https://sondax.fr/donnees.html,0,2,0,21
+2026-12-07,favori election presidentielle,https://sondax.fr/second-tour/,0,1,0,2
+2026-12-07,favoris election presidentielle 2027,https://sondax.fr/sondages.html,0,1,0,2
+2026-12-07,favoris pour la presidentielle 2027,https://sondax.fr/,0,1,0,1
+2026-12-07,fiable,https://sondax.fr/,0,1,0,5
+2026-12-07,france sondages politiques,https://sondax.fr/,0,1,0,2
+2026-12-07,futur,https://sondax.fr/,0,1,0,3
+2026-12-07,harris interactive,https://sondax.fr/instituts/toluna-harris-interactive.html,0,1,0,47
+2026-12-07,harris interactive mon compte,https://sondax.fr/instituts/toluna-harris-interactive.html,0,1,0,25
+2026-12-07,harris interactive sondage,https://sondax.fr/instituts/toluna-harris-interactive.html,0,1,0,17
+2026-12-07,harris interactive sondage présidentielle 2027,https://sondax.fr/instituts/toluna-harris-interactive.html,0,1,0,8
+2026-12-07,harris sondage,https://sondax.fr/instituts/toluna-harris-interactive.html,0,1,0,25
+2026-12-07,harris sondage,https://sondax.fr/sondages/harris-2026-11-19.html,0,1,0,36
+2026-12-07,hollande sondage,https://sondax.fr/hollande.html,0,1,0,65
+2026-12-07,hollande sondages,https://sondax.fr/hollande.html,0,1,0,55
+2026-12-07,hollande sondages,https://sondax.fr/second-tour/hollande-le-pen.html,0,1,0,93
+2026-12-07,ifop dernier sondage,https://sondax.fr/instituts/ifop.html,0,1,0,18
+2026-12-07,ifop fiducial,https://sondax.fr/instituts/ifop.html,0,1,0,86
+2026-12-07,ifop fiducial sondage,https://sondax.fr/instituts/ifop.html,0,1,0,74
+2026-12-07,ifop sondage,https://sondax.fr/instituts/ifop.html,0,1,0,2
+2026-12-07,ifop sondage présidentielle,https://sondax.fr/instituts/ifop.html,0,2,0,9.5
+2026-12-07,ifop sondage présidentielle 2027,https://sondax.fr/instituts/ifop.html,0,1,0,18
+2026-12-07,institut de sondage,https://sondax.fr/instituts.html,0,1,0,42
+2026-12-07,institut de sondage en france,https://sondax.fr/instituts.html,0,1,0,27
+2026-12-07,institut de sondage france,https://sondax.fr/instituts.html,0,1,0,30
+2026-12-07,institut de sondage français,https://sondax.fr/instituts.html,0,1,0,20
+2026-12-07,institut de sondage guyane,https://sondax.fr/instituts.html,0,1,0,41
+2026-12-07,institut de sondage outre mer,https://sondax.fr/instituts.html,0,1,0,67
+2026-12-07,institut de sondages,https://sondax.fr/instituts.html,0,2,0,32.5
+2026-12-07,institut sondage,https://sondax.fr/instituts.html,0,2,0,25
+2026-12-07,institut sondage france,https://sondax.fr/instituts.html,0,1,0,53
+2026-12-07,instituts de sondage,https://sondax.fr/instituts.html,0,6,0,7.833333333333333
+2026-12-07,instituts de sondage en france,https://sondax.fr/instituts.html,0,3,0,25
+2026-12-07,instituts de sondage france,https://sondax.fr/instituts.html,0,2,0,25.5
+2026-12-07,instituts de sondage français,https://sondax.fr/instituts.html,0,1,0,24
+2026-12-07,instituts de sondages,https://sondax.fr/instituts.html,0,1,0,15
+2026-12-07,instituts de sondages en france,https://sondax.fr/instituts.html,0,1,0,37
+2026-12-07,intention de vote 1er tour,https://sondax.fr/sondages/ipsos-2026-12-03.html,0,1,0,2
+2026-12-07,intention de vote 2027,https://sondax.fr/,0,1,0,1
+2026-12-07,intention de vote 2027,https://sondax.fr/le-pen.html,0,1,0,2
+2026-12-07,intention de vote 2027,https://sondax.fr/second-tour/,0,1,0,1
+2026-12-07,intention de vote ?,https://sondax.fr/le-pen.html,0,1,0,3
+2026-12-07,intention de vote présidentielle 2027,https://sondax.fr/,0,1,0,1
+2026-12-07,intention de vote sondage,https://sondax.fr/,0,1,0,1
+2026-12-07,intentions de vote 2027,https://sondax.fr/,0,1,0,1
+2026-12-07,intentions de vote 2027,https://sondax.fr/sondages.html,0,1,0,2
+2026-12-07,intentions de vote presidentielles,https://sondax.fr/,0,1,0,1
+2026-12-07,intentions de vote presidentielles,https://sondax.fr/sondages.html,0,1,0,2
+2026-12-07,intentions de vote presidentielles 2027,https://sondax.fr/le-pen.html,0,1,0,1
+2026-12-07,intentions de vote presidentielles 2027,https://sondax.fr/second-tour/,0,1,0,1
+2026-12-07,ipso sondage,https://sondax.fr/instituts/ipsos-bva.html,0,1,0,14
+2026-12-07,ipsos sondage,https://sondax.fr/sondages/ipsos-2026-12-03.html,0,1,0,26
+2026-12-07,l ifop,https://sondax.fr/instituts/ifop.html,0,1,0,34
+2026-12-07,l'ifop,https://sondax.fr/instituts/ifop.html,0,1,0,45
+2026-12-07,le sondage,https://sondax.fr/,0,1,0,51
+2026-12-07,le sondage présidentiel,https://sondax.fr/le-pen.html,0,1,0,1
+2026-12-07,les derniers sondages présidentielles 2027,https://sondax.fr/sondages.html,0,1,0,1
+2026-12-07,les sondage,https://sondax.fr/sondages.html,0,1,0,45
+2026-12-07,les sondages,https://sondax.fr/sondages.html,0,1,0,68
+2026-12-07,lisnard sondage,https://sondax.fr/lisnard.html,0,2,0,12.5
+2026-12-07,liste,https://sondax.fr/instituts.html,0,1,0,10
+2026-12-07,liste de sondages sur l'élection présidentielle française de 2017,https://sondax.fr/presidentielle-2017.html,0,1,0,10
+2026-12-07,liste des sondages présidentielles 2027,https://sondax.fr/sondages.html,0,6,0,7.833333333333333
+2026-12-07,liste sondage présidentielle 2027,https://sondax.fr/sondages.html,0,2,0,9.5
+2026-12-07,liste sondages presidentielle 2027,https://sondax.fr/sondages.html,0,1,0,8
+2026-12-07,marine le pen 2027 sondage,https://sondax.fr/le-pen.html,0,1,0,26
+2026-12-07,melenchon 2027,https://sondax.fr/melenchon.html,0,1,0,25
+2026-12-07,melenchon sondage,https://sondax.fr/melenchon.html,0,4,0,11.75
+2026-12-07,melenchon sondage 2027,https://sondax.fr/,0,1,0,1
+2026-12-07,natacha polony quel bord politique,https://sondax.fr/polony.html,0,1,0,54
+2026-12-07,nouveau sondage election présidentielle 2027,https://sondax.fr/,0,1,0,4
+2026-12-07,nouveaux sondages,https://sondax.fr/sondages.html,0,1,0,1
+2026-12-07,odoxa,https://sondax.fr/instituts/odoxa.html,0,2,0,29.5
+2026-12-07,odoxa,https://sondax.fr/sondages/odoxa-2026-10-07.html,0,1,0,65
+2026-12-07,odoxa institut de sondage,https://sondax.fr/instituts/odoxa.html,0,1,0,31
+2026-12-07,odoxa orientation politique,https://sondax.fr/instituts/odoxa.html,0,5,0,49.8
+2026-12-07,odoxa sondage,https://sondax.fr/instituts/odoxa.html,0,2,0,40.5
+2026-12-07,odoxa sondage,https://sondax.fr/sondages/odoxa-2026-12-03.html,0,1,0,23
+2026-12-07,odoxa sondage présidentielle 2027,https://sondax.fr/sondages/odoxa-2026-12-03.html,0,1,0,43
+2026-12-07,opinion way,https://sondax.fr/instituts/opinionway.html,0,1,0,31
+2026-12-07,opinion way sondage,https://sondax.fr/instituts/opinionway.html,0,1,0,2
+2026-12-07,opinionway sondage,https://sondax.fr/instituts/opinionway.html,0,1,0,64
+2026-12-07,opinionway sondages,https://sondax.fr/instituts/opinionway.html,0,1,0,32
+2026-12-07,opinionway sondages,https://sondax.fr/sondages/opinionway-2026-11-12.html,0,1,0,48
+2026-12-07,organisme de sondage,https://sondax.fr/instituts.html,0,2,0,25.5
+2026-12-07,ou en trouver,https://sondax.fr/,0,1,0,5
+2026-12-07,oui,https://sondax.fr/sondages/ipsos-2026-12-03.html,0,1,0,1
+2026-12-07,où en sont les sondages pour la présidentielle,https://sondax.fr/sondages.html,0,1,0,8
+2026-12-07,peux tu me faire un graphique,https://sondax.fr/presidentielle-2022.html,0,2,0,1
+2026-12-07,polony sondage,https://sondax.fr/polony.html,0,1,0,57
+2026-12-07,polony sondage présidentielle,https://sondax.fr/polony.html,0,1,0,31
+2026-12-07,polymarket election presidentielle france,https://sondax.fr/,0,1,0,29
+2026-12-07,pourcentage election presidentielle 2027,https://sondax.fr/,1,2,0.5,1
+2026-12-07,pourcentage election presidentielle 2027,https://sondax.fr/sondages.html,0,1,0,1
+2026-12-07,pourcentage presidentielle 2027,https://sondax.fr/sondages.html,0,1,0,3
+2026-12-07,prediction 2027 presidentielle,https://sondax.fr/,0,1,0,63
+2026-12-07,president francais sondage,https://sondax.fr/sondages.html,0,1,0,1
+2026-12-07,presidentielle 2026 sondage,https://sondax.fr/sondages/ipsos-2026-12-03.html,0,1,0,1
+2026-12-07,presidentielle 2027 sondages wiki,https://sondax.fr/,0,1,0,8
+2026-12-07,presidentielle france sondage,https://sondax.fr/,0,1,0,6
+2026-12-07,presidentielle sondage wiki,https://sondax.fr/,0,3,0,10
+2026-12-07,presidentielle sondages,https://sondax.fr/,0,1,0,21
+2026-12-07,presidentielle sondages,https://sondax.fr/sondages.html,0,1,0,43
+2026-12-07,presidentielles 2027 sondages,https://sondax.fr/,0,3,0,23.333333333333332
+2026-12-07,presidentielles sondage,https://sondax.fr/,0,1,0,22
+2026-12-07,presidentielles sondage,https://sondax.fr/instituts.html,0,1,0,32
+2026-12-07,presidentielles sondages,https://sondax.fr/sondages.html,0,1,0,1
+2026-12-07,prochain sondage présidentielle 2027,https://sondax.fr/le-pen.html,0,1,0,1
+2026-12-07,pronostic presidentielle 2027,https://sondax.fr/,0,1,0,1
+2026-12-07,pronostic second tour presidentielle,https://sondax.fr/simulateur.html,0,1,0,1
+2026-12-07,prédictions 2027,https://sondax.fr/,0,1,0,79
+2026-12-07,présidentielle 2007,https://sondax.fr/presidentielle-2007.html,0,5,0,42.6
+2026-12-07,présidentielle 2007 2ème tour,https://sondax.fr/presidentielle-2007.html,0,1,0,71
+2026-12-07,présidentielle 2012 résultats,https://sondax.fr/presidentielle-2012.html,0,1,0,54
+2026-12-07,présidentielle 2012 sondages,https://sondax.fr/presidentielle-2012.html,0,1,0,42
+2026-12-07,présidentielle 2027,https://sondax.fr/,0,1,0,3
+2026-12-07,présidentielle 2027 dernier sondage,https://sondax.fr/le-pen.html,0,1,0,10
+2026-12-07,présidentielle 2027 sondage,https://sondax.fr/,0,6,0,1.6666666666666665
+2026-12-07,présidentielle 2027 sondage,https://sondax.fr/donnees.html,0,1,0,4
+2026-12-07,présidentielle 2027 sondage,https://sondax.fr/le-pen.html,0,1,0,1
+2026-12-07,présidentielle 2027 sondage,https://sondax.fr/sondages/cluster17-2026-11-26.html,0,1,0,2
+2026-12-07,présidentielle en france,https://sondax.fr/,0,1,0,7
+2026-12-07,présidentielle sondage,https://sondax.fr/,0,2,0,16.5
+2026-12-07,présidentielle sondage,https://sondax.fr/instituts.html,0,1,0,4
+2026-12-07,présidentielles 2007,https://sondax.fr/presidentielle-2007.html,0,3,0,45.666666666666664
+2026-12-07,prévisions 2027,https://sondax.fr/sondages.html,0,1,0,2
+2026-12-07,que disent les derniers sondages pour la présidentielle,https://sondax.fr/sondages.html,0,1,0,1
+2026-12-07,quel candidat progresse le plus dans les intentions de vote pour 2027 ?,https://sondax.fr/,0,1,0,1
+2026-12-07,quel est le dernier sondage des présidentielles,https://sondax.fr/le-pen.html,0,1,0,1
+2026-12-07,quels sont les derniers sondages de la présidentielle ?,https://sondax.fr/sondages.html,0,1,0,7
+2026-12-07,quels sont les derniers sondages pour la présidentielle,https://sondax.fr/sondages.html,0,1,0,3
+2026-12-07,quels sont les derniers sondages pour la présidentielle 2027,https://sondax.fr/,0,1,0,1
+2026-12-07,qui au second tour,https://sondax.fr/,0,1,0,1
+2026-12-07,qui peut gagner,https://sondax.fr/le-pen.html,0,1,0,2
+2026-12-07,qui sera président ?,https://sondax.fr/candidats/,0,1,0,5
+2026-12-07,qui sont les favoris pour l'élection présidentielle française de 2027 ?,https://sondax.fr/,0,1,0,1
+2026-12-07,qui va gagner la presidentielle 2027,https://sondax.fr/,0,1,0,1
+2026-12-07,qui va gagner la presidentielle 2027,https://sondax.fr/sondages.html,0,1,0,2
+2026-12-07,qui va gagner les élections présidentielles ?,https://sondax.fr/sondages.html,0,1,0,1
+2026-12-07,qui va remporter l'élection présidentielle 2027,https://sondax.fr/,0,1,0,6
+2026-12-07,raphaël glucksmann sondages,https://sondax.fr/glucksmann.html,0,1,0,1
+2026-12-07,refais le classement,https://sondax.fr/,0,2,0,3
+2026-12-07,report de voix,https://sondax.fr/simulateur.html,0,1,0,9
+2026-12-07,rn sondage 2027,https://sondax.fr/sondages.html,0,1,0,1
+2026-12-07,ruffin 2027 sondage,https://sondax.fr/ruffin.html,0,1,0,47
+2026-12-07,résultat présidentielle 2002,https://sondax.fr/presidentielle-2002.html,0,1,0,70
+2026-12-07,résultat présidentielle 2007,https://sondax.fr/presidentielle-2007.html,0,1,0,62
+2026-12-07,résultat présidentielle 2012,https://sondax.fr/presidentielle-2012.html,0,1,0,71
+2026-12-07,résultats présidentielle 2002,https://sondax.fr/presidentielle-2002.html,0,1,0,64
+2026-12-07,résultats présidentielle 2002 2ème tour,https://sondax.fr/presidentielle-2002.html,0,1,0,63
+2026-12-07,résultats présidentielle 2007,https://sondax.fr/presidentielle-2007.html,0,1,0,61
+2026-12-07,résultats présidentielles 2002,https://sondax.fr/presidentielle-2002.html,0,1,0,70
+2026-12-07,résultats présidentielles 2007,https://sondax.fr/presidentielle-2007.html,0,1,0,65
+2026-12-07,résultats présidentielles 2007 1er tour,https://sondax.fr/presidentielle-2007.html,0,1,0,61
+2026-12-07,résultats présidentielles 2012,https://sondax.fr/presidentielle-2012.html,0,1,0,68
+2026-12-07,résultats élections présidentielles 2002,https://sondax.fr/presidentielle-2002.html,0,1,0,63
+2026-12-07,sondage,https://sondax.fr/,0,6,0,33.833333333333336
+2026-12-07,sondage,https://sondax.fr/sondages.html,0,1,0,47
+2026-12-07,sondage,https://sondax.fr/sondages/ipsos-2026-12-03.html,0,1,0,4
+2026-12-07,sondage 1er tour,https://sondax.fr/,0,1,0,1
+2026-12-07,sondage 1er tour présidentielle 2027,https://sondax.fr/,0,1,0,1
+2026-12-07,sondage 2012,https://sondax.fr/presidentielle-2012.html,0,2,0,40
+2026-12-07,sondage 2017,https://sondax.fr/presidentielle-2017.html,0,1,0,48
+2026-12-07,sondage 2022,https://sondax.fr/precedentes-elections.html,0,1,0,60
+2026-12-07,sondage 2022,https://sondax.fr/presidentielle-2022.html,0,2,0,76
+2026-12-07,sondage 2026,https://sondax.fr/sondages/ipsos-2026-12-03.html,0,1,0,14
+2026-12-07,sondage 2027,https://sondax.fr/,0,2,0,1
+2026-12-07,sondage 2027,https://sondax.fr/sondages.html,0,2,0,1
+2026-12-07,sondage 2027 france,https://sondax.fr/,0,1,0,1
+2026-12-07,sondage attal,https://sondax.fr/attal.html,0,1,0,82
+2026-12-07,sondage bva,https://sondax.fr/instituts/ipsos-bva.html,0,3,0,20
+2026-12-07,sondage cluster17 mélenchon,https://sondax.fr/,0,3,0,46.666666666666664
+2026-12-07,sondage cluster17 mélenchon,https://sondax.fr/instituts/cluster17.html,0,1,0,156
+2026-12-07,sondage cluster17 mélenchon,https://sondax.fr/sondages/cluster17-2026-10-15.html,0,1,0,128
+2026-12-07,sondage d'opinion politique,https://sondax.fr/,0,1,0,91
+2026-12-07,sondage des élections en france,https://sondax.fr/le-pen.html,0,1,0,1
+2026-12-07,sondage des élections présidentielles 2027,https://sondax.fr/sondages.html,0,1,0,1
+2026-12-07,sondage du jour,https://sondax.fr/,0,1,0,25
+2026-12-07,sondage elabe présidentielle,https://sondax.fr/instituts/elabe.html,0,1,0,23
+2026-12-07,sondage elabe présidentielle,https://sondax.fr/sondages/elabe-2026-11-13.html,0,1,0,42
+2026-12-07,sondage elabe présidentielle 2027,https://sondax.fr/instituts/elabe.html,0,1,0,41
+2026-12-07,sondage election francaise,https://sondax.fr/,0,1,0,1
+2026-12-07,sondage election france,https://sondax.fr/,0,2,0,2.5
+2026-12-07,sondage election france 2027,https://sondax.fr/,0,1,0,1
+2026-12-07,sondage election presidentielle,https://sondax.fr/sondages.html,0,1,0,1
+2026-12-07,sondage election presidentielle 2027,https://sondax.fr/,0,7,0,2.142857142857143
+2026-12-07,sondage election presidentielle 2027,https://sondax.fr/sondages.html,0,5,0,3.4
+2026-12-07,sondage elections,https://sondax.fr/instituts.html,0,1,0,18
+2026-12-07,sondage france présidentielle,https://sondax.fr/,0,1,0,1
+2026-12-07,sondage harris,https://sondax.fr/instituts/toluna-harris-interactive.html,0,1,0,21
+2026-12-07,sondage harris,https://sondax.fr/sondages/harris-2026-11-19.html,0,1,0,42
+2026-12-07,sondage harris,https://sondax.fr/sondages/harris-2026-12-03.html,0,33,0,8
+2026-12-07,sondage harris interactive,https://sondax.fr/instituts/toluna-harris-interactive.html,0,1,0,14
+2026-12-07,sondage harris presidentielle,https://sondax.fr/sondages/harris-2026-12-03.html,0,3,0,8.333333333333332
+2026-12-07,sondage harris présidentielle,https://sondax.fr/sondages/harris-2026-12-03.html,0,2,0,6
+2026-12-07,sondage harris présidentielle 2027,https://sondax.fr/instituts/toluna-harris-interactive.html,0,1,0,17
+2026-12-07,sondage harris présidentielle 2027,https://sondax.fr/sondages/harris-2026-12-03.html,3,16,0.1875,7.8125
+2026-12-07,sondage harris zemmour,https://sondax.fr/sondages/harris-2026-12-03.html,0,3,0,2.333333333333333
+2026-12-07,sondage hollande,https://sondax.fr/hollande.html,0,1,0,67
+2026-12-07,sondage ifop,https://sondax.fr/instituts/ifop.html,0,1,0,25
+2026-12-07,sondage ifop 2027,https://sondax.fr/instituts/ifop.html,0,1,0,44
+2026-12-07,sondage ifop fiducial,https://sondax.fr/instituts/ifop.html,0,1,0,86
+2026-12-07,sondage ifop lci,https://sondax.fr/instituts/ifop.html,0,1,0,38
+2026-12-07,sondage ifop législatives,https://sondax.fr/instituts/ifop.html,0,1,0,47
+2026-12-07,sondage ifop presidentielle,https://sondax.fr/instituts/ifop.html,0,2,0,79.5
+2026-12-07,sondage ifop présidentielle 2027,https://sondax.fr/instituts/ifop.html,0,5,0,29.4
+2026-12-07,sondage ifop-fiducial,https://sondax.fr/instituts/ifop.html,0,1,0,51
+2026-12-07,sondage institut,https://sondax.fr/instituts.html,0,2,0,34
+2026-12-07,sondage intention de vote présidentielle,https://sondax.fr/,0,1,0,1
+2026-12-07,sondage ipsos,https://sondax.fr/instituts/ipsos-bva.html,0,1,0,32
+2026-12-07,sondage ipsos,https://sondax.fr/sondages/ipsos-2026-12-03.html,0,1,0,2
+2026-12-07,sondage ipsos presidentielle,https://sondax.fr/,0,1,0,37
+2026-12-07,sondage ipsos presidentielle,https://sondax.fr/sondages/ipsos-2026-12-03.html,1,1,1,22
+2026-12-07,sondage jean luc mélenchon,https://sondax.fr/melenchon.html,0,1,0,9
+2026-12-07,sondage jean luc mélenchon aujourd hui,https://sondax.fr/melenchon.html,0,2,0,8
+2026-12-07,sondage lisnard,https://sondax.fr/lisnard.html,0,1,0,9
+2026-12-07,sondage louis harris,https://sondax.fr/sondages/harris-2026-12-03.html,2,4,0.5,3.75
+2026-12-07,sondage marine le pen,https://sondax.fr/le-pen.html,0,1,0,28
+2026-12-07,sondage marine le pen aujourd hui,https://sondax.fr/le-pen.html,0,3,0,5.333333333333333
+2026-12-07,sondage marine le pen aujourd'hui,https://sondax.fr/le-pen.html,0,5,0,7.8
+2026-12-07,sondage melenchon,https://sondax.fr/melenchon.html,0,1,0,23
+2026-12-07,sondage mélenchon,https://sondax.fr/melenchon.html,0,2,0,34.5
+2026-12-07,sondage officiel présidentielle 2027,https://sondax.fr/,0,1,0,1
+2026-12-07,sondage opinion way,https://sondax.fr/instituts/opinionway.html,0,1,0,32
+2026-12-07,sondage opinionway,https://sondax.fr/instituts/opinionway.html,0,1,0,58
+2026-12-07,sondage opinionway,https://sondax.fr/sondages/opinionway-2026-11-12.html,0,2,0,38.5
+2026-12-07,sondage outlook,https://sondax.fr/,0,1,0,63
+2026-12-07,sondage outlook,https://sondax.fr/instituts.html,0,1,0,47
+2026-12-07,sondage politique,https://sondax.fr/,0,1,0,1
+2026-12-07,sondage politique 2027,https://sondax.fr/sondages.html,0,1,0,1
+2026-12-07,sondage pour les présidentielles,https://sondax.fr/,0,2,0,1.5
+2026-12-07,sondage pour les présidentielles de 2027,https://sondax.fr/,0,1,0,1
+2026-12-07,sondage pour marine le pen,https://sondax.fr/le-pen.html,0,1,0,69
+2026-12-07,sondage premier tour présidentielle 2027,https://sondax.fr/sondages.html,0,1,0,1
+2026-12-07,sondage president,https://sondax.fr/,0,1,0,1
+2026-12-07,sondage presidentiel,https://sondax.fr/,0,1,0,39
+2026-12-07,sondage presidentiel wiki,https://sondax.fr/sondages.html,0,1,0,8
+2026-12-07,sondage presidentielle,https://sondax.fr/,0,2,0,6.5
+2026-12-07,sondage presidentielle,https://sondax.fr/instituts.html,0,1,0,10
+2026-12-07,sondage presidentielle,https://sondax.fr/sondages.html,0,4,0,1.5
+2026-12-07,sondage presidentielle 2027,https://sondax.fr/,0,6,0,1.5
+2026-12-07,sondage presidentielle 2027,https://sondax.fr/sondages.html,0,2,0,1
+2026-12-07,sondage presidentielle 2027 recent,https://sondax.fr/,0,1,0,6
+2026-12-07,sondage presidentielle 2027 wiki,https://sondax.fr/donnees.html,0,3,0,10
+2026-12-07,sondage presidentielle wiki,https://sondax.fr/,0,4,0,7.75
+2026-12-07,sondage presidentielle wiki,https://sondax.fr/sondages.html,0,1,0,5
+2026-12-07,sondage presidentielle wikipedia,https://sondax.fr/,0,3,0,22.333333333333332
+2026-12-07,sondage presidentielle wikipedia,https://sondax.fr/instituts.html,0,1,0,38
+2026-12-07,sondage presidentielles,https://sondax.fr/sondages.html,0,1,0,4
+2026-12-07,sondage presidentielles 2026,https://sondax.fr/sondages.html,0,1,0,15
+2026-12-07,sondage presidentielles 2027,https://sondax.fr/,0,2,0,9.5
+2026-12-07,sondage presidentielles wiki,https://sondax.fr/instituts.html,0,1,0,18
+2026-12-07,sondage presidentielles wiki,https://sondax.fr/precedentes-elections.html,0,1,0,45
+2026-12-07,sondage presidentielles wiki,https://sondax.fr/sondages.html,0,1,0,10
+2026-12-07,sondage présidentiel,https://sondax.fr/,0,3,0,1.3333333333333333
+2026-12-07,sondage présidentiel,https://sondax.fr/le-pen.html,0,1,0,1
+2026-12-07,sondage présidentiel,https://sondax.fr/sondages.html,0,1,0,1
+2026-12-07,sondage présidentiel 2027,https://sondax.fr/,0,1,0,5
+2026-12-07,sondage présidentiel 2027,https://sondax.fr/second-tour/,0,1,0,1
+2026-12-07,sondage présidentiel 2027 en france,https://sondax.fr/,0,1,0,1
+2026-12-07,sondage présidentiel france 2027,https://sondax.fr/,0,1,0,7
+2026-12-07,sondage présidentiel français,https://sondax.fr/le-pen.html,0,1,0,3
+2026-12-07,sondage présidentiel wikipédia,https://sondax.fr/instituts.html,0,1,0,12
+2026-12-07,sondage présidentielle,https://sondax.fr/,0,4,0,14.75
+2026-12-07,sondage présidentielle,https://sondax.fr/sondages.html,0,5,0,5
+2026-12-07,sondage présidentielle 2002,https://sondax.fr/precedentes-elections.html,0,1,0,84
+2026-12-07,sondage présidentielle 2002,https://sondax.fr/presidentielle-2002.html,0,1,0,63
+2026-12-07,sondage présidentielle 2012,https://sondax.fr/presidentielle-2012.html,0,1,0,59
+2026-12-07,sondage présidentielle 2027,https://sondax.fr/,1,132,0.007575757575757576,2.5
+2026-12-07,sondage présidentielle 2027,https://sondax.fr/donnees.html,0,1,0,5
+2026-12-07,sondage présidentielle 2027,https://sondax.fr/le-pen.html,0,15,0,1.4666666666666668
+2026-12-07,sondage présidentielle 2027,https://sondax.fr/second-tour/,0,16,0,1.3125
+2026-12-07,sondage présidentielle 2027,https://sondax.fr/sondages.html,0,49,0,2.142857142857143
+2026-12-07,sondage présidentielle 2027 france,https://sondax.fr/,0,1,0,1
+2026-12-07,sondage présidentielle 2027 glucksmann,https://sondax.fr/glucksmann.html,0,1,0,36
+2026-12-07,sondage présidentielle 2027 harris,https://sondax.fr/instituts/toluna-harris-interactive.html,0,1,0,93
+2026-12-07,sondage présidentielle 2027 harris,https://sondax.fr/sondages/harris-2026-12-03.html,1,7,0.14285714285714285,8.285714285714285
+2026-12-07,sondage présidentielle 2027 ifop,https://sondax.fr/instituts/ifop.html,0,3,0,15.333333333333334
+2026-12-07,sondage présidentielle 2027 lisnard,https://sondax.fr/,0,1,0,2
+2026-12-07,sondage présidentielle 2027 mélenchon,https://sondax.fr/le-pen.html,0,1,0,1
+2026-12-07,sondage présidentielle 2027 mélenchon,https://sondax.fr/melenchon.html,0,1,0,8
+2026-12-07,sondage présidentielle 2027 mélenchon,https://sondax.fr/sondages.html,0,1,0,5
+2026-12-07,sondage présidentielle 2027 recent,https://sondax.fr/,0,1,0,33
+2026-12-07,sondage présidentielle 2027 retailleau,https://sondax.fr/retailleau.html,0,1,0,42
+2026-12-07,sondage présidentielle 2027 second tour wiki,https://sondax.fr/sondages.html,0,1,0,8
+2026-12-07,sondage présidentielle 2027 second tour wikipédia,https://sondax.fr/,0,2,0,5.5
+2026-12-07,sondage présidentielle 2027 votons,https://sondax.fr/,0,1,0,2
+2026-12-07,sondage présidentielle 2027 wiki,https://sondax.fr/,0,4,0,9.25
+2026-12-07,sondage présidentielle 2027 wiki,https://sondax.fr/donnees.html,0,2,0,8.5
+2026-12-07,sondage présidentielle 2027 wikipedia,https://sondax.fr/donnees.html,0,2,0,9.5
+2026-12-07,sondage présidentielle 2027 wikipédia,https://sondax.fr/donnees.html,0,19,0,7.578947368421052
+2026-12-07,sondage présidentielle aujourd'hui,https://sondax.fr/le-pen.html,0,1,0,10
+2026-12-07,sondage présidentielle cluster17,https://sondax.fr/instituts/cluster17.html,0,1,0,54
+2026-12-07,sondage présidentielle française,https://sondax.fr/sondages.html,0,1,0,4
+2026-12-07,sondage présidentielle harris,https://sondax.fr/sondages/harris-2026-12-03.html,1,5,0.2,4.8
+2026-12-07,sondage présidentielle second tour,https://sondax.fr/,0,1,0,1
+2026-12-07,sondage présidentielle wiki,https://sondax.fr/,0,2,0,10
+2026-12-07,sondage présidentielle wiki,https://sondax.fr/precedentes-elections.html,0,1,0,41
+2026-12-07,sondage présidentielle wikipédia,https://sondax.fr/instituts.html,0,1,0,12
+2026-12-07,sondage présidentielle wikipédia,https://sondax.fr/methodologie.html,0,1,0,27
+2026-12-07,sondage présidentielle wikipédia,https://sondax.fr/precedentes-elections.html,0,1,0,50
+2026-12-07,sondage présidentielle wikipédia,https://sondax.fr/sondages.html,0,1,0,8
+2026-12-07,sondage présidentielle zemmour,https://sondax.fr/zemmour.html,0,1,0,15
+2026-12-07,sondage présidentielles,https://sondax.fr/sondages.html,0,1,0,1
+2026-12-07,sondage présidentielles 2027,https://sondax.fr/sondages.html,0,1,0,2
+2026-12-07,sondage raphaël glucksmann,https://sondax.fr/sondages/cluster17-2026-11-10.html,0,1,0,1
+2026-12-07,sondage ruffin,https://sondax.fr/ruffin.html,0,1,0,29
+2026-12-07,sondage sur la présidentielle 2027,https://sondax.fr/,0,2,0,2
+2026-12-07,sondage toluna harris interactive,https://sondax.fr/instituts/toluna-harris-interactive.html,0,1,0,22
+2026-12-07,sondage twitter,https://sondax.fr/,0,1,0,86
+2026-12-07,sondage x,https://sondax.fr/sondages.html,0,1,0,8
+2026-12-07,sondage yougov,https://sondax.fr/instituts/yougov.html,0,1,0,25
+2026-12-07,sondage yougov,https://sondax.fr/sondages/yougov-2026-11-17.html,0,1,0,46
+2026-12-07,sondage zemmour,https://sondax.fr/zemmour.html,0,1,0,16
+2026-12-07,sondage élection france,https://sondax.fr/,0,1,0,1
+2026-12-07,sondage élection présidentielle 2027,https://sondax.fr/,0,2,0,1
+2026-12-07,sondage élection présidentielle 2027,https://sondax.fr/le-pen.html,0,1,0,1
+2026-12-07,sondage élections,https://sondax.fr/,0,1,0,3
+2026-12-07,sondage élections présidentielles,https://sondax.fr/sondages.html,0,1,0,1
+2026-12-07,sondage élections présidentielles 2027,https://sondax.fr/,0,1,0,1
+2026-12-07,sondage élections présidentielles 2027 france,https://sondax.fr/,0,1,0,1
+2026-12-07,"sondage, président présidentielle, 2027",https://sondax.fr/sondages.html,0,1,0,1
+2026-12-07,sondages,https://sondax.fr/,0,3,0,27.666666666666668
+2026-12-07,sondages,https://sondax.fr/sondages.html,0,2,0,1
+2026-12-07,sondages 1er tour 2027,https://sondax.fr/,0,1,0,1
+2026-12-07,sondages 2017,https://sondax.fr/presidentielle-2017.html,0,1,0,46
+2026-12-07,sondages 2022,https://sondax.fr/presidentielle-2022.html,0,1,0,56
+2026-12-07,sondages 2027,https://sondax.fr/,0,2,0,3
+2026-12-07,sondages 2027 wiki,https://sondax.fr/,0,1,0,5
+2026-12-07,sondages bva,https://sondax.fr/instituts/ipsos-bva.html,0,2,0,16
+2026-12-07,sondages du jour,https://sondax.fr/,0,1,0,24
+2026-12-07,sondages election,https://sondax.fr/,0,2,0,5
+2026-12-07,sondages elections 2027 france,https://sondax.fr/sondages.html,0,1,0,1
+2026-12-07,sondages elections presidentielles 2027,https://sondax.fr/sondages.html,0,4,0,1
+2026-12-07,sondages elections presidentielles france,https://sondax.fr/le-pen.html,0,1,0,1
+2026-12-07,sondages harris,https://sondax.fr/instituts/toluna-harris-interactive.html,0,1,0,52
+2026-12-07,sondages harris,https://sondax.fr/sondages/harris-2026-11-19.html,0,1,0,81
+2026-12-07,sondages harris,https://sondax.fr/sondages/harris-2026-12-03.html,0,4,0,5.5
+2026-12-07,sondages hollande,https://sondax.fr/hollande.html,0,1,0,52
+2026-12-07,sondages hollande,https://sondax.fr/second-tour/hollande-le-pen.html,0,1,0,92
+2026-12-07,sondages opinionway,https://sondax.fr/instituts/opinionway.html,0,1,0,22
+2026-12-07,sondages politiques,https://sondax.fr/,0,1,0,70
+2026-12-07,sondages politiques,https://sondax.fr/sondages.html,0,1,0,50
+2026-12-07,sondages premier tour,https://sondax.fr/,0,1,0,18
+2026-12-07,sondages presidentielle,https://sondax.fr/,0,1,0,91
+2026-12-07,sondages presidentielle,https://sondax.fr/sondages.html,0,1,0,78
+2026-12-07,sondages presidentielle 2027 wiki,https://sondax.fr/,0,1,0,4
+2026-12-07,sondages presidentielle wiki,https://sondax.fr/,0,2,0,8.5
+2026-12-07,sondages presidentielle wiki,https://sondax.fr/sondages.html,0,1,0,8
+2026-12-07,sondages presidentielles,https://sondax.fr/,0,1,0,1
+2026-12-07,sondages presidentielles,https://sondax.fr/sondages.html,0,1,0,1
+2026-12-07,sondages presidentielles 2027,https://sondax.fr/,0,2,0,14.5
+2026-12-07,sondages presidentielles 2027 france,https://sondax.fr/,0,1,0,1
+2026-12-07,sondages presidentielles 2027 wiki,https://sondax.fr/sondages.html,0,1,0,10
+2026-12-07,sondages presidentielles wiki,https://sondax.fr/,0,4,0,8
+2026-12-07,sondages presidentielles wikipedia,https://sondax.fr/sondages.html,0,1,0,9
+2026-12-07,sondages présidentielle 2002,https://sondax.fr/precedentes-elections.html,0,1,0,69
+2026-12-07,sondages présidentielle 2002,https://sondax.fr/presidentielle-2002.html,0,1,0,52
+2026-12-07,sondages présidentielle 2012,https://sondax.fr/presidentielle-2012.html,0,1,0,35
+2026-12-07,sondages présidentielle 202,https://sondax.fr/sondages.html,0,1,0,2
+2026-12-07,sondages présidentielle 2027,https://sondax.fr/,0,10,0,1
+2026-12-07,sondages présidentielle 2027,https://sondax.fr/le-pen.html,0,1,0,1
+2026-12-07,sondages présidentielle 2027,https://sondax.fr/sondages.html,0,10,0,1
+2026-12-07,sondages présidentielle 2027 ipsos,https://sondax.fr/sondages.html,0,1,0,17
+2026-12-07,sondages présidentielle france,https://sondax.fr/,0,4,0,32
+2026-12-07,sondages présidentielles,https://sondax.fr/instituts.html,0,2,0,10.5
+2026-12-07,sondages présidentielles,https://sondax.fr/sondages.html,0,1,0,5
+2026-12-07,sondages présidentielles 2002,https://sondax.fr/precedentes-elections.html,0,1,0,64
+2026-12-07,sondages présidentielles 2002,https://sondax.fr/presidentielle-2002.html,0,1,0,26
+2026-12-07,sondages présidentielles 2012,https://sondax.fr/presidentielle-2012.html,0,1,0,34
+2026-12-07,sondages présidentielles 2027,https://sondax.fr/,0,13,0,11.307692307692308
+2026-12-07,sondages présidentielles 2027,https://sondax.fr/le-pen.html,0,1,0,1
+2026-12-07,sondages présidentielles 2027,https://sondax.fr/methodologie.html,0,1,0,4
+2026-12-07,sondages présidentielles 2027,https://sondax.fr/sondages.html,0,13,0,1.8461538461538463
+2026-12-07,sondages présidentielles 2027 wiki,https://sondax.fr/,0,2,0,9.5
+2026-12-07,sondages présidentielles 2027 wikipédia,https://sondax.fr/donnees.html,0,5,0,10
+2026-12-07,sondages présidentielles ifop,https://sondax.fr/instituts/ifop.html,0,1,0,68
+2026-12-07,sondages présidentiels,https://sondax.fr/sondages.html,1,1,1,1
+2026-12-07,sondages yougov,https://sondax.fr/instituts/yougov.html,0,1,0,47
+2026-12-07,sondages yougov,https://sondax.fr/sondages/yougov-2026-11-17.html,0,1,0,64
+2026-12-07,sondages zemmour,https://sondax.fr/zemmour.html,0,1,0,21
+2026-12-07,sondages élection présidentielle française de 2027,https://sondax.fr/,0,2,0,1
+2026-12-07,sondages éléctions présidentielles 2027,https://sondax.fr/sondages.html,0,1,0,1
+2026-12-07,sondages?,https://sondax.fr/,0,1,0,7
+2026-12-07,sondax,https://sondax.fr/,68,89,0.7640449438202247,1.1348314606741572
+2026-12-07,sondax,https://sondax.fr/a-propos.html,0,2,0,2.5
+2026-12-07,sondax,https://sondax.fr/candidats/,0,85,0,1
+2026-12-07,sondax,https://sondax.fr/donnees.html,0,85,0,1.0588235294117647
+2026-12-07,sondax,https://sondax.fr/methodologie.html,0,72,0,1
+2026-12-07,sondax,https://sondax.fr/modele-sondax.html,0,37,0,2.5675675675675675
+2026-12-07,sondax,https://sondax.fr/retailleau.html,0,12,0,1
+2026-12-07,sondax,https://sondax.fr/second-tour/,0,59,0,1
+2026-12-07,sondax,https://sondax.fr/simulateur.html,0,18,0,1.4444444444444444
+2026-12-07,sondax,https://sondax.fr/sondages.html,2,85,0.023529411764705882,1
+2026-12-07,sondax,https://sondax.fr/sondages/ipsos-2026-12-03.html,0,64,0,1
+2026-12-07,sondax polling aggregation official website,https://sondax.fr/,0,18,0,2.9444444444444446
+2026-12-07,sondeur ifop,https://sondax.fr/instituts/ifop.html,0,1,0,9
+2026-12-07,statistiques,https://sondax.fr/,0,1,0,1
+2026-12-07,statistiques mélenchon,https://sondax.fr/melenchon.html,0,1,0,20
+2026-12-07,tableau,https://sondax.fr/,0,2,0,1.5
+2026-12-07,tendance election,https://sondax.fr/,0,1,0,59
+2026-12-07,tendance elections 2027,https://sondax.fr/,0,1,0,2
+2026-12-07,toluna,https://sondax.fr/instituts/toluna-harris-interactive.html,0,2,0,14
+2026-12-07,toluna harris,https://sondax.fr/instituts/toluna-harris-interactive.html,0,1,0,12
+2026-12-07,toluna harris interactive,https://sondax.fr/instituts/toluna-harris-interactive.html,0,2,0,17
+2026-12-07,toluna sas,https://sondax.fr/instituts/toluna-harris-interactive.html,0,1,0,19
+2026-12-07,toluna.com,https://sondax.fr/instituts/toluna-harris-interactive.html,0,1,0,64
+2026-12-07,un autre site stp,https://sondax.fr/donnees.html,0,1,0,1
+2026-12-07,un promedio,https://sondax.fr/,0,1,0,1
+2026-12-07,vote 2007,https://sondax.fr/presidentielle-2007.html,0,1,0,29
+2026-12-07,wiki sondage présidentielle 2027,https://sondax.fr/,0,4,0,9
+2026-12-07,wiki sondage présidentielle 2027,https://sondax.fr/donnees.html,0,1,0,9
+2026-12-07,wiki sondage présidentielle 2027,https://sondax.fr/sondages.html,0,10,0,9.4
+2026-12-07,wiki sondages presidentielle,https://sondax.fr/,0,1,0,9
+2026-12-07,wiki sondages présidentielle 2027,https://sondax.fr/,0,1,0,9
+2026-12-07,wiki sondages présidentielle 2027,https://sondax.fr/sondages.html,0,3,0,9
+2026-12-07,y en la segunda?,https://sondax.fr/second-tour/,0,1,0,3
+2026-12-07,yougov,https://sondax.fr/instituts/yougov.html,0,1,0,45
+2026-12-07,yougov,https://sondax.fr/sondages/yougov-2026-11-17.html,0,2,0,60.5
+2026-12-07,yougov france,https://sondax.fr/instituts/yougov.html,0,1,0,61
+2026-12-07,yougov sondage,https://sondax.fr/instituts/yougov.html,0,1,0,57
+2026-12-07,yougov sondage,https://sondax.fr/sondages/yougov-2026-11-17.html,0,1,0,68
+2026-12-07,yougov sondages,https://sondax.fr/instituts/yougov.html,0,1,0,61
+2026-12-07,yougov sondages,https://sondax.fr/sondages/yougov-2026-11-17.html,0,1,0,37
+2026-12-07,zemmour ?,https://sondax.fr/sondages/ipsos-2026-12-03.html,0,1,0,3
+2026-12-07,zemmour sondage,https://sondax.fr/zemmour.html,0,1,0,15
+2026-12-07,zemmour?,https://sondax.fr/sondages/harris-2026-12-03.html,0,1,0,2
+2026-12-07,élection 2012,https://sondax.fr/presidentielle-2012.html,0,1,0,74
+2026-12-07,élection présidentielle 2002 candidats,https://sondax.fr/presidentielle-2002.html,0,1,0,65
+2026-12-07,élection présidentielle 2007,https://sondax.fr/presidentielle-2007.html,0,5,0,52.6
+2026-12-07,élections 2002,https://sondax.fr/presidentielle-2002.html,0,1,0,67
+2026-12-07,élections présidentielles 2007,https://sondax.fr/presidentielle-2007.html,0,1,0,80
+2026-12-07,élections présidentielles 2007 résultats,https://sondax.fr/presidentielle-2007.html,0,1,0,64
+2026-12-07,élections présidentielles 2012,https://sondax.fr/presidentielle-2012.html,0,1,0,66
+2026-12-07,élections présidentielles 2027 sondage,https://sondax.fr/le-pen.html,0,2,0,2
+2026-12-07,élections présidentielles france,https://sondax.fr/,0,2,0,8
+2026-12-07,élections présidentielles sondages,https://sondax.fr/instituts.html,0,1,0,6
+2026-12-07,évolution,https://sondax.fr/,0,1,0,2

@@ -133,6 +133,9 @@ lignes · {poids_ko}&nbsp;Ko · généré le {time_tag(aujourdhui, date_fr(aujou
 publiées par les instituts, pas la moyenne calculée par Sondax
 (<a href="methodologie.html">méthode</a>).</p>
 
+<p>Aussi en JSON&nbsp;: <a href="donnees/moyenne.json">moyenne.json</a>, la moyenne du jour
+du premier tour et le dernier sondage, même licence.</p>
+
 <h2>Licence et citation</h2>
 
 <p>Le fichier est diffusé sous licence

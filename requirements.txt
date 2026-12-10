@@ -1,2 +1,4 @@
 numpy>=1.26
 Pillow>=10
+markdownify>=0.13
+beautifulsoup4>=4.12

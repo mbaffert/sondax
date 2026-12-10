@@ -215,6 +215,67 @@ def test_meme_institut_autres_dates_reste_un_ajout():
     assert len(res) == 2 and rap['ajoutes'] == ["ifop-2026-09-20"]
 
 
+def test_doublon_manuel_dates_decalees_et_hypothese_en_plus():
+    """Collecte du 10/12/2026 : l'Ifop / Sud Radio saisi à la main (ifop-2026-11-04,
+    terrain 2 → 4/11) revient de Wikipédia sous ifop-2026-11-05 (terrain 4 → 5/11)
+    avec une 4e hypothèse (Lisnard). Aucun id ni date identique : rien ne doit
+    être ajouté, la version manuelle reste, et l'avertissement liste les écarts."""
+    base = {"arthaud": 0.5, "melenchon": 18.0, "roussel": 3.0, "tondelier": 3.0, "dupont-aignan": 1.5,
+            "le-pen": 37.0, "zemmour": 5.0}
+    hyps = {"Philippe": {**base, "glucksmann": 13.0, "philippe": 19.0},
+            "Retailleau": {**base, "tondelier": 3.5, "glucksmann": 17.0, "retailleau": 14.0,
+                           "dupont-aignan": 2.0, "le-pen": 38.0, "zemmour": 4.0, "roussel": 3.0},
+            "Attal": {"arthaud": 1.0, "melenchon": 18.0, "roussel": 3.0, "tondelier": 3.0,
+                      "glucksmann": 16.0, "attal": 13.0, "dupont-aignan": 3.0, "le-pen": 38.0,
+                      "zemmour": 5.0}}
+    lisnard = {"arthaud": 1.0, "melenchon": 17.0, "roussel": 3.5, "tondelier": 3.5, "glucksmann": 18.0,
+               "lisnard": 14.0, "dupont-aignan": 2.0, "le-pen": 37.0, "zemmour": 4.0}
+
+    def avec(id_, debut, fin, scores_par_hyp, **extra):
+        s = sondage(id_, "Ifop", fin, echantillon=1834, **extra)
+        s["terrain_debut"] = debut
+        s["hypotheses"] = [{"tour": 1, "echantillon": None, "candidats": sorted(sc),
+                            "scores": dict(sc), **({"libelle": lib} if extra.get("source") else {})}
+                           for lib, sc in scores_par_hyp.items()]
+        return s
+
+    manuel = avec("ifop-2026-11-04", "2026-11-02", "2026-11-04", hyps, source="manuel", revid=None)
+    manuel["commanditaire"] = "Sud Radio"
+    wiki = avec("ifop-2026-11-05", "2026-11-04", "2026-11-05", {**hyps, "Lisnard": lisnard})
+    autre = sondage("harris-2026-11-05", "Harris", "2026-11-05")
+
+    gardes, avert = cw.ecarter_doublons_wikipedia([wiki, autre], [manuel])
+    assert [s["id"] for s in gardes] == ["harris-2026-11-05"], [s["id"] for s in gardes]
+    assert len(avert) == 1 and avert[0].startswith(
+        "ifop-2026-11-05 : doublon probable du sondage manuel ifop-2026-11-04"), avert
+    assert "dates de terrain : manuel 2026-11-02 → 2026-11-04 / Wikipédia 2026-11-04 → 2026-11-05" in avert[0], avert
+    assert "hypothèse présente sur Wikipédia seulement" in avert[0] and "lisnard" in avert[0], avert
+
+    # Bout en bout : rien n'est ajouté à la référence, la version manuelle reste intacte.
+    existants = [copy.deepcopy(manuel)]
+    entrants, _ = cw.ecarter_doublons_wikipedia([wiki], [manuel])
+    final, rap = cw.fusionner(existants, entrants)
+    final, _ = cw.fusionner(final, [manuel], dedoublonner=False)
+    assert [s["id"] for s in final] == ["ifop-2026-11-04"] and not rap["ajoutes"], (final, rap)
+    assert final[0] == manuel
+
+    # Alias d'institut du référentiel, fin de terrain à ±TOLERANCE_JOURS : même résultat.
+    wiki_alias = {**copy.deepcopy(wiki), "institut": "IFOP-Fiducial", "terrain_fin": "2026-11-06"}
+    ref = {"ifop": {"nom": "Ifop", "alias": ["IFOP-Fiducial"]}}
+    gardes, avert = cw.ecarter_doublons_wikipedia([wiki_alias], [manuel], referentiel=ref)
+    assert gardes == [] and len(avert) == 1, (gardes, avert)
+
+    # Garde-fous : fin de terrain trop éloignée, autre institut, ou aucune hypothèse identique.
+    loin = {**copy.deepcopy(wiki), "id": "ifop-2026-11-09", "terrain_fin": "2026-11-09"}
+    autre_inst = {**copy.deepcopy(wiki), "id": "harris-2026-11-05", "institut": "Harris"}
+    autres_scores = copy.deepcopy(wiki)
+    for h in autres_scores["hypotheses"]:
+        h["scores"] = {c: v + 0.5 for c, v in h["scores"].items()}
+    for w in (loin, autre_inst, autres_scores):
+        gardes, avert = cw.ecarter_doublons_wikipedia([w], [manuel])
+        assert gardes == [w] and not avert, (w["id"], avert)
+
+
 TESTS = [test_ajout, test_mise_a_jour_et_revid, test_inchange_garde_revid,
          test_conservation_sondage_disparu, test_doublon_date_decalee,
          test_pas_de_doublon_si_valeurs_ou_institut_differents,
@@ -222,6 +283,8 @@ TESTS = [test_ajout, test_mise_a_jour_et_revid, test_inchange_garde_revid,
          test_sondage_retire, test_sondage_retire_exclu_du_chargement_et_des_calculs,
          test_validation_bloque_si_le_total_baisse,
          test_fichier_actuel_inchange_par_la_fusion,
+         test_saisie_manuelle_l_emporte_sur_wikipedia,
+         test_doublon_manuel_dates_decalees_et_hypothese_en_plus,
          test_libelle_institut_corrige_sur_wikipedia,
          test_meme_institut_autres_dates_reste_un_ajout]
 

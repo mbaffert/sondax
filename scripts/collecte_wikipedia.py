@@ -570,19 +570,61 @@ def ecarts_manuel_wikipedia(manuel, wiki):
     return lignes
 
 
-def ecarter_doublons_wikipedia(res, manuels):
-    """La saisie manuelle l'emporte : un sondage collecté sur Wikipédia qui a le
-    même id qu'un sondage manuel est écarté, l'entrée manuelle est gardée telle
-    quelle. Retourne (res sans les doublons, avertissements)."""
+def _signatures_hypotheses(s):
+    """Signatures (tour, scores, vote_blanc) des hypothèses d'un sondage."""
+    return set(_valeurs_hypotheses(s))
+
+
+def manuel_equivalent(w, manuels, referentiel):
+    """Sondage manuel qui est le même sondage que `w` (collecté sur Wikipédia) sous
+    un autre id : même institut (alias du référentiel compris), fin de terrain à
+    ±TOLERANCE_JOURS et au moins une hypothèse aux scores identiques. Wikipédia
+    date parfois le terrain autrement que la notice et ajoute des hypothèses :
+    l'id, bâti sur la date de fin, ne suffit pas. Le plus proche en dates gagne."""
+    from instituts import cle_institut
+    cle = cle_institut(w['institut'], referentiel)
+    sig = _signatures_hypotheses(w)
+    candidats = [m for m in manuels
+                 if cle_institut(m['institut'], referentiel) == cle
+                 and _ecart_jours(m['terrain_fin'], w['terrain_fin']) <= TOLERANCE_JOURS
+                 and sig & _signatures_hypotheses(m)]
+    return min(candidats, key=lambda m: (_ecart_jours(m['terrain_fin'], w['terrain_fin']), m['id']),
+               default=None)
+
+
+def ecarts_dates(manuel, wiki):
+    """Écart de dates de terrain entre la version manuelle et celle de Wikipédia."""
+    d = lambda s: f"{s.get('terrain_debut') or '?'} → {s['terrain_fin']}"
+    if (manuel.get('terrain_debut'), manuel['terrain_fin']) == (wiki.get('terrain_debut'), wiki['terrain_fin']):
+        return []
+    return [f"dates de terrain : manuel {d(manuel)} / Wikipédia {d(wiki)}"]
+
+
+def ecarter_doublons_wikipedia(res, manuels, referentiel=None):
+    """La saisie manuelle l'emporte. Un sondage collecté sur Wikipédia est écarté
+    s'il a le même id qu'un sondage manuel, ou s'il en est un doublon sous un autre
+    id (voir `manuel_equivalent` : même institut, fin de terrain à ±TOLERANCE_JOURS,
+    au moins une hypothèse aux scores identiques). L'entrée manuelle est gardée
+    telle quelle ; l'avertissement liste les écarts (dates, hypothèses présentes
+    d'un seul côté). Retourne (res sans les doublons, avertissements)."""
+    if referentiel is None:
+        from instituts import charger_referentiel
+        referentiel = charger_referentiel()
     manuels_par_id = {m['id']: m for m in manuels}
     avertissements, gardes = [], []
     for w in res:
         m = manuels_par_id.get(w['id'])
-        if m is None:
-            gardes.append(w)
-            continue
-        msg = f"{w['id']} : présent sur Wikipédia, version manuelle conservée"
-        ecarts = ecarts_manuel_wikipedia(m, w)
+        if m is not None:
+            msg = f"{w['id']} : présent sur Wikipédia, version manuelle conservée"
+        else:
+            m = manuel_equivalent(w, manuels, referentiel)
+            if m is None:
+                gardes.append(w)
+                continue
+            msg = (f"{w['id']} : doublon probable du sondage manuel {m['id']} "
+                   f"(même institut, fin de terrain à {_ecart_jours(m['terrain_fin'], w['terrain_fin'])} j, "
+                   f"hypothèse aux scores identiques) : version manuelle conservée")
+        ecarts = ecarts_dates(m, w) + ecarts_manuel_wikipedia(m, w)
         if ecarts:
             msg += "\n" + "\n".join(f"    - {e}" for e in ecarts)
         avertissements.append(msg)

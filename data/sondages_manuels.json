@@ -254,6 +254,23 @@
    },
    {
     "tour": 1,
+    "libelle": "Lisnard candidat unique de la droite et du centre",
+    "echantillon": 1321,
+    "principale": false,
+    "scores": {
+     "arthaud": 1.0,
+     "melenchon": 17.0,
+     "roussel": 3.5,
+     "tondelier": 3.5,
+     "glucksmann": 18.0,
+     "lisnard": 14.0,
+     "dupont-aignan": 2.0,
+     "le-pen": 37.0,
+     "zemmour": 4.0
+    }
+   },
+   {
+    "tour": 1,
     "libelle": "Attal candidat unique de la droite et du centre",
     "echantillon": 1293,
     "principale": false,

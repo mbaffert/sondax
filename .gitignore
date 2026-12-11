@@ -14,3 +14,5 @@ site/donnees.html
 site/partage/
 site/llms.txt
 site/.well-known/
+site/llms-full.txt
+site/*.md

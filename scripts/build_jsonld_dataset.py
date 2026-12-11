@@ -45,6 +45,12 @@ def compute_dataset():
                 "encodingFormat": "text/csv",
                 "name": "Sondages présidentielle 2027 (CSV)",
             },
+            {
+                "@type": "DataDownload",
+                "contentUrl": "https://sondax.fr/donnees/moyenne.json",
+                "encodingFormat": "application/json",
+                "name": "Moyenne du jour (JSON)",
+            },
         ],
     }
 

@@ -32,14 +32,15 @@ POLICES_PRELOAD = ("ibm-plex-sans-latin-400-normal.woff2",
 
 def head_commun(p=""):
     """Balises <head> communes à toutes les pages : polices auto-hébergées
-    (préchargement + @font-face) et manifeste pour agents IA (ARD).
+    (préchargement + @font-face) et manifeste pour agents IA (ARD, ai-catalog).
     `p` : préfixe relatif vers la racine du site ("" ou "../")."""
     preload = "\n".join(
         f'<link rel="preload" href="{p}assets/fonts/{f}" as="font" type="font/woff2" crossorigin>'
         for f in POLICES_PRELOAD)
     return (f'{preload}\n'
             f'<link rel="stylesheet" href="{p}assets/fonts.css?v=1">\n'
-            f'<link rel="ard" href="/.well-known/ard.json">')
+            f'<link rel="ard" href="/.well-known/ard.json">\n'
+            f'<link rel="ai-catalog" href="/.well-known/ai-catalog.json">')
 
 
 def photo_attrs(chemin, taille, prefixe=""):

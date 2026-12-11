@@ -18,7 +18,9 @@ EVENTS = {
 
 SEUIL_PROBA = 0.01  # Probabilité minimale pour conserver un marché (spec §11)
 GAMMA_URL = "https://gamma-api.polymarket.com/events?slug={slug}"
-CLOB_URL = "https://clob.polymarket.com/prices-history?market={token}&interval=max&fidelity=1440"
+# L'historique CLOB (clob.polymarket.com/prices-history) a été retiré le 10/12/2026
+# (HTTP 410) ; remplacé par la Data API v2, un point par jour.
+HISTO_URL = "https://data-api.polymarket.com/v2/prices-history?token_id={token}&interval=max&bucket_seconds=86400"
 
 
 def fetch_json(url):
@@ -64,15 +66,19 @@ def collect_event(event_key, event_slug, cond_to_id):
         # Historique quotidien
         time.sleep(0.2)  # politesse
         try:
-            hist_data = fetch_json(CLOB_URL.format(token=token_yes))
+            hist_data = fetch_json(HISTO_URL.format(token=token_yes))
         except urllib.error.URLError as e:
             print(f"  {cid}: erreur historique ({e}), ignoré", file=sys.stderr)
             continue
 
-        historique = []
-        for point in hist_data.get("history", []):
-            d = datetime.datetime.fromtimestamp(point["t"], tz=datetime.timezone.utc).strftime("%Y-%m-%d")
-            historique.append({"d": d, "p": round(point["p"], 4)})
+        # Un point par jour : la série finit par un point « terminal » (dernier
+        # prix observé) qui peut tomber le même jour que le dernier point
+        # quotidien ; on garde le plus récent de chaque jour.
+        par_jour = {}
+        for point in sorted(hist_data.get("data", []), key=lambda x: x["timestamp"]):
+            d = datetime.datetime.fromtimestamp(point["timestamp"], tz=datetime.timezone.utc).strftime("%Y-%m-%d")
+            par_jour[d] = round(point["price"], 4)
+        historique = [{"d": d, "p": p} for d, p in par_jour.items()]
 
         result[cid] = {
             "market_id": market.get("id", ""),
@@ -105,10 +111,21 @@ def main():
         "marches": {},
     }
 
+    try:
+        precedent = json.loads(OUTPUT_PATH.read_text()).get("marches", {})
+    except (OSError, ValueError):
+        precedent = {}
+
     for event_key, event_slug in EVENTS.items():
         cond_to_id = cond_maps[event_key]
         print(f"\n--- {event_key} ({len(cond_to_id)} candidats attendus) ---")
         candidats_result = collect_event(event_key, event_slug, cond_to_id)
+        # Garde-fou : une collecte vide (API en panne ou modifiée) ne doit pas
+        # écraser les dernières cotes connues, sinon le déploiement échoue.
+        if not candidats_result and precedent.get(event_key, {}).get("candidats"):
+            print(f"  ATTENTION : aucune cote collectée pour {event_key}, "
+                  f"données précédentes conservées", file=sys.stderr)
+            candidats_result = precedent[event_key]["candidats"]
         output["marches"][event_key] = {
             "event_slug": event_slug,
             "candidats": candidats_result,

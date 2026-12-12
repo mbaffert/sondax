@@ -275,7 +275,10 @@ def section_simulateur():
     return f'''<section id="simulateur" class="methode-modele">
 <h2>Comment fonctionne le simulateur de second tour&nbsp;?</h2>
 <p>Le <a href="simulateur.html">simulateur</a> ne prédit rien&nbsp;: il calcule le second tour
-qui découle des hypothèses que vous réglez.</p>
+qui découle des hypothèses que vous réglez. Sa version simple fixe le premier tour au dernier
+sondage et regroupe les autres candidats en quatre familles, selon leur position gauche-droite&nbsp;;
+la <a href="simulateur-complet.html">version complète</a> permet de modifier le premier tour et de
+régler chaque candidat.</p>
 <p><strong>Premier tour.</strong> Les scores par défaut sont ceux de l'hypothèse principale du
 dernier sondage, la même que le bloc «&nbsp;Dernier sondage&nbsp;» de l'accueil, arrondis à
 l'entier pour totaliser 100&nbsp;%. Les deux premiers sont les qualifiés.</p>
@@ -283,7 +286,9 @@ l'entier pour totaliser 100&nbsp;%. Les deux premiers sont les qualifiés.</p>
 gauche-droite, plus il vote et plus il vote pour lui. Pour un duel déjà sondé, le report est calé pour
 que le scénario par défaut redonne la moyenne des {MESURES_REFERENCE} dernières mesures du duel&nbsp;;
 ce calage est conservé quand vous modifiez le premier tour. Pour un duel jamais sondé, aucun calage
-n'est appliqué.</p>
+n'est appliqué. Dans la version simple, les valeurs de départ d'une famille sont la moyenne, pondérée
+par les voix, des reports de ses candidats&nbsp;: le résultat par défaut est le même que dans la
+version complète.</p>
 <p><strong>Hypothèses.</strong> Les électeurs des deux qualifiés votent pour eux au second tour. Les
 blancs et nuls du premier tour ({fr(BN_T1 * 100, 1)}&nbsp;% des votants) restent blancs et nuls. Les
 abstentionnistes du premier tour se répartissent selon vos réglages.</p>

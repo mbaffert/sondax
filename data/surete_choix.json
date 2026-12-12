@@ -47,6 +47,51 @@
       "url_rapport": "https://www.ifopgroup.com/wp-content/uploads/2026/11/122919-petit-dejeuner-electoral-intentions-de-vote-et-determinants-du-vote.pdf",
       "page_pdf": 14,
       "notice": null
+    },
+    {
+      "id": "ifop-2026-12-09",
+      "institut": "ifop",
+      "commanditaires": [
+        "lci",
+        "sud-radio"
+      ],
+      "terrain_debut": "2026-12-07",
+      "terrain_fin": "2026-12-09",
+      "publiee_le": "2026-12-10",
+      "echantillon": 2020,
+      "dont_inscrits": 1884,
+      "effectifs_utiles": null,
+      "question": "Diriez-vous que vous êtes sûr(e) de votre choix ou que vous pouvez encore changer d’avis ?",
+      "items": [
+        "Sûr(e) de mon choix"
+      ],
+      "base": null,
+      "configuration": "ifop-t1-quatre-centre-droite",
+      "configuration_libelle": "1er tour, hypothèse avec quatre candidats du centre et de la droite",
+      "configuration_note": "G. Attal, É. Philippe, B. Retailleau et D. Lisnard candidats",
+      "nb_configurations_t1": 6,
+      "ensemble": 70,
+      "candidats": {
+        "le-pen": 86,
+        "melenchon": 85,
+        "dupont-aignan": 84,
+        "zemmour": 82,
+        "attal": 55,
+        "glucksmann": 54,
+        "retailleau": 53,
+        "lisnard": 53,
+        "philippe": 44,
+        "villepin": 40,
+        "roussel": 37
+      },
+      "omis": [
+        "arthaud"
+      ],
+      "omis_motif": "non publié par l'institut",
+      "url_publication": "https://www.ifopgroup.com/article/les-intentions-de-vote-a-lelection-presidentielle-2027/",
+      "url_rapport": "https://www.ifopgroup.com/wp-content/uploads/2026/12/123014-resultats-ensemble.pdf",
+      "page_pdf": 9,
+      "notice": null
     }
   ]
 }

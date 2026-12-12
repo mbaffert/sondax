@@ -15,6 +15,9 @@ import build_index_surete_choix as bi
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CANDIDATS = json.loads((ROOT / "data" / "candidats.json").read_text(encoding="utf-8"))
 REEL = sc.charger()
+# La vague de novembre seule : instantané figé sur lequel portent les tests de forme
+# (une seule vague, donc ni évolution ni colonne d'évolution).
+NOV = {**REEL, "vagues": [REEL["vagues"][0]]}
 
 FICHES = ["attal", "glucksmann", "le-pen", "melenchon", "philippe",
           "retailleau", "roussel", "tondelier", "zemmour"]
@@ -49,7 +52,7 @@ def rejette(data, morceau):
 
 def test_donnees_reelles_valides():
     assert sc.valider(REEL, CANDIDATS)
-    assert [v["id"] for v in REEL["vagues"]] == ["ifop-2026-11-16"]
+    assert [v["id"] for v in REEL["vagues"]] == ["ifop-2026-11-16", "ifop-2026-12-09"]
     v = REEL["vagues"][0]
     assert v["institut"] == "ifop" and v["commanditaires"] == ["tf1", "lci", "le-figaro", "sud-radio"]
     assert (v["terrain_debut"], v["terrain_fin"], v["publiee_le"]) == ("2026-11-13", "2026-11-16", "2026-11-18")
@@ -60,6 +63,34 @@ def test_donnees_reelles_valides():
     assert v["candidats"] == {"zemmour": 95, "le-pen": 88, "melenchon": 85, "retailleau": 59,
                               "dupont-aignan": 52, "attal": 47, "philippe": 47, "lisnard": 44,
                               "glucksmann": 41, "tondelier": 35, "roussel": 29}
+
+
+def test_vague_ifop_decembre():
+    v = REEL["vagues"][1]
+    assert v["institut"] == "ifop" and v["commanditaires"] == ["lci", "sud-radio"]
+    assert (v["terrain_debut"], v["terrain_fin"], v["publiee_le"]) == ("2026-12-07", "2026-12-09", "2026-12-10")
+    assert (v["echantillon"], v["dont_inscrits"], v["ensemble"]) == (2020, 1884, 70)
+    assert v["configuration"] == REEL["vagues"][0]["configuration"] and v["page_pdf"] == 9
+    assert v["omis"] == ["arthaud"]
+    assert v["candidats"] == {"le-pen": 86, "melenchon": 85, "dupont-aignan": 84, "zemmour": 82,
+                              "attal": 55, "glucksmann": 54, "retailleau": 53, "lisnard": 53,
+                              "philippe": 44, "villepin": 40, "roussel": 37}
+
+
+def test_vue_decembre_evolutions_contre_novembre():
+    vue = sc.vue(REEL, dt.date(2026, 12, 12), CANDIDATS)
+    assert vue["vague"]["id"] == "ifop-2026-12-09"
+    assert vue["precedente"]["id"] == "ifop-2026-11-16"
+    ev = vue["evolutions"]
+    assert (ev["le-pen"], ev["melenchon"], ev["lisnard"], ev["philippe"], ev["ensemble"]) == (-2, 0, 9, -3, 1)
+    assert ev["villepin"] is None, "absent en novembre : pas d'évolution, pas de zéro"
+    f = sc.ligne_fiche(vue, "le-pen", CANDIDATS["le-pen"]["genre"])
+    assert f == ("Parmi les électeurs qui la placent en tête au 1er tour, 86\u00a0% "
+                 "se disent sûrs de leur choix (−2 en un mois)."), f
+    # Tondelier ne figure plus dans l'hypothèse : sa fiche n'affiche rien
+    assert sc.ligne_fiche(vue, "tondelier", "f") == ""
+    bloc = bi.generate_bloc(vue, CANDIDATS)
+    assert "Évolution" in bloc and "LCI et Sud Radio, 7-9 déc." in bloc
 
 
 def test_aucune_evolution_stockee():
@@ -158,7 +189,7 @@ def test_peremption_dix_semaines():
 
 def test_peremption_regarde_la_vague_la_plus_recente():
     # une vague ancienne ne masque rien tant qu'une vague récente existe
-    assert not sc.est_perimee(REEL, dt.date(2026, 11, 22))
+    assert not sc.est_perimee(NOV, dt.date(2026, 11, 22))
     a = vague("a", "2026-01-10", {"le-pen": 70})
     b = vague("b", "2026-11-13", {"le-pen": 80})
     assert not sc.est_perimee(fichier(a, b), dt.date(2026, 11, 22))
@@ -167,7 +198,7 @@ def test_peremption_regarde_la_vague_la_plus_recente():
 # --- fiches ---------------------------------------------------------------------
 
 def test_phrase_fiche_et_accord_genre():
-    vue = sc.vue(REEL, dt.date(2026, 11, 22), CANDIDATS)
+    vue = sc.vue(NOV, dt.date(2026, 11, 22), CANDIDATS)
     f = sc.ligne_fiche(vue, "le-pen", CANDIDATS["le-pen"]["genre"])
     m = sc.ligne_fiche(vue, "melenchon", CANDIDATS["melenchon"]["genre"])
     assert f == ("Parmi les électeurs qui la placent en tête au 1er tour, 88\u00a0% "
@@ -176,14 +207,14 @@ def test_phrase_fiche_et_accord_genre():
 
 
 def test_neuf_fiches_sur_neuf():
-    vue = sc.vue(REEL, dt.date(2026, 11, 22), CANDIDATS)
+    vue = sc.vue(NOV, dt.date(2026, 11, 22), CANDIDATS)
     avec = [c for c in FICHES if sc.ligne_fiche(vue, c, CANDIDATS[c].get("genre", "m"))]
     assert avec == FICHES, avec
     assert set(FICHES) - set(avec) == set()
 
 
 def test_candidat_non_mesure_n_affiche_rien():
-    vue = sc.vue(REEL, dt.date(2026, 11, 22), CANDIDATS)
+    vue = sc.vue(NOV, dt.date(2026, 11, 22), CANDIDATS)
     assert sc.ligne_fiche(vue, "arthaud") == "", "omis : ni ligne, ni tiret, ni zéro"
     d = fichier(vague(cands={"le-pen": 80}, omis=["philippe"]))
     vue = sc.vue(d, dt.date(2026, 11, 20), CANDIDATS)
@@ -217,7 +248,7 @@ FAUSSE_PAGE = ("<body>\n<!-- BEGIN:bloc-modele -->\n<div>modèle</div>\n<!-- END
 
 
 def test_bloc_place_apres_modele_avant_second_tour():
-    vue = sc.vue(REEL, dt.date(2026, 11, 22), CANDIDATS)
+    vue = sc.vue(NOV, dt.date(2026, 11, 22), CANDIDATS)
     page = bi.inject(FAUSSE_PAGE, bi.generate_bloc(vue, CANDIDATS))
     i_modele = page.index("<!-- END:bloc-modele -->")
     i_bloc = page.index(bi.BEGIN_MARKER)
@@ -226,7 +257,7 @@ def test_bloc_place_apres_modele_avant_second_tour():
 
 
 def _bloc():
-    vue = sc.vue(REEL, dt.date(2026, 11, 22), CANDIDATS)
+    vue = sc.vue(NOV, dt.date(2026, 11, 22), CANDIDATS)
     return bi.generate_bloc(vue, CANDIDATS)
 
 
@@ -258,7 +289,7 @@ def test_pas_de_colonne_evolution_avec_une_seule_vague():
 
 def test_aucun_elabe_dans_la_rubrique():
     assert "elabe" not in _bloc().lower()
-    vue = sc.vue(REEL, dt.date(2026, 11, 22), CANDIDATS)
+    vue = sc.vue(NOV, dt.date(2026, 11, 22), CANDIDATS)
     for cid in FICHES:
         ligne = sc.ligne_fiche(vue, cid, "m") + sc.mentions_html(vue["vague"], prefix="/")
         assert "elabe" not in ligne.lower(), cid
@@ -300,7 +331,7 @@ def test_bloc_masque_sans_trou():
     # page sans la rubrique : masquer n'y change rien
     assert bi.inject(FAUSSE_PAGE, "") == FAUSSE_PAGE
     # page avec la rubrique : masquer la rend strictement identique à la page d'origine
-    vue = sc.vue(REEL, dt.date(2026, 11, 22), CANDIDATS)
+    vue = sc.vue(NOV, dt.date(2026, 11, 22), CANDIDATS)
     avec = bi.inject(FAUSSE_PAGE, bi.generate_bloc(vue, CANDIDATS))
     assert avec != FAUSSE_PAGE
     sans = bi.inject(avec, bi.generate_bloc(vue_perimee, CANDIDATS))
@@ -309,7 +340,7 @@ def test_bloc_masque_sans_trou():
 
 
 def test_injection_idempotente():
-    vue = sc.vue(REEL, dt.date(2026, 11, 22), CANDIDATS)
+    vue = sc.vue(NOV, dt.date(2026, 11, 22), CANDIDATS)
     bloc = bi.generate_bloc(vue, CANDIDATS)
     une = bi.inject(FAUSSE_PAGE, bloc)
     assert bi.inject(une, bloc) == une
@@ -318,7 +349,7 @@ def test_injection_idempotente():
 
 def test_masquage_sur_la_vraie_page_d_accueil():
     page = (ROOT / "site" / "index.html").read_text(encoding="utf-8")
-    vue = sc.vue(REEL, dt.date(2026, 11, 22), CANDIDATS)
+    vue = sc.vue(NOV, dt.date(2026, 11, 22), CANDIDATS)
     avec = bi.inject(page, bi.generate_bloc(vue, CANDIDATS))
     assert bi.inject(avec, "") == bi.inject(page, ""), "la page masquée diffère de la page d'origine"
 

@@ -159,7 +159,7 @@ def chapeau(inst, liste):
 
 EXTRA_CSS = """<style>
 .institut-page { padding: 24px 16px 40px; }
-.institut-inner { max-width: 780px; margin: 0 auto; }
+.institut-inner { max-width: none; }
 
 .inst-logo { display: block; height: 28px; width: auto; max-width: 220px;
   margin: 0 0 16px; }

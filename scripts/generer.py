@@ -218,6 +218,28 @@ def texte_electorat(nom, national, pcs, sexe, ages, genre="m"):
 
 
 # ---------- second tour ----------
+COULEURS = {cid: c.get("couleur", "#9AA2AC") for cid, c in json.load(
+    open(os.path.join(os.path.dirname(__file__), "..", "data", "candidats.json"), encoding="utf-8")).items()}
+
+
+def carte_duel(slug, adv, moi, lui, noms, detail, page):
+    """Carte d'un duel, comme sur l'accueil : vainqueur à gauche, barre aux couleurs
+    des deux candidats (repère à 50 %), détail des mesures dessous. La carte
+    renvoie vers la page du duel quand elle existe."""
+    a, sa, b, sb = (slug, moi, adv, lui) if moi >= lui else (adv, lui, slug, moi)
+    total = (sa + sb) or 1
+    la = round(100 * sa / total, 1)
+    contenu = (f'<span class="t2-noms"><span>{noms.get(a, a)} <b>{fr(sa,0)}\u00a0%</b></span>'
+               f'<span><b>{fr(sb,0)}\u00a0%</b> {noms.get(b, b)}</span></span>'
+               f'<span class="t2-barre" aria-hidden="true">'
+               f'<span style="width:{la}%;background:{COULEURS.get(a, "#9AA2AC")}"></span>'
+               f'<span style="width:{round(100 - la, 1)}%;background:{COULEURS.get(b, "#9AA2AC")}"></span></span>'
+               f'<span class="t2-meta">{detail}</span>')
+    if page:
+        return f'<a class="t2-carte" href="/second-tour/{page}.html">{contenu}</a>'
+    return f'<div class="t2-carte">{contenu}</div>'
+
+
 def lien_adv(slug, noms, pages):
     n = noms.get(slug, slug)
     return f'<a href="/{slug}.html">{n}</a>' if pages and slug in pages else f'<b>{n}</b>'
@@ -253,14 +275,7 @@ def bloc_second_tour(slug, nom, duels, noms, genre="m", pages=None):
         else:
             detail = f"{len(v)} mesure{'s' if len(v) > 1 else ''} seulement"
         page = page_duel(slug, adv)
-        if page:
-            detail = f'<a href="/second-tour/{page}.html">{detail}</a>'
-        gagnant = moi > lui
-        lignes += (f'<div class="duel{" gagne" if gagnant else ""}">'
-                   f'<div class="duel-adv">face à {lien_adv(adv, noms, pages)}</div>'
-                   f'<div class="duel-barre"><span style="width:{moi}%"></span>'
-                   f'<em class="moi">{fr(moi,0)}</em><em class="lui">{fr(lui,0)}</em></div>'
-                   f'<div class="duel-note">{detail}</div></div>')
+        lignes += carte_duel(slug, adv, moi, lui, noms, detail, page)
     if gagne and not perd:
         intro = (f"{nom} l'emporte dans {'tous les duels' if len(gagne) > 1 else 'le seul duel'} "
                  f"de second tour {'testés' if len(gagne) > 1 else 'testé'} par les instituts.")
@@ -277,7 +292,7 @@ def bloc_second_tour(slug, nom, duels, noms, genre="m", pages=None):
     corps = (f'<section class="carte"><div class="pad">'
              f'<div class="label">Second tour</div><h2>{nom} au second tour</h2>'
              f'<div class="sous">Dernière mesure de chaque duel testé</div>'
-             f'<div class="txt"><p>{intro}</p></div>{lignes}</div></section>')
+             f'<div class="txt"><p>{intro}</p></div><div class="t2-cartes">{lignes}</div></div></section>')
     return corps, intro
 
 # ---------- barres ----------

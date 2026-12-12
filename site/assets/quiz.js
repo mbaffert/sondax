@@ -163,31 +163,18 @@
   }
 
   /**
-   * Caricature « figurine à grosse tête » du candidat en tête. Rendu isolé dans
-   * .caric-bobble (quiz.css) : pour changer de style, il suffit de remplacer cette
-   * fonction et ce bloc CSS. Corps neutre (veste, col, gants blancs), le même pour tous.
+   * Caricature « pop art » du candidat en tête : quatre vignettes contrastées sur fonds
+   * vifs, façon sérigraphie. Rendu isolé dans .caric-pop (quiz.css). Mêmes couleurs,
+   * même ordre pour tous les candidats.
    */
+  var POP_FONDS = ['#FFE14D', '#FF6A4D', '#7FD3F7', '#9BE38A'];
   function caricature(c) {
-    var corps = '<svg class="caric-bobble__corps" viewBox="0 0 120 130" aria-hidden="true">' +
-      '<ellipse cx="60" cy="122" rx="54" ry="8" fill="#0B2E6F" opacity=".18"/>' +
-      '<rect x="8" y="98" width="104" height="24" rx="12" fill="#FFE14D"/>' +
-      '<rect x="8" y="98" width="104" height="8" rx="4" fill="#fff" opacity=".45"/>' +
-      '<rect x="38" y="76" width="18" height="26" rx="7" fill="#202632"/>' +
-      '<rect x="64" y="76" width="18" height="26" rx="7" fill="#202632"/>' +
-      '<path d="M34 14h52c6 0 9 4 10 9l6 52c.5 4-2 7-6 7H24c-4 0-6.5-3-6-7l6-52c1-5 4-9 10-9z" fill="#0A62DC"/>' +
-      '<path d="M48 14h24l-12 26z" fill="#fff"/>' +
-      '<path d="M48 14l12 26-7 6-9-30zM72 14L60 40l7 6 9-30z" fill="#0B2E6F"/>' +
-      '<circle cx="60" cy="55" r="2.6" fill="#0B2E6F"/><circle cx="60" cy="66" r="2.6" fill="#0B2E6F"/>' +
-      '<path d="M24 26c-7 8-11 20-12 34" fill="none" stroke="#0A62DC" stroke-width="12" stroke-linecap="round"/>' +
-      '<path d="M96 26c7 8 11 20 12 34" fill="none" stroke="#0A62DC" stroke-width="12" stroke-linecap="round"/>' +
-      '<circle cx="12" cy="64" r="8" fill="#fff" stroke="#0B2E6F" stroke-width="2"/>' +
-      '<circle cx="108" cy="64" r="8" fill="#fff" stroke="#0B2E6F" stroke-width="2"/>' +
-      '<text x="60" y="116" text-anchor="middle" font-family="Space Grotesk, system-ui, sans-serif" font-weight="700" ' +
-      'font-size="11" fill="#0B2E6F" letter-spacing="1">2027</text></svg>';
-    var tete = c.photo ? '<img src="' + esc(c.photo) + '" alt="">' :
-      '<span class="caric-bobble__init">' + esc(c.init) + '</span>';
-    return '<div class="caric-bobble" role="img" aria-label="Caricature de ' + esc(c.nom) + ' en figurine à grosse tête">' +
-      corps + '<div class="caric-bobble__tete">' + tete + '</div></div>';
+    var cases = POP_FONDS.map(function (f) {
+      var dedans = c.photo ? '<img src="' + esc(c.photo) + '" alt="">' :
+        '<span class="caric-pop__init">' + esc(c.init) + '</span>';
+      return '<div class="caric-pop__case" style="background:' + f + '">' + dedans + '</div>';
+    }).join('');
+    return '<div class="caric-pop" role="img" aria-label="Portrait de ' + esc(c.nom) + ' façon pop art">' + cases + '</div>';
   }
 
   function demarrer(doc) {

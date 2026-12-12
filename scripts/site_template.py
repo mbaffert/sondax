@@ -58,6 +58,57 @@ def photo_attrs(chemin, taille, prefixe=""):
     return src
 
 
+FOOTER_CSS = """  footer.site-footer { background: var(--bleu-nuit); color: rgba(255,255,255,0.72); padding: 34px 28px 26px; font-size: 13px; }
+  footer.site-footer .footer-inner { max-width: 1180px; margin: 0 auto; display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr 1fr; gap: 16px 32px; }
+  footer.site-footer .footer-col-title { color: #fff; font-weight: 600; margin-bottom: 9px; font-size: 12.5px; }
+  footer.site-footer a { color: rgba(255,255,255,0.72); text-decoration: none; }
+  footer.site-footer a:hover { color: #fff; text-decoration: none; }
+  footer.site-footer a[href^="mailto:"] { display: inline-block; padding: 2px 0; }
+  footer.site-footer .disclaimer { font-size: 12.5px; line-height: 1.6; }
+  @media (max-width: 900px) {
+    footer.site-footer { padding: 24px 16px; }
+    footer.site-footer .footer-inner { grid-template-columns: 1fr; gap: 20px; }
+  }"""
+
+
+def footer_html(p="", sources_extra=""):
+    """Pied de page commun à toutes les pages. `sources_extra` : HTML ajouté à la
+    colonne « Données » (sources propres à une page)."""
+    return f'''<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <div style="margin-bottom:10px;">
+        <img src="{p}assets/logo-sondax-blanc.svg" alt="Sondax" width="71" height="22" style="height:22px;">
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Données</div>
+      <div style="display:flex;flex-direction:column;gap:5px;">
+        <a href="https://fr.wikipedia.org/wiki/Liste_de_sondages_sur_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027" target="_blank">Sondages · Wikipédia (CC BY-SA 4.0)</a>
+        Cotes · Polymarket{sources_extra}
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Le site</div>
+      <div style="display:flex;flex-direction:column;gap:5px;">
+        <a href="{p}modele-sondax.html">Modèle Sondax</a>
+        <a href="{p}methodologie.html">Méthode</a>
+        <a href="{p}sondages.html">Tous les sondages</a>
+        <a href="{p}second-tour/">Second tour</a>
+        <a href="{p}donnees.html">Données</a>
+        <a href="{p}a-propos.html">À propos</a>
+      </div>
+    </div>
+    <div>
+      <div id="footer-run"></div>
+      <div><a href="mailto:contact@sondax.fr">Contact</a></div>
+      <div>Hébergeur · <a href="https://pages.github.com" target="_blank">GitHub Pages</a></div>
+    </div>
+  </div>
+</footer>'''
+
+
 def render_page(*, title, meta_description, canonical, body_content,
                 extra_head="", depth=0, og_type="website",
                 og_image="https://sondax.fr/assets/og-default.png"):
@@ -108,7 +159,7 @@ def render_page(*, title, meta_description, canonical, body_content,
   a {{ color: var(--bleu-vif); text-decoration: none; }}
   a:hover {{ text-decoration: underline; }}
 
-  main {{ max-width: 1060px; margin: 0 auto; padding: 24px 24px 64px; }}
+  main {{ max-width: 1180px; margin: 0 auto; padding: 24px 28px 64px; }}
   h1 {{ font-family: var(--titre); font-size: 28px; font-weight: 700; letter-spacing: -0.02em; margin: 0 0 18px; }}
   h2 {{ font-family: var(--titre); font-size: 22px; font-weight: 600; letter-spacing: -0.02em; margin: 24px 0 12px; }}
 
@@ -125,18 +176,7 @@ def render_page(*, title, meta_description, canonical, body_content,
             font-size: 11px; font-weight: 600; }}
   .badge-principale {{ background: #E8F5E9; color: #2E7D32; }}
 
-  footer.site-footer {{ background: var(--bleu-nuit); color: rgba(255,255,255,0.72); padding: 34px 28px 26px; font-size: 13px; }}
-  footer.site-footer .footer-inner {{ max-width: 1180px; margin: 0 auto; display: grid;
-    grid-template-columns: 1.2fr 1fr 1fr 1fr; gap: 16px 32px; }}
-  footer.site-footer .footer-col-title {{ color: #fff; font-weight: 600; margin-bottom: 9px; font-size: 12.5px; }}
-  footer.site-footer a {{ color: rgba(255,255,255,0.72); text-decoration: none; }}
-  footer.site-footer a:hover {{ color: #fff; text-decoration: none; }}
-  footer.site-footer a[href^="mailto:"] {{ display: inline-block; padding: 2px 0; }}
-  footer.site-footer .disclaimer {{ font-size: 12.5px; line-height: 1.6; }}
-  @media (max-width: 900px) {{
-    footer.site-footer {{ padding: 24px 16px; }}
-    footer.site-footer .footer-inner {{ grid-template-columns: 1fr; gap: 20px; }}
-  }}
+{FOOTER_CSS}
 </style>
 {extra_head}
 </head>
@@ -148,38 +188,7 @@ def render_page(*, title, meta_description, canonical, body_content,
 
 {body_content}
 
-<footer class="site-footer">
-  <div class="footer-inner">
-    <div>
-      <div style="margin-bottom:10px;">
-        <img src="{p}assets/logo-sondax-blanc.svg" alt="Sondax" width="71" height="22" style="height:22px;">
-      </div>
-    </div>
-    <div>
-      <div class="footer-col-title">Données</div>
-      <div style="display:flex;flex-direction:column;gap:5px;">
-        <a href="https://fr.wikipedia.org/wiki/Liste_de_sondages_sur_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027" target="_blank">Sondages · Wikipédia (CC BY-SA 4.0)</a>
-        Cotes · Polymarket
-      </div>
-    </div>
-    <div>
-      <div class="footer-col-title">Le site</div>
-      <div style="display:flex;flex-direction:column;gap:5px;">
-        <a href="{p}modele-sondax.html">Modèle Sondax</a>
-        <a href="{p}methodologie.html">Méthode</a>
-        <a href="{p}sondages.html">Tous les sondages</a>
-        <a href="{p}second-tour/">Second tour</a>
-        <a href="{p}donnees.html">Données</a>
-        <a href="{p}a-propos.html">À propos</a>
-      </div>
-    </div>
-    <div>
-      <div id="footer-run"></div>
-      <div><a href="mailto:contact@sondax.fr">Contact</a></div>
-      <div>Hébergeur · <a href="https://pages.github.com" target="_blank">GitHub Pages</a></div>
-    </div>
-  </div>
-</footer>
+{footer_html(p)}
 
 </body>
 </html>'''

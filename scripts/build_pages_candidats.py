@@ -267,24 +267,6 @@ def tableau_derniers(cid):
     )
 
 
-def liste_derniers(cid):
-    """Bloc « Ses derniers sondages » : une ligne par sondage (institut, fin de
-    terrain, score) liée à sa fiche, puis le lien vers tous les sondages.
-    Chaîne vide si le candidat n'est dans aucune hypothèse principale."""
-    items = "".join(
-        f'<li><a href="/sondages/{html_mod.escape(s["id"])}.html">'
-        f'<span class="rec-inst">{html_mod.escape(s["institut"])}</span>'
-        f'<span class="rec-date">{time_tag(s["terrain_fin"], fmt_date(s["terrain_fin"]))}</span>'
-        f'<span class="rec-score">{generer.fr(score)}&nbsp;%</span></a></li>'
-        for s, score in derniers_sondages(cid))
-    if not items:
-        return ""
-    return ('<section class="carte"><div class="pad"><h2>Ses derniers sondages</h2>'
-            f'<ul class="recents">{items}</ul>'
-            '<p class="recents-tous"><a href="/sondages.html">Tous les sondages →</a></p>'
-            '</div></section>')
-
-
 # ---------- sûreté du choix (source unique, cf. data/surete_choix.json) ----------
 
 # None quand la vague la plus récente a plus de dix semaines : aucune fiche n'affiche rien.
@@ -506,7 +488,6 @@ for slug, fiche in bios.items():
         pages=pages,
         succession=succession,
         derniers=tableau_derniers(slug),
-        recents=liste_derniers(slug),
         surete=bloc_surete(slug),
         dernier=dernier_sondage(slug),
         faq=build_faq.bloc_page("candidat", f"sur {fiche['nom']}", {

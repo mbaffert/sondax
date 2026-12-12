@@ -244,10 +244,12 @@ CSS = """\
 
   .chart-wrap { position: relative; width: 100%; height: 420px; margin-bottom: 1.5em; }
 
-  .t2-table { border-collapse: collapse; width: 100%; font-size: 0.85em; margin-top: 0.5em; margin-bottom: 1.5em; }
-  .t2-table th, .t2-table td { border: 1px solid #e2e4e0; padding: 0.4em 0.6em; text-align: left; }
-  .t2-table th { background: #f5f5f3; font-weight: 600; }
-  .t2-table a { color: var(--bleu-vif); }
+  .t2-table { border-collapse: collapse; width: 100%; font-size: 14px; margin-top: 0.5em; margin-bottom: 1.5em; }
+  .t2-table th, .t2-table td { border-bottom: 1px solid #EEF0EC; padding: 10px 12px; text-align: left; }
+  .t2-table th { font-family: var(--mono, 'IBM Plex Mono', monospace); font-weight: 600; font-size: 11px;
+    letter-spacing: .06em; text-transform: uppercase; color: var(--gris); }
+  .t2-table td { font-variant-numeric: tabular-nums; }
+  .t2-table a { color: var(--bleu-vif); text-decoration: none; }
 
   .duel-card { display: block; background: #fff; border: 1px solid #E3E5E0; border-radius: 12px;
     padding: 18px 22px; margin-bottom: 10px; text-decoration: none; color: var(--texte);

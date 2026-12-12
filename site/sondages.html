@@ -44,7 +44,7 @@
   body { font-family: var(--corps); background: var(--fond); color: var(--texte); font-size: 15px; line-height: 1.5; }
 
 
-  main { max-width: 1100px; margin: 0 auto; padding: 1.5em; }
+  main { max-width: 1180px; margin: 0 auto; padding: 26px 28px 40px; }
   h2 { font-family: var(--titre); font-size: 1.3em; font-weight: 700; margin-bottom: 0.8em; }
 
   .filters { display: flex; gap: 1em; flex-wrap: wrap; margin-bottom: 1em; align-items: center; }
@@ -96,10 +96,14 @@
   #bloc-fiche .note-approx { font-size: 12px; color: var(--gris); font-style: italic; margin-top: 8px; }
   .fiche-meta { font-size: 0.85em; color: var(--gris); margin-bottom: 0.5em; }
 
-  .sondages-table { border-collapse: collapse; width: 100%; font-size: 0.85em; }
-  .sondages-table th, .sondages-table td { border: 1px solid #e2e4e0; padding: 0.4em 0.7em; text-align: left; }
-  .sondages-table th { background: #f5f5f3; font-weight: 600; position: sticky; top: var(--sh-h, 0px); }
-  .sondages-table a { color: var(--bleu-vif); }
+  .sondages-table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  .sondages-table th, .sondages-table td { border-bottom: 1px solid #EEF0EC; padding: 10px 12px; text-align: left; }
+  .sondages-table th { background: #fff; font-family: 'IBM Plex Mono', monospace; font-weight: 600; font-size: 11px;
+    letter-spacing: .06em; text-transform: uppercase; color: var(--gris); position: sticky; top: var(--sh-h, 0px); }
+  .sondages-table td { font-variant-numeric: tabular-nums; }
+  .sondages-table a, .sondages-table a:hover { color: var(--bleu-vif); text-decoration: none; }
+  #bloc-liste .filters { margin-top: 0; }
+  #bloc-liste + .pq { margin-top: 18px; }
   /* Une ligne cliquable charge le sondage dans le module */
   #table-sondages tr[data-id] { cursor: pointer; }
   #table-sondages tr[data-id]:hover td { background: #F2F6FE; }
@@ -213,7 +217,7 @@ a.pq.pq--carte:hover, a.pq.pq--carte:focus-visible { color: #202632; text-decora
 
   <!-- Module « Explorer les sondages » -->
   <div class="bloc" id="bloc-fiche">
-    <div class="section-label">Sondage par sondage</div>
+    <h2>Sondage par sondage</h2>
     <p class="subtitle">Choisissez un sondage, dans la liste ou dans le tableau ci-dessous, puis une configuration pour voir le détail</p>
     <!-- BEGIN:dernier-sondage -->
     <p class="fiche-meta" id="fiche-meta"><a href="instituts/ifop.html">Ifop</a> pour LCI, Le Figaro et Sud Radio, du <time datetime="2026-11-27">27 novembre 2026</time> au <time datetime="2026-11-30">30 novembre 2026</time> · 1 694 personnes · <a href="sondages/ifop-2026-11-30.html" style="font-weight:500;">Voir la fiche</a></p>
@@ -233,12 +237,7 @@ a.pq.pq--carte:hover, a.pq.pq--carte:focus-visible { color: #202632; text-decora
     </div>
   </div>
 
-<!-- BEGIN:promo-quiz -->
-<a class="pq" href="/quiz/" data-umami-event="quiz-promo" data-umami-event-emplacement="sondages">
-  <span class="pq-texte"><span class="pq-tag">Nouveau · le quiz Sondax</span><span class="pq-titre">De quel candidat êtes&#8209;vous <em>vraiment</em> proche&nbsp;?</span><span class="pq-cta">Faire le quiz <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
-  <span class="pq-pop"><span class="pq-case" style="background:#FFE14D"><img src="photos/le-pen-240.webp" alt="Marine Le Pen façon pop art" width="120" height="120" loading="lazy"></span><span class="pq-case" style="background:#FF6A4D"><img src="photos/melenchon-240.webp" alt="Jean-Luc Mélenchon façon pop art" width="120" height="120" loading="lazy"></span><span class="pq-case" style="background:#7FD3F7"><img src="photos/lisnard-240.webp" alt="David Lisnard façon pop art" width="120" height="120" loading="lazy"></span><span class="pq-case" style="background:#9BE38A"><img src="photos/glucksmann-240.webp" alt="Raphaël Glucksmann façon pop art" width="120" height="120" loading="lazy"></span></span>
-</a>
-<!-- END:promo-quiz -->
+  <div class="bloc" id="bloc-liste">
   <div class="filters">
     <label for="filtre-institut">Institut :</label>
     <select id="filtre-institut"><option value="">Tous</option></select>
@@ -309,6 +308,13 @@ a.pq.pq--carte:hover, a.pq.pq--carte:focus-visible { color: #202632; text-decora
 <tr data-id="ifop-2026-02-27"><td><a href="instituts/ifop.html">Ifop</a></td><td><a href="sondages/ifop-2026-02-27.html"><time datetime="2026-02-27">27/02/2026</time></a></td><td>1 393</td><td style="text-align:center">10</td></tr>
   </table>
 <!-- END:table-sondages -->
+  </div>
+<!-- BEGIN:promo-quiz -->
+<a class="pq" href="/quiz/" data-umami-event="quiz-promo" data-umami-event-emplacement="sondages">
+  <span class="pq-texte"><span class="pq-tag">Nouveau · le quiz Sondax</span><span class="pq-titre">De quel candidat êtes&#8209;vous <em>vraiment</em> proche&nbsp;?</span><span class="pq-cta">Faire le quiz <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+  <span class="pq-pop"><span class="pq-case" style="background:#FFE14D"><img src="photos/le-pen-240.webp" alt="Marine Le Pen façon pop art" width="120" height="120" loading="lazy"></span><span class="pq-case" style="background:#FF6A4D"><img src="photos/melenchon-240.webp" alt="Jean-Luc Mélenchon façon pop art" width="120" height="120" loading="lazy"></span><span class="pq-case" style="background:#7FD3F7"><img src="photos/lisnard-240.webp" alt="David Lisnard façon pop art" width="120" height="120" loading="lazy"></span><span class="pq-case" style="background:#9BE38A"><img src="photos/glucksmann-240.webp" alt="Raphaël Glucksmann façon pop art" width="120" height="120" loading="lazy"></span></span>
+</a>
+<!-- END:promo-quiz -->
 </main>
 
 <footer class="site-footer">

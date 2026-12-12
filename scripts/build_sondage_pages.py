@@ -763,7 +763,7 @@ def build_page(sondage):
 
 EXTRA_CSS = """<style>
 .sondage-page { padding: 24px 16px 40px; }
-.sondage-inner { max-width: 780px; margin: 0 auto; }
+.sondage-inner { max-width: none; }
 
 .sondage-meta-line {
   font-size: 13.5px; color: var(--gris); margin: -8px 0 0;

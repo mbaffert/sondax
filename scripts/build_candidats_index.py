@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Génère site/candidats/index.html — index de tous les candidats.
 
-Liste les candidats avec leur nom, parti, dernier score (hypothèse principale
-du sondage le plus récent où ils apparaissent) et la date de ce sondage.
-Triés par score décroissant.
+Grille de cartes : portrait, nom, parti et dernier score (hypothèse principale
+du sondage le plus récent où ils apparaissent), triés par score décroissant ;
+les candidats absents du dernier sondage suivent, grisés, avec leur date.
 """
 
 import json
@@ -14,7 +14,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
 
 sys.path.insert(0, str(ROOT / "scripts"))
-from site_template import render_page
+from site_template import render_page, photo_attrs
 from balise_time import time_tag
 from sondages_io import charger as charger_sondages
 
@@ -117,34 +117,74 @@ group2.sort(key=lambda r: r["date"], reverse=True)
 
 # ---------- construction du HTML ----------
 
-def make_row(r):
+def initiales(nom):
+    return "".join(m[0] for m in nom.replace("-", " ").split()[:2]).upper()
+
+
+def make_card(r, score_max):
+    """Carte d'un candidat : portrait (ou initiales), nom, parti, dernier score et
+    barre à ses couleurs. Les candidats plus testés récemment (groupe 2) sont
+    grisés et indiquent la date de leur dernière mesure."""
     slug = r["slug"]
-    name_cell = f'<a href="../{slug}.html">{r["display_name"]}</a>' if r["has_page"] else r["display_name"]
-    score_cell = fmt_pct(r["score"])
-    date_cell = time_tag(r["date"], date_lettres(r["date"]))
-    return (
-        f'      <tr><td>{name_cell}</td><td>{r["parti"]}</td>'
-        f'<td style="text-align:right;font-variant-numeric:tabular-nums;">{score_cell}</td>'
-        f'<td>{date_cell}</td></tr>'
+    couleur = candidats[slug].get("couleur", "#9AA2AC")
+    photo = SITE / "photos" / f"{slug}.jpg"
+    if photo.exists():
+        visuel = f'<img {photo_attrs(f"photos/{slug}.jpg", 56, "../")} alt="" width="56" height="56" loading="lazy">'
+    else:
+        visuel = f'<span class="cg-ini">{initiales(r["display_name"])}</span>'
+    largeur = max(2, round(100 * r["score"] / score_max)) if score_max else 0
+    date = ""
+    if r.get("ancien"):
+        date = f'<span class="cg-date">Dernière mesure\u00a0: {time_tag(r["date"], date_lettres(r["date"]))}</span>'
+    contenu = (
+        f'<span class="cg-photo" style="border-color:{couleur}">{visuel}</span>'
+        f'<span class="cg-txt"><span class="cg-nom">{r["display_name"]}</span>'
+        f'<span class="cg-parti">{r["parti"]}</span>'
+        f'<span class="cg-score"><b>{fmt_pct(r["score"])}</b>'
+        f'<span class="cg-bar"><span style="width:{largeur}%;background:{couleur}"></span></span></span>'
+        f'{date}</span>'
     )
+    classe = "cg-carte cg-ancien" if r.get("ancien") else "cg-carte"
+    if r["has_page"]:
+        return f'      <a class="{classe}" href="../{slug}.html">{contenu}</a>'
+    return f'      <div class="{classe}">{contenu}</div>'
 
-table_rows = [make_row(r) for r in group1]
+
+for r in group2:
+    r["ancien"] = True
+score_max = max([r["score"] for r in group1] or [0])
+cartes = [make_card(r, score_max) for r in group1]
 if group2:
-    table_rows.append('      <tr><td colspan="4" style="padding:0;"><hr style="border:none;border-top:1px solid var(--bord);"></td></tr>')
-    table_rows.extend(make_row(r) for r in group2)
+    cartes.append('      <h2 class="cg-sep">Plus testés récemment</h2>')
+    cartes.extend(make_card(r, score_max) for r in group2)
 
-table_html = (
-    '    <table>\n'
-    '      <tr><th>Candidat</th><th>Parti</th>'
-    '<th style="text-align:right;">Score</th><th>Dernière mesure</th></tr>\n'
-    + "\n".join(table_rows) + "\n"
-    '    </table>'
-)
+CSS_GRILLE = """<style>
+.cg { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+.cg-carte { display: flex; gap: 12px; align-items: center; background: #fff; border: 1px solid #E3E5E0;
+  border-radius: 14px; padding: 12px 14px; color: var(--texte); text-decoration: none; }
+a.cg-carte:hover { border-color: var(--bleu-vif); text-decoration: none; }
+.cg-photo { flex: none; width: 56px; height: 56px; border-radius: 50%; border: 3px solid; overflow: hidden;
+  display: grid; place-items: center; background: #F2F3F0; }
+.cg-photo img { width: 100%; height: 100%; object-fit: cover; }
+.cg-ini { font: 600 18px var(--titre); color: var(--gris); }
+.cg-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.cg-nom { font-weight: 600; font-size: 15px; line-height: 1.3; }
+.cg-parti { font-size: 12px; color: var(--gris); }
+.cg-score { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
+.cg-score b { font: 600 16px var(--titre); min-width: 54px; }
+.cg-bar { flex: 1; height: 6px; background: #EEF0EC; border-radius: 3px; overflow: hidden; }
+.cg-bar span { display: block; height: 100%; }
+.cg-ancien { opacity: .6; }
+.cg-date { font-size: 11.5px; color: var(--gris); }
+h2.cg-sep { grid-column: 1 / -1; font-size: 14px; font-family: var(--corps); font-weight: 500; color: var(--gris); margin: 12px 0 0; }
+</style>"""
+
+grille_html = CSS_GRILLE + '\n    <div class="cg">\n' + "\n".join(cartes) + "\n    </div>"
 
 body_content = f"""<main>
   <p class="fil"><a href="/">Sondax</a> › Candidats</p>
   <h1>Candidats</h1>
-{table_html}
+{grille_html}
 </main>"""
 
 html = render_page(

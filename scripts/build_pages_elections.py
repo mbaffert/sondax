@@ -38,7 +38,7 @@ RETRO_PATH = ROOT / "data" / "derived" / "retro.json"
 sys.path.insert(0, str(ROOT / "scripts"))
 from series import score_candidat
 from balise_time import time_tag
-from site_template import head_commun
+from site_template import head_commun, footer_html, FOOTER_CSS
 from build_retro import rendre_bloc_page, j_du_jour
 import build_faq
 
@@ -382,6 +382,13 @@ def navigation(annee):
 # Pages
 # ---------------------------------------------------------------------------
 
+SOURCE_WIKI_EN = ('<span>Sondages passés · <a href="https://en.wikipedia.org" target="_blank">en.wikipedia.org</a> '
+                  '(versions figées, CC BY-SA 4.0)</span>')
+SOURCE_RESULTATS = ('<span>Résultats · Ministère de l’Intérieur via '
+                    '<a href="https://www.data.gouv.fr/datasets/6481e741d4cf002ec0efec9d" target="_blank">data.gouv.fr</a> '
+                    '(Licence Ouverte)</span>')
+
+
 def tete_page(titre, description, og_titre, url, extra_css=()):
     css = "".join(f'<link rel="stylesheet" href="assets/{c}">\n' for c in extra_css)
     return f"""<!DOCTYPE html>
@@ -412,7 +419,10 @@ def tete_page(titre, description, og_titre, url, extra_css=()):
 <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png">
 {head_commun()}
 <link rel="stylesheet" href="assets/header.css?v=6">
-{css}</head>
+{css}<style>
+{FOOTER_CSS}
+</style>
+</head>
 <body>
 
 <div id="site-header" class="sh"></div>
@@ -451,14 +461,7 @@ def page_election(e, elections):
 {build_faq.bloc_page("election", f"sur la présidentielle {a}", {"e": e, "elections": elections})}
 </main>
 
-<footer>
-  <div class="footer-inner">
-    <p id="attribution"></p>
-    <p>Résultats · Ministère de l’Intérieur via <a href="https://www.data.gouv.fr/datasets/6481e741d4cf002ec0efec9d" target="_blank">data.gouv.fr</a> (Licence Ouverte).</p>
-    <div id="footer-run"></div>
-    <p><a href="mailto:contact@sondax.fr">Contact</a> · <a href="a-propos.html">À propos</a> · Hébergeur : <a href="https://pages.github.com" target="_blank">GitHub Pages</a></p>
-  </div>
-</footer>
+{footer_html("", '<span id="attribution"></span>' + SOURCE_RESULTATS)}
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"></script>
 <script src="assets/end-labels.js?v=1"></script>
@@ -510,13 +513,7 @@ def page_precedentes(elections, retro):
   </div>
 </main>
 
-<footer>
-  <div class="footer-inner">
-    <p>Source : pages « Opinion polling for the … French presidential election » de <a href="https://en.wikipedia.org" target="_blank">en.wikipedia.org</a>, versions figées (CC BY-SA 4.0).</p>
-    <p>Résultats · Ministère de l’Intérieur via <a href="https://www.data.gouv.fr/datasets/6481e741d4cf002ec0efec9d" target="_blank">data.gouv.fr</a> (Licence Ouverte).</p>
-    <p><a href="mailto:contact@sondax.fr">Contact</a> · <a href="a-propos.html">À propos</a> · Hébergeur : <a href="https://pages.github.com" target="_blank">GitHub Pages</a></p>
-  </div>
-</footer>
+{footer_html("", SOURCE_WIKI_EN + SOURCE_RESULTATS)}
 
 <script src="assets/bloc-retro.js?v=3" defer></script>
 

@@ -33,6 +33,20 @@
 <link rel="ard" href="/.well-known/ard.json">
 <link rel="ai-catalog" href="/.well-known/ai-catalog.json">
 <link rel="stylesheet" href="assets/header.css?v=5">
+<style data-inline="bandeau-simulateur.css">
+/* Bandeau d'invitation vers le simulateur (home sous la galerie des candidats,
+   pages candidat sous l'en-tête). Intégré en <style> par inline_css.py. */
+.bsim { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px 16px;
+  background: #0B2E6F; color: #fff; padding: 12px 20px; margin: 0 0 20px; border-radius: 10px;
+  font-family: var(--corps, "IBM Plex Sans", sans-serif); font-size: 16px; font-weight: 600; text-align: center; }
+.bsim--plein { margin: 0; border-radius: 0; }
+.bsim-tag { background: #F23D5B; color: #fff; font-size: 11px; font-weight: 700; letter-spacing: .06em;
+  border-radius: 4px; padding: 3px 8px; }
+.bsim-cta { background: #fff; color: #0B2E6F; font-size: 15px; font-weight: 700; text-decoration: none;
+  border-radius: 999px; padding: 7px 18px; white-space: nowrap; }
+.bsim-cta:hover, .bsim-cta:focus-visible { background: #DCE8FF; }
+@media (max-width: 600px) { .bsim { font-size: 15px; padding: 12px 14px; } }
+</style>
 <style>
   :root {
     --bleu-vif: #0A62DC;
@@ -214,6 +228,8 @@ footer .footer-inner:not(.al-grille) .footer-alertes { max-width: 340px; margin-
 <div id="site-header" class="sh"><div class="sh-inner"><a class="sh-logo" href="/" aria-label="Sondax — accueil"><svg viewBox="0 0 44 24" aria-hidden="true"><path d="M4 7 C 12 7, 14 17, 22 17 C 30 17, 32 7, 40 7" fill="none" stroke="#0C6CF2" stroke-width="5.5" stroke-linecap="round"/><path d="M4 17 C 12 17, 14 7, 22 7 C 30 7, 32 17, 40 17" fill="none" stroke="#F23D5B" stroke-width="5.5" stroke-linecap="round"/></svg><span class="sh-wordmark">sondax</span></a><nav class="sh-nav" aria-label="Navigation principale"><a href="/">Accueil</a><div class="menu-candidats"><a href="candidats/" class="menu-candidats-label">Candidats</a><div class="menu-panneau"><a href="le-pen.html">Marine Le Pen</a><a href="philippe.html">Édouard Philippe</a><a href="melenchon.html">Jean-Luc Mélenchon</a><a href="glucksmann.html">Raphaël Glucksmann</a><a href="hollande.html">François Hollande</a><a href="lisnard.html">David Lisnard</a><a href="attal.html">Gabriel Attal</a><a href="retailleau.html">Bruno Retailleau</a><a href="tondelier.html">Marine Tondelier</a><a href="zemmour.html">Éric Zemmour</a><a href="roussel.html">Fabien Roussel</a><a href="riner.html">Teddy Riner</a><a href="polony.html">Natacha Polony</a><a href="dupont-aignan.html">Nicolas Dupont-Aignan</a><a href="ruffin.html">François Ruffin</a><a href="arthaud.html">Nathalie Arthaud</a><a href="asselineau.html">François Asselineau</a></div></div><a href="sondages.html">Tous les sondages</a><a href="modele-sondax.html">Modèle Sondax</a><a href="simulateur.html">Simulateur</a><a href="instituts.html">Instituts</a><a href="precedentes-elections.html">Élections passées</a><a href="methodologie.html">Méthode</a><a href="donnees.html">Données</a></nav><div class="sh-sub-slot"></div><div class="sh-cd"><span class="sh-cd-big">J−136</span><span class="sh-cd-date sh-cd-date-longue">1<sup>er</sup> tour · 18 avril 2027</span><span class="sh-cd-date sh-cd-date-courte">18 avril</span></div><button type="button" class="sh-menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="sh-panel"><span class="sh-menu-bars" aria-hidden="true"><span></span><span></span><span></span></span><span class="sh-menu-txt" aria-hidden="true">Menu</span></button></div><nav class="sh-panel" id="sh-panel" aria-label="Navigation principale"><a href="/">Accueil</a><div class="menu-candidats"><a href="candidats/" class="menu-candidats-label">Candidats</a><div class="menu-panneau"><a href="le-pen.html">Marine Le Pen</a><a href="philippe.html">Édouard Philippe</a><a href="melenchon.html">Jean-Luc Mélenchon</a><a href="glucksmann.html">Raphaël Glucksmann</a><a href="hollande.html">François Hollande</a><a href="lisnard.html">David Lisnard</a><a href="attal.html">Gabriel Attal</a><a href="retailleau.html">Bruno Retailleau</a><a href="tondelier.html">Marine Tondelier</a><a href="zemmour.html">Éric Zemmour</a><a href="roussel.html">Fabien Roussel</a><a href="riner.html">Teddy Riner</a><a href="polony.html">Natacha Polony</a><a href="dupont-aignan.html">Nicolas Dupont-Aignan</a><a href="ruffin.html">François Ruffin</a><a href="arthaud.html">Nathalie Arthaud</a><a href="asselineau.html">François Asselineau</a></div></div><a href="sondages.html">Tous les sondages</a><a href="modele-sondax.html">Modèle Sondax</a><a href="simulateur.html">Simulateur</a><a href="instituts.html">Instituts</a><a href="precedentes-elections.html">Élections passées</a><a href="methodologie.html">Méthode</a><a href="donnees.html">Données</a></nav></div>
 <script defer src="assets/header-data.js?v=3"></script>
 <script defer src="assets/header.js?v=8"></script>
+
+<div class="bsim bsim--plein"><span class="bsim-tag">NOUVEAU</span><span>Qui peut gagner au second tour&nbsp;?</span><a class="bsim-cta" href="/simulateur.html">Ouvrir le simulateur</a></div>
 
 <div class="page-candidat">
 <main>

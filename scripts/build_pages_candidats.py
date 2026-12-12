@@ -381,6 +381,7 @@ def wrap_in_site_template(slug, fiche, raw_html):
 <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png">
 {head_commun()}
 <link rel="stylesheet" href="assets/header.css?v=5">
+<link rel="stylesheet" href="assets/bandeau-simulateur.css?v=1">
 <style>
   :root {{
     --bleu-vif: #0A62DC;
@@ -424,6 +425,8 @@ def wrap_in_site_template(slug, fiche, raw_html):
 <div id="site-header" class="sh"></div>
 <script defer src="assets/header-data.js?v=3"></script>
 <script defer src="assets/header.js?v=8"></script>
+
+<div class="bsim bsim--plein"><span class="bsim-tag">NOUVEAU</span><span>Qui peut gagner au second tour&nbsp;?</span><a class="bsim-cta" href="/simulateur.html">Ouvrir le simulateur</a></div>
 
 <div class="page-candidat">
 <main>

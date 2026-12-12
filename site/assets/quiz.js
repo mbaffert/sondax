@@ -180,6 +180,11 @@
     return '<div class="caric-pop" role="img" aria-label="Portrait de ' + esc(c.nom) + ' façon pop art">' + cases + '</div>';
   }
 
+  /* Mesure d'audience anonyme (Umami) : thèmes choisis et candidat final, rien d'autre. */
+  function suivre(nom, donnees) {
+    try { if (typeof umami !== 'undefined' && umami.track) umami.track(nom, donnees); } catch (e) { /* bloqueur, hors ligne */ }
+  }
+
   function demarrer(doc) {
     var noeud = doc.getElementById('quiz-data');
     if (noeud) jeu(doc, JSON.parse(noeud.textContent));
@@ -400,6 +405,10 @@
       if (act === 'go' && S.choisis.length === NB_T) {
         Object.keys(S.manches).forEach(function (k) { if (S.choisis.indexOf(k) < 0) delete S.manches[k]; });
         S.etape = 0;
+        if (!S.suivi) {
+          S.suivi = true;
+          S.choisis.forEach(function (t, i) { suivre('quiz-theme', {theme: nomTheme[t], rang: i + 1}); });
+        }
         rendreJeu();
         montrer('jeu', 'h2');
       }
@@ -532,6 +541,7 @@
       var max = NB_T * BAREME.reduce(function (a, b) { return a + b; }, 0);
       var top = marques[0], c = D.cands[top.id];
       var exaequo = marques.filter(function (r) { return r !== top && r.points === top.points; });
+      suivre('quiz-resultat', {candidat: c.nom, egalite: exaequo.length ? 'oui' : 'non'});
 
       var note = '';
       if (exaequo.length) {
@@ -585,7 +595,7 @@
           '<button type="button" class="qz-btn qz-btn-grand" data-act="rejouer">Rejouer</button>' +
           '<a class="qz-btn qz-btn-ghost qz-btn-grand" href="propositions.html">Voir toutes les propositions</a>' +
         '</div>' +
-        '<p class="qz-prive">' + ICO_CADENAS + '<span>Calculé sur votre appareil&nbsp;: rien n\'a été envoyé ni enregistré. ' +
+        '<p class="qz-prive">' + ICO_CADENAS + '<span>Calculé sur votre appareil. Seuls vos thèmes et ce résultat sont comptés, anonymement. ' +
           '<a href="methode.html">Comment ça marche&nbsp;?</a></span></p>';
       annoncer('Résultat : vous êtes le plus proche de ' + c.nom + ', avec ' + top.points + ' points sur ' + max + '.');
     }

@@ -56,7 +56,7 @@ def bloc_banniere(top, candidats, emplacement):
     return (f'{LIEN_CSS}\n<a class="pq" href="/quiz/" data-umami-event="quiz-promo" '
             f'data-umami-event-emplacement="{emplacement}">\n'
             f'  <span class="pq-texte"><span class="pq-tag">Nouveau · le quiz Sondax</span>'
-            f'<span class="pq-titre">De quel candidat êtes-vous <em>vraiment</em> proche&nbsp;?</span>'
+            f'<span class="pq-titre">De quel candidat êtes&#8209;vous <em>vraiment</em> proche&nbsp;?</span>'
             f'<span class="pq-cta">Faire le quiz {FLECHE}</span></span>\n'
             f'  <span class="pq-pop">{cases}</span>\n</a>')
 

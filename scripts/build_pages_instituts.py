@@ -186,7 +186,21 @@ EXTRA_CSS = """<style>
 .date a { font-weight: 500; }
 .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 
-/* Liste des instituts */
+/* Liste des instituts : grille de cartes (logo, nom, nombre de sondages, dernier) */
+.ic-grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; margin-top: 22px; }
+.ic-carte { display: flex; flex-direction: column; gap: 6px; background: var(--carte, #fff); border: 1px solid var(--bord);
+  border-radius: 16px; padding: 18px 20px; color: var(--texte); text-decoration: none; }
+a.ic-carte:hover { border-color: var(--bleu-vif); text-decoration: none; }
+.ic-tete { height: 34px; display: flex; align-items: center; margin-bottom: 6px; }
+.ic-logo { display: block; height: 26px; width: auto; max-width: 170px; }
+.ic-nom-seul { font: 700 22px/1 var(--titre); letter-spacing: -.02em; }
+.ic-nom { font-weight: 600; font-size: 14.5px; }
+.ic-n { font-size: 13.5px; color: var(--gris); }
+.ic-n b { font: 600 17px var(--titre); color: var(--texte); }
+.ic-bar { height: 6px; border-radius: 3px; background: #EEF0EC; overflow: hidden; }
+.ic-bar span { display: block; height: 100%; background: var(--bleu-vif); }
+.ic-date { font-size: 12.5px; color: var(--gris); }
+/* Ancien tableau des instituts */
 .liste-instituts td { vertical-align: middle; }
 .liste-instituts .logo-cell { width: 120px; padding-right: 16px; }
 .liste-instituts .logo-cell img { display: block; height: 18px; width: auto; max-width: 110px; }
@@ -413,15 +427,23 @@ def build_page_index(slugs):
              f"présidentielle 2027, publiés par {len(slugs)}\u00a0instituts. "
              f"Leurs terrains se sont achevés {periode(debut, fin, balise=True)}.")
 
-    rows = []
+    n_max = max(len(par_institut[sl]) for sl in slugs)
+    cartes = []
     for slug in slugs:
         inst = referentiel[slug]
         liste = par_institut[slug]
-        rows.append(
-            f'<tr><td class="logo-cell">{logo_html(inst, "", "")}</td>'
-            f'<td class="inst-nom"><a href="instituts/{slug}.html">{ESC(inst["nom_complet"])}</a></td>'
-            f'<td class="num">{len(liste)}</td>'
-            f'<td class="num">{time_tag(liste[0]["terrain_fin"], fmt_date(liste[0]["terrain_fin"]))}</td></tr>'
+        logo = logo_html(inst, "ic-logo", "")
+        tete = logo or f'<span class="ic-nom-seul">{ESC(inst["nom"])}</span>'
+        n = len(liste)
+        cartes.append(
+            f'<a class="ic-carte" href="instituts/{slug}.html">'
+            f'<span class="ic-tete">{tete}</span>'
+            + (f'<span class="ic-nom">{ESC(inst["nom_complet"])}</span>'
+               if logo or inst["nom_complet"] != inst["nom"] else "")
+            + f'<span class="ic-n"><b>{n}</b>\u00a0sondage{"s" if n > 1 else ""}</span>'
+            f'<span class="ic-bar"><span style="width:{max(4, round(100 * n / n_max))}%"></span></span>'
+            f'<span class="ic-date">Dernier\u00a0: {time_tag(liste[0]["terrain_fin"], fmt_date(liste[0]["terrain_fin"]))}</span>'
+            f'</a>'
         )
 
     body = f"""<main class="institut-page">
@@ -429,13 +451,9 @@ def build_page_index(slugs):
     <nav class="fil" aria-label="Fil d’Ariane"><a href="/">Sondax</a></nav>
     <h1>Instituts de sondage de la présidentielle 2027</h1>
     <p class="inst-chapeau">{intro}</p>
-    <div class="section-sep"></div>
-    <table class="liste-instituts">
-      <thead><tr><th><span class="sr-only">Logo</span></th><th>Institut</th><th class="num">Sondages</th><th class="num">Dernier</th></tr></thead>
-      <tbody>
-{chr(10).join(rows)}
-      </tbody>
-    </table>
+    <div class="ic-grille">
+{chr(10).join(cartes)}
+    </div>
   </div>
 </main>"""
 

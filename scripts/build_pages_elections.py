@@ -411,13 +411,13 @@ def tete_page(titre, description, og_titre, url, extra_css=()):
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
 <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png">
 {head_commun()}
-<link rel="stylesheet" href="assets/header.css?v=5">
+<link rel="stylesheet" href="assets/header.css?v=6">
 {css}</head>
 <body>
 
 <div id="site-header" class="sh"></div>
 <script defer src="assets/header-data.js"></script>
-<script defer src="assets/header.js?v=8"></script>
+<script defer src="assets/header.js?v=9"></script>
 
 """
 

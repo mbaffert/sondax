@@ -88,7 +88,7 @@ def render_page(*, title, meta_description, canonical, body_content,
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
 <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png">
 {head_commun(p)}
-<link rel="stylesheet" href="{p}assets/header.css?v=5">
+<link rel="stylesheet" href="{p}assets/header.css?v=6">
 <style>
   :root {{
     --bleu-vif: #0A62DC;
@@ -144,7 +144,7 @@ def render_page(*, title, meta_description, canonical, body_content,
 
 <div id="site-header" class="sh"></div>
 <script defer src="{p}assets/header-data.js?v=3"></script>
-<script defer src="{p}assets/header.js?v=8"></script>
+<script defer src="{p}assets/header.js?v=9"></script>
 
 {body_content}
 

@@ -168,6 +168,9 @@
    * même ordre pour tous les candidats.
    */
   var POP_FONDS = ['#FFE14D', '#FF6A4D', '#7FD3F7', '#9BE38A'];
+  var ICO_POIGNEE = '<svg viewBox="0 0 12 18" width="12" height="18"><g fill="currentColor"><circle cx="3" cy="3" r="1.6"/><circle cx="9" cy="3" r="1.6"/><circle cx="3" cy="9" r="1.6"/><circle cx="9" cy="9" r="1.6"/><circle cx="3" cy="15" r="1.6"/><circle cx="9" cy="15" r="1.6"/></g></svg>';
+  var ICO_HAUT = '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 10l4-4 4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var ICO_BAS = '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   function caricature(c) {
     var cases = POP_FONDS.map(function (f) {
       var dedans = c.photo ? '<img src="' + esc(c.photo) + '" alt="">' :
@@ -249,20 +252,118 @@
     }
 
     /* ---- écran des thèmes ---- */
+
+    /* ---- glisser-déposer (souris, doigt, stylet) ----
+     * Sources [data-drag], cibles [data-drop]. Souris : le glissement démarre après 6 px.
+     * Doigt : appui long (220 ms) sur les cartes de la liste, pour laisser défiler la page ;
+     * départ immédiat dans les podiums (touch-action: none). Le toucher simple reste un clic. */
+    var dnd = null, clicBloque = false;
+    function cibleSous(x, y) {
+      var e = document.elementFromPoint(x, y);
+      return e ? e.closest('[data-drop]') : null;
+    }
+    function debutGlisse(d) {
+      var r = d.src.getBoundingClientRect();
+      var g = d.src.cloneNode(true);
+      g.removeAttribute('id'); g.classList.add('qz-fantome'); g.setAttribute('aria-hidden', 'true');
+      g.style.width = r.width + 'px'; g.style.left = r.left + 'px'; g.style.top = r.top + 'px';
+      (document.querySelector('.quiz') || document.body).appendChild(g);
+      d.g = g; d.dx = d.x0 - r.left; d.dy = d.y0 - r.top; d.actif = true;
+      d.src.classList.add('is-source');
+      if (navigator.vibrate) { try { navigator.vibrate(12); } catch (e) {} }
+    }
+    function bougeGlisse(x, y) {
+      dnd.g.style.left = (x - dnd.dx) + 'px'; dnd.g.style.top = (y - dnd.dy) + 'px';
+      var c = cibleSous(x, y);
+      if (c !== dnd.cible) {
+        if (dnd.cible) dnd.cible.classList.remove('is-cible');
+        dnd.cible = c;
+        if (c) c.classList.add('is-cible');
+      }
+      var h = window.innerHeight, v = y < 90 ? -14 : y > h - 90 ? 14 : 0;
+      dnd.defil = v;
+    }
+    function defiler() {
+      if (!dnd) return;
+      if (dnd.actif && dnd.defil) window.scrollBy(0, dnd.defil);
+      dnd.raf = requestAnimationFrame(defiler);
+    }
+    function finDnd(deposer) {
+      var d = dnd; dnd = null;
+      if (!d) return;
+      clearTimeout(d.timer); cancelAnimationFrame(d.raf);
+      if (!d.actif) return;
+      clicBloque = true; setTimeout(function () { clicBloque = false; }, 0);
+      if (d.g) d.g.remove();
+      d.src.classList.remove('is-source');
+      if (d.cible) d.cible.classList.remove('is-cible');
+      if (deposer && d.cible) d.deposer(d.src.getAttribute('data-drag'), d.cible.getAttribute('data-drop'));
+    }
+    function activerGlisser(zone, deposer) {
+      zone.addEventListener('pointerdown', function (ev) {
+        if (ev.button > 0 || dnd) return;
+        var src = ev.target.closest('[data-drag]');
+        if (!src || ev.target.closest('.qz-mini')) return;
+        var immediat = ev.pointerType === 'mouse' || src.matches('.qz-pod, .qz-tslot');
+        dnd = {src: src, x0: ev.clientX, y0: ev.clientY, actif: false, cible: null, deposer: deposer, defil: 0,
+          immediat: immediat, id: ev.pointerId, touche: ev.pointerType !== 'mouse'};
+        if (!immediat) dnd.timer = setTimeout(function () {
+          if (dnd && !dnd.actif) { debutGlisse(dnd); bougeGlisse(dnd.x0, dnd.y0); }
+        }, 220);
+        dnd.raf = requestAnimationFrame(defiler);
+      });
+      // Pendant un appui long sur mobile, empêcher le défilement une fois le glissement lancé.
+      zone.addEventListener('touchmove', function (ev) { if (dnd && dnd.actif) ev.preventDefault(); }, {passive: false});
+      zone.addEventListener('contextmenu', function (ev) { if (dnd) ev.preventDefault(); });
+      zone.addEventListener('click', function (ev) {
+        if (clicBloque) { ev.stopImmediatePropagation(); ev.preventDefault(); }
+      }, true);
+    }
+    window.addEventListener('pointermove', function (ev) {
+      if (!dnd || ev.pointerId !== dnd.id) return;
+      var dist = Math.abs(ev.clientX - dnd.x0) + Math.abs(ev.clientY - dnd.y0);
+      if (!dnd.actif) {
+        if (dnd.immediat && dist > 6) debutGlisse(dnd);
+        else if (!dnd.immediat && dist > 10) { finDnd(false); return; }   // l'utilisateur fait défiler
+        else return;
+      }
+      ev.preventDefault();
+      bougeGlisse(ev.clientX, ev.clientY);
+    }, {passive: false});
+    window.addEventListener('pointerup', function () { finDnd(true); });
+    window.addEventListener('pointercancel', function () { finDnd(false); });
+
+    function placer(liste, valeur, rang, max) {
+      var i = liste.indexOf(valeur);
+      if (i >= 0) liste.splice(i, 1);
+      rang = Math.max(0, Math.min(rang, liste.length));
+      liste.splice(rang, 0, valeur);
+      if (liste.length > max) liste.splice(max);
+    }
+
     function rendreThemes() {
       var n = S.choisis.length;
       var puces = S.ordre.map(function (t) {
         var on = S.choisis.indexOf(t.id) >= 0;
         var bloque = !on && n >= NB_T;
-        return '<button type="button" class="qz-theme' + (on ? ' is-on' : '') + '" data-t="' + t.id + '" aria-pressed="' + on + '"' +
+        return '<button type="button" class="qz-theme' + (on ? ' is-on' : '') + '" data-drag="t:' + t.id + '" data-t="' + t.id + '" aria-pressed="' + on + '"' +
           (bloque ? ' aria-disabled="true"' : '') + '>' + icone(t.id) + '<span>' + esc(t.nom) + '</span>' +
           '<i class="qz-coche" aria-hidden="true"></i></button>';
       }).join('');
+      var cases = '';
+      for (var k = 0; k < NB_T; k++) {
+        var tk = S.choisis[k];
+        cases += tk ? '<li class="qz-tslot is-on" data-drag="s:' + k + '" data-drop="s:' + k + '"><span class="qz-tnum">' + (k + 1) + '</span>' +
+            icone(tk) + '<span class="qz-tslot-nom">' + esc(nomTheme[tk]) + '</span>' +
+            '<button type="button" class="qz-mini qz-retire" data-t="' + tk + '" aria-label="Retirer ' + esc(nomTheme[tk]) + '">×</button></li>' :
+          '<li class="qz-tslot is-vide" data-drop="s:' + k + '"><span class="qz-tnum">' + (k + 1) + '</span><span class="qz-tslot-nom">Glissez ou touchez un thème</span></li>';
+      }
       el.themes.innerHTML =
         '<div class="qz-tete"><span class="qz-etape">Avant de jouer</span></div>' +
         '<h2 id="qz-themes-titre" tabindex="-1">Choisissez <span class="qz-mark">5 thèmes</span></h2>' +
-        '<p class="qz-sous">Ceux qui comptent le plus pour vous. Ils sont affichés dans un ordre tiré au hasard.</p>' +
-        '<div class="qz-grille-themes">' + puces + '</div>' +
+        '<p class="qz-sous">Ceux qui comptent le plus pour vous&nbsp;: touchez-les ou faites-les glisser dans vos priorités. Ils sont affichés dans un ordre tiré au hasard.</p>' +
+        '<div class="qz-podium qz-podium-t"><p class="qz-podtit">Vos priorités</p><ol class="qz-tslots">' + cases + '</ol></div>' +
+        '<div class="qz-grille-themes" data-drop="tliste">' + puces + '</div>' +
         '<div class="qz-barre">' +
           '<button type="button" class="qz-btn qz-btn-ghost" data-act="accueil">Retour</button>' +
           '<span class="qz-compteur" aria-live="polite"><b>' + n + '</b>/' + NB_T + '<span class="qz-vh"> thèmes choisis</span></span>' +
@@ -270,6 +371,15 @@
         '</div>' +
         '<p class="qz-aide" id="qz-aide-themes">' + (n >= NB_T ? 'Pour changer, retirez d\'abord un thème.' : '&nbsp;') + '</p>';
     }
+
+    activerGlisser(el.themes, function (src, dst) {
+      var t = src.slice(0, 2) === 't:' ? src.slice(2) : S.choisis[+src.slice(2)];
+      if (!t) return;
+      if (dst === 'tliste') { var i = S.choisis.indexOf(t); if (i >= 0) S.choisis.splice(i, 1); }
+      else if (dst.slice(0, 2) === 's:') placer(S.choisis, t, +dst.slice(2), NB_T);
+      rendreThemes();
+      annoncer(S.choisis.length + ' thèmes choisis sur ' + NB_T + '.');
+    });
 
     el.themes.addEventListener('click', function (ev) {
       var b = ev.target.closest('button');
@@ -308,11 +418,23 @@
       }).join('');
       var items = m.ecran.map(function (p) {
         var r = m.choix.indexOf(p.id);
-        return '<li><button type="button" class="qz-prop' + (r >= 0 ? ' is-on' : '') + '" data-p="' + esc(p.id) + '" aria-pressed="' + (r >= 0) + '">' +
+        return '<li><button type="button" class="qz-prop' + (r >= 0 ? ' is-on' : '') + '" data-drag="p:' + esc(p.id) + '" data-p="' + esc(p.id) + '" aria-pressed="' + (r >= 0) + '">' +
           '<span class="qz-rang" aria-hidden="true">' + (r >= 0 ? r + 1 : '') + '</span>' +
           '<span class="qz-ptxt">' + esc(p.x) + '</span>' +
           (r >= 0 ? '<span class="qz-vh"> (choix n° ' + (r + 1) + ')</span>' : '') + '</button></li>';
       }).join('');
+      var podium = '';
+      for (var k = 0; k < NB_C; k++) {
+        var pid = m.choix[k], pp = pid ? m.ecran.filter(function (x) { return x.id === pid; })[0] : null;
+        podium += pp ?
+          '<li class="qz-pod is-on" data-i="' + k + '" data-drag="r:' + k + '" data-drop="r:' + k + '"><span class="qz-poign" aria-hidden="true">' + ICO_POIGNEE + '</span>' +
+            '<span class="qz-rang">' + (k + 1) + '</span><span class="qz-podtxt">' + esc(pp.x) + '</span>' +
+            '<span class="qz-podbtns">' +
+              '<button type="button" class="qz-mini" data-mv="-1" data-i="' + k + '"' + (k === 0 ? ' disabled' : '') + ' aria-label="Monter au rang ' + k + '">' + ICO_HAUT + '</button>' +
+              '<button type="button" class="qz-mini" data-mv="1" data-i="' + k + '"' + (k === m.choix.length - 1 ? ' disabled' : '') + ' aria-label="Descendre au rang ' + (k + 2) + '">' + ICO_BAS + '</button>' +
+            '</span></li>' :
+          '<li class="qz-pod is-vide" data-drop="r:' + k + '"><span class="qz-rang">' + (k + 1) + '</span><span class="qz-podtxt">' + BAREME[k] + ' point' + (BAREME[k] > 1 ? 's' : '') + '</span></li>';
+      }
       var slots = '';
       for (var i = 0; i < NB_C; i++) slots += '<i class="' + (i < m.choix.length ? 'ok' : '') + '">' + (i + 1) + '</i>';
       var dernier = S.etape === S.choisis.length - 1;
@@ -322,9 +444,10 @@
           '<span class="qz-etape">Thème ' + (S.etape + 1) + ' sur ' + S.choisis.length + '</span></div>' +
         '<h2 id="qz-jeu-titre" tabindex="-1">Vos <span class="qz-mark">3 préférées</span>, dans l\'ordre</h2>' +
         '<p class="qz-sous">Touchez-en trois&nbsp;: la 1<sup>re</sup> vaut 3 points, la 2<sup>e</sup> 2 points, la 3<sup>e</sup> 1 point. ' +
-          'Touchez à nouveau pour retirer.</p>' +
+          'Touchez à nouveau pour retirer. Vous pouvez aussi les faire glisser dans votre podium.</p>' +
+        '<div class="qz-podium"><p class="qz-podtit">Votre podium</p><ol class="qz-pods">' + podium + '</ol></div>' +
         '<p class="qz-autres"><button type="button" class="qz-lien" data-act="autres">' + ICO_MELANGE + 'Autres propositions</button></p>' +
-        '<ul class="qz-props" role="list">' + items + '</ul>' +
+        '<ul class="qz-props" role="list" data-drop="liste">' + items + '</ul>' +
         '<div class="qz-barre">' +
           '<button type="button" class="qz-btn qz-btn-ghost" data-act="retour">Retour</button>' +
           '<span class="qz-slots" aria-hidden="true">' + slots + '</span>' +
@@ -334,10 +457,37 @@
         '</div>';
     }
 
+    function deplacer(m, i0, i1) {
+      if (i1 < 0 || i1 >= m.choix.length || i0 === i1) return;
+      var x = m.choix.splice(i0, 1)[0];
+      m.choix.splice(i1, 0, x);
+      rendreJeu();
+      annoncer('Ordre modifié : ' + m.choix.length + ' propositions classées.');
+    }
+
+
+    activerGlisser(el.jeu, function (src, dst) {
+      var m = manche(S.choisis[S.etape]);
+      var id = src.slice(0, 2) === 'p:' ? src.slice(2) : m.choix[+src.slice(2)];
+      if (!id) return;
+      if (dst === 'liste') { var i = m.choix.indexOf(id); if (i >= 0) m.choix.splice(i, 1); }
+      else if (dst.slice(0, 2) === 'r:') placer(m.choix, id, +dst.slice(2), NB_C);
+      rendreJeu();
+      annoncer(m.choix.length + ' sur 3 choisies.');
+    });
+
     el.jeu.addEventListener('click', function (ev) {
       var b = ev.target.closest('button');
       if (!b || b.disabled) return;
       var t = S.choisis[S.etape], m = manche(t);
+      var mv = b.getAttribute('data-mv');
+      if (mv) {
+        var i0 = +b.getAttribute('data-i'), i1 = i0 + (+mv);
+        deplacer(m, i0, i1);
+        var nb2 = el.jeu.querySelector('[data-mv="' + mv + '"][data-i="' + i1 + '"]') || el.jeu.querySelector('.qz-pod[data-i="' + i1 + '"] .qz-mini:not([disabled])');
+        if (nb2) nb2.focus();
+        return;
+      }
       var id = b.getAttribute('data-p');
       if (id) {
         var i = m.choix.indexOf(id);

@@ -157,7 +157,7 @@ def bloc_partage():
     </div>
   </div>
 </details>
-<script src="assets/partage-premier-tour.js?v=2" defer></script>'''
+<script src="assets/partage-premier-tour.js?v=3" defer></script>'''
 
 
 def injecter(html_bloc):

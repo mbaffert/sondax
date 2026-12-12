@@ -65,6 +65,7 @@ jobs:
           python scripts/modele.py
           python scripts/partage_modele.py
           python scripts/build_modele.py
+          python scripts/build_promo_quiz.py
           python scripts/build_methode_modele.py
           python scripts/build_donnees.py
           # Moyenne du jour en JSON (site/donnees/moyenne.json) : avant build_jsonld_dataset et build_llms

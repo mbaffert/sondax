@@ -48,7 +48,6 @@ PAGES_PRINCIPALES = [
     ("sondages.html", "Tous les sondages"),
     ("modele-sondax.html", "Modèle Sondax"),
     ("simulateur.html", "Simulateur"),
-    ("simulateur-complet.html", "Simulateur (version complète)"),
     ("methodologie.html", "Méthode"),
     ("precedentes-elections.html", "Élections passées"),
     ("instituts.html", "Instituts"),

@@ -34,6 +34,20 @@
 <link rel="ard" href="/.well-known/ard.json">
 <link rel="ai-catalog" href="/.well-known/ai-catalog.json">
 <link rel="stylesheet" href="assets/header.css?v=5">
+<style data-inline="bandeau-simulateur.css">
+/* Bandeau d'invitation vers le simulateur (home sous la galerie des candidats,
+   pages candidat sous l'en-tête). Intégré en <style> par inline_css.py. */
+.bsim { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px 16px;
+  background: #0B2E6F; color: #fff; padding: 12px 20px; margin: 0 0 20px; border-radius: 10px;
+  font-family: var(--corps, "IBM Plex Sans", sans-serif); font-size: 16px; font-weight: 600; text-align: center; }
+.bsim--plein { margin: 0; border-radius: 0; }
+.bsim-tag { background: #F23D5B; color: #fff; font-size: 11px; font-weight: 700; letter-spacing: .06em;
+  border-radius: 4px; padding: 3px 8px; }
+.bsim-cta { background: #fff; color: #0B2E6F; font-size: 15px; font-weight: 700; text-decoration: none;
+  border-radius: 999px; padding: 7px 18px; white-space: nowrap; }
+.bsim-cta:hover, .bsim-cta:focus-visible { background: #DCE8FF; }
+@media (max-width: 600px) { .bsim { font-size: 15px; padding: 12px 14px; } }
+</style>
 <style data-inline="bloc-chart.css">
 /* Graphique du premier tour et liste de candidats à cocher,
    partagés par la home et les pages institut (voir bloc-chart.js). */
@@ -566,6 +580,9 @@ footer .footer-inner:not(.al-grille) .footer-alertes { max-width: 340px; margin-
       </div>
     </div>
   </div>
+
+  <!-- Bandeau simulateur -->
+  <div class="bsim"><span class="bsim-tag">NOUVEAU</span><span>Qui peut gagner au second tour&nbsp;?</span><a class="bsim-cta" href="/simulateur.html">Ouvrir le simulateur</a></div>
 
   <!-- BEGIN:bloc-modele -->
 <style>

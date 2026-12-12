@@ -47,6 +47,12 @@
   border-radius: 999px; padding: 7px 18px; white-space: nowrap; }
 .bsim-cta:hover, .bsim-cta:focus-visible { background: #DCE8FF; }
 @media (max-width: 600px) { .bsim { font-size: 15px; padding: 12px 14px; } }
+/* Bannière du simulateur, même gabarit que celle du quiz (.pq) */
+.pq-vs { flex: none; position: relative; width: 150px; aspect-ratio: 1; display: grid; grid-template-columns: 1fr 1fr;
+  gap: 4px; padding: 4px; background: #202632; transform: rotate(3deg); box-shadow: 0 18px 30px -14px rgba(0,0,0,.7); }
+.pq-vs b { position: absolute; inset: 0; display: grid; place-items: center; font: 700 44px/1 "Space Grotesk", sans-serif;
+  color: #0B2E6F; letter-spacing: -.03em; }
+@media (max-width: 640px) { .pq-vs { width: 104px; gap: 3px; padding: 3px; } .pq-vs b { font-size: 32px; } }
 </style>
 <style data-inline="bloc-chart.css">
 /* Graphique du premier tour et liste de candidats à cocher,
@@ -143,6 +149,8 @@
     box-shadow: 0 1px 2px rgba(32,38,50,0.04); }
   .bloc .section-label { font-family: 'IBM Plex Mono', monospace; font-size: 10.5px;
     letter-spacing: 0.14em; text-transform: uppercase; color: var(--bleu-vif); margin-bottom: 8px; }
+  /* Accueil allégé : le titre de chaque bloc suffit, sans surtitre (sauf « Dernier sondage ») */
+  .bloc > .section-label, .bloc-modele > .section-label { display: none; }
   .bloc h2 { font-family: var(--titre); font-size: 25px; font-weight: 600;
     letter-spacing: -0.02em; margin: 0 0 5px; color: var(--texte); }
   .bloc .subtitle { font-size: 13.5px; color: var(--gris); margin-bottom: 18px; }
@@ -195,6 +203,19 @@
   .t2-duels td:last-child a { text-decoration: underline; text-underline-offset: 2px; }
   .t2-score-col { width: 5.5em; }
   .t2-score-cell { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  /* Cartes des duels de second tour */
+  .t2-cartes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 24px; margin-top: 6px; }
+  .t2-carte { display: block; padding: 12px 14px; border-radius: 12px; background: #F7F8F6;
+    color: var(--texte); text-decoration: none; transition: background .15s; }
+  a.t2-carte:hover { background: #EEF1F6; }
+  .t2-noms { display: flex; justify-content: space-between; gap: 10px; font-size: 15px; margin-bottom: 7px; }
+  .t2-noms b { font-family: var(--titre); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .t2-barre { position: relative; display: flex; gap: 2px; height: 10px; border-radius: 5px; overflow: hidden; }
+  .t2-barre > span { display: block; height: 100%; }
+  .t2-barre::after { content: ""; position: absolute; left: calc(50% - 1px); top: 0; bottom: 0; width: 2px; background: #fff; }
+  .t2-meta { display: block; font-size: 12px; color: var(--gris); margin-top: 6px; }
+  .duels-repli .t2-cartes { margin-bottom: 14px; }
+  @media (max-width: 700px) { .t2-cartes { grid-template-columns: 1fr; } }
 
   .duels-repli, .bloc-faq details { margin-top: 12px; }
   .duels-repli summary, .bloc-faq summary { cursor: pointer; font-size: 13.5px; font-weight: 500;
@@ -250,7 +271,6 @@
   .ds-institut { font-family: var(--titre); font-size: 20px; font-weight: 600; color: #0B2E6F; }
   .ds-meta { font-size: 14px; color: var(--gris); }
   /* Compteur sous le H1, rempli au build (build_dates.py) */
-  .intro-accueil { font-size: 14.5px; color: #4A5361; margin: 0 0 6px; }
   #compteur-sondages { font-size: 13.5px; color: #4A5361; margin-bottom: 18px; }
   .ds-fiche { margin-left: auto; font-size: 13.5px; font-weight: 500; white-space: nowrap; }
   .ds-top4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 0;
@@ -454,7 +474,6 @@ a.pq.pq--carte:hover, a.pq.pq--carte:focus-visible { color: #202632; text-decora
 
 <main>
   <h1 style="font-family:var(--titre);font-size:28px;font-weight:700;letter-spacing:-0.02em;margin:0 0 4px;">Tous les sondages de la présidentielle 2027</h1>
-  <p class="intro-accueil">La moyenne des sondages des présidentielles 2027, le dernier sondage publié, les duels de second tour et les cotes des marchés de prédiction.</p>
   <p id="compteur-sondages">59 sondages · 9 instituts · mis à jour le <time datetime="2026-12-03">3 décembre 2026</time></p>
   <!-- BEGIN:bloc-dernier-sondage -->
 <div class="bloc" id="dernier-sondage" style="padding:22px 28px 20px;">
@@ -627,7 +646,7 @@ a.pq.pq--carte:hover, a.pq.pq--carte:focus-visible { color: #202632; text-decora
   </div>
 
   <!-- Bandeau simulateur -->
-  <div class="bsim"><span class="bsim-tag">NOUVEAU</span><span>Qui peut gagner au second tour&nbsp;?</span><a class="bsim-cta" href="/simulateur.html">Ouvrir le simulateur</a></div>
+  <a class="pq pq-sim" href="/simulateur.html" data-umami-event="simulateur-promo" data-umami-event-emplacement="accueil"><span class="pq-texte"><span class="pq-tag">Nouveau · le simulateur</span><span class="pq-titre">Qui peut <em>gagner</em> au second tour&nbsp;?</span><span class="pq-cta">Ouvrir le simulateur <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span><span class="pq-vs" aria-hidden="true"><span style="background:#FFE14D"></span><span style="background:#FF6A4D"></span><b>VS</b></span></a>
 
   <!-- BEGIN:bloc-modele -->
 <style>
@@ -941,9 +960,7 @@ a.pq.pq--carte:hover, a.pq.pq--carte:focus-visible { color: #202632; text-decora
       <div class="chart-wrap"><canvas id="chart-polymarket-v"></canvas></div>
       <div class="candidats" id="cb-polymarket-v"></div>
     </div>
-    <p style="font-size:0.82em;color:var(--gris);margin-top:1em;line-height:1.5;">Ces chiffres sont des probabilités issues des marchés de prédiction, pas des intentions de vote.
-    Les deux graphiques ne mesurent pas la même chose et ne se comparent pas.
-    Polymarket n'est pas autorisé en France. Ces cotes sont publiées à titre d'information et ne constituent pas une incitation à parier.
+    <p style="font-size:0.82em;color:var(--gris);margin-top:1em;line-height:1.5;">Probabilités de marché (Polymarket), pas des intentions de vote. Polymarket n'est pas autorisé en France : publié à titre d'information, sans incitation à parier.
     <a href="methodologie.html" style="color:var(--bleu-vif);text-decoration:underline;text-underline-offset:2px;">En savoir plus.</a></p>
     <div class="pt-source">
     <!-- BEGIN:partage-polymarket -->

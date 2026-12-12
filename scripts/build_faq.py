@@ -41,7 +41,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import veille
 from balise_time import time_tag
 from build_dates import compute_dates
-from build_header import candidate_full_name, load_all_sondages
+from build_header import REPERES_T1, REPERES_T2, candidate_full_name, load_all_sondages
 from build_index_premier_tour import (
     CANDIDATS_PATH, SERIES_PATH, enumeration_fr, faits_premier_tour, fmt_ech,
     fmt_pct, load_json, scores_tries, sondage_affiche,
@@ -261,6 +261,10 @@ def faq_accueil(d):
                      f"2027, réalisés par {m}{NBSP}instituts. Le terrain du plus ancien s’est "
                      f"terminé le {date_lettres(premier)}. "
                      + lien("sondages.html", "Voir tous les sondages")))
+    # 5. Calendrier et règles du scrutin (textes retirés des blocs premier et second tour)
+    qr.append(QR(f"Quand a lieu l’élection présidentielle 2027{NBSP}?",
+                 f"Au {maj}, {REPERES_T1[0].lower()}{REPERES_T1[1:]} {REPERES_T2} "
+                 + lien("candidats/", "Voir tous les candidats testés")))
     return qr
 
 

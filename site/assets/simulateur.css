@@ -1,4 +1,4 @@
-/* Simulateur de second tour (/simulateur.html). Charte Sondax, mobile d'abord. */
+/* Simulateur de second tour (/simulateur.html et /simulateur-complet.html). Charte Sondax, mobile d'abord. */
 .sim { max-width: 900px; }
 .sim h1 { font-size: clamp(28px, 4.2vw, 40px); line-height: 1.08; text-wrap: balance; margin-bottom: 10px; }
 .sim .chapo { color: var(--gris); max-width: 62ch; margin: 0 0 22px; font-size: 16px; }
@@ -31,10 +31,19 @@
 .sim .stepper button.on .num { display: block; }
 .sim .stepper button.on svg { display: none; }
 .sim .stepper button.on { color: var(--texte); font-weight: 600; }
+.sim .stepper.s3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .sim .court { display: none; }
 
 .sim .pane { display: none; }
 .sim .pane.on { display: block; }
+
+/* Version simple : cartes par famille, lien vers la version complète */
+.sim .qui { margin: -4px 0 10px; font-size: 14px; color: var(--gris); }
+.sim #qualif { margin: -6px 0 18px; }
+.sim .complet { display: flex; justify-content: center; margin: 22px 0 0; }
+.sim .complet a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; text-align: center;
+  border: 1px solid var(--bleu-vif); border-radius: 8px; color: var(--bleu-vif); font-weight: 500; text-decoration: none;
+  background: var(--carte); }
 
 /* Boutons et liens */
 .sim .btn { font: 500 14px var(--corps); min-height: 44px; padding: 0 16px; border-radius: 8px;

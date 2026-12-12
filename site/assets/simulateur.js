@@ -1,10 +1,13 @@
-/* Simulateur de second tour (/simulateur.html).
+/* Simulateur de second tour (/simulateur.html : version simple ; /simulateur-complet.html : version complète).
    Toutes les données (candidats, scores par défaut, duels sondés, corps électoral)
    viennent de <script type="application/json" id="sim-data">, écrit par
    scripts/build_simulateur.py : aucune valeur n'est écrite en dur ici. */
 (() => {
 const D = JSON.parse(document.getElementById("sim-data").textContent);
 const INSCRITS = D.inscrits, BN_T1 = D.bn_t1;
+/* Version simple : premier tour fixé au dernier sondage, reports par famille politique, 3 étapes
+   (panneaux p2 à p4). Les champs du premier tour existent masqués pour que le reste du code serve les deux versions. */
+const SIMPLE = !!D.simple, DECAL = SIMPLE ? 1 : 0, NB_ETAPES = SIMPLE ? 3 : 4, PREMIER = SIMPLE ? "p2" : "p1";
 const IDS = Object.keys(D.candidats);
 const BASE = { ...D.defaut.scores };
 for (const i of IDS) if (!(i in BASE)) BASE[i] = 0;
@@ -17,7 +20,7 @@ const sig = z => 1 / (1 + Math.exp(-z));
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 const key = (a, b) => [a, b].sort().join("|");
 const total = t => IDS.reduce((s, i) => s + (+t[i] || 0), 0);
-const S = { t1: { ...BASE }, custom: {}, part: D.defaut.participation, mob: D.defaut.mob, split: D.defaut.split, tab: "p1", max: 1 };
+const S = { t1: { ...BASE }, custom: {}, part: D.defaut.participation, mob: D.defaut.mob, split: D.defaut.split, tab: PREMIER, max: 1 };
 
 function arrondi100(o) {
   const k = Object.keys(o), t = k.reduce((s, i) => s + o[i], 0) || 1;
@@ -125,7 +128,11 @@ $("t1").addEventListener("focusout", e => { if (!e.relatedTarget || !$("t1").con
 $("t1").addEventListener("keydown", e => { if (e.key === "Enter" && e.target.dataset.i) { e.target.dispatchEvent(new Event("change", { bubbles: true })); renderT1(); } });
 
 /* ---- étape 2 ---- */
-function renderDuel() { const [A, B] = finalists(); $("tDuel").textContent = `Reports de voix entre ${full(A)} et ${full(B)}`; renderHyp(); }
+function renderDuel() {
+  const [A, B] = finalists(); $("tDuel").textContent = `Reports de voix entre ${full(A)} et ${full(B)}`;
+  if (SIMPLE) $("qualifTxt").textContent = `${full(A)} ${S.t1[A]} %, ${full(B)} ${S.t1[B]} %.`;
+  renderHyp();
+}
 function repRow(r, A, B) {
   const ab = Math.round((1 - r.a - r.b) * 100), go = r.a + r.b, sh = go > 0 ? Math.round(r.a / go * 100) : 50;
   const pa = Math.round(r.a * 100), pb = Math.round(r.b * 100), pab = 100 - pa - pb;
@@ -135,7 +142,45 @@ function repRow(r, A, B) {
     `<div class="sl"><label for="x-${r.i}">Abstention ou blanc <b class="sv">${ab} %</b></label><input type="range" id="x-${r.i}" data-i="${r.i}" data-s="ab" min="0" max="100" value="${ab}" style="accent-color:var(--grisfonce)"></div>` +
     `<div class="sl"><label for="h-${r.i}">Parmi les votants <b class="sv">${sh} % ${esc(nom(A))} · ${100 - sh} % ${esc(nom(B))}</b></label><input type="range" id="h-${r.i}" data-i="${r.i}" data-s="sh" min="0" max="100" value="${sh}" class="duel-sl" style="--ca:${C[A].couleur};--cb:${C[B].couleur}"></div></div>`;
 }
+/* Version simple : une carte par famille politique (moyenne des reports des candidats éliminés de la famille) ;
+   déplacer un curseur applique le réglage à chacun d'eux. */
+const FAMILLES = [["gauche", "Électeurs de gauche", x => x <= -.2], ["centre", "Électeurs du centre", x => x > -.2 && x < .45],
+  ["droite", "Électeurs de droite", x => x >= .45 && x < .75], ["dn", "Électeurs de la droite nationale", x => x >= .75]];
+function familles() {
+  const R = calc();
+  return FAMILLES.map(([k, lab, f]) => {
+    const m = R.rows.filter(r => r.share > 0 && f(C[r.i].pos)).sort((x, y) => y.share - x.share);
+    const v = m.reduce((t, r) => t + r.v, 0); if (!v) return null;
+    return { k, lab, m, v, share: m.reduce((t, r) => t + r.share, 0), a: m.reduce((t, r) => t + r.v * r.a, 0) / v, b: m.reduce((t, r) => t + r.v * r.b, 0) / v };
+  }).filter(Boolean);
+}
+function famRow(F, A, B) {
+  const go = F.a + F.b, sh = go > 0 ? Math.round(F.a / go * 100) : 50;
+  const pa = Math.round(F.a * 100), pb = Math.round(F.b * 100), pab = 100 - pa - pb;
+  return `<div class="rep" id="f-${F.k}"><div class="hd"><b>${F.lab}</b><span>${Math.round(F.share)} % · ${mv(F.v)} de voix</span></div>` +
+    `<p class="qui">${F.m.map(r => esc(nom(r.i))).join(", ")}</p>` +
+    `<div class="bar"><i style="width:${pa}%;background:${C[A].couleur}"></i><i style="width:${pb}%;background:${C[B].couleur}"></i></div>` +
+    `<div class="leg">${[pa, pb, pab].map(p => `<span style="flex:${Math.max(p, 0.01)} 1 0"><b>${p} %</b></span>`).join("")}</div>` +
+    `<div class="sl"><label for="x-${F.k}">Abstention ou blanc <b class="sv">${pab} %</b></label><input type="range" id="x-${F.k}" data-k="${F.k}" data-s="ab" min="0" max="100" value="${pab}" style="accent-color:var(--grisfonce)"></div>` +
+    `<div class="sl"><label for="h-${F.k}">Parmi les votants <b class="sv">${sh} % ${esc(nom(A))} · ${100 - sh} % ${esc(nom(B))}</b></label><input type="range" id="h-${F.k}" data-k="${F.k}" data-s="sh" min="0" max="100" value="${sh}" class="duel-sl" style="--ca:${C[A].couleur};--cb:${C[B].couleur}"></div></div>`;
+}
+function renderFamilles() {
+  const [A, B] = finalists();
+  $("reps").innerHTML = familles().map(F => famRow(F, A, B)).join("");
+  $("reps").querySelectorAll("input[type=range]").forEach(el => el.oninput = () => {
+    const k = el.dataset.k, F = familles().find(x => x.k === k), go = F.a + F.b;
+    const c = { ab: Math.round((1 - go) * 100) / 100, sh: go > 0 ? Math.round(F.a / go * 100) / 100 : .5 };
+    c[el.dataset.s] = el.value / 100;
+    for (const r of F.m) S.custom[r.i] = { ...c };
+    const d = document.createElement("div"); d.innerHTML = famRow(familles().find(x => x.k === k), A, B);
+    const old = $("f-" + k);
+    for (const q of [".hd", ".bar", ".leg"]) old.querySelector(q).replaceWith(d.querySelector(q));
+    old.querySelectorAll(".sv").forEach((b, n) => b.innerHTML = d.querySelectorAll(".sv")[n].innerHTML);
+    renderResult();
+  });
+}
 function renderReps() {
+  if (SIMPLE) return renderFamilles();
   const R = calc(), { A, B } = R, rows = R.rows.sort((x, y) => y.share - x.share), big = rows.slice(0, 5), small = rows.slice(5);
   const open = $("reps").querySelector("details")?.open;
   $("reps").innerHTML = big.map(r => repRow(r, A, B)).join("") +
@@ -272,9 +317,9 @@ async function partager() {
 
 /* ---- navigation ---- */
 function go(p) {
-  S.tab = p; const n = +p.slice(1); S.max = Math.max(S.max, n);
+  S.tab = p; const n = +p.slice(1) - DECAL; S.max = Math.max(S.max, n);
   document.querySelectorAll("#sim .stepper button").forEach(x => {
-    const k = +x.dataset.p.slice(1);
+    const k = +x.dataset.p.slice(1) - DECAL;
     x.classList.toggle("on", k === n); x.classList.toggle("done", k !== n && k <= S.max);
     x.setAttribute("aria-selected", k === n); x.closest("li").classList.toggle("past", k < n);
   });
@@ -297,13 +342,13 @@ document.querySelectorAll("#sim .stepper button").forEach(b => b.onclick = () =>
 document.querySelectorAll("#sim [data-go]").forEach(b => b.onclick = () => go(b.dataset.go));
 function reset() {
   Object.assign(S, { t1: { ...BASE }, custom: {}, part: D.defaut.participation, mob: D.defaut.mob, split: D.defaut.split, max: 1 });
-  history.replaceState(null, "", location.pathname); all(); go("p1");
+  history.replaceState(null, "", location.pathname); all(); go(PREMIER);
 }
 function all() { renderT1(); renderDuel(); renderReps(); renderHyp(); renderResult(); }
 
 const partage = new URLSearchParams(location.search).get("s");
 const charge = partage && decoder(partage);
 all();
-if (charge) { S.max = 4; go("p4"); } else go("p1");
+if (charge) { S.max = NB_ETAPES; go("p4"); } else go(PREMIER);
 chargement = false;
 })();

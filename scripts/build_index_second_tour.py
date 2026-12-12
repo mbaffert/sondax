@@ -17,11 +17,10 @@ CONFIG_PATH = ROOT / "data" / "config.json"
 sys.path.insert(0, str(ROOT / "scripts"))
 from pages_second_tour import (
     load_duels, nom_court, fmt_date, fmt_pct, find_pair_from_slug, page_duel, SEUIL,
-    duels_frais,
+    duels_frais, couleur,
 )
 from build_header import JSONLD_T2
 from balise_time import time_tag
-from instituts import charger_referentiel, lien_institut
 
 BEGIN_MARKER = "<!-- BEGIN:second-tour -->"
 END_MARKER = "<!-- END:second-tour -->"
@@ -249,26 +248,17 @@ def generate_chapeau(duels, candidats):
 
 
 # ---------------------------------------------------------------------------
-# Tableau des duels
+# Cartes des duels
 # ---------------------------------------------------------------------------
 
-HEADER_ROW = (
-    '      <tr>'
-    '<th scope="col">En t\u00eate</th>'
-    '<th scope="col" class="t2-score-col" aria-label="Score du candidat en t\u00eate">Score</th>'
-    '<th scope="col">Face \u00e0</th>'
-    '<th scope="col" class="t2-score-col" aria-label="Score du candidat adverse">Score</th>'
-    '<th scope="col">Sondages</th>'
-    '<th scope="col">Derni\u00e8re mesure</th>'
-    '</tr>'
-)
+N_CARTES_VISIBLES = 4
 
 
-def format_duel_row(slug, entries, candidats):
-    """Génère une ligne <tr> pour un duel.
-
-    Colonnes : En tête | Score | Face à | Score | Mesures | Dernière mesure.
-    """
+def format_duel_card(slug, entries, candidats):
+    """Une carte par duel : les deux noms et scores (vainqueur à gauche), une
+    barre aux couleurs des candidats (repère blanc à 50 %), puis le nombre de
+    sondages et la dernière mesure. La carte entière renvoie vers la page du
+    duel quand elle existe (≥ SEUIL mesures)."""
     cid_a, cid_b = pair(slug, candidats)
     latest = entries[0]
     sa = latest["scores"].get(cid_a, 0)
@@ -282,27 +272,38 @@ def format_duel_row(slug, entries, candidats):
 
     nom_1 = html_mod.escape(nom_court(cid_1, candidats))
     nom_2 = html_mod.escape(nom_court(cid_2, candidats))
-    # Nom du duel cliquable vers sa page, si elle existe (≥ SEUIL mesures)
-    slug_page = page_duel(cid_a, cid_b)
-    if slug_page:
-        href = f"second-tour/{slug_page}.html"
-        nom_1 = f'<a href="{href}">{nom_1}</a>'
-        nom_2 = f'<a href="{href}">{nom_2}</a>'
+    total = (s1 + s2) or 1
+    l1 = round(100 * s1 / total, 1)
 
     n = len(entries)
+    sondages = "sondage" if n == 1 else "sondages"
     date_str = time_tag(latest["terrain_fin"], fmt_date(latest["terrain_fin"]))
-    institut = lien_institut(latest["institut"], charger_referentiel())
+    institut = html_mod.escape(latest["institut"])
+
+    slug_page = page_duel(cid_a, cid_b)
+    if slug_page:
+        ouvre = f'<a class="t2-carte" href="second-tour/{slug_page}.html">'
+        ferme = '</a>'
+    else:
+        ouvre = '<div class="t2-carte">'
+        ferme = '</div>'
 
     return (
-        f'      <tr>'
-        f'<td>{nom_1}</td>'
-        f'<td class="t2-score-cell">{fmt_pct(s1)}</td>'
-        f'<td>{nom_2}</td>'
-        f'<td class="t2-score-cell">{fmt_pct(s2)}</td>'
-        f'<td>{n}</td>'
-        f'<td>{date_str} ({institut})</td>'
-        f'</tr>'
+        f'      {ouvre}'
+        f'<span class="t2-noms"><span>{nom_1} <b>{fmt_pct(s1)}</b></span>'
+        f'<span><b>{fmt_pct(s2)}</b> {nom_2}</span></span>'
+        f'<span class="t2-barre" aria-hidden="true">'
+        f'<span style="width:{l1}%;background:{couleur(cid_1, candidats)}"></span>'
+        f'<span style="width:{round(100 - l1, 1)}%;background:{couleur(cid_2, candidats)}"></span>'
+        f'</span>'
+        f'<span class="t2-meta">{n}\u00a0{sondages} · dernier\u00a0: {institut}, {date_str}</span>'
+        f'{ferme}'
     )
+
+
+def grille_cartes(slugs, duels, candidats):
+    cartes = "\n".join(format_duel_card(s, duels[s], candidats) for s in slugs)
+    return f'    <div class="t2-cartes">\n{cartes}\n    </div>'
 
 
 def sorted_duel_slugs(duels):
@@ -318,53 +319,28 @@ def sorted_duel_slugs(duels):
 
 
 def generate_table_section(duels, candidats):
-    """Génère le duel principal (le plus récemment mesuré) en aperçu, et le
-    tableau des autres duels, sans repli : generate_bloc les place sous
-    « Voir les autres duels ». Renvoie (aperçu, autres)."""
+    """Les N_CARTES_VISIBLES duels les plus récemment mesurés en aperçu, et les
+    autres sans repli : generate_bloc les place sous « Voir les autres duels ».
+    Renvoie (aperçu, autres)."""
     if not duels:
         return "", ""
 
     slugs = sorted_duel_slugs(duels)
-    n_total = len(slugs)
+    apercu = grille_cartes(slugs[:N_CARTES_VISIBLES], duels, candidats)
+    reste = slugs[N_CARTES_VISIBLES:]
+    if not reste:
+        return apercu, ""
 
-    # Aperçu : le duel le plus récemment mesuré
-    first_slug = slugs[0]
-    preview_row = format_duel_row(first_slug, duels[first_slug], candidats)
-
-    preview_table = (
-        '    <table class="t2-table t2-duels">\n'
-        f'{HEADER_ROW}\n'
-        f'{preview_row}\n'
-        '    </table>'
-    )
-
-    # Pli : les autres duels
-    if n_total <= 1:
-        return preview_table, ""
-
-    rest_rows = []
-    for slug in slugs[1:]:
-        rest_rows.append(format_duel_row(slug, duels[slug], candidats))
-
-    n_rest = n_total - 1
-    if n_rest == 1:
+    if len(reste) == 1:
         summary_text = "L\u2019autre duel testé"
     else:
-        summary_text = f"Les {nombre_lettres(n_rest)} autres duels testés"
-
-    fold_table = (
-        '      <table class="t2-table t2-duels">\n'
-        f'  {HEADER_ROW}\n'
-        + "\n".join(rest_rows) + "\n"
-        '      </table>'
-    )
+        summary_text = f"Les {nombre_lettres(len(reste))} autres duels testés"
 
     autres = (
         f'      <p class="duels-libelle">{summary_text}</p>\n'
-        f'{fold_table}'
+        f'{grille_cartes(reste, duels, candidats)}'
     )
-
-    return preview_table, autres
+    return apercu, autres
 
 
 # ---------------------------------------------------------------------------
@@ -415,7 +391,7 @@ def split_bardella_duels(duels, candidats):
 
 
 def generate_bardella_section(bardella_duels, candidats):
-    """Tableau des duels Bardella et sa phrase d'explication, placés par
+    """Cartes des duels Bardella et sa phrase d'explication, placés par
     generate_bloc sous « Voir les autres duels »."""
     if not bardella_duels:
         return ""
@@ -431,17 +407,7 @@ def generate_bardella_section(bardella_duels, candidats):
     first_annee = all_dates[0].split("-")[0]
     last_mois = time_tag(all_dates[-1][:7], f"{last_mois} {first_annee}")
 
-    slugs = sorted_duel_slugs(bardella_duels)
-    rows = []
-    for slug in slugs:
-        rows.append(format_duel_row(slug, bardella_duels[slug], candidats))
-
-    table = (
-        '      <table class="t2-table t2-duels">\n'
-        f'  {HEADER_ROW}\n'
-        + "\n".join(rows) + "\n"
-        '      </table>'
-    )
+    table = grille_cartes(sorted_duel_slugs(bardella_duels), bardella_duels, candidats)
 
     return (
         f'      <p class="duels-libelle">Duels testés avec Jordan Bardella ({first_mois}\u00a0\u2013\u00a0{last_mois})</p>\n'

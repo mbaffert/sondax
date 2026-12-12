@@ -46,6 +46,12 @@
   border-radius: 999px; padding: 7px 18px; white-space: nowrap; }
 .bsim-cta:hover, .bsim-cta:focus-visible { background: #DCE8FF; }
 @media (max-width: 600px) { .bsim { font-size: 15px; padding: 12px 14px; } }
+/* Bannière du simulateur, même gabarit que celle du quiz (.pq) */
+.pq-vs { flex: none; position: relative; width: 150px; aspect-ratio: 1; display: grid; grid-template-columns: 1fr 1fr;
+  gap: 4px; padding: 4px; background: #202632; transform: rotate(3deg); box-shadow: 0 18px 30px -14px rgba(0,0,0,.7); }
+.pq-vs b { position: absolute; inset: 0; display: grid; place-items: center; font: 700 44px/1 "Space Grotesk", sans-serif;
+  color: #0B2E6F; letter-spacing: -.03em; }
+@media (max-width: 640px) { .pq-vs { width: 104px; gap: 3px; padding: 3px; } .pq-vs b { font-size: 32px; } }
 </style>
 <style>
   :root {

@@ -72,7 +72,7 @@ html {
 .sh-nav {
   display: flex;
   align-self: stretch;
-  gap: 24px;
+  gap: 18px;
   flex: none;
 }
 

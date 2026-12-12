@@ -109,6 +109,7 @@
       { label: 'Tous les sondages', href: 'sondages.html', match: ['sondages.html'] },
       { label: 'Modèle Sondax', href: 'modele-sondax.html', match: ['modele-sondax.html'] },
       { label: 'Simulateur', href: 'simulateur.html', match: ['simulateur.html'] },
+      { label: 'Quiz', href: 'quiz/', match: [] },
       { label: 'Instituts', href: 'instituts.html', match: ['instituts.html'] },
       { label: 'Élections passées', href: 'precedentes-elections.html', match: ['precedentes-elections.html'], prefixe: 'presidentielle-' },
       { label: 'Méthode', href: 'methodologie.html', match: ['methodologie.html'] },
@@ -116,11 +117,11 @@
     ];
 
     // Pages situées dans un sous-dossier : liens relatifs remontés d'un niveau
-    var sousDossier = pathname.match(/\/(second-tour|sondages|instituts|candidats)\//);
+    var sousDossier = pathname.match(/\/(second-tour|sondages|instituts|candidats|quiz)\//);
     var baseHref = sousDossier ? '../' : '';
 
     // Rubrique d'une page de sous-dossier (fiches sondage, pages institut)
-    var rubriques = { sondages: 'Tous les sondages', instituts: 'Instituts' };
+    var rubriques = { sondages: 'Tous les sondages', instituts: 'Instituts', quiz: 'Quiz' };
 
     function isActive(item) {
       if (sousDossier) {

@@ -229,14 +229,15 @@ NAV_ITEMS = [
     ("Tous les sondages", "sondages.html", ["sondages.html"], None),
     ("Modèle Sondax", "modele-sondax.html", ["modele-sondax.html"], None),
     ("Simulateur", "simulateur.html", ["simulateur.html"], None),
+    ("Quiz", "quiz/", [], None),
     ("Instituts", "instituts.html", ["instituts.html"], None),
     ("Élections passées", "precedentes-elections.html", ["precedentes-elections.html"], "presidentielle-"),
     ("Méthode", "methodologie.html", ["methodologie.html"], None),
     ("Données", "donnees.html", ["donnees.html"], None),
 ]
 
-SOUS_DOSSIERS = ("second-tour", "sondages", "instituts", "candidats", "partage")
-RUBRIQUES = {"sondages": "Tous les sondages", "instituts": "Instituts"}
+SOUS_DOSSIERS = ("second-tour", "sondages", "instituts", "candidats", "partage", "quiz")
+RUBRIQUES = {"sondages": "Tous les sondages", "instituts": "Instituts", "quiz": "Quiz"}
 
 
 def compte_a_rebours(premier_tour, second_tour, aujourd_hui):

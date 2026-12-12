@@ -440,11 +440,9 @@
       var dernier = S.etape === S.choisis.length - 1;
       el.jeu.innerHTML =
         '<div class="qz-prog" aria-hidden="true">' + prog + '</div>' +
-        '<div class="qz-tete"><span class="qz-chip">' + icone(t) + esc(nomTheme[t]) + '</span>' +
-          '<span class="qz-etape">Thème ' + (S.etape + 1) + ' sur ' + S.choisis.length + '</span></div>' +
-        '<h2 id="qz-jeu-titre" tabindex="-1">Vos <span class="qz-mark">3 préférées</span>, dans l\'ordre</h2>' +
-        '<p class="qz-sous">Touchez-en trois&nbsp;: la 1<sup>re</sup> vaut 3 points, la 2<sup>e</sup> 2 points, la 3<sup>e</sup> 1 point. ' +
-          'Touchez à nouveau pour retirer. Vous pouvez aussi les faire glisser dans votre podium.</p>' +
+        '<div class="qz-tete"><span class="qz-etape">Thème ' + (S.etape + 1) + ' sur ' + S.choisis.length + '</span></div>' +
+        '<h2 id="qz-jeu-titre" class="qz-titre-theme" tabindex="-1">' + icone(t) + '<span>' + esc(nomTheme[t]) + '</span></h2>' +
+        '<p class="qz-sous">Choisissez vos 3 propositions préférées</p>' +
         '<div class="qz-podium"><p class="qz-podtit">Votre podium</p><ol class="qz-pods">' + podium + '</ol></div>' +
         '<p class="qz-autres"><button type="button" class="qz-lien" data-act="autres">' + ICO_MELANGE + 'Autres propositions</button></p>' +
         '<ul class="qz-props" role="list" data-drop="liste">' + items + '</ul>' +

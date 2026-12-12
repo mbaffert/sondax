@@ -298,3 +298,8 @@
 @media (prefers-reduced-motion: reduce) {
   .quiz *, .quiz *::before, .quiz *::after { animation: none !important; transition: none !important; }
 }
+
+/* Titre d'écran = nom du thème */
+.qz-titre-theme { display: flex; align-items: center; gap: 14px; font-size: clamp(30px, 6vw, 44px); }
+.qz-titre-theme .qz-ticon { flex: none; width: 52px; height: 52px; padding: 10px; border-radius: 16px; background: var(--qz-ciel); color: var(--qz-nuit); }
+.qz-titre-theme + .qz-sous { font-size: 18px; color: #202632; font-weight: 500; }

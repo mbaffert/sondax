@@ -19,7 +19,7 @@ from pages_second_tour import (
     load_duels, nom_court, fmt_date, fmt_pct, find_pair_from_slug, page_duel, SEUIL,
     duels_frais,
 )
-from build_header import REPERES_T2, JSONLD_T2
+from build_header import JSONLD_T2
 from balise_time import time_tag
 from instituts import charger_referentiel, lien_institut
 
@@ -69,10 +69,8 @@ def genre(cid, candidats):
 
 def generate_factual_text():
     ld = json.dumps(JSONLD_T2, ensure_ascii=False)
-    return (
-        f'<p class="subtitle">{REPERES_T2}</p>\n'
-        f'    <script type="application/ld+json">{ld}</script>'
-    )
+    # Les repères (date, règle du scrutin) sont dans la FAQ de l'accueil.
+    return f'<script type="application/ld+json">{ld}</script>'
 
 
 # ---------------------------------------------------------------------------
@@ -203,6 +201,9 @@ def generate_chapeau(duels, candidats):
             reversals.append(slug)
 
     phrases = phrases_synthese(duels, candidats)
+    # Accueil allégé : seule la phrase du meneur est gardée quand elle existe.
+    if len(phrases) > 1:
+        return f'<p class="subtitle">{phrases[1]}</p>'
 
     # Phrase 3 : inversion ou duel le plus serré
     if reversals and n_duels > 1:

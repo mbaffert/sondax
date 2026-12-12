@@ -143,6 +143,8 @@
     box-shadow: 0 1px 2px rgba(32,38,50,0.04); }
   .bloc .section-label { font-family: 'IBM Plex Mono', monospace; font-size: 10.5px;
     letter-spacing: 0.14em; text-transform: uppercase; color: var(--bleu-vif); margin-bottom: 8px; }
+  /* Accueil allégé : le titre de chaque bloc suffit, sans surtitre (sauf « Dernier sondage ») */
+  .bloc > .section-label, .bloc-modele > .section-label { display: none; }
   .bloc h2 { font-family: var(--titre); font-size: 25px; font-weight: 600;
     letter-spacing: -0.02em; margin: 0 0 5px; color: var(--texte); }
   .bloc .subtitle { font-size: 13.5px; color: var(--gris); margin-bottom: 18px; }
@@ -250,7 +252,6 @@
   .ds-institut { font-family: var(--titre); font-size: 20px; font-weight: 600; color: #0B2E6F; }
   .ds-meta { font-size: 14px; color: var(--gris); }
   /* Compteur sous le H1, rempli au build (build_dates.py) */
-  .intro-accueil { font-size: 14.5px; color: #4A5361; margin: 0 0 6px; }
   #compteur-sondages { font-size: 13.5px; color: #4A5361; margin-bottom: 18px; }
   .ds-fiche { margin-left: auto; font-size: 13.5px; font-weight: 500; white-space: nowrap; }
   .ds-top4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 0;
@@ -454,7 +455,6 @@ a.pq.pq--carte:hover, a.pq.pq--carte:focus-visible { color: #202632; text-decora
 
 <main>
   <h1 style="font-family:var(--titre);font-size:28px;font-weight:700;letter-spacing:-0.02em;margin:0 0 4px;">Tous les sondages de la présidentielle 2027</h1>
-  <p class="intro-accueil">La moyenne des sondages des présidentielles 2027, le dernier sondage publié, les duels de second tour et les cotes des marchés de prédiction.</p>
   <p id="compteur-sondages">59 sondages · 9 instituts · mis à jour le <time datetime="2026-12-03">3 décembre 2026</time></p>
   <!-- BEGIN:bloc-dernier-sondage -->
 <div class="bloc" id="dernier-sondage" style="padding:22px 28px 20px;">
@@ -941,9 +941,7 @@ a.pq.pq--carte:hover, a.pq.pq--carte:focus-visible { color: #202632; text-decora
       <div class="chart-wrap"><canvas id="chart-polymarket-v"></canvas></div>
       <div class="candidats" id="cb-polymarket-v"></div>
     </div>
-    <p style="font-size:0.82em;color:var(--gris);margin-top:1em;line-height:1.5;">Ces chiffres sont des probabilités issues des marchés de prédiction, pas des intentions de vote.
-    Les deux graphiques ne mesurent pas la même chose et ne se comparent pas.
-    Polymarket n'est pas autorisé en France. Ces cotes sont publiées à titre d'information et ne constituent pas une incitation à parier.
+    <p style="font-size:0.82em;color:var(--gris);margin-top:1em;line-height:1.5;">Probabilités de marché (Polymarket), pas des intentions de vote. Polymarket n'est pas autorisé en France : publié à titre d'information, sans incitation à parier.
     <a href="methodologie.html" style="color:var(--bleu-vif);text-decoration:underline;text-underline-offset:2px;">En savoir plus.</a></p>
     <div class="pt-source">
     <!-- BEGIN:partage-polymarket -->

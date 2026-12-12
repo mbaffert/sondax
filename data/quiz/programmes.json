@@ -1,0 +1,795 @@
+{
+ "mis_a_jour": "2026-12-12",
+ "candidats": [
+  {
+   "id": "arthaud",
+   "statut": "declare",
+   "declaration": {
+    "date": "2025-12-08",
+    "url": "https://www.lutte-ouvriere.org/portail/rubrique/presidentielle-2027-la-campagne-de-nathalie-arthaud.html"
+   },
+   "programme_publie": false,
+   "sources": [
+    {
+     "id": "arthaud-depliant-2026-11",
+     "titre": "Dépliant de campagne de Nathalie Arthaud, « Le camp des travailleurs » (présidentielle 2027)",
+     "editeur": "Lutte ouvrière",
+     "type": "site_campagne",
+     "url": "https://www.lutte-ouvriere.org/medias/document/fichiers/2026/11/Depliant-NA-3nov.pdf",
+     "date": "2026-11-03",
+     "consulte_le": "2026-12-12",
+     "officiel": true
+    },
+    {
+     "id": "arthaud-brochure-fete-2026",
+     "titre": "Nathalie Arthaud, Présidentielle 2027 (brochure de la fête annuelle de Lutte ouvrière, mai 2026 ; supplément à Lutte ouvrière n° 3021)",
+     "editeur": "Lutte ouvrière",
+     "type": "document_parti",
+     "url": "https://www.lutte-ouvriere.org/medias/document/fichiers/2026/06/brochure-ete-2026.pdf",
+     "date": "2026-06-26",
+     "consulte_le": "2026-12-12",
+     "officiel": true
+    },
+    {
+     "id": "arthaud-portail-campagne",
+     "titre": "Présidentielle 2027 : la campagne de Nathalie Arthaud (rubrique : brochure, dépliant, discours de meeting, articles)",
+     "editeur": "Lutte ouvrière",
+     "type": "site_campagne",
+     "url": "https://www.lutte-ouvriere.org/portail/rubrique/presidentielle-2027-la-campagne-de-nathalie-arthaud.html",
+     "date": "2026-12-12",
+     "consulte_le": "2026-12-12",
+     "officiel": true
+    }
+   ],
+   "notes": "Candidate LO pour la 4e fois, déclarée (éditorial « puisque je serai candidate » dans Lutte ouvrière, juillet 2026 ; campagne lancée publiquement fin août 2026 ; meeting Paris le 26/09/2026). La date de déclaration 2025-12-08 provient de data/candidats.json et n'a PAS pu être vérifiée par une source en ligne ; l'URL de déclaration pointe vers la rubrique officielle de campagne (consultée), pas vers une annonce datée. Pas de programme présidentiel complet : LO publie un programme de revendications (SMIC/salaires minimum 2 200 €, indexation des salaires et pensions sur les prix, levée du secret commercial et bancaire, partage du travail sans perte de salaire, expropriation sans indemnité des actionnaires de l'armement et du pétrole, régularisation des sans-papiers). La rubrique liste aussi une « brochure de campagne » du 25/08/2026 (https://www.lutte-ouvriere.org/portail/breves/brochure-campagne-196541.html) et le discours du meeting du 26/09/2026 (https://www.lutte-ouvriere.org/portail/multimedia/meeting-26-septembre-paris-discours-nathalie-arthaud-197419.html), non ouverts faute de quota de consultation. Pour la brochure de mai 2026, la date indiquée est celle du supplément au journal (26/06/2026) ; la fête date de mai 2026."
+  },
+  {
+   "id": "roussel",
+   "statut": "declare",
+   "declaration": {
+    "date": "2026-09-06",
+    "url": "https://lcp.fr/actualites/fabien-roussel-officiellement-candidat-du-pcf-a-l-election-presidentielle-de-2027-441389"
+   },
+   "programme_publie": false,
+   "sources": [
+    {
+     "id": "roussel-pcf-base-commune-40e-congres",
+     "titre": "CommunisteS spécial 40e Congrès (Lille), vol. 2 : base commune « Un communisme de conquêtes » et discours de clôture de Fabien Roussel",
+     "editeur": "Parti communiste français",
+     "type": "document_parti",
+     "url": "https://assets.nationbuilder.com/pcf/pages/42499/attachments/original/1784128307/document_1095_CommunisteS_40e_Congre%CC%80s.pdf",
+     "date": "2026-07-15",
+     "consulte_le": "2026-12-12",
+     "officiel": true
+    },
+    {
+     "id": "roussel-communistes-1098",
+     "titre": "Communistes n° 1098 : vote des communistes sur la candidature présidentielle (3-6 septembre 2026), orientations de campagne",
+     "editeur": "Parti communiste français",
+     "type": "document_parti",
+     "url": "https://assets.nationbuilder.com/pcf/pages/43553/attachments/original/1788359266/document_1098_CommunisteS.pdf",
+     "date": "2026-09-02",
+     "consulte_le": "2026-12-12",
+     "officiel": true
+    },
+    {
+     "id": "roussel-meeting-avion-2026-12-06",
+     "titre": "Présidentielle 2027 : Fabien Roussel mise sur le pouvoir d'achat pour relancer sa campagne (compte rendu du meeting d'Avion du 6 décembre 2026)",
+     "editeur": "L'Express via 6Medias / Orange Actu",
+     "type": "discours",
+     "url": "https://actu.orange.fr/politique/presidentielle-2027-fabien-roussel-mise-sur-le-pouvoir-d-achat-pour-relancer-sa-campagne-l-express-via-6medias-CNT000002ue7oc.html",
+     "date": "2026-12-06",
+     "consulte_le": "2026-12-12",
+     "officiel": false
+    }
+   ],
+   "notes": "Candidature validée par 72 % des adhérents PCF (vote du 3 au 6 septembre 2026), annoncée au 20h de TF1 le 6 septembre 2026. Aucun programme présidentiel 2027 complet trouvé en ligne au 12/12/2026 (le livret de 180 propositions « La France des jours heureux » date de 2022 et n'a pas été retenu). Sources les plus riches : la base commune du 40e congrès (retraite à 60 ans à taux plein, pôle public de l'énergie, sortie du marché européen de l'électricité, nationalisation de Total évoquée dans le discours de clôture, allocation d'autonomie étudiante) et le meeting d'Avion du 06/12/2026 (SMIC à 2 200 € brut, indexation de tous les salaires sur l'inflation, +10 % du point d'indice) connu uniquement par la presse (aucune transcription officielle trouvée). Le PCF annonce la présentation d'un « plan climat V2 » le 14 décembre 2026, à intégrer ensuite. Le PDF du congrès n'a été lu qu'aux 100 000 premiers caractères. Communistes n° 1098 est pauvre en mesures chiffrées (orientations générales) : à utiliser avec prudence."
+  },
+  {
+   "id": "melenchon",
+   "statut": "declare",
+   "declaration": {
+    "date": "2026-05-03",
+    "url": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-le-dernier-decompte-des-candidats-deja-sur-la-ligne-de-depart"
+   },
+   "programme_publie": true,
+   "sources": [
+    {
+     "id": "melenchon-aec-2027",
+     "titre": "L'Avenir en commun – Le programme de la Nouvelle France (édition 2027)",
+     "editeur": "La France insoumise / campagne Mélenchon 2027",
+     "type": "programme",
+     "url": "https://melenchon2027.fr/programme/livre/",
+     "date": "2026-11-06",
+     "consulte_le": "2026-12-12",
+     "officiel": true
+    },
+    {
+     "id": "melenchon-dossier-presse-programme-2026-11",
+     "titre": "Dossier de presse : L'Avenir en commun, présentation du programme (meeting du Bourget, 7 novembre 2026)",
+     "editeur": "La France insoumise / campagne Mélenchon 2027",
+     "type": "document_parti",
+     "url": "https://melenchon2027.fr/wp-content/uploads/2026/11/DOSSIER-DE-PRESSE_0611_PROGRAMME_ST.pdf",
+     "date": "2026-11-07",
+     "consulte_le": "2026-12-12",
+     "officiel": true
+    },
+    {
+     "id": "melenchon-plans-thematiques-2027",
+     "titre": "Les plans thématiques (ruralité, santé, ESR, pauvreté, enfance, mer, féminisme, handicap, eau, condition animale, laïcité, outre-mer)",
+     "editeur": "La France insoumise / campagne Mélenchon 2027",
+     "type": "site_campagne",
+     "url": "https://melenchon2027.fr/programme/plans-thematiques/",
+     "date": "2026-09-30",
+     "consulte_le": "2026-12-12",
+     "officiel": true
+    },
+    {
+     "id": "melenchon-accords-coalition-2026-12",
+     "titre": "Les accords de coalition : projets de protocole d'accord LFI – Les Écologistes et LFI – Génération·s (présidentielle et législatives 2027)",
+     "editeur": "La France insoumise / campagne Mélenchon 2027",
+     "type": "document_parti",
+     "url": "https://melenchon2027.fr/programme/les-accords-de-coalition/",
+     "date": "2026-12-01",
+     "consulte_le": "2026-12-12",
+     "officiel": true
+    }
+   ],
+   "notes": "Candidature officialisée le 3 mai 2026 (date confirmée par Public Sénat, article du 18/09/2026 ; l'article dédié de LCP https://lcp.fr/actualites/presidentielle-jean-luc-melenchon-officialise-sa-candidature-pour-2027-435851 n'a pas pu être ouvert, quota de consultation épuisé). Programme complet publié : livre-programme de 212 pages (éditions La Dispute) paru le 6 novembre 2026, 1 069 mesures dont 238 nouvelles, présenté au Bourget le 7 novembre 2026 ; texte intégral en ligne chapitre par chapitre (vérifié sur https://melenchon2027.fr/programme/livre/une-economie-au-service-des-besoins/chapitre1, rubrique « Mesure clé »). Attention à l'édition : le site cite aussi une « édition 2025 » distincte et la page « Découvrir le programme » parle de 6e édition alors que le dossier de presse parle de 5e édition ; retenir l'édition 2027. Le chiffrage complet est annoncé pour plus tard. Accords de coalition : Les Écologistes (vote des adhérents du 10 au 13 décembre 2026 ; programme commun en 11 priorités selon LCP) et Génération·s. Philippe Poutou (NPA-l'Anticapitaliste) a renoncé et soutient Mélenchon."
+  },
+  {
+   "id": "glucksmann",
+   "statut": "declare",
+   "declaration": {
+    "date": "2026-08-23",
+    "url": "https://lcp.fr/actualites/presidentielle-2027-raphael-glucksmann-officialise-sa-candidature-et-participera-a-la"
+   },
+   "programme_publie": false,
+   "sources": [
+    {
+     "id": "glucksmann-revolution-ecologique-livret-2026-11",
+     "titre": "Révolution écologique pour sortir des énergies fossiles : les premiers 100 jours, première partie (livret programme)",
+     "editeur": "Campagne Raphaël Glucksmann 2027",
+     "type": "programme",
+     "url": "https://glucks2027.fr/wp-content/uploads/2026/11/livret_progr_revolution_ecologique_2027.pdf",
+     "date": "2026-11-09",
+     "consulte_le": "2026-12-12",
+     "officiel": true
+    },
+    {
+     "id": "glucksmann-revolution-ecologique-site",
+     "titre": "Révolution écologique : les premiers 100 jours (pages du site de campagne : 200 milliards, vie chère, souveraineté, adaptation, révolution équitable)",
+     "editeur": "Campagne Raphaël Glucksmann 2027",
+     "type": "site_campagne",
+     "url": "https://glucks2027.fr/revolution-ecologique/",
+     "date": "2026-11-09",
+     "consulte_le": "2026-12-12",
+     "officiel": true
+    },
+    {
+     "id": "glucksmann-meeting-paris-2026-12-06",
+     "titre": "Présidentielle 2027 : Raphaël Glucksmann promet la proportionnelle avant de dissoudre l'Assemblée (compte rendu du meeting de Paris du 6 décembre 2026)",
+     "editeur": "LCP",
+     "type": "discours",
+     "url": "https://lcp.fr/actualites/presidentielle-2027-raphael-glucksmann-promet-la-proportionnelle-avant-de-dissoudre-l",
+     "date": "2026-12-07",
+     "consulte_le": "2026-12-12",
+     "officiel": false
+    },
+    {
+     "id": "glucksmann-livre-nous-avons-encore-envie",
+     "titre": "Présidentielle : Raphaël Glucksmann dévoile les premières lignes de son possible programme (livre « Nous avons encore envie », Allary, 28 mai 2026)",
+     "editeur": "LCP",
+     "type": "entretien",
+     "url": "https://lcp.fr/actualites/presidentielle-raphael-glucksmann-devoile-les-premieres-lignes-de-son-possible-programme",
+     "date": "2026-05-26",
+     "consulte_le": "2026-12-12",
+     "officiel": false
+    },
+    {
+     "id": "glucksmann-pp-acte-1",
+     "titre": "L'Acte I – Notre vision pour la France (projet de Place publique)",
+     "editeur": "Place publique",
+     "type": "document_parti",
+     "url": "https://place-publique.eu/pages/6mRSwq5tuSrSi68Cw1IADX/l-acte-i",
+     "date": "2025-06-01",
+     "consulte_le": "2026-12-12",
+     "officiel": true
+    },
+    {
+     "id": "glucksmann-touteleurope-programme-europe-2026-12",
+     "titre": "Programmes de la présidentielle 2027 : l'Europe puissante de Raphaël Glucksmann",
+     "editeur": "Toute l'Europe",
+     "type": "entretien",
+     "url": "https://www.touteleurope.eu/vie-politique-des-etats-membres/programmes-de-la-presidentielle-2027-l-europe-puissante-de-raphael-glucksmann/",
+     "date": "2026-12-08",
+     "consulte_le": "2026-12-12",
+     "officiel": false
+    }
+   ],
+   "notes": "Déclaré le 23 août 2026 (20h de TF1) ; vainqueur dès le 1er tour de la primaire « Choisir 2027 » PS–Place publique le 11 octobre 2026 (66,17 % ; Faure 14,46 %, Royal 7,62 %, Maurel 5,92 %, Guedj 5,83 %) : il est donc le candidat commun PS et Place publique (il n'y a pas de candidat PS distinct). Programme complet non encore publié (Toute l'Europe, 08/12/2026) ; premier volet programmatique : livret « Révolution écologique, les 100 premiers jours » co-signé avec Yannick Jadot, présenté le 9 novembre 2026 (date de publication déduite de la présentation et du chemin du fichier, non imprimée sur le document) : plan de 200 Md€ sur 5 ans, leasing social d'1 million de voitures électriques à 100 €/mois, 1 million de pompes à chaleur à 1 €/jour, chèque énergie de 500 € pour 6 millions de ménages et 200 € pour 10 millions. Meeting de Paris du 06/12/2026 : proportionnelle avant dissolution, vote de confiance obligatoire, motion de censure constructive et suppression du 49.3, RIC délibératif, révision constitutionnelle limitant les pouvoirs présidentiels (vidéo https://www.youtube.com/watch?v=wTTQFMhW0vI citée par Toute l'Europe, non ouverte). Place publique « Acte I » : page sans date affichée ; la date de juin 2025 provient de Toute l'Europe (jour exact inconnu, 01 conventionnel) ; le PDF « 42 chantiers » (https://place-publique.eu/document/3Ari5O0s5O1L4iK1uyUhI0/pp-acte-un.pdf) n'a pas pu être ouvert. Karim Bouamrane (PS) s'est retiré le 3 décembre 2026 et soutient Glucksmann."
+  },
+  {
+   "id": "attal",
+   "statut": "declare",
+   "declaration": {
+    "date": "2026-05-22",
+    "url": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-gabriel-attal-officialise-sa-candidature-en-aveyron"
+   },
+   "programme_publie": false,
+   "sources": [
+    {
+     "id": "attal-programme-urgences",
+     "titre": "Priorité 1 : Les urgences (refonder l'école, augmenter les salaires, résorber la dette publique et la dette climatique)",
+     "editeur": "Campagne Gabriel Attal 2027 (attalpresident.fr)",
+     "type": "site_campagne",
+     "url": "https://attalpresident.fr/programme/urgences",
+     "date": "2026-12-10",
+     "consulte_le": "2026-12-12",
+     "officiel": true
+    },
+    {
+     "id": "attal-programme-france-puissante",
+     "titre": "Priorité 2 : Une France puissante",
+     "editeur": "Campagne Gabriel Attal 2027 (attalpresident.fr)",
+     "type": "site_campagne",
+     "url": "https://attalpresident.fr/programme/france-puissante",
+     "date": "2026-12-10",
+     "consulte_le": "2026-12-12",
+     "officiel": true
+    },
+    {
+     "id": "attal-programme-vies-meilleures",
+     "titre": "Priorité 3 : Des vies meilleures",
+     "editeur": "Campagne Gabriel Attal 2027 (attalpresident.fr)",
+     "type": "site_campagne",
+     "url": "https://attalpresident.fr/programme/vies-meilleures",
+     "date": "2026-12-10",
+     "consulte_le": "2026-12-12",
+     "officiel": true
+    },
+    {
+     "id": "attal-programme-autre-presidence",
+     "titre": "Priorité 4 : Une autre présidence",
+     "editeur": "Campagne Gabriel Attal 2027 (attalpresident.fr)",
+     "type": "site_campagne",
+     "url": "https://attalpresident.fr/programme/autre-presidence",
+     "date": "2026-12-10",
+     "consulte_le": "2026-12-12",
+     "officiel": true
+    },
+    {
+     "id": "attal-mesure-schengen",
+     "titre": "Aucune régularisation massive décidée seul dans l'espace Schengen (fiche mesure)",
+     "editeur": "Campagne Gabriel Attal 2027 (attalpresident.fr)",
+     "type": "site_campagne",
+     "url": "https://attalpresident.fr/programme/mesures/schengen-aucune-regularisation-massive-seul",
+     "date": "2026-08-25",
+     "consulte_le": "2026-12-12",
+     "officiel": true
+    }
+   ],
+   "notes": "Programme présenté le 2 décembre 2026 (livret d'environ 70 pages, '74 engagements', slogan 'Prenons un temps d'avance', selon LCP et parlons-politique.fr du 2 décembre 2026). Le site de campagne affiche 184 mesures et chaque page de priorité précise que 'le programme n'est pas encore achevé' ; Attal annonce d'autres propositions : programme_publie mis à false par prudence (à requalifier si l'on considère le livret du 2/12 comme programme présidentiel). Dates des pages de priorité = date de dernière mise à jour affichée (10/12/2026), date de première publication inconnue. Les pages de priorité donnent surtout des intitulés ; le détail des mesures est dans les sous-pages (ex. /programme/urgences/refonder-l-ecole, /augmenter-les-salaires, /resorber-la-dette-publique, /et-la-dette-climatique) et les fiches /programme/mesures/<slug>, non ouvertes faute de budget de requêtes (liste complète : https://attalpresident.fr/programme#mesures). La page d'index https://attalpresident.fr/programme n'a pas pu être lue (erreur client). Aucun PDF du livret trouvé. Attal plaide pour une primaire/départage du bloc central d'ici Noël, sinon réunion des candidats 'ni RN ni LFI' en janvier 2027 (LCP, 2/12/2026) : sa candidature pourrait évoluer."
+  },
+  {
+   "id": "philippe",
+   "statut": "declare",
+   "declaration": {
+    "date": "2024-09-03",
+    "url": "https://www.lalibre.be/international/europe/elections-france/2024/09/03/france-edouard-philippe-sera-candidat-a-la-prochaine-election-presidentielle-M3REBQQWAVDUJBOSZ24LO2R5EI/"
+   },
+   "programme_publie": false,
+   "sources": [
+    {
+     "id": "philippe-programme-vol1",
+     "titre": "Le programme (volume 1) : 18 thématiques",
+     "editeur": "Avec Édouard 2027 (campagne d'Édouard Philippe, Horizons)",
+     "type": "site_campagne",
+     "url": "https://www.edouardphilippe.fr/programme",
+     "date": "2026-11-30",
+     "consulte_le": "2026-12-12",
+     "officiel": true
+    },
+    {
+     "id": "philippe-finances-publiques",
+     "titre": "Finances publiques — Le programme",
+     "editeur": "Avec Édouard 2027 (campagne d'Édouard Philippe, Horizons)",
+     "type": "site_campagne",
+     "url": "https://www.edouardphilippe.fr/programme/comptes-publics",
+     "date": "2026-11-18",
+     "consulte_le": "2026-12-12",
+     "officiel": true
+    },
+    {
+     "id": "philippe-retraites",
+     "titre": "Retraites — Le programme",
+     "editeur": "Avec Édouard 2027 (campagne d'Édouard Philippe, Horizons)",
+     "type": "site_campagne",
+     "url": "https://www.edouardphilippe.fr/programme/retraites",
+     "date": "2026-11-18",
+     "consulte_le": "2026-12-12",
+     "officiel": true
+    },
+    {
+     "id": "philippe-heure-de-verite-2026-10",
+     "titre": "Trois principales annonces d'Édouard Philippe à l'Heure de vérité",
+     "editeur": "Avec Édouard 2027 (campagne d'Édouard Philippe, Horizons)",
+     "type": "entretien",
+     "url": "https://www.edouardphilippe.fr/actualites/trois-principales-annonces-dedouard-philippe-a-lheure-de-verite",
+     "date": "2026-10-08",
+     "consulte_le": "2026-12-12",
+     "officiel": true
+    },
+    {
+     "id": "philippe-ecole",
+     "titre": "Programme : École (page thématique)",
+     "editeur": "Édouard Philippe / Horizons (edouardphilippe.fr)",
+     "type": "site_campagne",
+     "url": "https://www.edouardphilippe.fr/programme/ecole",
+     "date": "2026-12-12",
+     "consulte_le": "2026-12-12",
+     "officiel": true
+    },
+    {
+     "id": "philippe-logement",
+     "titre": "Programme : Logement (page thématique)",
+     "editeur": "Édouard Philippe / Horizons (edouardphilippe.fr)",
+     "type": "site_campagne",
+     "url": "https://www.edouardphilippe.fr/programme/logement",
+     "date": "2026-12-12",
+     "consulte_le": "2026-12-12",
+     "officiel": true
+    }
+   ],
+   "notes": "Projet présenté le 18 novembre 2026 comme une 'V1' (livret de 142 mesures selon Public Sénat et Le Temps du 18/11/2026) ; second volet annoncé pour janvier 2027 (culture, sport, santé, institutions) et plan détaillé de finances publiques annoncé : programme_publie = false. Le livret PDF n'est téléchargeable que via un formulaire (https://www.edouardphilippe.fr/programme#livret-coordonnees), pas d'URL directe. Dates des pages = dernière mise à jour affichée. Autres pages thématiques listées sur la page programme mais non ouvertes faute de budget de requêtes : /programme/travail, /entreprises, /ecole, /famille, /immigration, /securite, /justice, /defense, /sante, /logement, /handicap, /energie, /adaptation-climatique, /intelligence-artificielle, /outre-mer, /protection-de-l-enfance (toutes sous https://www.edouardphilippe.fr/programme/). Darmanin (17/08/2026) et Maud Bregeon soutiennent Philippe. Philippe est défavorable à une primaire du bloc central."
+  },
+  {
+   "id": "villepin",
+   "statut": "declare",
+   "declaration": {
+    "date": "2026-11-20",
+    "url": "https://lcp.fr/actualites/presidentielle-2027-dominique-de-villepin-officiellement-candidat-a-l-elysee-445372"
+   },
+   "programme_publie": true,
+   "sources": [
+    {
+     "id": "villepin-reussir-a-nouveau",
+     "titre": "Réussir à nouveau : le programme de Dominique de Villepin pour 2027 (258 propositions, 25 chapitres)",
+     "editeur": "La France humaniste",
+     "type": "programme",
+     "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/",
+     "date": "2026-11-20",
+     "consulte_le": "2026-12-12",
+     "officiel": true
+    },
+    {
+     "id": "villepin-projet-france-2027",
+     "titre": "Projet France 2027 — Réussir à nouveau, une ambition pour la France",
+     "editeur": "Dominique de Villepin (villepin.fr)",
+     "type": "site_campagne",
+     "url": "https://villepin.fr/",
+     "date": "2026-11-20",
+     "consulte_le": "2026-12-12",
+     "officiel": true
+    },
+    {
+     "id": "villepin-ch2-methode",
+     "titre": "Chapitre 2 — Un peu de sérieux ! La méthode présidentielle dans les circonstances exceptionnelles (propositions 12 à 17)",
+     "editeur": "La France humaniste",
+     "type": "programme",
+     "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-2.html",
+     "date": "2026-11-20",
+     "consulte_le": "2026-12-12",
+     "officiel": true
+    },
+    {
+     "id": "villepin-ch12-pouvoir-de-vivre",
+     "titre": "Chapitre 12 — Rendre aux Français le pouvoir de vivre (propositions 105 à 121)",
+     "editeur": "La France humaniste",
+     "type": "programme",
+     "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-12.html",
+     "date": "2026-11-20",
+     "consulte_le": "2026-12-12",
+     "officiel": true
+    }
+   ],
+   "notes": "Candidature et programme présentés le 20 novembre 2026 lors d'une conférence de presse (LCP, 20/11/2026). Les pages du programme ne portent pas de date (© 2026) : la date 2026-11-20 est celle de la présentation (LCP) et de la lettre d'accompagnement sur villepin.fr. Aucun PDF trouvé. Le programme est structuré en 4 parties ('Dire la vérité', 'Redresser l'État', 'Vivre ensemble', 'Continuer la France') et 25 chapitres, chacun à l'URL https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-N.html (N = 1 à 25 ; seuls les chapitres 2 et 12 ont été ouverts). Le chapitre 1 contient la mesure n°1 (loi organique de trajectoire des déficits, sous 3 % en 2031). Positionnement : gaulliste 'au-dessus du clivage', mouvement La France humaniste ; rattachement au 'centre' discutable mais inclus car demandé. data/candidats.json a declare_le: null pour villepin (à mettre à jour : 2026-11-20)."
+  },
+  {
+   "id": "riner",
+   "statut": "declare",
+   "declaration": {
+    "date": "2026-11-09",
+    "url": "https://lcp.fr/actualites/le-judoka-teddy-riner-annonce-sa-candidature-a-l-election-presidentielle-de-2027-444920"
+   },
+   "programme_publie": false,
+   "sources": [
+    {
+     "id": "riner-declaration-parisien-2026-11",
+     "titre": "Le judoka Teddy Riner annonce sa candidature à l'élection présidentielle de 2027 (compte rendu de son entretien au Parisien)",
+     "editeur": "LCP",
+     "type": "entretien",
+     "url": "https://lcp.fr/actualites/le-judoka-teddy-riner-annonce-sa-candidature-a-l-election-presidentielle-de-2027-444920",
+     "date": "2026-11-09",
+     "consulte_le": "2026-12-12",
+     "officiel": false
+    },
+    {
+     "id": "riner-jdd-idees-2026-11",
+     "titre": "Teddy Riner candidat : que sait-on à ce stade de ses idées et propositions ?",
+     "editeur": "Le JDD",
+     "type": "entretien",
+     "url": "https://www.lejdd.fr/politique/teddy-riner-candidat-que-sait-on-a-ce-stade-de-ses-idees-et-propositions-189111",
+     "date": "2026-11-19",
+     "consulte_le": "2026-12-12",
+     "officiel": false
+    },
+    {
+     "id": "riner-lcp-propositions-2026-11",
+     "titre": "Retraites, salaires, sécurité : que propose Teddy Riner pour la présidentielle ?",
+     "editeur": "LCP",
+     "type": "entretien",
+     "url": "https://lcp.fr/actualites/retraites-salaires-securite-que-propose-teddy-riner-pour-la-presidentielle-444935",
+     "date": "2026-11-10",
+     "consulte_le": "2026-12-12",
+     "officiel": false
+    }
+   ],
+   "notes": "Candidature annoncée le 9 novembre 2026 (vidéo sur ses réseaux sociaux + entretien au Parisien). Se dit 'ni de droite ni de gauche' et refuse l'étiquette macroniste (14/11/2026) : rattachement au centre incertain, inclus car demandé. Site de campagne 'La France qu'on veut' lancé le 30 novembre 2026 avec dix priorités (Archysport du 01/12/2026 citant RTL), mais son URL n'a pas été trouvée ni vérifiée : AUCUNE source officielle vérifiée, les deux sources sont de presse (officiel: false) et contiennent peu de propositions précises (retraites : répartition maintenue avec possible part de capitalisation ; baisse des charges salariales ; sortie des 35 h sans toucher la durée légale). Pas de programme détaillé ni chiffré. Parrainages : environ 100 revendiqués sur 500 (JDD). data/candidats.json a declare_le: null pour riner (à mettre à jour : 2026-11-09). À compléter dès que l'URL du site de campagne est connue."
+  },
+  {
+   "id": "retailleau",
+   "statut": "declare",
+   "declaration": {
+    "date": "2026-02-12",
+    "url": "https://www.publicsenat.fr/actualites/politique/je-suis-pret-bruno-retailleau-se-declare-candidat-a-lelection-presidentielle-2027"
+   },
+   "programme_publie": false,
+   "sources": [
+    {
+     "id": "retailleau-projet-2027",
+     "titre": "Le projet · Bruno Retailleau 2027 (3 ambitions, 19 thèmes, 144 mesures)",
+     "editeur": "Campagne Bruno Retailleau 2027 (avecretailleau.fr)",
+     "type": "site_campagne",
+     "url": "https://www.avecretailleau.fr/projet?niveau=plan",
+     "date": "2026-12-12",
+     "consulte_le": "2026-12-12",
+     "officiel": true
+    },
+    {
+     "id": "retailleau-livret-comptes-publics",
+     "titre": "Nos propositions. Rétablir l'ordre dans les comptes publics (fiches presse)",
+     "editeur": "Campagne Bruno Retailleau 2027 (avecretailleau.fr)",
+     "type": "site_campagne",
+     "url": "https://www.avecretailleau.fr/api/media/file/20261011_Fiches_presse_comptes_publics_mise_en_page%20(1).pdf",
+     "date": "2026-10-12",
+     "consulte_le": "2026-12-12",
+     "officiel": true
+    },
+    {
+     "id": "retailleau-livret-immigration",
+     "titre": "Nos propositions pour la France : Reprendre le contrôle de l'immigration",
+     "editeur": "Campagne Bruno Retailleau 2027 / Les Républicains (avecretailleau.fr)",
+     "type": "site_campagne",
+     "url": "https://www.avecretailleau.fr/api/media/file/LR_Reprendre%20le%20contro%CC%82le%20de%20l'immigration%20v111126-3.pdf",
+     "date": "2026-12-12",
+     "consulte_le": "2026-12-12",
+     "officiel": true
+    }
+   ],
+   "notes": "Candidature annoncée le 12/02/2026 (vidéo sur les réseaux sociaux), puis désigné candidat LR par les adhérents le 19/04/2026 (73,8 %), date retenue dans candidats.json. Projet détaillé publié sur avecretailleau.fr mais incomplet au 12/12/2026 : 13 thèmes sur 19 ont des mesures (144 mesures), 6 thèmes (Justice, Sécurité, Culture, Santé, Tourisme, Écologie) marqués « À venir » ; d'où programme_publie=false. La page projet n'affiche pas de date (date = consultation). Livret comptes publics daté du 12/10/2026 (plan de 197 Md€ d'économies sur le quinquennat). Livret immigration : le document mentionne « novembre 2026 » sans jour précis (nom de fichier v111126) ; date = consultation. Pages thématiques utiles : /projet/theme/<theme>, une page par mesure sous /projet/mesure/, FAQ /projet/faq. Le lien du thème « Enseignement supérieur » semble pointer vers une mauvaise adresse (comptes-publics-2). Pressenti écarté (droite) : Xavier Bertrand (clé bertrand) a confirmé le 27/08/2026 qu'il serait candidat mais sans déclaration officielle ; selon L'Aisne nouvelle relayée par Beloud (07/12/2026), il ne se déclarerait qu'au début de 2027 ; non inclus."
+  },
+  {
+   "id": "lisnard",
+   "statut": "declare",
+   "declaration": {
+    "date": "2026-03-31",
+    "url": "https://lcp.fr/actualites/je-suis-candidat-david-lisnard-quitte-lr-et-relance-le-debat-sur-une-primaire-a-droite"
+   },
+   "programme_publie": false,
+   "sources": [
+    {
+     "id": "lisnard-ne-programme-2027",
+     "titre": "Le programme de Nouvelle Énergie pour 2027",
+     "editeur": "Nouvelle Énergie",
+     "type": "document_parti",
+     "url": "https://www.unenouvelleenergie.fr/notre-programme/",
+     "date": "2026-12-12",
+     "consulte_le": "2026-12-12",
+     "officiel": true
+    },
+    {
+     "id": "lisnard-ne-ambition-francaise",
+     "titre": "Réussir une nouvelle ambition française (programme)",
+     "editeur": "Nouvelle Énergie",
+     "type": "document_parti",
+     "url": "https://www.unenouvelleenergie.fr/notre-programme/reussir-une-nouvelle-ambition-francaise/",
+     "date": "2026-12-12",
+     "consulte_le": "2026-12-12",
+     "officiel": true
+    },
+    {
+     "id": "lisnard-ne-immigration",
+     "titre": "Immigration : le programme pour 2027",
+     "editeur": "Nouvelle Énergie",
+     "type": "document_parti",
+     "url": "https://www.unenouvelleenergie.fr/notre-programme/immigration/",
+     "date": "2026-12-12",
+     "consulte_le": "2026-12-12",
+     "officiel": true
+    },
+    {
+     "id": "lisnard-france-industrie-2026-12",
+     "titre": "Face à France Industrie, David Lisnard présente ses propositions pour refaire de la France une grande puissance industrielle",
+     "editeur": "Nouvelle Énergie",
+     "type": "discours",
+     "url": "https://www.unenouvelleenergie.fr/face-a-france-industrie-david-lisnard-presente-ses-propositions-pour-refaire-de-la-france-une-grande-puissance-industrielle/",
+     "date": "2026-12-04",
+     "consulte_le": "2026-12-12",
+     "officiel": true
+    },
+    {
+     "id": "lisnard-ne-sante",
+     "titre": "Notre programme : Santé",
+     "editeur": "Nouvelle Énergie",
+     "type": "document_parti",
+     "url": "https://www.unenouvelleenergie.fr/notre-programme/sante/",
+     "date": "2026-12-12",
+     "consulte_le": "2026-12-12",
+     "officiel": true
+    },
+    {
+     "id": "lisnard-ne-education",
+     "titre": "Notre programme : Éducation",
+     "editeur": "Nouvelle Énergie",
+     "type": "document_parti",
+     "url": "https://www.unenouvelleenergie.fr/notre-programme/education/",
+     "date": "2026-12-12",
+     "consulte_le": "2026-12-12",
+     "officiel": true
+    },
+    {
+     "id": "lisnard-ne-renouveau-civique",
+     "titre": "Notre programme : Générer un renouveau civique",
+     "editeur": "Nouvelle Énergie",
+     "type": "document_parti",
+     "url": "https://www.unenouvelleenergie.fr/notre-programme/generer-un-renouveau-civique/",
+     "date": "2026-12-12",
+     "consulte_le": "2026-12-12",
+     "officiel": true
+    }
+   ],
+   "notes": "Déclaré le 31/03/2026 au JT de France 2 (« Je suis candidat »), en quittant LR ; il se présente avec son mouvement Nouvelle Énergie (et non plus sous l'étiquette LR). candidats.json indique declare_le 2025-01-17 et parti LR : à corriger (date de déclaration vérifiée : 2026-03-31). Pas encore de site de campagne au 10/12/2026 selon Toute l'Europe ; le programme de Nouvelle Énergie (3 axes : Être maître de notre destin / Réussir une nouvelle ambition française / Générer un renouveau civique, plus pages thématiques Éducation, Sécurité, Santé, Agriculture, Immigration) tient lieu de projet, sans date de publication affichée (dates = consultation). Intervention devant France Industrie le 02/12/2026, publiée le 04/12/2026. Autre page utile non retenue : /notre-programme/etre-maitre-de-notre-destin/ (Europe, souveraineté)."
+  },
+  {
+   "id": "le-pen",
+   "statut": "declare",
+   "declaration": {
+    "date": "2026-07-07",
+    "url": "https://www.publicsenat.fr/actualites/politique/presidentielle-marine-le-pen-est-candidate-et-se-pourvoit-en-cassation"
+   },
+   "programme_publie": false,
+   "sources": [
+    {
+     "id": "le-pen-plan-redressement-budgetaire",
+     "titre": "Marine Le Pen présente un plan de redressement budgétaire pour la France",
+     "editeur": "Marine Le Pen (marinelepen.com)",
+     "type": "site_campagne",
+     "url": "https://marinelepen.com/actualites/marine-le-pen-presente-un-plan-de-redressement-budgetaire-pour-la-france",
+     "date": "2026-10-06",
+     "consulte_le": "2026-12-12",
+     "officiel": true
+    },
+    {
+     "id": "le-pen-discours-orleans",
+     "titre": "Discours de Marine Le Pen à Orléans",
+     "editeur": "Marine Le Pen (marinelepen.com)",
+     "type": "discours",
+     "url": "https://www.marinelepen.com/index.php/actualites/discours-de-marine-le-pen-a-orleans",
+     "date": "2026-10-25",
+     "consulte_le": "2026-12-12",
+     "officiel": true
+    },
+    {
+     "id": "le-pen-bruxelles-renaissance-europeenne",
+     "titre": "Déplacement à Bruxelles – Pour une Renaissance européenne",
+     "editeur": "Marine Le Pen (marinelepen.com)",
+     "type": "discours",
+     "url": "https://www.marinelepen.com/index.php/actualites/deplacement-a-bruxelles-pour-une-renaissance-europeenne",
+     "date": "2026-10-14",
+     "consulte_le": "2026-12-12",
+     "officiel": true
+    },
+    {
+     "id": "le-pen-outre-mer",
+     "titre": "La France au grand large : Une vision pour l'Outre-mer",
+     "editeur": "Marine Le Pen (marinelepen.com)",
+     "type": "site_campagne",
+     "url": "https://marinelepen.com/actualites/la-france-au-grand-large-une-vision-pour-loutre-mer",
+     "date": "2026-11-27",
+     "consulte_le": "2026-12-12",
+     "officiel": true
+    },
+    {
+     "id": "le-pen-contre-budget-2027",
+     "titre": "Contre-budget 2027 (dossier, Travaux parlementaires, octobre 2026)",
+     "editeur": "Groupe Rassemblement national à l'Assemblée nationale (deputes-rn.fr)",
+     "type": "document_parti",
+     "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf",
+     "date": "2026-10-01",
+     "consulte_le": "2026-12-12",
+     "officiel": true
+    },
+    {
+     "id": "le-pen-tract-energie",
+     "titre": "Avec Marine, une énergie moins chère (tract)",
+     "editeur": "Marine Le Pen (marinelepen.com)",
+     "type": "site_campagne",
+     "url": "https://www.marinelepen.com/materiel-de-campagne/01a21885-6629-79f3-8970-2f0504345a23/telecharger",
+     "date": "2026-09-01",
+     "consulte_le": "2026-12-12",
+     "officiel": true
+    },
+    {
+     "id": "le-pen-tract-defendons-republique",
+     "titre": "Défendons la République (tract)",
+     "editeur": "Marine Le Pen (marinelepen.com)",
+     "type": "site_campagne",
+     "url": "https://marinelepen.com/materiel-de-campagne/01a21885-6629-7f9d-8970-2f05047d2396/telecharger",
+     "date": "2026-10-01",
+     "consulte_le": "2026-12-12",
+     "officiel": true
+    },
+    {
+     "id": "le-pen-lettre-maires",
+     "titre": "Lettre ouverte de Marine Le Pen aux maires de France (non datée, « candidate à l'élection présidentielle de 2027 »)",
+     "editeur": "Campagne Marine Le Pen 2027 (marinelepen.com)",
+     "type": "tribune",
+     "url": "https://marinelepen.com/documents/LettreMarineLePen_Maires.pdf",
+     "date": "2026-12-12",
+     "consulte_le": "2026-12-12",
+     "officiel": true
+    }
+   ],
+   "notes": "Situation judiciaire : le 07/07/2026, la cour d'appel de Paris a confirmé sa condamnation pour détournement de fonds publics (assistants parlementaires FN) mais a réduit l'inéligibilité à 45 mois dont 30 avec sursis (3 ans de prison dont 1 ferme aménageable sous bracelet) ; la partie ferme de l'inéligibilité (15 mois, courant depuis le jugement du 31/03/2025) est jugée purgée, elle est donc éligible. Elle a annoncé sa candidature le soir même sur TF1 (« Ce soir, je suis candidate à l'élection présidentielle ») et s'est pourvue en cassation (pourvoi suspensif). La Cour de cassation a indiqué pouvoir statuer « au plus tard début avril 2027 » ; Public Sénat (encadré du 11/12/2026) évoque une audience le 4 mars 2027 et une décision environ un mois plus tard, soit juste avant le 1er tour du 18/04/2027 : incertitude résiduelle. C'est bien Marine Le Pen, et non Jordan Bardella, qui porte la candidature RN ; elle présente un « binôme » avec Bardella Premier ministre. Programme complet non publié au 09/12/2026 (Toute l'Europe) ; propositions publiées par thème sur marinelepen.com (site de campagne). Le dossier contre-budget 2027 ne nomme pas explicitement son éditeur (hébergé sur le site des députés RN, attribution déduite) ; tableau partiellement illisible, chiffres à vérifier. Date du plan budgétaire = date de la conférence de presse (06/10/2026), pas de date de publication distincte affichée. Également sur le site : discours de Rome (06/12/2026, https://marinelepen.com/actualites/discours-de-marine-le-pen-a-rome), non ouvert. Pressenti écarté : Jordan Bardella (clé bardella) n'est pas candidat ; il ne serait candidat de repli qu'en cas d'empêchement de Marine Le Pen (ex. décision de cassation défavorable avant le dépôt des parrainages)."
+  },
+  {
+   "id": "zemmour",
+   "statut": "declare",
+   "declaration": {
+    "date": "2026-11-10",
+    "url": "https://fr.euronews.com/2026/11/10/eric-zemmour-annonce-sa-candidature-a-la-presidentielle"
+   },
+   "programme_publie": false,
+   "sources": [
+    {
+     "id": "zemmour-priorites-2027",
+     "titre": "Nos priorités pour les Français",
+     "editeur": "Éric Zemmour / Reconquête (ericzemmour.fr)",
+     "type": "site_campagne",
+     "url": "https://www.ericzemmour.fr/priorites",
+     "date": "2026-12-12",
+     "consulte_le": "2026-12-12",
+     "officiel": true
+    },
+    {
+     "id": "zemmour-tf1-candidature-2026-11-10",
+     "titre": "Éric Zemmour annonce sa candidature à la présidentielle (entretien TF1 du 10/11/2026)",
+     "editeur": "Euronews",
+     "type": "entretien",
+     "url": "https://fr.euronews.com/2026/11/10/eric-zemmour-annonce-sa-candidature-a-la-presidentielle",
+     "date": "2026-11-10",
+     "consulte_le": "2026-12-12",
+     "officiel": false
+    }
+   ],
+   "notes": "Zemmour avait dit « je serai candidat » sur BFMTV le 17/09/2026 (LCP : https://lcp.fr/actualites/presidentielle-2027-eric-zemmour-officialise-sa-candidature-441871), puis a officialisé sa candidature le 10/11/2026 au 20h de TF1 ; date retenue : 2026-11-10 (à arbitrer, 2026-09-17 défendable). Aucun programme 2027 détaillé trouvé : la page « Nos priorités » (5 priorités : immigration, préférence nationale, ordre et justice, fiscalité, école) est la seule source programmatique officielle vérifiée ; sans date affichée (© 2026). Le site reconquete2027.com n'est PAS officiel (édité par une société tierce) : à ne pas utiliser. Source secondaire non officielle retenue faute de mieux : compte rendu Euronews de l'entretien TF1 (réduction de deux millions d'immigrés, expulsion des chômeurs étrangers de plus de six mois). Sarah Knafo (Reconquête) n'est pas candidate : elle soutient Zemmour, « candidat naturel »."
+  },
+  {
+   "id": "dupont-aignan",
+   "statut": "declare",
+   "declaration": {
+    "date": "2025-03-08",
+    "url": "https://www.debout-la-france.fr/actualite/je-suis-candidat-pour/"
+   },
+   "programme_publie": false,
+   "sources": [
+    {
+     "id": "dupont-aignan-discours-candidature-yerres",
+     "titre": "Discours de candidature – Yerres, samedi 8 mars 2025 (livret)",
+     "editeur": "Nicolas Dupont-Aignan / Debout la France",
+     "type": "discours",
+     "url": "https://www.debout-la-france.fr/wp-content/uploads/2025/03/Livret-Discours-2025-2025_05-09_WEB.pdf",
+     "date": "2025-03-08",
+     "consulte_le": "2026-12-12",
+     "officiel": true
+    },
+    {
+     "id": "dupont-aignan-je-suis-candidat",
+     "titre": "Je suis candidat pour rendre le pouvoir aux Français et rendre sa liberté à la France !",
+     "editeur": "Debout la France",
+     "type": "discours",
+     "url": "https://www.debout-la-france.fr/actualite/je-suis-candidat-pour/",
+     "date": "2025-09-25",
+     "consulte_le": "2026-12-12",
+     "officiel": true
+    },
+    {
+     "id": "dupont-aignan-dlf-projet",
+     "titre": "Le Projet de Debout La France",
+     "editeur": "Debout la France",
+     "type": "document_parti",
+     "url": "https://www.debout-la-france.fr/notre-projet/",
+     "date": "2026-09-08",
+     "consulte_le": "2026-12-12",
+     "officiel": true
+    }
+   ],
+   "notes": "Candidature annoncée le 08/03/2025 à Yerres (conforme à candidats.json), reconfirmée le 23/04/2026 (« sursaut gaulliste »). DLF indique que son programme est « en cours d'actualisation » pour 2027 : la page projet (32 thèmes, certains marqués « Projet 2027 », modifiée le 08/09/2026) mélange contenus 2022 et 2027 ; date = date de modification. Le livre-programme « 2027 La liberté ou la mort » (Fayard, paru le 22/04/2026 selon info.fr) n'a pas pu être vérifié sur une page de l'éditeur ou de DLF (budget de consultation web épuisé) ; non inclus. L'article DLF du 25/09/2025 reproduit le discours du 08/03/2025. Hors liste candidats.json : Florian Philippot (Les Patriotes) s'est déclaré candidat vers mai 2026 (Sud Radio, La Presse 09/05/2026, non ouverts) ; absent de candidats.json, donc non inclus, à ajouter éventuellement."
+  },
+  {
+   "id": "polony",
+   "statut": "declare",
+   "declaration": {
+    "date": "2026-10-14",
+    "url": "https://lcp.fr/actualites/natacha-polony-annonce-sa-candidature-a-l-election-presidentielle-443808"
+   },
+   "programme_publie": false,
+   "sources": [
+    {
+     "id": "polony-15-mesures",
+     "titre": "15 mesures pour changer la France",
+     "editeur": "Natacha Polony 2027 – Nous sommes la France (npolony.fr)",
+     "type": "site_campagne",
+     "url": "https://www.npolony.fr/projet/mesures",
+     "date": "2026-12-12",
+     "consulte_le": "2026-12-12",
+     "officiel": true
+    },
+    {
+     "id": "polony-site-campagne",
+     "titre": "Natacha Polony 2027 — Nous sommes la France (site officiel)",
+     "editeur": "Natacha Polony 2027 – Nous sommes la France",
+     "type": "site_campagne",
+     "url": "https://www.npolony.fr/",
+     "date": "2026-12-12",
+     "consulte_le": "2026-12-12",
+     "officiel": true
+    }
+   ],
+   "notes": "Candidature annoncée le 14/10/2026 sur France Inter (La Grande Matinale) ; mouvement « Nous sommes la France » lancé en septembre 2026 ; parti SE dans candidats.json (declare_le à renseigner : 2026-10-14). Positionnement souverainiste transpartisan (ancienne directrice de Marianne), classée ici par défaut dans le périmètre souverainiste. Le site présente 15 mesures phares (texte daté « décembre 2026 », jour non précisé, date = consultation) et deux livrets thématiques (Outre-mer : https://www.npolony.fr/projet/outre-mer ; Handicap : https://www.npolony.fr/projet/handicap, non ouverts) ; autres thèmes « en rédaction ». Le programme complet et chiffré est annoncé pour janvier 2027. Premier meeting le 12/12/2026 (Paris 12e)."
+  },
+  {
+   "id": "asselineau",
+   "statut": "declare",
+   "declaration": {
+    "date": "2026-07-07",
+    "url": "https://upr.fr/actualites/francois-asselineau-en-2027-je-serai-le-seul-candidat-a-la-presidence-de-la-republique-francaise"
+   },
+   "programme_publie": false,
+   "sources": [
+    {
+     "id": "asselineau-upr-programme-2022",
+     "titre": "Notre programme de libération nationale pour 2022 (27 propositions)",
+     "editeur": "Union populaire républicaine",
+     "type": "document_parti",
+     "url": "https://upr.fr/notre-programme/programme-2022",
+     "date": "2026-12-12",
+     "consulte_le": "2026-12-12",
+     "officiel": true
+    },
+    {
+     "id": "asselineau-tv-finance-2026-07",
+     "titre": "François Asselineau : « En 2027, je serai le seul candidat à la présidence de la République française »",
+     "editeur": "Union populaire républicaine",
+     "type": "entretien",
+     "url": "https://upr.fr/actualites/francois-asselineau-en-2027-je-serai-le-seul-candidat-a-la-presidence-de-la-republique-francaise",
+     "date": "2026-07-07",
+     "consulte_le": "2026-12-12",
+     "officiel": true
+    }
+   ],
+   "notes": "Statut à confirmer : aucune déclaration formelle datée n'a été trouvée ; le site de l'UPR (07/07/2026, entretien sur TV Finance) indique qu'il « a confirmé sa candidature » et vise les 500 parrainages, et Public Sénat (18/09/2026) le cite parmi les candidats des petites formations. Date de déclaration retenue = date de cette page UPR, faute de mieux. Le programme 2027 de l'UPR est « en cours d'élaboration » (upr.fr/notre-programme) ; à défaut, programme 2022 du parti (PDF : https://upr.fr/post-img/uploads/2022/10/20220215_Programme-presi-leg-2022.pdf, daté d'après le nom de fichier du 15/02/2022 ; page sans date, date = consultation). Pages doctrinales complémentaires non ouvertes : upr.fr/le-frexit, upr.fr/le-retour-au-franc."
+  }
+ ]
+}

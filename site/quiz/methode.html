@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz d'affinité : comment ça marche ? — sondax.fr</title>
+<meta name="description" content="Origine des propositions, tirage au hasard, barème 3-2-1, limites et confidentialité : la méthode du quiz d&#x27;affinité avec les candidats à la présidentielle 2027.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="sondax.fr">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://sondax.fr/quiz/methode.html">
+<meta property="og:title" content="Quiz d'affinité : comment ça marche ? — sondax.fr">
+<meta property="og:description" content="Origine des propositions, tirage au hasard, barème 3-2-1, limites et confidentialité : la méthode du quiz d&#x27;affinité avec les candidats à la présidentielle 2027.">
+<meta property="og:image" content="https://sondax.fr/assets/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://sondax.fr/quiz/methode.html">
+<script data-goatcounter="https://sondax.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="205c9a15-ea11-4c8f-a575-e932120d1306"></script>
+<script defer src="../assets/premiere-visite.js"></script>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png">
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/fonts.css?v=1">
+<link rel="ard" href="/.well-known/ard.json">
+<link rel="ai-catalog" href="/.well-known/ai-catalog.json">
+<link rel="stylesheet" href="../assets/header.css?v=5">
+<style>
+  :root {
+    --bleu-vif: #0A62DC;
+    --bleu-nuit: #0B2E6F;
+    --fond: #F7F8F5;
+    --carte: #fff;
+    --bord: #E3E5E0;
+    --texte: #202632;
+    --gris: #66707D;
+    --titre: 'Space Grotesk', system-ui, sans-serif;
+    --corps: 'IBM Plex Sans', system-ui, sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--corps); background: var(--fond); color: var(--texte);
+         font-size: 15px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  a { color: var(--bleu-vif); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  main { max-width: 1060px; margin: 0 auto; padding: 24px 24px 64px; }
+  h1 { font-family: var(--titre); font-size: 28px; font-weight: 700; letter-spacing: -0.02em; margin: 0 0 18px; }
+  h2 { font-family: var(--titre); font-size: 22px; font-weight: 600; letter-spacing: -0.02em; margin: 24px 0 12px; }
+
+  .fil { font-family: var(--mono); font-size: 10.5px; letter-spacing: .14em;
+          text-transform: uppercase; color: var(--gris); padding: 0 0 18px; }
+
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { padding: 8px 12px; text-align: left; border-bottom: 1px solid var(--bord); }
+  th { font-weight: 600; font-size: 12px; color: var(--gris); text-transform: uppercase;
+       letter-spacing: 0.06em; font-family: var(--mono); }
+  td { font-variant-numeric: tabular-nums; }
+
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 4px;
+            font-size: 11px; font-weight: 600; }
+  .badge-principale { background: #E8F5E9; color: #2E7D32; }
+
+  footer.site-footer { background: var(--bleu-nuit); color: rgba(255,255,255,0.72); padding: 34px 28px 26px; font-size: 13px; }
+  footer.site-footer .footer-inner { max-width: 1180px; margin: 0 auto; display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr 1fr; gap: 16px 32px; }
+  footer.site-footer .footer-col-title { color: #fff; font-weight: 600; margin-bottom: 9px; font-size: 12.5px; }
+  footer.site-footer a { color: rgba(255,255,255,0.72); text-decoration: none; }
+  footer.site-footer a:hover { color: #fff; text-decoration: none; }
+  footer.site-footer a[href^="mailto:"] { display: inline-block; padding: 2px 0; }
+  footer.site-footer .disclaimer { font-size: 12.5px; line-height: 1.6; }
+  @media (max-width: 900px) {
+    footer.site-footer { padding: 24px 16px; }
+    footer.site-footer .footer-inner { grid-template-columns: 1fr; gap: 20px; }
+  }
+</style>
+<link rel="stylesheet" href="../assets/quiz.css?v=1">
+<style data-inline="alertes.css">
+/* Formulaire d'alertes du pied de page (scripts/build_alertes.py ; intégré en <style> par inline_css.py) */
+@media (min-width: 901px) {
+  footer .footer-inner.al-grille { grid-template-columns: .9fr 1.3fr 1fr 1.3fr 1.2fr; }
+}
+.footer-alertes { min-width: 0; }
+.footer-alertes .footer-col-title { color: #fff; font-weight: 600; margin-bottom: 9px; font-size: 12.5px; }
+.footer-alertes .al-intro { margin: 0 0 9px; }
+.footer-alertes .al-ligne { display: flex; flex-wrap: wrap; gap: 6px; }
+.footer-alertes input[type="email"] { flex: 1 1 130px; min-width: 0; height: 34px; padding: 0 10px;
+  border: 1px solid transparent; border-radius: 6px; background: #fff; color: #202632;
+  font: inherit; font-size: 13.5px; }
+.footer-alertes input[type="email"]::placeholder { color: #66707D; opacity: 1; }
+.footer-alertes button { height: 34px; padding: 0 14px; border: 0; border-radius: 6px; background: #E8EEFB;
+  color: #0B2E6F; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+.footer-alertes button:hover { background: #fff; }
+.footer-alertes button:disabled { opacity: .6; cursor: default; }
+.footer-alertes input:focus-visible, .footer-alertes button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.footer-alertes .al-opt { display: flex; gap: 8px; align-items: flex-start; margin-top: 9px;
+  font-size: 12.5px; line-height: 1.4; color: rgba(255,255,255,0.72); cursor: pointer; }
+.footer-alertes .al-opt input { flex: none; width: 16px; height: 16px; margin: 1px 0 0; accent-color: #fff; }
+.footer-alertes .al-piege { display: none; }
+.footer-alertes .al-msg { margin: 7px 0 0; font-size: 12.5px; color: #FFD0D6; }
+.footer-alertes .al-ok { margin: 0; color: #fff; }
+.footer-alertes [hidden] { display: none; }
+footer .footer-inner:not(.al-grille) .footer-alertes { max-width: 340px; margin-top: 14px; }
+</style>
+</head>
+<body>
+
+<div id="site-header" class="sh"><div class="sh-inner"><a class="sh-logo" href="/" aria-label="Sondax — accueil"><svg viewBox="0 0 44 24" aria-hidden="true"><path d="M4 7 C 12 7, 14 17, 22 17 C 30 17, 32 7, 40 7" fill="none" stroke="#0C6CF2" stroke-width="5.5" stroke-linecap="round"/><path d="M4 17 C 12 17, 14 7, 22 7 C 30 7, 32 17, 40 17" fill="none" stroke="#F23D5B" stroke-width="5.5" stroke-linecap="round"/></svg><span class="sh-wordmark">sondax</span></a><nav class="sh-nav" aria-label="Navigation principale"><a href="/">Accueil</a><div class="menu-candidats"><a href="../candidats/" class="menu-candidats-label">Candidats</a><div class="menu-panneau"><a href="../le-pen.html">Marine Le Pen</a><a href="../philippe.html">Édouard Philippe</a><a href="../melenchon.html">Jean-Luc Mélenchon</a><a href="../glucksmann.html">Raphaël Glucksmann</a><a href="../hollande.html">François Hollande</a><a href="../lisnard.html">David Lisnard</a><a href="../attal.html">Gabriel Attal</a><a href="../retailleau.html">Bruno Retailleau</a><a href="../tondelier.html">Marine Tondelier</a><a href="../zemmour.html">Éric Zemmour</a><a href="../roussel.html">Fabien Roussel</a><a href="../riner.html">Teddy Riner</a><a href="../polony.html">Natacha Polony</a><a href="../dupont-aignan.html">Nicolas Dupont-Aignan</a><a href="../ruffin.html">François Ruffin</a><a href="../arthaud.html">Nathalie Arthaud</a><a href="../asselineau.html">François Asselineau</a></div></div><a href="../sondages.html">Tous les sondages</a><a href="../modele-sondax.html">Modèle Sondax</a><a href="../simulateur.html">Simulateur</a><a href="../quiz/" class="is-active" aria-current="page">Quiz</a><a href="../instituts.html">Instituts</a><a href="../precedentes-elections.html">Élections passées</a><a href="../methodologie.html">Méthode</a><a href="../donnees.html">Données</a></nav><div class="sh-sub-slot"></div><div class="sh-cd"><span class="sh-cd-big">J−127</span><span class="sh-cd-date sh-cd-date-longue">1<sup>er</sup> tour · 18 avril 2027</span><span class="sh-cd-date sh-cd-date-courte">18 avril</span></div><button type="button" class="sh-menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="sh-panel"><span class="sh-menu-bars" aria-hidden="true"><span></span><span></span><span></span></span><span class="sh-menu-txt" aria-hidden="true">Menu</span></button></div><nav class="sh-panel" id="sh-panel" aria-label="Navigation principale"><a href="/">Accueil</a><div class="menu-candidats"><a href="../candidats/" class="menu-candidats-label">Candidats</a><div class="menu-panneau"><a href="../le-pen.html">Marine Le Pen</a><a href="../philippe.html">Édouard Philippe</a><a href="../melenchon.html">Jean-Luc Mélenchon</a><a href="../glucksmann.html">Raphaël Glucksmann</a><a href="../hollande.html">François Hollande</a><a href="../lisnard.html">David Lisnard</a><a href="../attal.html">Gabriel Attal</a><a href="../retailleau.html">Bruno Retailleau</a><a href="../tondelier.html">Marine Tondelier</a><a href="../zemmour.html">Éric Zemmour</a><a href="../roussel.html">Fabien Roussel</a><a href="../riner.html">Teddy Riner</a><a href="../polony.html">Natacha Polony</a><a href="../dupont-aignan.html">Nicolas Dupont-Aignan</a><a href="../ruffin.html">François Ruffin</a><a href="../arthaud.html">Nathalie Arthaud</a><a href="../asselineau.html">François Asselineau</a></div></div><a href="../sondages.html">Tous les sondages</a><a href="../modele-sondax.html">Modèle Sondax</a><a href="../simulateur.html">Simulateur</a><a href="../quiz/" class="is-active" aria-current="page">Quiz</a><a href="../instituts.html">Instituts</a><a href="../precedentes-elections.html">Élections passées</a><a href="../methodologie.html">Méthode</a><a href="../donnees.html">Données</a></nav></div>
+<script defer src="../assets/header-data.js?v=3"></script>
+<script defer src="../assets/header.js?v=8"></script>
+
+<main class="quiz qz-doc">
+  <nav class="fil" aria-label="Fil d'Ariane"><a href="../">Sondax</a> › <a href="./">Quiz</a> › Comment ça marche</nav>
+  <h1>Comment ça marche&nbsp;?</h1>
+  <p class="qz-chapo">Le <a href="./">quiz</a> vous fait choisir des propositions sans vous dire qui les porte.
+  Voici d'où elles viennent et comment le résultat est calculé.</p>
+
+  <div class="qz-etapes">
+    <section><h2><span class="qz-num">1</span>D'où viennent les propositions&nbsp;?</h2>
+    <p>Des programmes et sites officiels des 15 candidats déclarés au <time datetime="2026-12-12">12 décembre 2026</time>&nbsp;:
+    programme, site de campagne, documents du parti, discours. Quand un candidat n'a encore rien publié d'officiel sur un sujet,
+    un article de presse peut servir de source&nbsp;; il est alors signalé «&nbsp;presse&nbsp;». La liste complète est
+    <a href="#sources">en bas de cette page</a>.</p></section>
+
+    <section><h2><span class="qz-num">2</span>Comment sont-elles écrites&nbsp;?</h2>
+    <p>Chaque proposition est réécrite en une phrase courte et neutre&nbsp;: une seule idée, aucun nom de candidat ou de parti,
+    aucun slogan, les chiffres conservés quand ils font la mesure. Si deux candidats proposent vraiment la même chose,
+    ils partagent la même proposition. Toutes s'affichent de la même façon, sans couleur de camp.</p></section>
+
+    <section><h2><span class="qz-num">3</span>Comment sont-elles tirées&nbsp;?</h2>
+    <p>Vous choisissez 5 thèmes parmi 10, présentés dans un ordre tiré au hasard. Pour chaque thème, le quiz tire
+    10 propositions au hasard, en en prenant au plus une par candidat&nbsp;: aucun candidat n'est
+    surreprésenté. S'il y a moins de 10 candidats sur un thème, certains en ont une deuxième, tirée au hasard.
+    Le bouton «&nbsp;Autres propositions&nbsp;» refait le tirage.</p></section>
+
+    <section><h2><span class="qz-num">4</span>Comment le score est-il calculé&nbsp;?</h2>
+    <p>Sur chaque thème, vous classez vos 3 propositions préférées&nbsp;: la 1<sup>re</sup> rapporte <b>3 points</b>,
+    la 2<sup>e</sup> <b>2 points</b>, la 3<sup>e</sup> <b>1 point</b>, à chaque candidat qui la porte. Le total va de 0
+    à 30 points. À égalité, passe devant le candidat dont on vous a montré le moins de propositions (il a «&nbsp;marqué&nbsp;»
+    plus souvent), puis l'ordre alphabétique.</p></section>
+
+    <section><h2><span class="qz-num">5</span>Les limites</h2>
+    <p>Un candidat qui n'a rien publié sur un thème ne peut pas marquer de points sur ce thème. Or les programmes sont encore
+    incomplets pour la plupart des candidats (2 sur 15 ont publié un programme complet)&nbsp;: la base
+    est complétée chaque semaine. Le quiz est un jeu pour découvrir les propositions, pas une consigne de vote.</p></section>
+
+    <section><h2><span class="qz-num">6</span>Vos réponses restent chez vous</h2>
+    <p>Le calcul se fait entièrement dans votre navigateur. Vos choix ne sont ni envoyés, ni enregistrés, ni gardés en mémoire
+    après la fermeture de la page&nbsp;; ils n'apparaissent pas non plus dans l'adresse de la page. Seule la visite de la page
+    est comptée, de façon anonyme, comme sur le reste du site.</p></section>
+  </div>
+
+  <h2 id="sources">Les sources, candidat par candidat</h2>
+  <p class="qz-maj">Sources à jour au <time datetime="2026-12-12">12 décembre 2026</time>&nbsp;; propositions mises à jour le <time datetime="2026-12-12">12 décembre 2026</time>.
+  <a href="propositions.html">Voir toutes les propositions</a>.</p>
+  <div class="qz-cands"><details class="qz-cand"><summary><span class="qz-cnom">Nathalie Arthaud</span><span class="qz-cinfo">12 propositions · Programme encore partiel</span></summary><ul><li><a href="https://www.lutte-ouvriere.org/medias/document/fichiers/2026/11/Depliant-NA-3nov.pdf" target="_blank" rel="noopener">Dépliant de campagne de Nathalie Arthaud, « Le camp des travailleurs » (présidentielle 2027)</a><span class="qz-meta">Lutte ouvrière · site de campagne · <time datetime="2026-11-03">3 novembre 2026</time></span></li><li><a href="https://www.lutte-ouvriere.org/medias/document/fichiers/2026/06/brochure-ete-2026.pdf" target="_blank" rel="noopener">Nathalie Arthaud, Présidentielle 2027 (brochure de la fête annuelle de Lutte ouvrière, mai 2026 ; supplément à Lutte ouvrière n° 3021)</a><span class="qz-meta">Lutte ouvrière · document du parti · <time datetime="2026-06-26">26 juin 2026</time></span></li><li><a href="https://www.lutte-ouvriere.org/portail/rubrique/presidentielle-2027-la-campagne-de-nathalie-arthaud.html" target="_blank" rel="noopener">Présidentielle 2027 : la campagne de Nathalie Arthaud (rubrique : brochure, dépliant, discours de meeting, articles)</a><span class="qz-meta">Lutte ouvrière · site de campagne · <time datetime="2026-12-12">12 décembre 2026</time></span></li></ul></details><details class="qz-cand"><summary><span class="qz-cnom">François Asselineau</span><span class="qz-cinfo">18 propositions · Programme encore partiel</span></summary><ul><li><a href="https://upr.fr/notre-programme/programme-2022" target="_blank" rel="noopener">Notre programme de libération nationale pour 2022 (27 propositions)</a><span class="qz-meta">Union populaire républicaine · document du parti · <time datetime="2026-12-12">12 décembre 2026</time></span></li><li><a href="https://upr.fr/actualites/francois-asselineau-en-2027-je-serai-le-seul-candidat-a-la-presidence-de-la-republique-francaise" target="_blank" rel="noopener">François Asselineau : « En 2027, je serai le seul candidat à la présidence de la République française »</a><span class="qz-meta">Union populaire républicaine · entretien · <time datetime="2026-07-07">7 juillet 2026</time></span></li></ul></details><details class="qz-cand"><summary><span class="qz-cnom">Gabriel Attal</span><span class="qz-cinfo">41 propositions · Programme encore partiel</span></summary><ul><li><a href="https://attalpresident.fr/programme/urgences" target="_blank" rel="noopener">Priorité 1 : Les urgences (refonder l&#x27;école, augmenter les salaires, résorber la dette publique et la dette climatique)</a><span class="qz-meta">Campagne Gabriel Attal 2027 (attalpresident.fr) · site de campagne · <time datetime="2026-12-10">10 décembre 2026</time></span></li><li><a href="https://attalpresident.fr/programme/france-puissante" target="_blank" rel="noopener">Priorité 2 : Une France puissante</a><span class="qz-meta">Campagne Gabriel Attal 2027 (attalpresident.fr) · site de campagne · <time datetime="2026-12-10">10 décembre 2026</time></span></li><li><a href="https://attalpresident.fr/programme/vies-meilleures" target="_blank" rel="noopener">Priorité 3 : Des vies meilleures</a><span class="qz-meta">Campagne Gabriel Attal 2027 (attalpresident.fr) · site de campagne · <time datetime="2026-12-10">10 décembre 2026</time></span></li><li><a href="https://attalpresident.fr/programme/autre-presidence" target="_blank" rel="noopener">Priorité 4 : Une autre présidence</a><span class="qz-meta">Campagne Gabriel Attal 2027 (attalpresident.fr) · site de campagne · <time datetime="2026-12-10">10 décembre 2026</time></span></li><li><a href="https://attalpresident.fr/programme/mesures/schengen-aucune-regularisation-massive-seul" target="_blank" rel="noopener">Aucune régularisation massive décidée seul dans l&#x27;espace Schengen (fiche mesure)</a><span class="qz-meta">Campagne Gabriel Attal 2027 (attalpresident.fr) · site de campagne · <time datetime="2026-08-25">25 août 2026</time></span></li></ul></details><details class="qz-cand"><summary><span class="qz-cnom">Nicolas Dupont-Aignan</span><span class="qz-cinfo">22 propositions · Programme encore partiel</span></summary><ul><li><a href="https://www.debout-la-france.fr/wp-content/uploads/2025/03/Livret-Discours-2025-2025_05-09_WEB.pdf" target="_blank" rel="noopener">Discours de candidature – Yerres, samedi 8 mars 2025 (livret)</a><span class="qz-meta">Nicolas Dupont-Aignan / Debout la France · discours · <time datetime="2025-03-08">8 mars 2025</time></span></li><li><a href="https://www.debout-la-france.fr/actualite/je-suis-candidat-pour/" target="_blank" rel="noopener">Je suis candidat pour rendre le pouvoir aux Français et rendre sa liberté à la France !</a><span class="qz-meta">Debout la France · discours · <time datetime="2025-09-25">25 septembre 2025</time></span></li><li><a href="https://www.debout-la-france.fr/notre-projet/" target="_blank" rel="noopener">Le Projet de Debout La France</a><span class="qz-meta">Debout la France · document du parti · <time datetime="2026-09-08">8 septembre 2026</time></span></li></ul></details><details class="qz-cand"><summary><span class="qz-cnom">Raphaël Glucksmann</span><span class="qz-cinfo">17 propositions · Programme encore partiel</span></summary><ul><li><a href="https://glucks2027.fr/wp-content/uploads/2026/11/livret_progr_revolution_ecologique_2027.pdf" target="_blank" rel="noopener">Révolution écologique pour sortir des énergies fossiles : les premiers 100 jours, première partie (livret programme)</a><span class="qz-meta">Campagne Raphaël Glucksmann 2027 · programme · <time datetime="2026-11-09">9 novembre 2026</time></span></li><li><a href="https://glucks2027.fr/revolution-ecologique/" target="_blank" rel="noopener">Révolution écologique : les premiers 100 jours (pages du site de campagne : 200 milliards, vie chère, souveraineté, adaptation, révolution équitable)</a><span class="qz-meta">Campagne Raphaël Glucksmann 2027 · site de campagne · <time datetime="2026-11-09">9 novembre 2026</time></span></li><li><a href="https://lcp.fr/actualites/presidentielle-2027-raphael-glucksmann-promet-la-proportionnelle-avant-de-dissoudre-l" target="_blank" rel="noopener">Présidentielle 2027 : Raphaël Glucksmann promet la proportionnelle avant de dissoudre l&#x27;Assemblée (compte rendu du meeting de Paris du 6 décembre 2026)</a><span class="qz-meta">LCP · discours · presse · <time datetime="2026-12-07">7 décembre 2026</time></span></li><li><a href="https://lcp.fr/actualites/presidentielle-raphael-glucksmann-devoile-les-premieres-lignes-de-son-possible-programme" target="_blank" rel="noopener">Présidentielle : Raphaël Glucksmann dévoile les premières lignes de son possible programme (livre « Nous avons encore envie », Allary, 28 mai 2026)</a><span class="qz-meta">LCP · entretien · presse · <time datetime="2026-05-26">26 mai 2026</time></span></li><li><a href="https://place-publique.eu/pages/6mRSwq5tuSrSi68Cw1IADX/l-acte-i" target="_blank" rel="noopener">L&#x27;Acte I – Notre vision pour la France (projet de Place publique)</a><span class="qz-meta">Place publique · document du parti · <time datetime="2025-06-01">1er juin 2025</time></span></li><li><a href="https://www.touteleurope.eu/vie-politique-des-etats-membres/programmes-de-la-presidentielle-2027-l-europe-puissante-de-raphael-glucksmann/" target="_blank" rel="noopener">Programmes de la présidentielle 2027 : l&#x27;Europe puissante de Raphaël Glucksmann</a><span class="qz-meta">Toute l&#x27;Europe · entretien · presse · <time datetime="2026-12-08">8 décembre 2026</time></span></li></ul></details><details class="qz-cand"><summary><span class="qz-cnom">Marine Le Pen</span><span class="qz-cinfo">34 propositions · Programme encore partiel</span></summary><ul><li><a href="https://marinelepen.com/actualites/marine-le-pen-presente-un-plan-de-redressement-budgetaire-pour-la-france" target="_blank" rel="noopener">Marine Le Pen présente un plan de redressement budgétaire pour la France</a><span class="qz-meta">Marine Le Pen (marinelepen.com) · site de campagne · <time datetime="2026-10-06">6 octobre 2026</time></span></li><li><a href="https://www.marinelepen.com/index.php/actualites/discours-de-marine-le-pen-a-orleans" target="_blank" rel="noopener">Discours de Marine Le Pen à Orléans</a><span class="qz-meta">Marine Le Pen (marinelepen.com) · discours · <time datetime="2026-10-25">25 octobre 2026</time></span></li><li><a href="https://www.marinelepen.com/index.php/actualites/deplacement-a-bruxelles-pour-une-renaissance-europeenne" target="_blank" rel="noopener">Déplacement à Bruxelles – Pour une Renaissance européenne</a><span class="qz-meta">Marine Le Pen (marinelepen.com) · discours · <time datetime="2026-10-14">14 octobre 2026</time></span></li><li><a href="https://marinelepen.com/actualites/la-france-au-grand-large-une-vision-pour-loutre-mer" target="_blank" rel="noopener">La France au grand large : Une vision pour l&#x27;Outre-mer</a><span class="qz-meta">Marine Le Pen (marinelepen.com) · site de campagne · <time datetime="2026-11-27">27 novembre 2026</time></span></li><li><a href="https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf" target="_blank" rel="noopener">Contre-budget 2027 (dossier, Travaux parlementaires, octobre 2026)</a><span class="qz-meta">Groupe Rassemblement national à l&#x27;Assemblée nationale (deputes-rn.fr) · document du parti · <time datetime="2026-10-01">1er octobre 2026</time></span></li><li><a href="https://www.marinelepen.com/materiel-de-campagne/01a21885-6629-79f3-8970-2f0504345a23/telecharger" target="_blank" rel="noopener">Avec Marine, une énergie moins chère (tract)</a><span class="qz-meta">Marine Le Pen (marinelepen.com) · site de campagne · <time datetime="2026-09-01">1er septembre 2026</time></span></li><li><a href="https://marinelepen.com/materiel-de-campagne/01a21885-6629-7f9d-8970-2f05047d2396/telecharger" target="_blank" rel="noopener">Défendons la République (tract)</a><span class="qz-meta">Marine Le Pen (marinelepen.com) · site de campagne · <time datetime="2026-10-01">1er octobre 2026</time></span></li><li><a href="https://marinelepen.com/documents/LettreMarineLePen_Maires.pdf" target="_blank" rel="noopener">Lettre ouverte de Marine Le Pen aux maires de France (non datée, « candidate à l&#x27;élection présidentielle de 2027 »)</a><span class="qz-meta">Campagne Marine Le Pen 2027 (marinelepen.com) · tribune · <time datetime="2026-12-12">12 décembre 2026</time></span></li></ul></details><details class="qz-cand"><summary><span class="qz-cnom">David Lisnard</span><span class="qz-cinfo">36 propositions · Programme encore partiel</span></summary><ul><li><a href="https://www.unenouvelleenergie.fr/notre-programme/" target="_blank" rel="noopener">Le programme de Nouvelle Énergie pour 2027</a><span class="qz-meta">Nouvelle Énergie · document du parti · <time datetime="2026-12-12">12 décembre 2026</time></span></li><li><a href="https://www.unenouvelleenergie.fr/notre-programme/reussir-une-nouvelle-ambition-francaise/" target="_blank" rel="noopener">Réussir une nouvelle ambition française (programme)</a><span class="qz-meta">Nouvelle Énergie · document du parti · <time datetime="2026-12-12">12 décembre 2026</time></span></li><li><a href="https://www.unenouvelleenergie.fr/notre-programme/immigration/" target="_blank" rel="noopener">Immigration : le programme pour 2027</a><span class="qz-meta">Nouvelle Énergie · document du parti · <time datetime="2026-12-12">12 décembre 2026</time></span></li><li><a href="https://www.unenouvelleenergie.fr/face-a-france-industrie-david-lisnard-presente-ses-propositions-pour-refaire-de-la-france-une-grande-puissance-industrielle/" target="_blank" rel="noopener">Face à France Industrie, David Lisnard présente ses propositions pour refaire de la France une grande puissance industrielle</a><span class="qz-meta">Nouvelle Énergie · discours · <time datetime="2026-12-04">4 décembre 2026</time></span></li><li><a href="https://www.unenouvelleenergie.fr/notre-programme/sante/" target="_blank" rel="noopener">Notre programme : Santé</a><span class="qz-meta">Nouvelle Énergie · document du parti · <time datetime="2026-12-12">12 décembre 2026</time></span></li><li><a href="https://www.unenouvelleenergie.fr/notre-programme/education/" target="_blank" rel="noopener">Notre programme : Éducation</a><span class="qz-meta">Nouvelle Énergie · document du parti · <time datetime="2026-12-12">12 décembre 2026</time></span></li><li><a href="https://www.unenouvelleenergie.fr/notre-programme/generer-un-renouveau-civique/" target="_blank" rel="noopener">Notre programme : Générer un renouveau civique</a><span class="qz-meta">Nouvelle Énergie · document du parti · <time datetime="2026-12-12">12 décembre 2026</time></span></li></ul></details><details class="qz-cand"><summary><span class="qz-cnom">Jean-Luc Mélenchon</span><span class="qz-cinfo">67 propositions · Programme complet publié</span></summary><ul><li><a href="https://melenchon2027.fr/programme/livre/" target="_blank" rel="noopener">L&#x27;Avenir en commun – Le programme de la Nouvelle France (édition 2027)</a><span class="qz-meta">La France insoumise / campagne Mélenchon 2027 · programme · <time datetime="2026-11-06">6 novembre 2026</time></span></li><li><a href="https://melenchon2027.fr/wp-content/uploads/2026/11/DOSSIER-DE-PRESSE_0611_PROGRAMME_ST.pdf" target="_blank" rel="noopener">Dossier de presse : L&#x27;Avenir en commun, présentation du programme (meeting du Bourget, 7 novembre 2026)</a><span class="qz-meta">La France insoumise / campagne Mélenchon 2027 · document du parti · <time datetime="2026-11-07">7 novembre 2026</time></span></li><li><a href="https://melenchon2027.fr/programme/plans-thematiques/" target="_blank" rel="noopener">Les plans thématiques (ruralité, santé, ESR, pauvreté, enfance, mer, féminisme, handicap, eau, condition animale, laïcité, outre-mer)</a><span class="qz-meta">La France insoumise / campagne Mélenchon 2027 · site de campagne · <time datetime="2026-09-30">30 septembre 2026</time></span></li><li><a href="https://melenchon2027.fr/programme/les-accords-de-coalition/" target="_blank" rel="noopener">Les accords de coalition : projets de protocole d&#x27;accord LFI – Les Écologistes et LFI – Génération·s (présidentielle et législatives 2027)</a><span class="qz-meta">La France insoumise / campagne Mélenchon 2027 · document du parti · <time datetime="2026-12-01">1er décembre 2026</time></span></li></ul></details><details class="qz-cand"><summary><span class="qz-cnom">Édouard Philippe</span><span class="qz-cinfo">49 propositions · Programme encore partiel</span></summary><ul><li><a href="https://www.edouardphilippe.fr/programme" target="_blank" rel="noopener">Le programme (volume 1) : 18 thématiques</a><span class="qz-meta">Avec Édouard 2027 (campagne d&#x27;Édouard Philippe, Horizons) · site de campagne · <time datetime="2026-11-30">30 novembre 2026</time></span></li><li><a href="https://www.edouardphilippe.fr/programme/comptes-publics" target="_blank" rel="noopener">Finances publiques — Le programme</a><span class="qz-meta">Avec Édouard 2027 (campagne d&#x27;Édouard Philippe, Horizons) · site de campagne · <time datetime="2026-11-18">18 novembre 2026</time></span></li><li><a href="https://www.edouardphilippe.fr/programme/retraites" target="_blank" rel="noopener">Retraites — Le programme</a><span class="qz-meta">Avec Édouard 2027 (campagne d&#x27;Édouard Philippe, Horizons) · site de campagne · <time datetime="2026-11-18">18 novembre 2026</time></span></li><li><a href="https://www.edouardphilippe.fr/actualites/trois-principales-annonces-dedouard-philippe-a-lheure-de-verite" target="_blank" rel="noopener">Trois principales annonces d&#x27;Édouard Philippe à l&#x27;Heure de vérité</a><span class="qz-meta">Avec Édouard 2027 (campagne d&#x27;Édouard Philippe, Horizons) · entretien · <time datetime="2026-10-08">8 octobre 2026</time></span></li><li><a href="https://www.edouardphilippe.fr/programme/ecole" target="_blank" rel="noopener">Programme : École (page thématique)</a><span class="qz-meta">Édouard Philippe / Horizons (edouardphilippe.fr) · site de campagne · <time datetime="2026-12-12">12 décembre 2026</time></span></li><li><a href="https://www.edouardphilippe.fr/programme/logement" target="_blank" rel="noopener">Programme : Logement (page thématique)</a><span class="qz-meta">Édouard Philippe / Horizons (edouardphilippe.fr) · site de campagne · <time datetime="2026-12-12">12 décembre 2026</time></span></li></ul></details><details class="qz-cand"><summary><span class="qz-cnom">Natacha Polony</span><span class="qz-cinfo">15 propositions · Programme encore partiel</span></summary><ul><li><a href="https://www.npolony.fr/projet/mesures" target="_blank" rel="noopener">15 mesures pour changer la France</a><span class="qz-meta">Natacha Polony 2027 – Nous sommes la France (npolony.fr) · site de campagne · <time datetime="2026-12-12">12 décembre 2026</time></span></li><li><a href="https://www.npolony.fr/" target="_blank" rel="noopener">Natacha Polony 2027 — Nous sommes la France (site officiel)</a><span class="qz-meta">Natacha Polony 2027 – Nous sommes la France · site de campagne · <time datetime="2026-12-12">12 décembre 2026</time></span></li></ul></details><details class="qz-cand"><summary><span class="qz-cnom">Bruno Retailleau</span><span class="qz-cinfo">38 propositions · Programme encore partiel</span></summary><ul><li><a href="https://www.avecretailleau.fr/projet?niveau=plan" target="_blank" rel="noopener">Le projet · Bruno Retailleau 2027 (3 ambitions, 19 thèmes, 144 mesures)</a><span class="qz-meta">Campagne Bruno Retailleau 2027 (avecretailleau.fr) · site de campagne · <time datetime="2026-12-12">12 décembre 2026</time></span></li><li><a href="https://www.avecretailleau.fr/api/media/file/20261011_Fiches_presse_comptes_publics_mise_en_page%20(1).pdf" target="_blank" rel="noopener">Nos propositions. Rétablir l&#x27;ordre dans les comptes publics (fiches presse)</a><span class="qz-meta">Campagne Bruno Retailleau 2027 (avecretailleau.fr) · site de campagne · <time datetime="2026-10-12">12 octobre 2026</time></span></li><li><a href="https://www.avecretailleau.fr/api/media/file/LR_Reprendre%20le%20contro%CC%82le%20de%20l&#x27;immigration%20v111126-3.pdf" target="_blank" rel="noopener">Nos propositions pour la France : Reprendre le contrôle de l&#x27;immigration</a><span class="qz-meta">Campagne Bruno Retailleau 2027 / Les Républicains (avecretailleau.fr) · site de campagne · <time datetime="2026-12-12">12 décembre 2026</time></span></li></ul></details><details class="qz-cand"><summary><span class="qz-cnom">Teddy Riner</span><span class="qz-cinfo">5 propositions · Programme encore partiel</span></summary><ul><li><a href="https://lcp.fr/actualites/le-judoka-teddy-riner-annonce-sa-candidature-a-l-election-presidentielle-de-2027-444920" target="_blank" rel="noopener">Le judoka Teddy Riner annonce sa candidature à l&#x27;élection présidentielle de 2027 (compte rendu de son entretien au Parisien)</a><span class="qz-meta">LCP · entretien · presse · <time datetime="2026-11-09">9 novembre 2026</time></span></li><li><a href="https://www.lejdd.fr/politique/teddy-riner-candidat-que-sait-on-a-ce-stade-de-ses-idees-et-propositions-189111" target="_blank" rel="noopener">Teddy Riner candidat : que sait-on à ce stade de ses idées et propositions ?</a><span class="qz-meta">Le JDD · entretien · presse · <time datetime="2026-11-19">19 novembre 2026</time></span></li><li><a href="https://lcp.fr/actualites/retraites-salaires-securite-que-propose-teddy-riner-pour-la-presidentielle-444935" target="_blank" rel="noopener">Retraites, salaires, sécurité : que propose Teddy Riner pour la présidentielle ?</a><span class="qz-meta">LCP · entretien · presse · <time datetime="2026-11-10">10 novembre 2026</time></span></li></ul></details><details class="qz-cand"><summary><span class="qz-cnom">Fabien Roussel</span><span class="qz-cinfo">18 propositions · Programme encore partiel</span></summary><ul><li><a href="https://assets.nationbuilder.com/pcf/pages/42499/attachments/original/1784128307/document_1095_CommunisteS_40e_Congre%CC%80s.pdf" target="_blank" rel="noopener">CommunisteS spécial 40e Congrès (Lille), vol. 2 : base commune « Un communisme de conquêtes » et discours de clôture de Fabien Roussel</a><span class="qz-meta">Parti communiste français · document du parti · <time datetime="2026-07-15">15 juillet 2026</time></span></li><li><a href="https://assets.nationbuilder.com/pcf/pages/43553/attachments/original/1788359266/document_1098_CommunisteS.pdf" target="_blank" rel="noopener">Communistes n° 1098 : vote des communistes sur la candidature présidentielle (3-6 septembre 2026), orientations de campagne</a><span class="qz-meta">Parti communiste français · document du parti · <time datetime="2026-09-02">2 septembre 2026</time></span></li><li><a href="https://actu.orange.fr/politique/presidentielle-2027-fabien-roussel-mise-sur-le-pouvoir-d-achat-pour-relancer-sa-campagne-l-express-via-6medias-CNT000002ue7oc.html" target="_blank" rel="noopener">Présidentielle 2027 : Fabien Roussel mise sur le pouvoir d&#x27;achat pour relancer sa campagne (compte rendu du meeting d&#x27;Avion du 6 décembre 2026)</a><span class="qz-meta">L&#x27;Express via 6Medias / Orange Actu · discours · presse · <time datetime="2026-12-06">6 décembre 2026</time></span></li></ul></details><details class="qz-cand"><summary><span class="qz-cnom">Dominique de Villepin</span><span class="qz-cinfo">84 propositions · Programme complet publié</span></summary><ul><li><a href="https://lafrancehumaniste.fr/programme/reussir-a-nouveau/" target="_blank" rel="noopener">Réussir à nouveau : le programme de Dominique de Villepin pour 2027 (258 propositions, 25 chapitres)</a><span class="qz-meta">La France humaniste · programme · <time datetime="2026-11-20">20 novembre 2026</time></span></li><li><a href="https://villepin.fr/" target="_blank" rel="noopener">Projet France 2027 — Réussir à nouveau, une ambition pour la France</a><span class="qz-meta">Dominique de Villepin (villepin.fr) · site de campagne · <time datetime="2026-11-20">20 novembre 2026</time></span></li><li><a href="https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-2.html" target="_blank" rel="noopener">Chapitre 2 — Un peu de sérieux ! La méthode présidentielle dans les circonstances exceptionnelles (propositions 12 à 17)</a><span class="qz-meta">La France humaniste · programme · <time datetime="2026-11-20">20 novembre 2026</time></span></li><li><a href="https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-12.html" target="_blank" rel="noopener">Chapitre 12 — Rendre aux Français le pouvoir de vivre (propositions 105 à 121)</a><span class="qz-meta">La France humaniste · programme · <time datetime="2026-11-20">20 novembre 2026</time></span></li></ul></details><details class="qz-cand"><summary><span class="qz-cnom">Éric Zemmour</span><span class="qz-cinfo">16 propositions · Programme encore partiel</span></summary><ul><li><a href="https://www.ericzemmour.fr/priorites" target="_blank" rel="noopener">Nos priorités pour les Français</a><span class="qz-meta">Éric Zemmour / Reconquête (ericzemmour.fr) · site de campagne · <time datetime="2026-12-12">12 décembre 2026</time></span></li><li><a href="https://fr.euronews.com/2026/11/10/eric-zemmour-annonce-sa-candidature-a-la-presidentielle" target="_blank" rel="noopener">Éric Zemmour annonce sa candidature à la présidentielle (entretien TF1 du 10/11/2026)</a><span class="qz-meta">Euronews · entretien · presse · <time datetime="2026-11-10">10 novembre 2026</time></span></li></ul></details></div>
+  <p class="qz-fin"><a class="qz-btn" href="./">Jouer au quiz</a> <a class="qz-btn qz-btn-ghost" href="propositions.html">Toutes les propositions</a></p>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner al-grille">
+    <div>
+      <div style="margin-bottom:10px;">
+        <img src="../assets/logo-sondax-blanc.svg" alt="Sondax" width="71" height="22" style="height:22px;">
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Données</div>
+      <div style="display:flex;flex-direction:column;gap:5px;">
+        <a href="https://fr.wikipedia.org/wiki/Liste_de_sondages_sur_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027" target="_blank">Sondages · Wikipédia (CC BY-SA 4.0)</a>
+        Cotes · Polymarket
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Le site</div>
+      <div style="display:flex;flex-direction:column;gap:5px;">
+        <a href="../modele-sondax.html">Modèle Sondax</a>
+        <a href="../methodologie.html">Méthode</a>
+        <a href="../sondages.html">Tous les sondages</a>
+        <a href="../second-tour/">Second tour</a>
+        <a href="../donnees.html">Données</a>
+        <a href="../a-propos.html">À propos</a>
+      </div>
+    </div>
+    <!-- BEGIN:alertes -->
+    <div class="footer-alertes" id="alertes">
+      <div class="footer-col-title">Alertes</div>
+      <p class="al-intro">Un mail à chaque nouveau sondage.</p>
+      <form action="https://0e3faef2.sibforms.com/serve/MUIFAGNvXYmZf3bC18apYwOWxNKLCys-kx8g8ML-mjRZDhxWNhD1eM50QnwVAiQQ1pnQciwdQl6cCllE1c8NiTVNv3OQtnsfna9DDkQ7d5iSW6__T7qfaUmf7Y96qq-4nAZ7NKmLq6WjHS_P887jcPq7rQSzjxE2N1xYEEC_XM7HtpQ5SHXPIEr98UrCBXbvikMUtb1FuFoQcWT89g==" method="post">
+        <div class="al-ligne">
+          <input type="email" name="EMAIL" placeholder="votre e-mail" aria-label="Votre adresse e-mail" autocomplete="email" required>
+          <button type="submit">M’abonner</button>
+        </div>
+        <label class="al-opt"><input type="checkbox" name="OPT_IN" value="1" required> J’accepte de recevoir des e-mails de Sondax</label>
+        <div class="al-piege" aria-hidden="true"><input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off"></div>
+        <input type="hidden" name="locale" value="fr">
+        <input type="hidden" name="html_type" value="simple">
+        <p class="al-msg" role="alert" hidden></p>
+      </form>
+    </div>
+    <!-- END:alertes -->
+    <div>
+      <div id="footer-run">64 sondages agrégés · Dernier sondage intégré : <time datetime="2026-12-09">9 décembre 2026</time> · Données vérifiées le <time datetime="2026-12-12">12 décembre 2026</time> · revid : <a href="https://fr.wikipedia.org/w/index.php?oldid=242151935" target="_blank" style="color:inherit">242151935</a></div>
+      <div><a href="mailto:contact@sondax.fr">Contact</a></div>
+      <div>Hébergeur · <a href="https://pages.github.com" target="_blank">GitHub Pages</a></div>
+    </div>
+  </div>
+</footer>
+
+<script defer src="../assets/alertes.js?v=1"></script>
+</body>
+</html>

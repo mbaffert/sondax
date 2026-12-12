@@ -183,7 +183,8 @@ def date_page(rel):
         return dernier((date_sondage(s) for s in sondages
                         if any(h["tour"] == 1 for h in s["hypotheses"])), rel)
 
-    if rel in ("sondages.html", "instituts.html", "donnees.html", "simulateur.html"):
+    if rel in ("sondages.html", "instituts.html", "donnees.html", "simulateur.html",
+               "simulateur-complet.html"):
         return tous
 
     if rel == "modele-sondax.html":

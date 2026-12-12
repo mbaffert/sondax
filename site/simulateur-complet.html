@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulez le second tour de la présidentielle 2027 — sondax.fr</title>
+<meta name="description" content="Réglez le premier tour, les reports de voix et l&#x27;abstention, puis découvrez le second tour de la présidentielle 2027 que vous avez construit.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="sondax.fr">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://sondax.fr/simulateur-complet.html">
+<meta property="og:title" content="Simulez le second tour de la présidentielle 2027 — sondax.fr">
+<meta property="og:description" content="Réglez le premier tour, les reports de voix et l&#x27;abstention, puis découvrez le second tour de la présidentielle 2027 que vous avez construit.">
+<meta property="og:image" content="https://sondax.fr/partage/simulateur-og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://sondax.fr/simulateur-complet.html">
+<script data-goatcounter="https://sondax.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="205c9a15-ea11-4c8f-a575-e932120d1306"></script>
+<script defer src="assets/premiere-visite.js"></script>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png">
+<link rel="preload" href="assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts.css?v=1">
+<link rel="ard" href="/.well-known/ard.json">
+<link rel="ai-catalog" href="/.well-known/ai-catalog.json">
+<link rel="stylesheet" href="assets/header.css?v=5">
+<style>
+  :root {
+    --bleu-vif: #0A62DC;
+    --bleu-nuit: #0B2E6F;
+    --fond: #F7F8F5;
+    --carte: #fff;
+    --bord: #E3E5E0;
+    --texte: #202632;
+    --gris: #66707D;
+    --titre: 'Space Grotesk', system-ui, sans-serif;
+    --corps: 'IBM Plex Sans', system-ui, sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--corps); background: var(--fond); color: var(--texte);
+         font-size: 15px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  a { color: var(--bleu-vif); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  main { max-width: 1060px; margin: 0 auto; padding: 24px 24px 64px; }
+  h1 { font-family: var(--titre); font-size: 28px; font-weight: 700; letter-spacing: -0.02em; margin: 0 0 18px; }
+  h2 { font-family: var(--titre); font-size: 22px; font-weight: 600; letter-spacing: -0.02em; margin: 24px 0 12px; }
+
+  .fil { font-family: var(--mono); font-size: 10.5px; letter-spacing: .14em;
+          text-transform: uppercase; color: var(--gris); padding: 0 0 18px; }
+
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { padding: 8px 12px; text-align: left; border-bottom: 1px solid var(--bord); }
+  th { font-weight: 600; font-size: 12px; color: var(--gris); text-transform: uppercase;
+       letter-spacing: 0.06em; font-family: var(--mono); }
+  td { font-variant-numeric: tabular-nums; }
+
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 4px;
+            font-size: 11px; font-weight: 600; }
+  .badge-principale { background: #E8F5E9; color: #2E7D32; }
+
+  footer.site-footer { background: var(--bleu-nuit); color: rgba(255,255,255,0.72); padding: 34px 28px 26px; font-size: 13px; }
+  footer.site-footer .footer-inner { max-width: 1180px; margin: 0 auto; display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr 1fr; gap: 16px 32px; }
+  footer.site-footer .footer-col-title { color: #fff; font-weight: 600; margin-bottom: 9px; font-size: 12.5px; }
+  footer.site-footer a { color: rgba(255,255,255,0.72); text-decoration: none; }
+  footer.site-footer a:hover { color: #fff; text-decoration: none; }
+  footer.site-footer a[href^="mailto:"] { display: inline-block; padding: 2px 0; }
+  footer.site-footer .disclaimer { font-size: 12.5px; line-height: 1.6; }
+  @media (max-width: 900px) {
+    footer.site-footer { padding: 24px 16px; }
+    footer.site-footer .footer-inner { grid-template-columns: 1fr; gap: 20px; }
+  }
+</style>
+<link rel="stylesheet" href="assets/simulateur.css?v=2">
+<meta property="og:image:alt" content="Simulez le second tour de la présidentielle 2027">
+<style data-inline="alertes.css">
+/* Formulaire d'alertes du pied de page (scripts/build_alertes.py ; intégré en <style> par inline_css.py) */
+@media (min-width: 901px) {
+  footer .footer-inner.al-grille { grid-template-columns: .9fr 1.3fr 1fr 1.3fr 1.2fr; }
+}
+.footer-alertes { min-width: 0; }
+.footer-alertes .footer-col-title { color: #fff; font-weight: 600; margin-bottom: 9px; font-size: 12.5px; }
+.footer-alertes .al-intro { margin: 0 0 9px; }
+.footer-alertes .al-ligne { display: flex; flex-wrap: wrap; gap: 6px; }
+.footer-alertes input[type="email"] { flex: 1 1 130px; min-width: 0; height: 34px; padding: 0 10px;
+  border: 1px solid transparent; border-radius: 6px; background: #fff; color: #202632;
+  font: inherit; font-size: 13.5px; }
+.footer-alertes input[type="email"]::placeholder { color: #66707D; opacity: 1; }
+.footer-alertes button { height: 34px; padding: 0 14px; border: 0; border-radius: 6px; background: #E8EEFB;
+  color: #0B2E6F; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+.footer-alertes button:hover { background: #fff; }
+.footer-alertes button:disabled { opacity: .6; cursor: default; }
+.footer-alertes input:focus-visible, .footer-alertes button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.footer-alertes .al-opt { display: flex; gap: 8px; align-items: flex-start; margin-top: 9px;
+  font-size: 12.5px; line-height: 1.4; color: rgba(255,255,255,0.72); cursor: pointer; }
+.footer-alertes .al-opt input { flex: none; width: 16px; height: 16px; margin: 1px 0 0; accent-color: #fff; }
+.footer-alertes .al-piege { display: none; }
+.footer-alertes .al-msg { margin: 7px 0 0; font-size: 12.5px; color: #FFD0D6; }
+.footer-alertes .al-ok { margin: 0; color: #fff; }
+.footer-alertes [hidden] { display: none; }
+footer .footer-inner:not(.al-grille) .footer-alertes { max-width: 340px; margin-top: 14px; }
+</style>
+</head>
+<body>
+
+<div id="site-header" class="sh"><div class="sh-inner"><a class="sh-logo" href="/" aria-label="Sondax — accueil"><svg viewBox="0 0 44 24" aria-hidden="true"><path d="M4 7 C 12 7, 14 17, 22 17 C 30 17, 32 7, 40 7" fill="none" stroke="#0C6CF2" stroke-width="5.5" stroke-linecap="round"/><path d="M4 17 C 12 17, 14 7, 22 7 C 30 7, 32 17, 40 17" fill="none" stroke="#F23D5B" stroke-width="5.5" stroke-linecap="round"/></svg><span class="sh-wordmark">sondax</span></a><nav class="sh-nav" aria-label="Navigation principale"><a href="/">Accueil</a><div class="menu-candidats"><a href="candidats/" class="menu-candidats-label">Candidats</a><div class="menu-panneau"><a href="le-pen.html">Marine Le Pen</a><a href="philippe.html">Édouard Philippe</a><a href="melenchon.html">Jean-Luc Mélenchon</a><a href="glucksmann.html">Raphaël Glucksmann</a><a href="hollande.html">François Hollande</a><a href="lisnard.html">David Lisnard</a><a href="attal.html">Gabriel Attal</a><a href="retailleau.html">Bruno Retailleau</a><a href="tondelier.html">Marine Tondelier</a><a href="zemmour.html">Éric Zemmour</a><a href="roussel.html">Fabien Roussel</a><a href="riner.html">Teddy Riner</a><a href="polony.html">Natacha Polony</a><a href="dupont-aignan.html">Nicolas Dupont-Aignan</a><a href="ruffin.html">François Ruffin</a><a href="arthaud.html">Nathalie Arthaud</a><a href="asselineau.html">François Asselineau</a></div></div><a href="sondages.html">Tous les sondages</a><a href="modele-sondax.html">Modèle Sondax</a><a href="simulateur.html" class="is-active" aria-current="page">Simulateur</a><a href="instituts.html">Instituts</a><a href="precedentes-elections.html">Élections passées</a><a href="methodologie.html">Méthode</a><a href="donnees.html">Données</a></nav><div class="sh-sub-slot"></div><div class="sh-cd"><span class="sh-cd-big">J−127</span><span class="sh-cd-date sh-cd-date-longue">1<sup>er</sup> tour · 18 avril 2027</span><span class="sh-cd-date sh-cd-date-courte">18 avril</span></div><button type="button" class="sh-menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="sh-panel"><span class="sh-menu-bars" aria-hidden="true"><span></span><span></span><span></span></span><span class="sh-menu-txt" aria-hidden="true">Menu</span></button></div><nav class="sh-panel" id="sh-panel" aria-label="Navigation principale"><a href="/">Accueil</a><div class="menu-candidats"><a href="candidats/" class="menu-candidats-label">Candidats</a><div class="menu-panneau"><a href="le-pen.html">Marine Le Pen</a><a href="philippe.html">Édouard Philippe</a><a href="melenchon.html">Jean-Luc Mélenchon</a><a href="glucksmann.html">Raphaël Glucksmann</a><a href="hollande.html">François Hollande</a><a href="lisnard.html">David Lisnard</a><a href="attal.html">Gabriel Attal</a><a href="retailleau.html">Bruno Retailleau</a><a href="tondelier.html">Marine Tondelier</a><a href="zemmour.html">Éric Zemmour</a><a href="roussel.html">Fabien Roussel</a><a href="riner.html">Teddy Riner</a><a href="polony.html">Natacha Polony</a><a href="dupont-aignan.html">Nicolas Dupont-Aignan</a><a href="ruffin.html">François Ruffin</a><a href="arthaud.html">Nathalie Arthaud</a><a href="asselineau.html">François Asselineau</a></div></div><a href="sondages.html">Tous les sondages</a><a href="modele-sondax.html">Modèle Sondax</a><a href="simulateur.html" class="is-active" aria-current="page">Simulateur</a><a href="instituts.html">Instituts</a><a href="precedentes-elections.html">Élections passées</a><a href="methodologie.html">Méthode</a><a href="donnees.html">Données</a></nav></div>
+<script defer src="assets/header-data.js?v=3"></script>
+<script defer src="assets/header.js?v=8"></script>
+
+<main class="sim">
+  <h1>Simulez le second tour</h1>
+  <p class="chapo">À vous de tester différentes hypothèses d'abstention et de report de voix pour découvrir qui peut gagner au second tour.</p>
+  <div class="card" id="sim">
+    <ol class="stepper" role="tablist" aria-label="Étapes"><li><button type="button" data-p="p1" role="tab" class="on" aria-selected="true"><span class="dot"><span class="num">1</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="lab"><span class="long">Premier tour</span><span class="court">1er tour</span></span></button></li><li><button type="button" data-p="p2" role="tab"><span class="dot"><span class="num">2</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="lab"><span class="long">Reports de voix</span><span class="court">Reports</span></span></button></li><li><button type="button" data-p="p3" role="tab"><span class="dot"><span class="num">3</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="lab"><span class="long">Abstentionnistes du 1er tour</span><span class="court">Abstention</span></span></button></li><li><button type="button" data-p="p4" role="tab"><span class="dot"><span class="num">4</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="lab"><span class="long">Résultats du second tour</span><span class="court">Résultat</span></span></button></li></ol>
+    <div class="pane on" id="p1" role="tabpanel">
+      <h2 class="ptitle">Résultats du premier tour</h2>
+      <div class="part1"><label for="part">Participation au premier tour (en %) <span class="v" id="vPart"></span></label>
+        <input type="range" id="part" min="55" max="90" step="1"></div>
+      <div id="t1"></div>
+      <div class="total" id="total"></div>
+      <p class="sub">Par défaut, scores du dernier sondage : <a href="instituts/ifop.html">Ifop</a>, <time datetime="2026-12-07">7</time>–<time datetime="2026-12-09">9 décembre 2026</time>.</p>
+      <div class="next"><button class="btn" type="button" data-go="p2">Étape suivante : les reports de voix →</button></div>
+    </div>
+    <div class="pane" id="p2" role="tabpanel">
+      <h2 class="ptitle" id="tDuel"></h2>
+      <div id="reps"></div>
+      <div class="next"><button class="btn ghost" type="button" data-go="p1">← Premier tour</button><button class="btn" type="button" data-go="p3">Étape suivante : les abstentionnistes →</button></div>
+    </div>
+    <div class="pane" id="p3" role="tabpanel">
+      <h2 class="ptitle">Que font ceux qui n'ont pas voté au premier tour ?</h2>
+      <div class="rep">
+        <div class="hd"><b>Abstentionnistes du 1er tour</b><span id="hAbs"></span></div>
+        <div class="bar" id="barAbs"></div>
+        <div class="leg" id="legAbs"></div>
+        <div class="sl"><label for="mob">Restent chez eux <b class="sv" id="vMob"></b></label><input type="range" id="mob" min="0" max="100" step="1" style="accent-color:var(--grisfonce)"></div>
+        <div class="sl"><label for="split">Parmi ceux qui viennent voter <b class="sv" id="vSplit"></b></label><input type="range" id="split" min="0" max="100" step="1" class="duel-sl"></div>
+      </div>
+      <div class="next"><button class="btn ghost" type="button" data-go="p2">← Reports de voix</button><button class="btn" type="button" data-go="p4">Voir le résultat →</button></div>
+    </div>
+    <div class="pane" id="p4" role="tabpanel"><div id="result" aria-live="polite"></div></div>
+  </div>
+</main>
+<script type="application/json" id="sim-data">{"inscrits":50033412,"bn_t1":0.022,"url":"https://sondax.fr/simulateur-complet.html","simple":false,"defaut":{"scores":{"melenchon":18,"roussel":2,"tondelier":2,"glucksmann":10,"attal":3,"philippe":7,"villepin":2,"retailleau":2,"lisnard":17,"dupont-aignan":1,"le-pen":31,"zemmour":3,"polony":1,"riner":1},"participation":74,"mob":6,"split":50},"candidats":{"melenchon":{"prenom":"Jean-Luc","nom":"Mélenchon","couleur":"#CC2443","pos":-0.8,"initiales":"JM","photo":"photos/melenchon-240.webp"},"roussel":{"prenom":"Fabien","nom":"Roussel","couleur":"#DD1111","pos":-0.85,"initiales":"FR","photo":"photos/roussel-240.webp"},"tondelier":{"prenom":"Marine","nom":"Tondelier","couleur":"#00C853","pos":-0.6,"initiales":"MT","photo":"photos/tondelier-240.webp"},"glucksmann":{"prenom":"Raphaël","nom":"Glucksmann","couleur":"#FF7043","pos":-0.35,"initiales":"RG","photo":"photos/glucksmann-240.webp"},"attal":{"prenom":"Gabriel","nom":"Attal","couleur":"#7E57C2","pos":0.12,"initiales":"GA","photo":"photos/attal-240.webp"},"philippe":{"prenom":"Édouard","nom":"Philippe","couleur":"#00B7FF","pos":0.28,"initiales":"ÉP","photo":"photos/philippe-240.webp"},"villepin":{"prenom":"Dominique","nom":"de Villepin","couleur":"#8B6914","pos":-0.05,"initiales":"DV","photo":null},"retailleau":{"prenom":"Bruno","nom":"Retailleau","couleur":"#0066CC","pos":0.65,"initiales":"BR","photo":"photos/retailleau-240.webp"},"lisnard":{"prenom":"David","nom":"Lisnard","couleur":"#3399FF","pos":0.55,"initiales":"DL","photo":"photos/lisnard-240.webp"},"dupont-aignan":{"prenom":"Nicolas","nom":"Dupont-Aignan","couleur":"#0055A4","pos":0.8,"initiales":"ND","photo":"photos/dupont-aignan-240.webp"},"le-pen":{"prenom":"Marine","nom":"Le Pen","couleur":"#0D378A","pos":0.9,"initiales":"ML","photo":"photos/le-pen-240.webp"},"zemmour":{"prenom":"Éric","nom":"Zemmour","couleur":"#1A1A2E","pos":1,"initiales":"ÉZ","photo":"photos/zemmour-240.webp"},"polony":{"prenom":"Natacha","nom":"Polony","couleur":"#6E7B8B","pos":0.5,"initiales":"NP","photo":"photos/polony-240.webp"},"riner":{"prenom":"Teddy","nom":"Riner","couleur":"#7A8A99","pos":0.15,"initiales":"TR","photo":"photos/riner-240.webp"}},"duels":{"le-pen|melenchon":{"a":"le-pen","p":67.0},"glucksmann|le-pen":{"a":"glucksmann","p":43.25},"le-pen|philippe":{"a":"le-pen","p":56.62},"le-pen|lisnard":{"a":"le-pen","p":50.0},"attal|le-pen":{"a":"attal","p":43.0},"le-pen|retailleau":{"a":"le-pen","p":58.0},"melenchon|philippe":{"a":"melenchon","p":37.33}}}</script>
+<script defer src="assets/simulateur.js?v=3"></script>
+
+<footer class="site-footer">
+  <div class="footer-inner al-grille">
+    <div>
+      <div style="margin-bottom:10px;">
+        <img src="assets/logo-sondax-blanc.svg" alt="Sondax" width="71" height="22" style="height:22px;">
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Données</div>
+      <div style="display:flex;flex-direction:column;gap:5px;">
+        <a href="https://fr.wikipedia.org/wiki/Liste_de_sondages_sur_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027" target="_blank">Sondages · Wikipédia (CC BY-SA 4.0)</a>
+        Cotes · Polymarket
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Le site</div>
+      <div style="display:flex;flex-direction:column;gap:5px;">
+        <a href="modele-sondax.html">Modèle Sondax</a>
+        <a href="methodologie.html">Méthode</a>
+        <a href="sondages.html">Tous les sondages</a>
+        <a href="second-tour/">Second tour</a>
+        <a href="donnees.html">Données</a>
+        <a href="a-propos.html">À propos</a>
+      </div>
+    </div>
+    <!-- BEGIN:alertes -->
+    <div class="footer-alertes" id="alertes">
+      <div class="footer-col-title">Alertes</div>
+      <p class="al-intro">Un mail à chaque nouveau sondage.</p>
+      <form action="https://0e3faef2.sibforms.com/serve/MUIFAGNvXYmZf3bC18apYwOWxNKLCys-kx8g8ML-mjRZDhxWNhD1eM50QnwVAiQQ1pnQciwdQl6cCllE1c8NiTVNv3OQtnsfna9DDkQ7d5iSW6__T7qfaUmf7Y96qq-4nAZ7NKmLq6WjHS_P887jcPq7rQSzjxE2N1xYEEC_XM7HtpQ5SHXPIEr98UrCBXbvikMUtb1FuFoQcWT89g==" method="post">
+        <div class="al-ligne">
+          <input type="email" name="EMAIL" placeholder="votre e-mail" aria-label="Votre adresse e-mail" autocomplete="email" required>
+          <button type="submit">M’abonner</button>
+        </div>
+        <label class="al-opt"><input type="checkbox" name="OPT_IN" value="1" required> J’accepte de recevoir des e-mails de Sondax</label>
+        <div class="al-piege" aria-hidden="true"><input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off"></div>
+        <input type="hidden" name="locale" value="fr">
+        <input type="hidden" name="html_type" value="simple">
+        <p class="al-msg" role="alert" hidden></p>
+      </form>
+    </div>
+    <!-- END:alertes -->
+    <div>
+      <div id="footer-run"></div>
+      <div><a href="mailto:contact@sondax.fr">Contact</a></div>
+      <div>Hébergeur · <a href="https://pages.github.com" target="_blank">GitHub Pages</a></div>
+    </div>
+  </div>
+</footer>
+
+<script defer src="assets/alertes.js?v=1"></script>
+</body>
+</html>

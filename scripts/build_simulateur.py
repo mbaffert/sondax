@@ -1,5 +1,13 @@
 #!/usr/bin/env python3
-"""Génère site/simulateur.html : « Simulez le second tour ».
+"""Génère site/simulateur.html (version simple) et site/simulateur-complet.html.
+
+« Simulez le second tour », en deux versions qui partagent le même gabarit et
+les mêmes données :
+
+- simple (/simulateur.html) : premier tour fixé au dernier sondage, reports de
+  voix réglés par famille politique, parcours en 3 étapes ;
+- complète (/simulateur-complet.html) : premier tour modifiable, reports réglés
+  candidat par candidat, parcours en 4 étapes.
 
 Le visiteur règle le premier tour, les reports de voix des éliminés et le
 comportement des abstentionnistes, puis lit le second tour qu'il a construit.
@@ -42,8 +50,10 @@ CANDIDATS_PATH = ROOT / "data" / "candidats.json"
 PHOTOS_PATH = ROOT / "data" / "photos.json"
 POSITIONS_PATH = ROOT / "data" / "simulateur_positions.json"
 PAGE_PATH = SITE / "simulateur.html"
+PAGE_COMPLET_PATH = SITE / "simulateur-complet.html"
 OG_PATH = SITE / "partage" / "simulateur-og.png"
 URL_PAGE = "https://sondax.fr/simulateur.html"
+URL_PAGE_COMPLET = "https://sondax.fr/simulateur-complet.html"
 URL_OG = "https://sondax.fr/partage/simulateur-og.png"
 
 # Corps électoral de la présidentielle : 50 033 412 inscrits.
@@ -59,6 +69,8 @@ MESURES_REFERENCE = 4                      # duels sondés : moyenne des 4 derni
 TITRE = "Simulez le second tour de la présidentielle 2027 — sondax.fr"
 DESCRIPTION = ("Réglez le premier tour, les reports de voix et l'abstention, puis découvrez "
                "le second tour de la présidentielle 2027 que vous avez construit.")
+DESCRIPTION_SIMPLE = ("Réglez les reports de voix et l'abstention, puis découvrez le second tour "
+                      "de la présidentielle 2027 que vous avez construit.")
 CHAPO = ("À vous de tester différentes hypothèses d'abstention et de report de voix "
          "pour découvrir qui peut gagner au second tour.")
 VEILLE_TEXTE = ("En application de la loi du 19 juillet 1977, aucun sondage n’est publié ni "
@@ -69,6 +81,7 @@ COCHE = ('<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"
          'stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>')
 ETAPES = [("p1", "Premier tour", "1er tour"), ("p2", "Reports de voix", "Reports"),
           ("p3", "Abstentionnistes du 1er tour", "Abstention"), ("p4", "Résultats du second tour", "Résultat")]
+ETAPES_SIMPLE = ETAPES[1:]                 # la version simple n'a pas d'étape « Premier tour »
 
 
 def arrondi_100(scores):
@@ -96,7 +109,7 @@ def dates_terrain(s):
     return time_periode(td, tf, f"{int(dd)} {MOIS[int(md) - 1]}", f"{int(df)} {MOIS[int(mf) - 1]} {yf}", " – ")
 
 
-def donnees():
+def donnees(simple=False):
     sondages = charger_sondages(SONDAGES_PATH)
     candidats = json.loads(CANDIDATS_PATH.read_text(encoding="utf-8"))
     positions = json.loads(POSITIONS_PATH.read_text(encoding="utf-8"))
@@ -133,20 +146,61 @@ def donnees():
                  for e in entries[:MESURES_REFERENCE]]
         duels[f"{a}|{b}"] = {"a": a, "p": round(sum(parts) / len(parts), 2)}
 
-    data = {"inscrits": INSCRITS, "bn_t1": BN_T1, "url": URL_PAGE,
+    data = {"inscrits": INSCRITS, "bn_t1": BN_T1, "url": URL_PAGE if simple else URL_PAGE_COMPLET,
+            "simple": simple,
             "defaut": {"scores": defaut, "participation": PARTICIPATION, "mob": MOB, "split": SPLIT},
             "candidats": fiche, "duels": duels}
     source = (f"{lien_institut(sondage['institut'], charger_referentiel())}, {dates_terrain(sondage)}")
     return data, source
 
 
-def stepper():
+def stepper(simple=False):
+    etapes = ETAPES_SIMPLE if simple else ETAPES
     items = "".join(
         f'<li><button type="button" data-p="{p}" role="tab"{" class=\"on\" aria-selected=\"true\"" if i == 0 else ""}>'
         f'<span class="dot"><span class="num">{i + 1}</span>{COCHE}</span>'
         f'<span class="lab"><span class="long">{long}</span><span class="court">{court}</span></span></button></li>'
-        for i, (p, long, court) in enumerate(ETAPES))
-    return f'<ol class="stepper" role="tablist" aria-label="Étapes">{items}</ol>'
+        for i, (p, long, court) in enumerate(etapes))
+    return f'<ol class="stepper{" s3" if simple else ""}" role="tablist" aria-label="Étapes">{items}</ol>'
+
+
+def pane_abstention(retour):
+    return f'''<div class="pane" id="p3" role="tabpanel">
+      <h2 class="ptitle">Que font ceux qui n'ont pas voté au premier tour ?</h2>
+      <div class="rep">
+        <div class="hd"><b>Abstentionnistes du 1er tour</b><span id="hAbs"></span></div>
+        <div class="bar" id="barAbs"></div>
+        <div class="leg" id="legAbs"></div>
+        <div class="sl"><label for="mob">Restent chez eux <b class="sv" id="vMob"></b></label><input type="range" id="mob" min="0" max="100" step="1" style="accent-color:var(--grisfonce)"></div>
+        <div class="sl"><label for="split">Parmi ceux qui viennent voter <b class="sv" id="vSplit"></b></label><input type="range" id="split" min="0" max="100" step="1" class="duel-sl"></div>
+      </div>
+      <div class="next"><button class="btn ghost" type="button" data-go="p2">← Reports de voix</button><button class="btn" type="button" data-go="p4">Voir le résultat →</button></div>
+    </div>'''
+
+
+def corps_simple(source):
+    """Version simple : premier tour fixé au dernier sondage, reports par famille, 3 étapes.
+
+    Les champs du premier tour (#part, #t1, #total) restent dans la page, masqués :
+    le script les met à jour sans les afficher.
+    """
+    return f'''<main class="sim">
+  <h1>Simulez le second tour</h1>
+  <p class="chapo">{CHAPO}</p>
+  <div class="card" id="sim">
+    {stepper(True)}
+    <input type="range" id="part" hidden><span id="vPart" hidden></span><div id="t1" hidden></div><div id="total" hidden></div>
+    <div class="pane on" id="p2" role="tabpanel">
+      <h2 class="ptitle" id="tDuel"></h2>
+      <p class="sub" id="qualif">Qualifiés d'après le dernier sondage ({source}) : <span id="qualifTxt"></span></p>
+      <div id="reps"></div>
+      <div class="next"><button class="btn" type="button" data-go="p3">Étape suivante : les abstentionnistes →</button></div>
+    </div>
+    {pane_abstention(True)}
+    <div class="pane" id="p4" role="tabpanel"><div id="result" aria-live="polite"></div></div>
+  </div>
+  <div class="complet"><a href="simulateur-complet.html">Version complète : modifier le premier tour et régler chaque candidat →</a></div>
+</main>'''
 
 
 def corps(source):
@@ -154,7 +208,34 @@ def corps(source):
   <h1>Simulez le second tour</h1>
   <p class="chapo">{CHAPO}</p>
   <div class="card" id="sim">
-    {stepper()}
+    {stepper(False)}
+    <div class="pane on" id="p1" role="tabpanel">
+      <h2 class="ptitle">Résultats du premier tour</h2>
+      <div class="part1"><label for="part">Participation au premier tour (en %) <span class="v" id="vPart"></span></label>
+        <input type="range" id="part" min="55" max="90" step="1"></div>
+      <div id="t1"></div>
+      <div class="total" id="total"></div>
+      <p class="sub">Par défaut, scores du dernier sondage : {source}.</p>
+      <div class="next"><button class="btn" type="button" data-go="p2">Étape suivante : les reports de voix →</button></div>
+    </div>
+    <div class="pane" id="p2" role="tabpanel">
+      <h2 class="ptitle" id="tDuel"></h2>
+      <div id="reps"></div>
+      <div class="next"><button class="btn ghost" type="button" data-go="p1">← Premier tour</button><button class="btn" type="button" data-go="p3">Étape suivante : les abstentionnistes →</button></div>
+    </div>
+    {pane_abstention(False)}
+    <div class="pane" id="p4" role="tabpanel"><div id="result" aria-live="polite"></div></div>
+  </div>
+  <div class="complet"><a href="simulateur-complet.html">Version complète : modifier le premier tour et régler chaque candidat →</a></div>
+</main>'''
+
+
+def corps(source):
+    return f'''<main class="sim">
+  <h1>Simulez le second tour</h1>
+  <p class="chapo">{CHAPO}</p>
+  <div class="card" id="sim">
+    {stepper(False)}
     <div class="pane on" id="p1" role="tabpanel">
       <h2 class="ptitle">Résultats du premier tour</h2>
       <div class="part1"><label for="part">Participation au premier tour (en %) <span class="v" id="vPart"></span></label>
@@ -186,21 +267,23 @@ def corps(source):
 
 
 def page(data, source):
+    simple = data["simple"]
+    url = URL_PAGE if simple else URL_PAGE_COMPLET
     payload = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-    extra = ('<link rel="stylesheet" href="assets/simulateur.css?v=1">\n'
+    extra = ('<link rel="stylesheet" href="assets/simulateur.css?v=2">\n'
              f'<meta property="og:image:alt" content="Simulez le second tour de la présidentielle 2027">')
-    body = (corps(source)
+    body = ((corps_simple(source) if simple else corps(source))
             + f'\n<script type="application/json" id="sim-data">{payload}</script>'
-            + '\n<script defer src="assets/simulateur.js?v=2"></script>')
-    return render_page(title=TITRE, meta_description=html_mod.escape(DESCRIPTION), canonical=URL_PAGE,
-                       body_content=body, extra_head=extra, og_image=URL_OG)
+            + '\n<script defer src="assets/simulateur.js?v=3"></script>')
+    return render_page(title=TITRE, meta_description=html_mod.escape(DESCRIPTION_SIMPLE if simple else DESCRIPTION),
+                       canonical=url, body_content=body, extra_head=extra, og_image=URL_OG)
 
 
-def page_veille():
+def page_veille(url):
     body = (f'<main class="sim"><h1>Simulez le second tour</h1>'
             f'<p class="chapo">{VEILLE_TEXTE}</p></main>')
-    extra = '<link rel="stylesheet" href="assets/simulateur.css?v=1">'
-    return render_page(title=TITRE, meta_description=html_mod.escape(VEILLE_TEXTE), canonical=URL_PAGE,
+    extra = '<link rel="stylesheet" href="assets/simulateur.css?v=2">'
+    return render_page(title=TITRE, meta_description=html_mod.escape(VEILLE_TEXTE), canonical=url,
                        body_content=body, extra_head=extra, og_image=URL_OG)
 
 
@@ -224,13 +307,15 @@ def image_og():
 
 def main():
     if veille.en_veille():
-        PAGE_PATH.write_text(page_veille(), encoding="utf-8")
+        PAGE_PATH.write_text(page_veille(URL_PAGE), encoding="utf-8")
+        PAGE_COMPLET_PATH.write_text(page_veille(URL_PAGE_COMPLET), encoding="utf-8")
         print("Veille électorale : simulateur masqué")
     else:
-        data, source = donnees()
-        PAGE_PATH.write_text(page(data, source), encoding="utf-8")
-        print(f"Écrit {PAGE_PATH.relative_to(ROOT)} : {len(data['defaut']['scores'])} candidats, "
-              f"{len(data['duels'])} duels sondés")
+        for chemin, simple in ((PAGE_PATH, True), (PAGE_COMPLET_PATH, False)):
+            data, source = donnees(simple)
+            chemin.write_text(page(data, source), encoding="utf-8")
+            print(f"Écrit {chemin.relative_to(ROOT)} : {len(data['defaut']['scores'])} candidats, "
+                  f"{len(data['duels'])} duels sondés")
     image_og()
     print(f"Écrit {OG_PATH.relative_to(ROOT)}")
 

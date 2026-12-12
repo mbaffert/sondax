@@ -275,7 +275,9 @@ def section_simulateur():
     return f'''<section id="simulateur" class="methode-modele">
 <h2>Comment fonctionne le simulateur de second tour&nbsp;?</h2>
 <p>Le <a href="simulateur.html">simulateur</a> ne prédit rien&nbsp;: il calcule le second tour
-qui découle des hypothèses que vous réglez.</p>
+qui découle des hypothèses que vous réglez. La version simple fixe le premier tour au dernier sondage
+et règle les reports par famille politique&nbsp;; la <a href="simulateur-complet.html">version complète</a>
+permet de modifier le premier tour et de régler chaque candidat.</p>
 <p><strong>Premier tour.</strong> Les scores par défaut sont ceux de l'hypothèse principale du
 dernier sondage, la même que le bloc «&nbsp;Dernier sondage&nbsp;» de l'accueil, arrondis à
 l'entier pour totaliser 100&nbsp;%. Les deux premiers sont les qualifiés.</p>

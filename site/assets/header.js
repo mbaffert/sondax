@@ -105,15 +105,13 @@
 
     var navItems = [
       { label: 'Accueil', href: '/', match: ['index.html', ''] },
-      { label: 'Candidats', href: '#', match: candidatsPages.map(function(c) { return c.slug + '.html'; }), dropdown: true },
       { label: 'Tous les sondages', href: 'sondages.html', match: ['sondages.html'] },
-      { label: 'Modèle Sondax', href: 'modele-sondax.html', match: ['modele-sondax.html'] },
-      { label: 'Simulateur', href: 'simulateur.html', match: ['simulateur.html'] },
-      { label: 'Quiz', href: 'quiz/', match: [] },
+      { label: 'Candidats', href: '#', match: candidatsPages.map(function(c) { return c.slug + '.html'; }), dropdown: true },
       { label: 'Instituts', href: 'instituts.html', match: ['instituts.html'] },
       { label: 'Élections passées', href: 'precedentes-elections.html', match: ['precedentes-elections.html'], prefixe: 'presidentielle-' },
-      { label: 'Méthode', href: 'methodologie.html', match: ['methodologie.html'] },
-      { label: 'Données', href: 'donnees.html', match: ['donnees.html'] }
+      { label: 'Simulateur', href: 'simulateur.html', match: ['simulateur.html'], nouveau: true },
+      { label: 'Quiz', href: 'quiz/', match: [], nouveau: true },
+      { label: 'Modèle Sondax', href: 'modele-sondax.html', match: ['modele-sondax.html'] }
     ];
 
     // Pages situées dans un sous-dossier : liens relatifs remontés d'un niveau
@@ -151,10 +149,13 @@
         var href = it.href.charAt(0) === '/' ? it.href : baseHref + it.href;
         if (it.dropdown) {
           h += candidatsMenuHTML();
-        } else if (isActive(it)) {
-          h += '<a href="' + href + '" class="is-active" aria-current="page">' + it.label + '</a>';
         } else {
-          h += '<a href="' + href + '">' + it.label + '</a>';
+          var texte = it.label + (it.nouveau ? '<span class="sh-new">Nouveau</span>' : '');
+          if (isActive(it)) {
+            h += '<a href="' + href + '" class="is-active" aria-current="page">' + texte + '</a>';
+          } else {
+            h += '<a href="' + href + '">' + texte + '</a>';
+          }
         }
       }
       return h;

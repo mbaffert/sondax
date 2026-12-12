@@ -106,6 +106,23 @@ html {
   height: 100%;
 }
 
+/* Pastille « Nouveau » (Simulateur, Quiz) : bandeau et menu déroulant */
+.sh-new {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 6px 1px;
+  border-radius: 999px;
+  background: #F23D5B;
+  color: #fff;
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  vertical-align: 1px;
+}
+
 /* Menu déroulant Candidats — hover + click */
 .menu-candidats { position: relative !important; display: inline-block !important; }
 

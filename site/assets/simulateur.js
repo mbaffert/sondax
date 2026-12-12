@@ -1,9 +1,12 @@
-/* Simulateur de second tour (/simulateur.html).
-   Toutes les données (candidats, scores par défaut, duels sondés, corps électoral)
+/* Simulateur de second tour : version simple (/simulateur.html) et version complète
+   (/simulateur-complet.html). Un seul script, le mode est lu dans les données (D.mode) ;
+   le calcul (autoRate, run, tilt, calc) est le même dans les deux modes.
+   Toutes les données (candidats, familles, scores par défaut, duels sondés, corps électoral)
    viennent de <script type="application/json" id="sim-data">, écrit par
    scripts/build_simulateur.py : aucune valeur n'est écrite en dur ici. */
 (() => {
 const D = JSON.parse(document.getElementById("sim-data").textContent);
+const complet = D.mode !== "simple", LAST = complet ? "p4" : "p3";
 const INSCRITS = D.inscrits, BN_T1 = D.bn_t1;
 const IDS = Object.keys(D.candidats);
 const BASE = { ...D.defaut.scores };
@@ -94,6 +97,7 @@ function rowT1(i, A, B, tot) {
 const voixT1 = (i, tot) => mv((+S.t1[i] || 0) / (tot || 1) * INSCRITS * S.part / 100 * (1 - BN_T1));
 const miniW = i => (+S.t1[i] || 0) / Math.max(1, ...IDS.map(j => +S.t1[j] || 0)) * 100;
 function renderTotal() {
+  if (!complet) return;
   const tot = total(S.t1), ok = tot === 100;
   $("total").innerHTML = `<span${ok ? "" : ` class="warn"`}>Total : ${tot} %${ok ? "" : tot < 100 ? ` — il manque ${100 - tot} point${100 - tot > 1 ? "s" : ""}` : ` — ${tot - 100} point${tot - 100 > 1 ? "s" : ""} de trop`}</span>` +
     `${ok ? "" : `<button class="btn" id="adj" type="button">Ajuster à 100 %</button>`}<button class="lnk" id="rT1" type="button">Revenir au dernier sondage</button>`;
@@ -101,12 +105,14 @@ function renderTotal() {
   $("rT1").onclick = () => { S.t1 = { ...BASE }; S.custom = {}; all(); };
 }
 function renderT1() {
+  if (!complet) return;
   const [A, B] = finalists(), tot = total(S.t1);
   $("t1").innerHTML = ordre().map(i => rowT1(i, A, B, tot)).join("");
   renderTotal();
 }
 /* Mise à jour sur place (le champ garde le focus, l'ordre est rétabli à la sortie de la liste). */
 function majT1() {
+  if (!complet) return;
   const [A, B] = finalists(), tot = total(S.t1);
   for (const i of IDS) {
     const row = $("t1").querySelector(`[data-r="${i}"]`); if (!row) continue;
@@ -115,14 +121,16 @@ function majT1() {
   }
   renderTotal();
 }
-$("t1").addEventListener("change", e => {
-  const el = e.target; if (!el.dataset.i) return;
-  S.t1[el.dataset.i] = clamp(Math.round(parseFloat(String(el.value).replace(",", ".")) || 0), 0, 100);
-  el.value = S.t1[el.dataset.i]; S.custom = {};
-  majT1(); renderDuel(); renderReps(); renderResult();
-});
-$("t1").addEventListener("focusout", e => { if (!e.relatedTarget || !$("t1").contains(e.relatedTarget)) renderT1(); });
-$("t1").addEventListener("keydown", e => { if (e.key === "Enter" && e.target.dataset.i) { e.target.dispatchEvent(new Event("change", { bubbles: true })); renderT1(); } });
+if (complet) {
+  $("t1").addEventListener("change", e => {
+    const el = e.target; if (!el.dataset.i) return;
+    S.t1[el.dataset.i] = clamp(Math.round(parseFloat(String(el.value).replace(",", ".")) || 0), 0, 100);
+    el.value = S.t1[el.dataset.i]; S.custom = {};
+    majT1(); renderDuel(); renderReps(); renderResult();
+  });
+  $("t1").addEventListener("focusout", e => { if (!e.relatedTarget || !$("t1").contains(e.relatedTarget)) renderT1(); });
+  $("t1").addEventListener("keydown", e => { if (e.key === "Enter" && e.target.dataset.i) { e.target.dispatchEvent(new Event("change", { bubbles: true })); renderT1(); } });
+}
 
 /* ---- étape 2 ---- */
 function renderDuel() { const [A, B] = finalists(); $("tDuel").textContent = `Reports de voix entre ${full(A)} et ${full(B)}`; renderHyp(); }
@@ -135,7 +143,48 @@ function repRow(r, A, B) {
     `<div class="sl"><label for="x-${r.i}">Abstention ou blanc <b class="sv">${ab} %</b></label><input type="range" id="x-${r.i}" data-i="${r.i}" data-s="ab" min="0" max="100" value="${ab}" style="accent-color:var(--grisfonce)"></div>` +
     `<div class="sl"><label for="h-${r.i}">Parmi les votants <b class="sv">${sh} % ${esc(nom(A))} · ${100 - sh} % ${esc(nom(B))}</b></label><input type="range" id="h-${r.i}" data-i="${r.i}" data-s="sh" min="0" max="100" value="${sh}" class="duel-sl" style="--ca:${C[A].couleur};--cb:${C[B].couleur}"></div></div>`;
 }
+/* Version simple : un encadré par famille politique. Valeurs de départ = moyenne, pondérée par
+   les voix, des reports par défaut de ses candidats ; un curseur applique la même valeur à tous. */
+function fams(R) {
+  return D.familles.map(f => {
+    const m = R.rows.filter(r => C[r.i].fam === f.id).sort((x, y) => y.share - x.share);
+    const v = m.reduce((t, r) => t + r.v, 0);
+    if (!v) return null;
+    return { k: f.id, titre: f.titre, m, v, share: m.reduce((t, r) => t + r.share, 0),
+      a: m.reduce((t, r) => t + r.v * r.a, 0) / v, b: m.reduce((t, r) => t + r.v * r.b, 0) / v };
+  }).filter(Boolean);
+}
+/* Valeurs affichées d'une famille (entiers, le total fait 100) ; l'abstention est le complément. */
+function famVals(F) {
+  const go = F.a + F.b, pa = Math.round(F.a * 100), pb = Math.round(F.b * 100);
+  return { pa, pb, ab: 100 - pa - pb, sh: go > 0 ? Math.round(F.a / go * 100) : 50 };
+}
+function famRow(F, A, B) {
+  const { pa, pb, ab, sh } = famVals(F), pab = ab;
+  return `<div class="rep" id="f-${F.k}"><div class="hd"><b>${esc(F.titre)}</b><span>${Math.round(F.share)} % · ${mv(F.v)} de voix</span></div>` +
+    `<p class="qui">${F.m.map(r => esc(nom(r.i))).join(", ")}</p>` +
+    `<div class="bar"><i style="width:${pa}%;background:${C[A].couleur}"></i><i style="width:${pb}%;background:${C[B].couleur}"></i></div>` +
+    `<div class="leg">${[pa, pb, pab].map(p => `<span style="flex:${Math.max(p, 0.01)} 1 0"><b>${p} %</b></span>`).join("")}</div>` +
+    `<div class="sl"><label for="x-${F.k}">Abstention ou blanc <b class="sv">${ab} %</b></label><input type="range" id="x-${F.k}" data-k="${F.k}" data-s="ab" min="0" max="100" value="${ab}" style="accent-color:var(--grisfonce)"></div>` +
+    `<div class="sl"><label for="h-${F.k}">Parmi les votants <b class="sv">${sh} % ${esc(nom(A))} · ${100 - sh} % ${esc(nom(B))}</b></label><input type="range" id="h-${F.k}" data-k="${F.k}" data-s="sh" min="0" max="100" value="${sh}" class="duel-sl" style="--ca:${C[A].couleur};--cb:${C[B].couleur}"></div></div>`;
+}
+function renderFams() {
+  const R = calc(), { A, B } = R;
+  $("qualif").innerHTML = `Qualifiés d'après le dernier sondage (${D.source}) : ${esc(full(A))} ${S.t1[A]} %, ${esc(full(B))} ${S.t1[B]} %.`;
+  $("reps").innerHTML = fams(R).map(F => famRow(F, A, B)).join("");
+  $("reps").querySelectorAll("input[type=range]").forEach(el => el.oninput = () => {
+    const k = el.dataset.k, F = fams(calc()).find(x => x.k === k), v = famVals(F);
+    const c = { ab: v.ab / 100, sh: v.sh / 100, [el.dataset.s]: el.value / 100 };
+    for (const r of F.m) S.custom[r.i] = { ...c };
+    const d = document.createElement("div"); d.innerHTML = famRow(fams(calc()).find(x => x.k === k), A, B);
+    const old = $("f-" + k);
+    for (const q of [".bar", ".leg"]) old.querySelector(q).replaceWith(d.querySelector(q));
+    old.querySelectorAll(".sv").forEach((b, n) => b.innerHTML = d.querySelectorAll(".sv")[n].innerHTML);
+    renderResult();
+  });
+}
 function renderReps() {
+  if (!complet) return renderFams();
   const R = calc(), { A, B } = R, rows = R.rows.sort((x, y) => y.share - x.share), big = rows.slice(0, 5), small = rows.slice(5);
   const open = $("reps").querySelector("details")?.open;
   $("reps").innerHTML = big.map(r => repRow(r, A, B)).join("") +
@@ -156,14 +205,15 @@ function renderReps() {
 function renderHyp() {
   const [A, B] = finalists(), ab1 = INSCRITS * (1 - S.part / 100);
   const pa = Math.round(S.mob * S.split / 100), pb = Math.round(S.mob * (1 - S.split / 100)), pr = 100 - pa - pb;
-  $("part").value = S.part; $("mob").value = 100 - S.mob; $("split").value = S.split; $("vPart").textContent = S.part + " %";
+  $("mob").value = 100 - S.mob; $("split").value = S.split;
+  if (complet) { $("part").value = S.part; $("vPart").textContent = S.part + " %"; }
   $("hAbs").textContent = `${100 - S.part} % des inscrits · ${mv(ab1)} de personnes`;
   $("barAbs").innerHTML = `<i style="width:${pa}%;background:${C[A].couleur}"></i><i style="width:${pb}%;background:${C[B].couleur}"></i>`;
   $("legAbs").innerHTML = [pa, pb, pr].map(p => `<span style="flex:${Math.max(p, .01)} 1 0"><b>${p} %</b></span>`).join("");
   $("vMob").textContent = (100 - S.mob) + " %"; $("vSplit").textContent = `${S.split} % ${nom(A)} · ${100 - S.split} % ${nom(B)}`;
   const sp = $("split"); sp.style.setProperty("--ca", C[A].couleur); sp.style.setProperty("--cb", C[B].couleur);
 }
-["part", "mob", "split"].forEach(k => $(k).oninput = () => {
+(complet ? ["part", "mob", "split"] : ["mob", "split"]).forEach(k => $(k).oninput = () => {
   S[k] = k === "mob" ? 100 - $(k).value : +$(k).value;
   renderHyp(); renderResult(); if (k === "part") { majT1(); renderReps(); }
 });
@@ -184,6 +234,7 @@ function renderResult() {
     `<a class="lnk dl" id="dl" download="simulateur-sondax.png">Télécharger l'image</a></div>` +
     `<input class="lien" id="lien" readonly aria-label="Lien du scénario">`;
   $("partager").onclick = partager; $("reset").onclick = reset;
+  if (!complet) $("versionComplete").href = `${new URL(D.url_complet).pathname}?s=${encoder()}`;
 }
 
 /* ---- mesure (Umami) : sans effet si Umami est absent ou bloqué ---- */
@@ -194,7 +245,9 @@ function suivre(nom, donnees) {
 const vainqueur = R => R.pA >= 50 ? R.A : R.B;
 let dernierEnvoi = null, chargement = true;
 
-/* ---- partage : lien ?s=part.mob.split_id:score,…_id:ab:sh,… ---- */
+/* ---- partage : lien ?s=part.mob.split_id:score,…_id:ab:sh,… (version complète ; la version simple
+   en déduit aussi le lien « Version complète », les réglages de famille étant recopiés sur chaque candidat)
+   Version simple : ?s=f1.mob.split_famille:ab:sh,… ---- */
 function encoder() {
   const sc = IDS.filter(i => +S.t1[i] > 0).map(i => `${i}:${Math.round(S.t1[i])}`).join(",");
   const cu = Object.keys(S.custom).map(i => `${i}:${Math.round(S.custom[i].ab * 100)}:${Math.round(S.custom[i].sh * 100)}`).join(",");
@@ -214,7 +267,30 @@ function decoder(s) {
   Object.assign(S, { t1, custom, part: clamp(Math.round(part), 55, 90), mob: clamp(Math.round(mob), 0, 100), split: clamp(Math.round(split), 0, 100) });
   return true;
 }
-const lienScenario = () => `${D.url}?s=${encoder()}`;
+const PREFIXE_SIMPLE = "f1.";
+function encoderSimple() {
+  const fa = D.familles.map(f => {
+    const i = IDS.find(j => C[j].fam === f.id && S.custom[j]);
+    return i ? `${f.id}:${Math.round(S.custom[i].ab * 100)}:${Math.round(S.custom[i].sh * 100)}` : "";
+  }).filter(Boolean).join(",");
+  return `${PREFIXE_SIMPLE}${S.mob}.${S.split}` + (fa ? `_${fa}` : "");
+}
+function decoderSimple(s) {
+  s = String(s); if (!s.startsWith(PREFIXE_SIMPLE)) return false;
+  const [h, fa] = s.slice(PREFIXE_SIMPLE.length).split("_"), [mob, split] = (h || "").split(".").map(Number);
+  if (![mob, split].every(Number.isFinite)) return false;
+  const [A, B] = finalists(), custom = {};
+  for (const p of (fa || "").split(",").filter(Boolean)) {
+    const [k, ab, sh] = p.split(":");
+    if (!D.familles.some(f => f.id === k) || !Number.isFinite(+ab) || !Number.isFinite(+sh)) continue;
+    for (const i of IDS) if (C[i].fam === k && i !== A && i !== B) custom[i] = { ab: clamp(+ab, 0, 100) / 100, sh: clamp(+sh, 0, 100) / 100 };
+  }
+  Object.assign(S, { custom, mob: clamp(Math.round(mob), 0, 100), split: clamp(Math.round(split), 0, 100) });
+  return true;
+}
+const code = () => complet ? encoder() : encoderSimple();
+const reportsModifies = () => complet ? Object.keys(S.custom).length : new Set(Object.keys(S.custom).map(i => C[i].fam)).size;
+const lienScenario = () => `${D.url}?s=${code()}`;
 
 async function charger(src) {
   return new Promise(ok => { const im = new Image(); im.onload = () => ok(im); im.onerror = () => ok(null); im.src = src; });
@@ -251,7 +327,7 @@ async function image() {
 async function partager() {
   const url = lienScenario(), b = $("partager"), R = calc(), [pa, pb] = pp(R.pA);
   const mode = matchMedia("(pointer:coarse)").matches && navigator.share ? "natif" : "lien";
-  const evt = { duel: `${R.A}|${R.B}`, vainqueur: vainqueur(R), scenario: encoder(), mode };
+  const evt = { duel: `${R.A}|${R.B}`, vainqueur: vainqueur(R), scenario: code(), mode, version: D.mode || "complet" };
   if (mode === "lien") suivre("simulation_partage", evt);
   const texte = `Mon second tour : ${nom(R.A)} ${pa} %, ${nom(R.B)} ${pb} %`;
   let blob = null; try { blob = await image(); } catch (e) { /* image facultative */ }
@@ -279,14 +355,14 @@ function go(p) {
     x.setAttribute("aria-selected", k === n); x.closest("li").classList.toggle("past", k < n);
   });
   document.querySelectorAll("#sim .pane").forEach(x => x.classList.toggle("on", x.id === p));
-  if (p === "p4") {
-    const sc = encoder();
+  if (p === LAST) {
+    const sc = code();
     if (sc !== dernierEnvoi) {
       dernierEnvoi = sc;
       const R = calc(), [pa, pb] = pp(R.pA);
       suivre("simulation_resultat", {
         duel: `${R.A}|${R.B}`, finaliste_1: R.A, finaliste_2: R.B, score_1: +pa, score_2: +pb, vainqueur: vainqueur(R),
-        abstention_t2: Math.round(100 - (R.VA + R.VB) / INSCRITS * 100), reports_modifies: Object.keys(S.custom).length,
+        abstention_t2: Math.round(100 - (R.VA + R.VB) / INSCRITS * 100), reports_modifies: reportsModifies(), version: D.mode || "complet",
         origine: chargement && charge ? "lien_partage" : "simulation", scenario: sc
       });
     }
@@ -302,8 +378,8 @@ function reset() {
 function all() { renderT1(); renderDuel(); renderReps(); renderHyp(); renderResult(); }
 
 const partage = new URLSearchParams(location.search).get("s");
-const charge = partage && decoder(partage);
+const charge = partage && (complet ? decoder(partage) : decoderSimple(partage));
 all();
-if (charge) { S.max = 4; go("p4"); } else go("p1");
+if (charge) { S.max = +LAST.slice(1); go(LAST); } else go("p1");
 chargement = false;
 })();

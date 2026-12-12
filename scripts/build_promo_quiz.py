@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Encarts de promotion du quiz, entièrement cliquables vers /quiz/.
 
-- Accueil (site/index.html) : bannière juste avant Rétro-Sondax, avec les portraits
+- Accueil (site/index.html, avant Rétro-Sondax) et page « Tous les sondages »
+  (site/sondages.html, au-dessus des filtres) : bannière avec les portraits
   « pop art » des 4 candidats du quiz en tête de la moyenne Sondax du jour
   (dernière entrée de data/modele_history.json, donc à lancer après modele.py).
 - Pages candidat (site/<id>.html) : encart personnalisé juste avant le bloc du
@@ -25,6 +26,7 @@ SITE = ROOT / "site"
 DATA = ROOT / "data"
 BEGIN, END = "<!-- BEGIN:promo-quiz -->", "<!-- END:promo-quiz -->"
 ANCRE_ACCUEIL = "<!-- BEGIN:bloc-retro -->"
+ANCRE_SONDAGES = '  <div class="filters">'
 ANCRE_CANDIDAT = "<!-- BEGIN:modele-candidat -->"
 COULEURS = ("#FFE14D", "#FF6A4D", "#7FD3F7", "#9BE38A")   # mêmes fonds que le quiz
 LIEN_CSS = '<link rel="stylesheet" href="assets/promo-quiz.css?v=1">'
@@ -49,10 +51,10 @@ def case(cid, couleur, alt):
             f'<img src="photos/{cid}-240.webp" alt="{e(alt)}" width="120" height="120" loading="lazy"></span>')
 
 
-def bloc_accueil(top, candidats):
+def bloc_banniere(top, candidats, emplacement):
     cases = "".join(case(cid, COULEURS[i], f"{nom(candidats[cid])} façon pop art") for i, cid in enumerate(top))
     return (f'{LIEN_CSS}\n<a class="pq" href="/quiz/" data-umami-event="quiz-promo" '
-            f'data-umami-event-emplacement="accueil">\n'
+            f'data-umami-event-emplacement="{emplacement}">\n'
             f'  <span class="pq-texte"><span class="pq-tag">Nouveau · le quiz Sondax</span>'
             f'<span class="pq-titre">De quel candidat êtes-vous <em>vraiment</em> proche&nbsp;?</span>'
             f'<span class="pq-cta">Faire le quiz {FLECHE}</span></span>\n'
@@ -94,15 +96,17 @@ def main():
     if len(top) < 4:
         sys.exit(f"build_promo_quiz : moins de 4 candidats du quiz avec portrait dans la moyenne ({top})")
 
-    if not injecter(SITE / "index.html", ANCRE_ACCUEIL, bloc_accueil(top, candidats)):
-        sys.exit(f"build_promo_quiz : ancre {ANCRE_ACCUEIL} introuvable dans index.html")
+    for page, ancre, emplacement in (("index.html", ANCRE_ACCUEIL, "accueil"),
+                                     ("sondages.html", ANCRE_SONDAGES, "sondages")):
+        if not injecter(SITE / page, ancre, bloc_banniere(top, candidats, emplacement)):
+            sys.exit(f"build_promo_quiz : ancre {ancre!r} introuvable dans {page}")
 
     faites = []
     for cid in quiz:
         page = SITE / f"{cid}.html"
         if page.exists() and a_photo(cid) and injecter(page, ANCRE_CANDIDAT, bloc_candidat(cid, candidats)):
             faites.append(cid)
-    print(f"build_promo_quiz : accueil ({', '.join(top)}) ; {len(faites)} page(s) candidat : {', '.join(faites)}")
+    print(f"build_promo_quiz : accueil et sondages ({', '.join(top)}) ; {len(faites)} page(s) candidat : {', '.join(faites)}")
 
 
 if __name__ == "__main__":

@@ -10,9 +10,16 @@
   border-radius: 999px; padding: 7px 18px; white-space: nowrap; }
 .bsim-cta:hover, .bsim-cta:focus-visible { background: #DCE8FF; }
 @media (max-width: 600px) { .bsim { font-size: 15px; padding: 12px 14px; } }
-/* Bannière du simulateur, même gabarit que celle du quiz (.pq) */
-.pq-vs { flex: none; position: relative; width: 150px; aspect-ratio: 1; display: grid; grid-template-columns: 1fr 1fr;
-  gap: 4px; padding: 4px; background: #202632; transform: rotate(3deg); box-shadow: 0 18px 30px -14px rgba(0,0,0,.7); }
-.pq-vs b { position: absolute; inset: 0; display: grid; place-items: center; font: 700 44px/1 "Space Grotesk", sans-serif;
-  color: #0B2E6F; letter-spacing: -.03em; }
-@media (max-width: 640px) { .pq-vs { width: 104px; gap: 3px; padding: 3px; } .pq-vs b { font-size: 32px; } }
+/* Bannière du simulateur sur l'accueil : gabarit .pq du quiz, avec un aperçu de duel */
+.pq-sous { display: block; font-size: 15px; color: #C9D6F2; margin-top: -4px; }
+.pq-res { flex: none; width: 300px; background: #fff; color: #202632; border-radius: 14px; padding: 14px 16px;
+  transform: rotate(-2deg); box-shadow: 0 18px 30px -14px rgba(0,0,0,.7); }
+.pq-res-noms { display: flex; justify-content: space-between; align-items: center; font-weight: 600; font-size: 14px; margin-bottom: 10px; }
+.pq-res-noms > span { display: flex; align-items: center; gap: 8px; }
+.pq-res-noms img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; }
+.pq-res-bar { position: relative; display: flex; height: 14px; border-radius: 7px; overflow: hidden; }
+.pq-res-bar > span { width: 50%; }
+.pq-res-bar i { position: absolute; left: 50%; top: 50%; width: 22px; height: 22px; margin: -11px 0 0 -11px;
+  border-radius: 50%; background: #fff; border: 3px solid #202632; }
+.pq-res-q { display: flex; justify-content: space-between; font: 700 22px/1 "Space Grotesk", sans-serif; margin-top: 10px; }
+@media (max-width: 640px) { .pq-res { display: none; } .pq-sous { font-size: 14px; } }

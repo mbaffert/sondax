@@ -47,12 +47,19 @@
   border-radius: 999px; padding: 7px 18px; white-space: nowrap; }
 .bsim-cta:hover, .bsim-cta:focus-visible { background: #DCE8FF; }
 @media (max-width: 600px) { .bsim { font-size: 15px; padding: 12px 14px; } }
-/* Bannière du simulateur, même gabarit que celle du quiz (.pq) */
-.pq-vs { flex: none; position: relative; width: 150px; aspect-ratio: 1; display: grid; grid-template-columns: 1fr 1fr;
-  gap: 4px; padding: 4px; background: #202632; transform: rotate(3deg); box-shadow: 0 18px 30px -14px rgba(0,0,0,.7); }
-.pq-vs b { position: absolute; inset: 0; display: grid; place-items: center; font: 700 44px/1 "Space Grotesk", sans-serif;
-  color: #0B2E6F; letter-spacing: -.03em; }
-@media (max-width: 640px) { .pq-vs { width: 104px; gap: 3px; padding: 3px; } .pq-vs b { font-size: 32px; } }
+/* Bannière du simulateur sur l'accueil : gabarit .pq du quiz, avec un aperçu de duel */
+.pq-sous { display: block; font-size: 15px; color: #C9D6F2; margin-top: -4px; }
+.pq-res { flex: none; width: 300px; background: #fff; color: #202632; border-radius: 14px; padding: 14px 16px;
+  transform: rotate(-2deg); box-shadow: 0 18px 30px -14px rgba(0,0,0,.7); }
+.pq-res-noms { display: flex; justify-content: space-between; align-items: center; font-weight: 600; font-size: 14px; margin-bottom: 10px; }
+.pq-res-noms > span { display: flex; align-items: center; gap: 8px; }
+.pq-res-noms img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; }
+.pq-res-bar { position: relative; display: flex; height: 14px; border-radius: 7px; overflow: hidden; }
+.pq-res-bar > span { width: 50%; }
+.pq-res-bar i { position: absolute; left: 50%; top: 50%; width: 22px; height: 22px; margin: -11px 0 0 -11px;
+  border-radius: 50%; background: #fff; border: 3px solid #202632; }
+.pq-res-q { display: flex; justify-content: space-between; font: 700 22px/1 "Space Grotesk", sans-serif; margin-top: 10px; }
+@media (max-width: 640px) { .pq-res { display: none; } .pq-sous { font-size: 14px; } }
 </style>
 <style data-inline="bloc-chart.css">
 /* Graphique du premier tour et liste de candidats à cocher,
@@ -646,7 +653,7 @@ a.pq.pq--carte:hover, a.pq.pq--carte:focus-visible { color: #202632; text-decora
   </div>
 
   <!-- Bandeau simulateur -->
-  <a class="pq pq-sim" href="/simulateur.html" data-umami-event="simulateur-promo" data-umami-event-emplacement="accueil"><span class="pq-texte"><span class="pq-tag">Nouveau · le simulateur</span><span class="pq-titre">Qui peut <em>gagner</em> au second tour&nbsp;?</span><span class="pq-cta">Ouvrir le simulateur <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span><span class="pq-vs" aria-hidden="true"><span style="background:#FFE14D"></span><span style="background:#FF6A4D"></span><b>VS</b></span></a>
+  <a class="pq pq-sim" href="/simulateur.html" data-umami-event="simulateur-promo" data-umami-event-emplacement="accueil"><span class="pq-texte"><span class="pq-tag">Nouveau · le simulateur</span><span class="pq-titre">Simulez <em>vous-même</em> le second tour</span><span class="pq-sous">Reports de voix, abstention&nbsp;: à vous de régler, le simulateur calcule.</span><span class="pq-cta">Ouvrir le simulateur <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span><span class="pq-res" aria-hidden="true"><span class="pq-res-noms"><span><img src="photos/le-pen-96.webp" alt="" width="34" height="34" loading="lazy">Le Pen</span><span>Mélenchon<img src="photos/melenchon-96.webp" alt="" width="34" height="34" loading="lazy"></span></span><span class="pq-res-bar"><span style="background:#0D378A"></span><span style="background:#CC2443"></span><i></i></span><span class="pq-res-q"><span>?&nbsp;%</span><span>?&nbsp;%</span></span></span></a>
 
   <!-- BEGIN:bloc-modele -->
 <style>

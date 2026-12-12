@@ -225,16 +225,18 @@ CANDIDATS_PAGES = [
 # None à la place du href : menu déroulant des candidats.
 NAV_ITEMS = [
     ("Accueil", "/", ["index.html", ""], None),
-    ("Candidats", None, [], None),
     ("Tous les sondages", "sondages.html", ["sondages.html"], None),
-    ("Modèle Sondax", "modele-sondax.html", ["modele-sondax.html"], None),
-    ("Simulateur", "simulateur.html", ["simulateur.html"], None),
-    ("Quiz", "quiz/", [], None),
+    ("Candidats", None, [], None),
     ("Instituts", "instituts.html", ["instituts.html"], None),
     ("Élections passées", "precedentes-elections.html", ["precedentes-elections.html"], "presidentielle-"),
-    ("Méthode", "methodologie.html", ["methodologie.html"], None),
-    ("Données", "donnees.html", ["donnees.html"], None),
+    ("Simulateur", "simulateur.html", ["simulateur.html"], None),
+    ("Quiz", "quiz/", [], None),
+    ("Modèle Sondax", "modele-sondax.html", ["modele-sondax.html"], None),
 ]
+
+# Rubriques signalées par une pastille « Nouveau » dans le bandeau.
+NOUVEAUTES = {"Simulateur", "Quiz"}
+PASTILLE_NOUVEAU = '<span class="sh-new">Nouveau</span>'
 
 SOUS_DOSSIERS = ("second-tour", "sondages", "instituts", "candidats", "partage", "quiz")
 RUBRIQUES = {"sondages": "Tous les sondages", "instituts": "Instituts", "quiz": "Quiz"}
@@ -281,10 +283,12 @@ def header_html(rel_path, cd):
                       f'<div class="menu-panneau">')
                 h += "".join(f'<a href="{base}{slug}.html">{nom}</a>' for slug, nom in CANDIDATS_PAGES)
                 h += "</div></div>"
-            elif actif(label, match, prefixe):
-                h += f'<a href="{href}" class="is-active" aria-current="page">{label}</a>'
             else:
-                h += f'<a href="{href}">{label}</a>'
+                texte = label + (PASTILLE_NOUVEAU if label in NOUVEAUTES else "")
+                if actif(label, match, prefixe):
+                    h += f'<a href="{href}" class="is-active" aria-current="page">{texte}</a>'
+                else:
+                    h += f'<a href="{href}">{texte}</a>'
         return h
 
     cd_html = ""

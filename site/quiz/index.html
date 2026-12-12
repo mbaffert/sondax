@@ -79,37 +79,10 @@
   }
 </style>
 <link rel="stylesheet" href="../assets/quiz.css?v=4">
-<style data-inline="alertes.css">
-/* Formulaire d'alertes du pied de page (scripts/build_alertes.py ; intégré en <style> par inline_css.py) */
-@media (min-width: 901px) {
-  footer .footer-inner.al-grille { grid-template-columns: .9fr 1.3fr 1fr 1.3fr 1.2fr; }
-}
-.footer-alertes { min-width: 0; }
-.footer-alertes .footer-col-title { color: #fff; font-weight: 600; margin-bottom: 9px; font-size: 12.5px; }
-.footer-alertes .al-intro { margin: 0 0 9px; }
-.footer-alertes .al-ligne { display: flex; flex-wrap: wrap; gap: 6px; }
-.footer-alertes input[type="email"] { flex: 1 1 130px; min-width: 0; height: 34px; padding: 0 10px;
-  border: 1px solid transparent; border-radius: 6px; background: #fff; color: #202632;
-  font: inherit; font-size: 13.5px; }
-.footer-alertes input[type="email"]::placeholder { color: #66707D; opacity: 1; }
-.footer-alertes button { height: 34px; padding: 0 14px; border: 0; border-radius: 6px; background: #E8EEFB;
-  color: #0B2E6F; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
-.footer-alertes button:hover { background: #fff; }
-.footer-alertes button:disabled { opacity: .6; cursor: default; }
-.footer-alertes input:focus-visible, .footer-alertes button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
-.footer-alertes .al-opt { display: flex; gap: 8px; align-items: flex-start; margin-top: 9px;
-  font-size: 12.5px; line-height: 1.4; color: rgba(255,255,255,0.72); cursor: pointer; }
-.footer-alertes .al-opt input { flex: none; width: 16px; height: 16px; margin: 1px 0 0; accent-color: #fff; }
-.footer-alertes .al-piege { display: none; }
-.footer-alertes .al-msg { margin: 7px 0 0; font-size: 12.5px; color: #FFD0D6; }
-.footer-alertes .al-ok { margin: 0; color: #fff; }
-.footer-alertes [hidden] { display: none; }
-footer .footer-inner:not(.al-grille) .footer-alertes { max-width: 340px; margin-top: 14px; }
-</style>
 </head>
 <body>
 
-<div id="site-header" class="sh"><div class="sh-inner"><a class="sh-logo" href="/" aria-label="Sondax — accueil"><svg viewBox="0 0 44 24" aria-hidden="true"><path d="M4 7 C 12 7, 14 17, 22 17 C 30 17, 32 7, 40 7" fill="none" stroke="#0C6CF2" stroke-width="5.5" stroke-linecap="round"/><path d="M4 17 C 12 17, 14 7, 22 7 C 30 7, 32 17, 40 17" fill="none" stroke="#F23D5B" stroke-width="5.5" stroke-linecap="round"/></svg><span class="sh-wordmark">sondax</span></a><nav class="sh-nav" aria-label="Navigation principale"><a href="/">Accueil</a><div class="menu-candidats"><a href="../candidats/" class="menu-candidats-label">Candidats</a><div class="menu-panneau"><a href="../le-pen.html">Marine Le Pen</a><a href="../philippe.html">Édouard Philippe</a><a href="../melenchon.html">Jean-Luc Mélenchon</a><a href="../glucksmann.html">Raphaël Glucksmann</a><a href="../hollande.html">François Hollande</a><a href="../lisnard.html">David Lisnard</a><a href="../attal.html">Gabriel Attal</a><a href="../retailleau.html">Bruno Retailleau</a><a href="../tondelier.html">Marine Tondelier</a><a href="../zemmour.html">Éric Zemmour</a><a href="../roussel.html">Fabien Roussel</a><a href="../riner.html">Teddy Riner</a><a href="../polony.html">Natacha Polony</a><a href="../dupont-aignan.html">Nicolas Dupont-Aignan</a><a href="../ruffin.html">François Ruffin</a><a href="../arthaud.html">Nathalie Arthaud</a><a href="../asselineau.html">François Asselineau</a></div></div><a href="../sondages.html">Tous les sondages</a><a href="../modele-sondax.html">Modèle Sondax</a><a href="../simulateur.html">Simulateur</a><a href="../quiz/" class="is-active" aria-current="page">Quiz</a><a href="../instituts.html">Instituts</a><a href="../precedentes-elections.html">Élections passées</a><a href="../methodologie.html">Méthode</a><a href="../donnees.html">Données</a></nav><div class="sh-sub-slot"></div><div class="sh-cd"><span class="sh-cd-big">J−127</span><span class="sh-cd-date sh-cd-date-longue">1<sup>er</sup> tour · 18 avril 2027</span><span class="sh-cd-date sh-cd-date-courte">18 avril</span></div><button type="button" class="sh-menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="sh-panel"><span class="sh-menu-bars" aria-hidden="true"><span></span><span></span><span></span></span><span class="sh-menu-txt" aria-hidden="true">Menu</span></button></div><nav class="sh-panel" id="sh-panel" aria-label="Navigation principale"><a href="/">Accueil</a><div class="menu-candidats"><a href="../candidats/" class="menu-candidats-label">Candidats</a><div class="menu-panneau"><a href="../le-pen.html">Marine Le Pen</a><a href="../philippe.html">Édouard Philippe</a><a href="../melenchon.html">Jean-Luc Mélenchon</a><a href="../glucksmann.html">Raphaël Glucksmann</a><a href="../hollande.html">François Hollande</a><a href="../lisnard.html">David Lisnard</a><a href="../attal.html">Gabriel Attal</a><a href="../retailleau.html">Bruno Retailleau</a><a href="../tondelier.html">Marine Tondelier</a><a href="../zemmour.html">Éric Zemmour</a><a href="../roussel.html">Fabien Roussel</a><a href="../riner.html">Teddy Riner</a><a href="../polony.html">Natacha Polony</a><a href="../dupont-aignan.html">Nicolas Dupont-Aignan</a><a href="../ruffin.html">François Ruffin</a><a href="../arthaud.html">Nathalie Arthaud</a><a href="../asselineau.html">François Asselineau</a></div></div><a href="../sondages.html">Tous les sondages</a><a href="../modele-sondax.html">Modèle Sondax</a><a href="../simulateur.html">Simulateur</a><a href="../quiz/" class="is-active" aria-current="page">Quiz</a><a href="../instituts.html">Instituts</a><a href="../precedentes-elections.html">Élections passées</a><a href="../methodologie.html">Méthode</a><a href="../donnees.html">Données</a></nav></div>
+<div id="site-header" class="sh"></div>
 <script defer src="../assets/header-data.js?v=3"></script>
 <script defer src="../assets/header.js?v=8"></script>
 
@@ -125,7 +98,6 @@ footer .footer-inner:not(.al-grille) .footer-alertes { max-width: 340px; margin-
         <li><b>3</b><span>minutes</span></li>
       </ul>
       <button type="button" class="qz-btn qz-btn-grand" id="qz-commencer" disabled>Commencer</button>
-      <p class="qz-prive"><svg viewBox="0 0 24 24" aria-hidden="true" class="qz-ico"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Vos réponses restent sur votre appareil&nbsp;: rien n'est envoyé ni enregistré.</span></p>
       <p class="qz-liens"><a href="methode.html">Comment ça marche&nbsp;?</a><span aria-hidden="true">·</span><a href="propositions.html">Les 422 propositions</a></p>
     </div>
     <noscript><p class="qz-noscript">Le quiz a besoin de JavaScript. Vous pouvez consulter <a href="propositions.html">toutes les propositions et leurs candidats</a>.</p></noscript>
@@ -140,7 +112,7 @@ footer .footer-inner:not(.al-grille) .footer-alertes { max-width: 340px; margin-
 <script defer src="../assets/quiz.js?v=4"></script>
 
 <footer class="site-footer">
-  <div class="footer-inner al-grille">
+  <div class="footer-inner">
     <div>
       <div style="margin-bottom:10px;">
         <img src="../assets/logo-sondax-blanc.svg" alt="Sondax" width="71" height="22" style="height:22px;">
@@ -164,31 +136,13 @@ footer .footer-inner:not(.al-grille) .footer-alertes { max-width: 340px; margin-
         <a href="../a-propos.html">À propos</a>
       </div>
     </div>
-    <!-- BEGIN:alertes -->
-    <div class="footer-alertes" id="alertes">
-      <div class="footer-col-title">Alertes</div>
-      <p class="al-intro">Un mail à chaque nouveau sondage.</p>
-      <form action="https://0e3faef2.sibforms.com/serve/MUIFAGNvXYmZf3bC18apYwOWxNKLCys-kx8g8ML-mjRZDhxWNhD1eM50QnwVAiQQ1pnQciwdQl6cCllE1c8NiTVNv3OQtnsfna9DDkQ7d5iSW6__T7qfaUmf7Y96qq-4nAZ7NKmLq6WjHS_P887jcPq7rQSzjxE2N1xYEEC_XM7HtpQ5SHXPIEr98UrCBXbvikMUtb1FuFoQcWT89g==" method="post">
-        <div class="al-ligne">
-          <input type="email" name="EMAIL" placeholder="votre e-mail" aria-label="Votre adresse e-mail" autocomplete="email" required>
-          <button type="submit">M’abonner</button>
-        </div>
-        <label class="al-opt"><input type="checkbox" name="OPT_IN" value="1" required> J’accepte de recevoir des e-mails de Sondax</label>
-        <div class="al-piege" aria-hidden="true"><input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off"></div>
-        <input type="hidden" name="locale" value="fr">
-        <input type="hidden" name="html_type" value="simple">
-        <p class="al-msg" role="alert" hidden></p>
-      </form>
-    </div>
-    <!-- END:alertes -->
     <div>
-      <div id="footer-run">65 sondages agrégés · Dernier sondage intégré : <time datetime="2026-12-11">11 décembre 2026</time> · Données vérifiées le <time datetime="2026-12-12">12 décembre 2026</time> · revid : <a href="https://fr.wikipedia.org/w/index.php?oldid=242151935" target="_blank" style="color:inherit">242151935</a></div>
+      <div id="footer-run"></div>
       <div><a href="mailto:contact@sondax.fr">Contact</a></div>
       <div>Hébergeur · <a href="https://pages.github.com" target="_blank">GitHub Pages</a></div>
     </div>
   </div>
 </footer>
 
-<script defer src="../assets/alertes.js?v=1"></script>
 </body>
 </html>

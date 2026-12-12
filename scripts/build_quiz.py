@@ -4,8 +4,9 @@
 - site/quiz/index.html : le jeu. Gabarit statique + site/assets/quiz.{css,js} ;
   les données utiles sont écrites au build dans <script id="quiz-data"> :
   thèmes, propositions jouables (texte, porteurs, liens), candidats (nom
-  affiché, portrait, crédit photo). Tout le calcul se fait dans le navigateur :
-  rien n'est envoyé ni stocké.
+  affiché, portrait, crédit photo). Tout le calcul se fait dans le navigateur ;
+  seuls les thèmes choisis et le candidat final sont comptés, anonymement, dans
+  Umami (événements quiz-theme et quiz-resultat, envoyés par quiz.js).
 - site/quiz/propositions.html : toutes les propositions de la base, par thème,
   avec leurs candidats et leurs sources (filtre par candidat en JS).
 - site/quiz/methode.html : « Comment ça marche ? » (sources par candidat issues
@@ -138,11 +139,6 @@ def donnees_jeu(props, candidats, photos):
     }
 
 
-CADENAS = ('<svg viewBox="0 0 24 24" aria-hidden="true" class="qz-ico"><rect x="5" y="10.5" width="14" height="10" rx="2.5" '
-           'fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" '
-           'stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>')
-
-
 def corps_jeu(nb_props, nb_cands):
     return f'''<main class="quiz" id="quiz">
   <section class="qz-ecran is-on" id="qz-accueil" aria-labelledby="qz-titre">
@@ -156,7 +152,6 @@ def corps_jeu(nb_props, nb_cands):
         <li><b>3</b><span>minutes</span></li>
       </ul>
       <button type="button" class="qz-btn qz-btn-grand" id="qz-commencer" disabled>Commencer</button>
-      <p class="qz-prive">{CADENAS}<span>Vos réponses restent sur votre appareil&nbsp;: rien n'est envoyé ni enregistré.</span></p>
       <p class="qz-liens"><a href="methode.html">Comment ça marche&nbsp;?</a><span aria-hidden="true">·</span><a href="propositions.html">Les {nb_props} propositions</a></p>
     </div>
     <noscript><p class="qz-noscript">Le quiz a besoin de JavaScript. Vous pouvez consulter <a href="propositions.html">toutes les propositions et leurs candidats</a>.</p></noscript>
@@ -303,10 +298,11 @@ def page_methode(props, progs, candidats):
     incomplets pour la plupart des candidats ({n_complets} sur {len(declares)} ont publié un programme complet)&nbsp;: la base
     est complétée chaque semaine. Le quiz est un jeu pour découvrir les propositions, pas une consigne de vote.</p></section>
 
-    <section><h2><span class="qz-num">6</span>Vos réponses restent chez vous</h2>
-    <p>Le calcul se fait entièrement dans votre navigateur. Vos choix ne sont ni envoyés, ni enregistrés, ni gardés en mémoire
-    après la fermeture de la page&nbsp;; ils n'apparaissent pas non plus dans l'adresse de la page. Seule la visite de la page
-    est comptée, de façon anonyme, comme sur le reste du site.</p></section>
+    <section><h2><span class="qz-num">6</span>Vos réponses restent anonymes</h2>
+    <p>Le calcul se fait entièrement dans votre navigateur. Pour savoir quels thèmes intéressent et quels résultats sortent,
+    Sondax compte de façon anonyme les 5&nbsp;thèmes que vous choisissez et le candidat dont vous êtes le plus proche, avec
+    Umami, l'outil de mesure d'audience du site (sans cookie ni compte). Les propositions que vous classez ne sont jamais
+    envoyées. Rien n'est gardé en mémoire après la fermeture de la page, ni écrit dans son adresse.</p></section>
   </div>
 
   <h2 id="sources">Les sources, candidat par candidat</h2>

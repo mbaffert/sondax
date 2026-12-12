@@ -168,7 +168,7 @@ def header(title_text, depth=1):
     return f"""\
 <div id="site-header" class="sh"></div>
 <script defer src="{prefix}assets/header-data.js"></script>
-<script defer src="{prefix}assets/header.js?v=8"></script>"""
+<script defer src="{prefix}assets/header.js?v=9"></script>"""
 
 
 def footer(depth=1):
@@ -280,7 +280,7 @@ HEAD_COMMON = """\
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
 <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png">
 {polices}
-<link rel="stylesheet" href="{prefix}assets/header.css?v=5">
+<link rel="stylesheet" href="{prefix}assets/header.css?v=6">
 <script data-goatcounter="https://sondax.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="205c9a15-ea11-4c8f-a575-e932120d1306"></script>

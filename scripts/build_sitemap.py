@@ -21,6 +21,7 @@ la date du build. Une page qui ne relève d'aucune règle fait échouer le build
 - pages de liste (sondages, instituts, candidats, second tour, données) et simulateur :
   dernier sondage qu'elles listent ;
 - accueil : dernier sondage, modèle, dernière collecte Polymarket ;
+- quiz (quiz/) : mis_a_jour de data/quiz/propositions.json et programmes.json ;
 - pages rédigées à la main : dernier commit de leur fichier et des données
   qu'elles affichent (git log ; le dépôt ne doit pas être un clone superficiel).
 """
@@ -133,6 +134,12 @@ def verifier_historique_git():
                             "seraient fausses (actions/checkout : fetch-depth: 0)")
 
 
+def date_quiz():
+    """Pages du quiz : dernière mise à jour de la base de propositions ou des sources."""
+    return max(json.loads((DATA / "quiz" / f).read_text(encoding="utf-8"))["mis_a_jour"]
+               for f in ("propositions.json", "programmes.json"))
+
+
 def duels_sondage(s):
     """Paires (triées) testées en second tour par le sondage."""
     return {"-".join(sorted(h["scores"])) for h in s["hypotheses"]
@@ -185,6 +192,9 @@ def date_page(rel):
 
     if rel in ("sondages.html", "instituts.html", "donnees.html", "simulateur.html"):
         return tous
+
+    if rel.startswith("quiz/"):
+        return date_quiz()
 
     if rel == "modele-sondax.html":
         return date_modele or tous

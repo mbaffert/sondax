@@ -27,7 +27,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
 ASSETS = SITE / "assets"
 
-INLINE = ("bloc-chart.css", "bloc-retro.css", "partage-premier-tour.css", "alertes.css", "bandeau-simulateur.css")
+INLINE = ("bloc-chart.css", "bloc-retro.css", "partage-premier-tour.css", "alertes.css", "bandeau-simulateur.css",
+          "promo-quiz.css")
 
 
 def _bloc(nom):

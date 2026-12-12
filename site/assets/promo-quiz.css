@@ -1,0 +1,37 @@
+/* Encarts promo du quiz (scripts/build_promo_quiz.py), intégrés par inline_css.py. */
+.pq { display: flex; align-items: center; gap: 32px; padding: 24px 40px; margin: 0 0 18px; border-radius: 22px;
+  background: #0B2E6F; color: #fff; text-decoration: none; overflow: hidden; position: relative;
+  font-family: var(--corps, "IBM Plex Sans", sans-serif); }
+a.pq:hover, a.pq:focus-visible { text-decoration: none; color: #fff; }
+.pq:focus-visible { outline: 3px solid #FFE14D; outline-offset: 3px; }
+.pq-texte { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+.pq-tag { display: inline-block; background: #FF6A4D; color: #fff; font: 700 14px/1 "Space Grotesk", sans-serif;
+  padding: 8px 14px; border-radius: 999px; transform: rotate(-4deg); }
+.pq-titre { display: block; font: 700 clamp(26px, 4.6vw, 50px)/1.03 "Space Grotesk", sans-serif; letter-spacing: -.02em; }
+.pq-titre em { font-style: normal; color: #FFE14D; }
+.pq-cta { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 26px; border-radius: 999px;
+  background: #FFE14D; color: #0B2E6F; font-weight: 700; font-size: 17px; transition: background-color .15s ease; }
+.pq:hover .pq-cta { background: #fff; }
+.pq-cta svg { width: 18px; height: 18px; flex: none; }
+.pq-pop { flex: none; width: 226px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 6px;
+  background: #202632; transform: rotate(-3deg); box-shadow: 0 18px 30px -14px rgba(0, 0, 0, .7); }
+.pq-case { position: relative; aspect-ratio: 1; overflow: hidden; }
+.pq-case img { width: 100%; height: 100%; object-fit: cover; display: block;
+  filter: grayscale(1) contrast(1.6) brightness(1.08); mix-blend-mode: multiply; }
+.pq-case::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(rgba(32, 38, 50, .22) 1px, transparent 1.4px) 0 0 / 5px 5px; }
+a.pq.pq--carte { background: #fff; color: #202632; border: 1px solid #E3E5E0; margin-bottom: 16px; }
+a.pq.pq--carte:hover, a.pq.pq--carte:focus-visible { color: #202632; text-decoration: none; }
+.pq--carte .pq-pop { order: -1; width: 170px; }
+.pq--carte .pq-titre { font-size: clamp(26px, 4vw, 46px); }
+.pq--carte .pq-titre em { color: inherit; background: linear-gradient(transparent 55%, #FFE14D 55%, #FFE14D 92%, transparent 92%); }
+.pq--carte .pq-cta { background: #0A62DC; color: #fff; font-weight: 600; }
+.pq--carte:hover .pq-cta { background: #0853BD; }
+@media (max-width: 640px) {
+  .pq { gap: 16px; padding: 18px 16px; border-radius: 16px; }
+  .pq-texte { gap: 10px; }
+  .pq-tag { font-size: 12px; padding: 6px 10px; }
+  .pq-titre, .pq--carte .pq-titre { font-size: 23px; line-height: 1.08; }
+  .pq-cta { min-height: 44px; padding: 0 18px; font-size: 15px; }
+  .pq-pop, .pq--carte .pq-pop { width: 112px; gap: 3px; padding: 3px; }
+}

@@ -222,6 +222,45 @@
 .footer-alertes [hidden] { display: none; }
 footer .footer-inner:not(.al-grille) .footer-alertes { max-width: 340px; margin-top: 14px; }
 </style>
+<style data-inline="promo-quiz.css">
+/* Encarts promo du quiz (scripts/build_promo_quiz.py), intégrés par inline_css.py. */
+.pq { display: flex; align-items: center; gap: 32px; padding: 24px 40px; margin: 0 0 18px; border-radius: 22px;
+  background: #0B2E6F; color: #fff; text-decoration: none; overflow: hidden; position: relative;
+  font-family: var(--corps, "IBM Plex Sans", sans-serif); }
+a.pq:hover, a.pq:focus-visible { text-decoration: none; color: #fff; }
+.pq:focus-visible { outline: 3px solid #FFE14D; outline-offset: 3px; }
+.pq-texte { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+.pq-tag { display: inline-block; background: #FF6A4D; color: #fff; font: 700 14px/1 "Space Grotesk", sans-serif;
+  padding: 8px 14px; border-radius: 999px; transform: rotate(-4deg); }
+.pq-titre { display: block; font: 700 clamp(26px, 4.6vw, 50px)/1.03 "Space Grotesk", sans-serif; letter-spacing: -.02em; }
+.pq-titre em { font-style: normal; color: #FFE14D; }
+.pq-cta { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 26px; border-radius: 999px;
+  background: #FFE14D; color: #0B2E6F; font-weight: 700; font-size: 17px; transition: background-color .15s ease; }
+.pq:hover .pq-cta { background: #fff; }
+.pq-cta svg { width: 18px; height: 18px; flex: none; }
+.pq-pop { flex: none; width: 226px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 6px;
+  background: #202632; transform: rotate(-3deg); box-shadow: 0 18px 30px -14px rgba(0, 0, 0, .7); }
+.pq-case { position: relative; aspect-ratio: 1; overflow: hidden; }
+.pq-case img { width: 100%; height: 100%; object-fit: cover; display: block;
+  filter: grayscale(1) contrast(1.6) brightness(1.08); mix-blend-mode: multiply; }
+.pq-case::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(rgba(32, 38, 50, .22) 1px, transparent 1.4px) 0 0 / 5px 5px; }
+a.pq.pq--carte { background: #fff; color: #202632; border: 1px solid #E3E5E0; margin-bottom: 16px; }
+a.pq.pq--carte:hover, a.pq.pq--carte:focus-visible { color: #202632; text-decoration: none; }
+.pq--carte .pq-pop { order: -1; width: 170px; }
+.pq--carte .pq-titre { font-size: clamp(26px, 4vw, 46px); }
+.pq--carte .pq-titre em { color: inherit; background: linear-gradient(transparent 55%, #FFE14D 55%, #FFE14D 92%, transparent 92%); }
+.pq--carte .pq-cta { background: #0A62DC; color: #fff; font-weight: 600; }
+.pq--carte:hover .pq-cta { background: #0853BD; }
+@media (max-width: 640px) {
+  .pq { gap: 16px; padding: 18px 16px; border-radius: 16px; }
+  .pq-texte { gap: 10px; }
+  .pq-tag { font-size: 12px; padding: 6px 10px; }
+  .pq-titre, .pq--carte .pq-titre { font-size: 23px; line-height: 1.08; }
+  .pq-cta { min-height: 44px; padding: 0 18px; font-size: 15px; }
+  .pq-pop, .pq--carte .pq-pop { width: 112px; gap: 3px; padding: 3px; }
+}
+</style>
 </head>
 <body>
 
@@ -248,6 +287,12 @@ footer .footer-inner:not(.al-grille) .footer-alertes { max-width: 340px; margin-
   <div class="txt" style="padding-bottom:26px"><p>Raphaël Glucksmann est <b>quatrième</b> des intentions de vote au premier tour. Depuis <time datetime="2026-02">février 2026</time>, il a occupé le troisième comme le septième rang. Il compte 7,0 points de retard sur David Lisnard. Il est mesuré à <b>9,0&nbsp;%</b>, moyenne pondérée de 12 sondages sur les trente derniers jours. Il a perdu 2,0 point en trois mois (contre 10,9&nbsp;%). Sur l'ensemble de la période mesurée, il oscille entre 8,2 et 13,0&nbsp;%.</p></div>
   <div class="derniers"><div class="derniers-scroll"><table><thead><tr><th>Institut</th><th>Terrain</th><th class="num">Score</th><th>Fiche</th><th>Notice</th></tr></thead><tbody><tr><td><a href="/instituts/ifop.html">Ifop</a></td><td class="dates"><time datetime="2026-11-27">27/11/2026</time> → <time datetime="2026-11-30">30/11/2026</time></td><td class="num">8,0&nbsp;%</td><td><a href="/sondages/ifop-2026-11-30.html">Voir la fiche</a></td><td>—</td></tr><tr><td><a href="/instituts/opinionway.html">OpinionWay</a></td><td class="dates"><time datetime="2026-11-25">25/11/2026</time> → <time datetime="2026-11-26">26/11/2026</time></td><td class="num">10,0&nbsp;%</td><td><a href="/sondages/opinionway-2026-11-26.html">Voir la fiche</a></td><td><a href="https://www.commission-des-sondages.fr/notices/files/notices/2026/decembre/10406-pres-barometre-de-l-election-vague-1-opinionway-2-decembre.pdf" target="_blank" rel="noopener">Notice</a></td></tr><tr><td><a href="/instituts/cluster17.html">Cluster17</a></td><td class="dates"><time datetime="2026-11-24">24/11/2026</time> → <time datetime="2026-11-26">26/11/2026</time></td><td class="num">9,0&nbsp;%</td><td><a href="/sondages/cluster17-2026-11-26.html">Voir la fiche</a></td><td><a href="https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10404-pres-iv-cluster17-politico-30-novembre.pdf" target="_blank" rel="noopener">Notice</a></td></tr><tr><td><a href="/instituts/toluna-harris-interactive.html">Harris</a></td><td class="dates"><time datetime="2026-11-18">18/11/2026</time> → <time datetime="2026-11-19">19/11/2026</time></td><td class="num">11,0&nbsp;%</td><td><a href="/sondages/harris-2026-11-19.html">Voir la fiche</a></td><td>—</td></tr><tr><td><a href="/instituts/yougov.html">YouGov</a></td><td class="dates"><time datetime="2026-11-12">12/11/2026</time> → <time datetime="2026-11-17">17/11/2026</time></td><td class="num">9,0&nbsp;%</td><td><a href="/sondages/yougov-2026-11-17.html">Voir la fiche</a></td><td><a href="http://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10382-pres-iv-yougov-le-huffpost-19-novembre.pdf" target="_blank" rel="noopener">Notice</a></td></tr></tbody></table></div><p class="derniers-tous"><a href="/sondages.html">Voir tous les sondages</a></p></div>
 </section>
+<!-- BEGIN:promo-quiz -->
+<a class="pq pq--carte" href="/quiz/" data-umami-event="quiz-promo" data-umami-event-emplacement="candidat-glucksmann">
+  <span class="pq-pop"><span class="pq-case" style="background:#FFE14D"><img src="photos/glucksmann-240.webp" alt="Portrait de Raphaël Glucksmann façon pop art" width="120" height="120" loading="lazy"></span><span class="pq-case" style="background:#FF6A4D"><img src="photos/glucksmann-240.webp" alt="" width="120" height="120" loading="lazy"></span><span class="pq-case" style="background:#7FD3F7"><img src="photos/glucksmann-240.webp" alt="" width="120" height="120" loading="lazy"></span><span class="pq-case" style="background:#9BE38A"><img src="photos/glucksmann-240.webp" alt="" width="120" height="120" loading="lazy"></span></span>
+  <span class="pq-texte"><span class="pq-tag">Le quiz Sondax</span><span class="pq-titre">Raphaël&nbsp;Glucksmann est-il <em>votre match</em>&nbsp;?</span><span class="pq-cta">Faire le quiz <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+</a>
+<!-- END:promo-quiz -->
 <!-- BEGIN:modele-candidat -->
 <section class="carte modele-candidat"><div class="pad">
   <div class="label">Modèle Sondax</div>

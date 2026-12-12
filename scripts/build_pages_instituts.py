@@ -191,8 +191,8 @@ EXTRA_CSS = """<style>
 .ic-carte { display: flex; flex-direction: column; gap: 6px; background: var(--carte, #fff); border: 1px solid var(--bord);
   border-radius: 16px; padding: 18px 20px; color: var(--texte); text-decoration: none; }
 a.ic-carte:hover { border-color: var(--bleu-vif); text-decoration: none; }
-.ic-tete { height: 34px; display: flex; align-items: center; margin-bottom: 6px; }
-.ic-logo { display: block; height: 26px; width: auto; max-width: 170px; }
+.ic-tete { height: 44px; display: flex; align-items: center; margin-bottom: 6px; }
+.ic-logo { display: block; width: auto; height: auto; max-height: 40px; max-width: 150px; }
 .ic-nom-seul { font: 700 22px/1 var(--titre); letter-spacing: -.02em; }
 .ic-nom { font-weight: 600; font-size: 14.5px; }
 .ic-n { font-size: 13.5px; color: var(--gris); }

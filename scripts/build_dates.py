@@ -101,7 +101,8 @@ def sondages_page_textes(n_sondages, n_instituts, last_date, **_):
         r'<p id="intro-sondages"[^>]*>.*?</p>': (
             f'<p id="intro-sondages" style="font-size:14.5px;color:var(--gris);margin:0 0 18px;">Tous les sondages des présidentielles 2027, institut par '
             f'institut\u00a0: {n_sondages}\u00a0sondages publiés par {n_instituts}\u00a0instituts, le plus récent '
-            f'terminé le {time_tag(last_date, date_lettres(last_date))}.</p>'),
+            f'terminé le {time_tag(last_date, date_lettres(last_date))}. Tous les chiffres dans un seul tableau\u00a0: '
+            f'<a href="liste-sondages.html">liste complète des sondages</a>.</p>'),
     }
 
 
@@ -122,6 +123,11 @@ def inject_accueil(html_content, textes):
 
 
 TITRE_ACCUEIL = "Sondage présidentielle 2027 : moyenne et derniers sondages (màj {maj}) — sondax.fr"
+# Titre avec les chiffres : les deux premiers de la moyenne et la date, pour que le
+# résultat Google montre d'emblée « qui est à combien » (meilleur taux de clic).
+# Hors suffixe « — sondax.fr ». Sans chiffres ou en veille : TITRE_ACCUEIL.
+TITRE_ACCUEIL_CHIFFRES = "Sondage présidentielle 2027 : {chiffres} (au {maj})"
+TITRE_NB = 2
 DESCRIPTION_MAX = 160
 # Gabarit de la description : les chiffres de la moyenne Sondax d'abord, jamais retirés.
 DESCRIPTION_ACCUEIL = ("Sondage présidentielle 2027 : {chiffres} (moyenne Sondax au {maj}). "
@@ -161,8 +167,9 @@ def dates_courtes(iso):
 def accueil_textes(sondages, candidats, referentiel, build_date, top=None):
     """Textes de index.html qui portent le dernier sondage, ou None sans sondage.
 
-    Le titre est fixe, seule la date de mise à jour (build_date, celle du
-    compteur sous le H1) varie. La description porte le dernier sondage, celui du
+    Le titre porte les deux premiers de la moyenne et la date de mise à jour
+    (build_date, celle du compteur sous le H1) ; sans chiffres ou en veille
+    électorale, il reprend TITRE_ACCUEIL. La description porte le dernier sondage, celui du
     bloc « Dernier sondage » ; sa date est raccourcie pour tenir en
     DESCRIPTION_MAX. Elle commence par les chiffres de la moyenne Sondax (`top`,
     de chiffres_moyenne.top_moyenne) ; sans eux, ou en veille électorale, elle
@@ -186,6 +193,8 @@ def accueil_textes(sondages, candidats, referentiel, build_date, top=None):
     _, m, d = build_date.split("-")
     titre = TITRE_ACCUEIL.format(maj=f"{d}/{m}").removesuffix(" — sondax.fr")
     if top and not veille.en_veille():
+        titre = TITRE_ACCUEIL_CHIFFRES.format(chiffres=phrase_chiffres(top[:TITRE_NB]),
+                                              maj=f"{int(d)}/{m}")
         description = description_accueil(top, f"{int(d)}/{m}", institut, dates)
     else:
         description = premier_qui_tient(DESCRIPTION_ACCUEIL_VEILLE, DESCRIPTION_MAX)

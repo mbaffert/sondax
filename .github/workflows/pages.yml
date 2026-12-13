@@ -51,6 +51,8 @@ jobs:
           python scripts/partage_polymarket.py
           python scripts/build_retro.py
           python scripts/build_sondages_page.py
+          # Liste complète des sondages en un tableau (après pages_second_tour et series)
+          python scripts/build_liste_sondages.py
           python scripts/build_pages_elections.py
           python scripts/build_pages_candidats.py
           python scripts/build_simulateur.py

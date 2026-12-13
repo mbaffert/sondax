@@ -6229,3 +6229,444 @@ date,query,clicks,impressions,ctr,position
 2026-12-10,élections présidentielles france 2027 - sondage,0,1,0,1
 2026-12-10,élections présidentielles france 2027 sondage,0,1,0,1
 2026-12-10,évolution dans le temps,0,1,0,2
+2026-12-11,"""ifop""",0,1,0,8
+2026-12-11,2027 ?,0,1,0,6
+2026-12-11,actualise,0,2,0,1
+2026-12-11,actualités sondages présidentielles,0,1,0,20
+2026-12-11,agrégateur de sondage présidentielle 2027,0,1,0,1
+2026-12-11,agrégateur de sondages,0,1,0,10
+2026-12-11,attention de vote présidentielle 2027,0,1,0,4
+2026-12-11,au second tour,0,1,0,7
+2026-12-11,c'est beaucoup,0,1,0,2
+2026-12-11,candidat presidentielles 2027 sondage,0,1,0,1
+2026-12-11,candidat sondage,0,1,0,8
+2026-12-11,classement sondage présidentielle,0,1,0,1
+2026-12-11,classement sondage présidentielle 2027,0,2,0,5
+2026-12-11,cluster17 sondage présidentielle,0,3,0,36
+2026-12-11,cote de lisnard,0,2,0,3
+2026-12-11,cote mélenchon,0,1,0,10
+2026-12-11,courbe progression,0,1,0,1
+2026-12-11,csv 2027,0,1,0,10
+2026-12-11,d'aujourdhui,0,1,0,1
+2026-12-11,dans les sondages,0,2,0,16
+2026-12-11,dans un tableau,0,1,0,1
+2026-12-11,dernier sondage,0,4,0,12.25
+2026-12-11,dernier sondage 1er tour présidentielle 2027,0,1,0,1
+2026-12-11,dernier sondage 2027,0,1,0,1
+2026-12-11,dernier sondage aujourd'hui,0,1,0,14
+2026-12-11,dernier sondage edouard philippe,1,1,1,1
+2026-12-11,dernier sondage election france,0,2,0,13
+2026-12-11,dernier sondage election presidentielle 2027,0,2,0,6
+2026-12-11,dernier sondage election présidentielle,0,1,0,12
+2026-12-11,dernier sondage france,0,1,0,9
+2026-12-11,dernier sondage harris présidentielle 2027,0,1,0,8
+2026-12-11,dernier sondage ifop présidentielle 2027,0,1,0,20
+2026-12-11,dernier sondage opinion way,0,1,0,9
+2026-12-11,dernier sondage politique,0,1,0,1
+2026-12-11,dernier sondage pour 2027,0,1,0,1
+2026-12-11,dernier sondage pour l'élection présidentielle,0,1,0,5
+2026-12-11,dernier sondage pour les présidentielles,0,1,0,1
+2026-12-11,dernier sondage pour les présidentielles 2027,0,1,0,1
+2026-12-11,dernier sondage pour les élections présidentielles,0,1,0,1
+2026-12-11,dernier sondage presidentiel,0,3,0,18.333333333333332
+2026-12-11,dernier sondage presidentielle,0,4,0,7.5
+2026-12-11,dernier sondage presidentielle 2027,0,5,0,5.4
+2026-12-11,dernier sondage presidentielle francaise,0,1,0,2
+2026-12-11,dernier sondage présidentiel,0,4,0,4
+2026-12-11,dernier sondage présidentiel 2027,0,3,0,9
+2026-12-11,dernier sondage présidentielle,0,12,0,6.25
+2026-12-11,dernier sondage présidentielle 2027,2,68,0.029411764705882353,7.705882352941177
+2026-12-11,dernier sondage présidentielle 2027 aujourd hui,0,6,0,3
+2026-12-11,dernier sondage présidentielle 2027 aujourd'hui,0,8,0,11.625
+2026-12-11,dernier sondage présidentielles,0,2,0,6
+2026-12-11,dernier sondage sur la présidentielle,0,1,0,1
+2026-12-11,dernier sondage sur les présidentielles,0,1,0,10
+2026-12-11,dernier sondage sur les élections présidentielles,0,1,0,1
+2026-12-11,dernier sondage édouard philippe,0,1,0,1
+2026-12-11,dernier sondage élection présidentielle,0,2,0,3
+2026-12-11,dernier sondage élection présidentielle française,0,1,0,1
+2026-12-11,dernier sondage élections présidentielles,0,3,0,2.666666666666667
+2026-12-11,dernier sondage électoral,0,1,0,17
+2026-12-11,dernier sondages presidentielle,0,1,0,1
+2026-12-11,dernier sondages présidentielle 2027,1,2,0.5,7.5
+2026-12-11,dernier sondages présidentielles 2027,0,2,0,8
+2026-12-11,derniere estimation presidentielle,0,2,0,6
+2026-12-11,derniers sondage présidentielle,0,1,0,1
+2026-12-11,derniers sondages,0,5,0,8.2
+2026-12-11,derniers sondages election presidentielle 2027,0,1,0,8
+2026-12-11,derniers sondages elections presidentielles,0,1,0,1
+2026-12-11,derniers sondages elections presidentielles 2027,0,1,0,1
+2026-12-11,derniers sondages politiques,1,1,1,20
+2026-12-11,derniers sondages pour la présidentielle 2027,0,1,0,1
+2026-12-11,derniers sondages pour la présidentielle française,0,1,0,1
+2026-12-11,derniers sondages presidentielle,0,4,0,5.75
+2026-12-11,derniers sondages presidentielles,0,3,0,10.333333333333334
+2026-12-11,derniers sondages presidentielles 2027,1,23,0.043478260869565216,3.869565217391304
+2026-12-11,derniers sondages présidentielle,0,3,0,7.333333333333333
+2026-12-11,derniers sondages présidentielle 2027,0,12,0,10.583333333333334
+2026-12-11,derniers sondages présidentielles,1,6,0.16666666666666666,13.833333333333334
+2026-12-11,derniers sondages présidentielles 2027,1,7,0.14285714285714285,5.857142857142857
+2026-12-11,derniers sondages élections présidentielles,0,1,0,1
+2026-12-11,dernièr sondage,0,1,0,9
+2026-12-11,dondages presidentielles,0,1,0,1
+2026-12-11,du 10 décembre,0,1,0,2
+2026-12-11,edouard philippe,0,2,0,2.5
+2026-12-11,election france sondage,0,1,0,1
+2026-12-11,election presidentielle 2027,0,2,0,8
+2026-12-11,election presidentielle 2027 prediction,0,1,0,79
+2026-12-11,election presidentielle 2027 sondage,0,1,0,2
+2026-12-11,election presidentielle 2027 sondages,0,5,0,3.4
+2026-12-11,election présidentielle 2007,0,2,0,47.5
+2026-12-11,election présidentielle 2027 sondage,1,1,1,1
+2026-12-11,election sondage,0,1,0,1
+2026-12-11,elections 2007 france,0,2,0,39
+2026-12-11,elections 2027 sondage,0,2,0,4
+2026-12-11,en graphe,0,1,0,2
+2026-12-11,eric zemmour dernier sondage,0,1,0,19
+2026-12-11,estimation presidentielle 2027,0,1,0,1
+2026-12-11,estimation présidentielle 2027,0,2,0,7
+2026-12-11,estimation sondage presidentielle 2027,0,1,0,10
+2026-12-11,et aujourd'hui,0,1,0,4
+2026-12-11,et edouard,0,1,0,4
+2026-12-11,et glucksman,0,2,0,2.5
+2026-12-11,et le pen,0,1,0,8
+2026-12-11,et les autres ?,0,1,0,31
+2026-12-11,et les verts?,0,1,0,11
+2026-12-11,et marine lepen ?,0,1,0,1
+2026-12-11,et philippe,0,1,0,5
+2026-12-11,et pour marine lepen,0,1,0,4
+2026-12-11,et raphael,0,1,0,1
+2026-12-11,et raphaël glucksmann,0,1,0,3
+2026-12-11,et zemmour,0,1,0,4
+2026-12-11,evolution sondage melenchon,0,1,0,1
+2026-12-11,exporter les données du sondage,0,3,0,31
+2026-12-11,favoris présidentielle 2027,0,1,0,2
+2026-12-11,france presidentielle sondage,0,1,0,40
+2026-12-11,france sondage presidentielle,0,1,0,1
+2026-12-11,france sondages,0,1,0,1
+2026-12-11,harris interactive inc,0,2,0,24.5
+2026-12-11,harris j,0,1,0,87
+2026-12-11,ifop présidentielle 2027,0,1,0,31
+2026-12-11,ifop sondage,0,1,0,26
+2026-12-11,ifop sondages presidentielles,0,1,0,18
+2026-12-11,institut sondage,0,1,0,42
+2026-12-11,instituts de sondage en france,0,2,0,35
+2026-12-11,intention de vote,0,1,0,4
+2026-12-11,intention de vote 2027,0,3,0,3.3333333333333335
+2026-12-11,intention de vote glucksmann,0,1,0,25
+2026-12-11,intention de vote lisnard,0,1,0,1
+2026-12-11,intention de vote pour mélenchon,0,1,0,6
+2026-12-11,intention de vote présidentielle,0,1,0,3
+2026-12-11,intention de vote présidentielle 2027,0,1,0,1
+2026-12-11,intention vote,1,1,1,2
+2026-12-11,intention vote presidentielle,0,1,0,11
+2026-12-11,intentions de vote melenchon,0,1,0,9
+2026-12-11,ipsos sondage politique,0,1,0,36
+2026-12-11,jean francois arthaud,0,1,0,98
+2026-12-11,jean luc mélenchon sondage,0,1,0,10
+2026-12-11,jean luc mélenchon sondages,0,2,0,9
+2026-12-11,le pen sondage 2027,0,1,0,1
+2026-12-11,le top 10,0,1,0,3
+2026-12-11,les autres candidats,0,1,0,2
+2026-12-11,les derniers sondages pour la présidentielle,0,1,0,1
+2026-12-11,les derniers sondages pour la présidentielle 2027,0,2,0,1
+2026-12-11,les derniers sondages présidentiels,0,1,0,19
+2026-12-11,les sondages,0,2,0,9.5
+2026-12-11,les sondages pour la présidentielle,0,1,0,1
+2026-12-11,les sondages présidentielles 2027,0,1,0,23
+2026-12-11,lisnard sondage,0,1,0,5
+2026-12-11,liste des sondages présidentielles 2027,0,1,0,7
+2026-12-11,liste institut de sondage,0,1,0,9
+2026-12-11,maj,0,1,0,4
+2026-12-11,melanchon sondage,0,4,0,9.5
+2026-12-11,melanchon sondages,0,3,0,4
+2026-12-11,melenchon 2027,0,3,0,15.333333333333334
+2026-12-11,melenchon en hausse dans les sondages,0,2,0,10
+2026-12-11,melenchon sondage,1,25,0.04,7.96
+2026-12-11,melenchon sondage wiki,0,1,0,4
+2026-12-11,melenchon sondages,0,17,0,7.176470588235294
+2026-12-11,memenchon sondage,0,1,0,10
+2026-12-11,moyenne sondages présidentielle 2027,0,1,0,27
+2026-12-11,mélanchon sondage,0,2,0,7
+2026-12-11,mélenchon dans les sondages,0,2,0,9
+2026-12-11,mélenchon president sondage,0,1,0,2
+2026-12-11,mélenchon sondage,0,22,0,7.909090909090909
+2026-12-11,mélenchon sondages,0,13,0,8.076923076923077
+2026-12-11,nouveau sondage présidentiel,0,2,0,1
+2026-12-11,nouveau sondage présidentielle 2027,0,2,0,1
+2026-12-11,odoxa sondage,0,4,0,41
+2026-12-11,odoxa wikipédia,0,1,0,8
+2026-12-11,opinionway presidentielle,0,1,0,4
+2026-12-11,opinionway wikipedia,0,1,0,10
+2026-12-11,organisme de sondage,0,2,0,31.5
+2026-12-11,oui,0,1,0,3
+2026-12-11,oui montre moi,0,1,0,5
+2026-12-11,où en sont les sondages pour la présidentielle ?,0,1,0,6
+2026-12-11,pour la france,0,2,0,1
+2026-12-11,pourcentage de vote presidentielle 2027,0,1,0,1
+2026-12-11,pourcentage election presidentielle 2027,0,1,0,2
+2026-12-11,prediction election presidentielle,0,1,0,17
+2026-12-11,presidentielle 2027 sondages,0,1,0,28
+2026-12-11,presidentielle 2027 sondages wiki,0,5,0,9.6
+2026-12-11,presidentielle france sondage,0,1,0,1
+2026-12-11,presidentielle sondage wiki,0,16,0,8.9375
+2026-12-11,presidentielles sondages,0,2,0,1
+2026-12-11,pronostic president 2027,0,1,0,2
+2026-12-11,pronostic presidentielle 2027 france,0,1,0,5
+2026-12-11,pronostic presidentielles,0,1,0,6
+2026-12-11,présidentiel sondage,0,1,0,1
+2026-12-11,présidentielle 2027 dernier sondage,0,1,0,1
+2026-12-11,présidentielle 2027 sondage,0,11,0,2.909090909090909
+2026-12-11,présidentielle favoris,0,2,0,1
+2026-12-11,présidentielle sondage,0,1,0,17
+2026-12-11,présidentielle sondage 2027,0,1,0,1
+2026-12-11,présidentielles 2027 sondages,1,2,0.5,6.5
+2026-12-11,prévisions présidentielles 2027,0,2,0,1
+2026-12-11,prévisions élections présidentielles 2027,0,1,0,1
+2026-12-11,que disent les sondages pour les élections,0,1,0,5
+2026-12-11,que donne les derniers sondages pour la présidentielle,0,1,0,1
+2026-12-11,quel est le dernier sondage,0,1,0,3
+2026-12-11,quel est le dernier sondage pour la présidentielle ?,0,1,0,8
+2026-12-11,quel est le sondage pour les présidentielles 2027,0,1,0,1
+2026-12-11,quel institut de sondage est le plus fiable pour la présidentielle 2027 ?,0,1,0,5
+2026-12-11,quel pourcentage pour lisnard,0,1,0,1
+2026-12-11,quels sont les derniers sondages ?,0,1,0,7
+2026-12-11,quels sont les derniers sondages de la présidentielle ?,0,1,0,1
+2026-12-11,quels sont les derniers sondages des élections,0,1,0,6
+2026-12-11,quels sont les derniers sondages pour l'élection présidentielle 2027,0,1,0,1
+2026-12-11,quels sont les derniers sondages pour la presidentielle,0,1,0,1
+2026-12-11,quels sont les derniers sondages pour la présidentielle,0,1,0,1
+2026-12-11,quels sont les derniers sondages pour la présidentielle 2027,0,6,0,4.333333333333334
+2026-12-11,quels sont les derniers sondages pour la présidentielle 2027 ?,0,1,0,1
+2026-12-11,quels sont les derniers sondages pour les élections présidentielles ?,0,2,0,1.5
+2026-12-11,quels sont les instituts de sondage ?,0,1,0,11
+2026-12-11,quels sont les statistiques pour les présidentielles 2027,0,1,0,6
+2026-12-11,qui a le plus de chance de devenir président en 2027,0,2,0,1
+2026-12-11,qui est en tête des sondages,0,1,0,9
+2026-12-11,qui est favori pour les présidentielles 2027,0,1,0,1
+2026-12-11,qui sera le prochain président ?,0,1,0,3
+2026-12-11,qui sera le prochain président français ?,0,1,0,8
+2026-12-11,qui sera président,0,2,0,4
+2026-12-11,qui sera président en 2027,0,1,0,4
+2026-12-11,qui va gagner election 2027,0,1,0,3
+2026-12-11,qui va gagner l'élection présidentielle 2027,0,1,0,1
+2026-12-11,qui va gagner la présidentielle,0,1,0,1
+2026-12-11,qui va gagner la présidentielle 2027 en france,0,1,0,1
+2026-12-11,qui va gagner les elections 2027,0,1,0,1
+2026-12-11,qui va gagner les élections,0,1,0,1
+2026-12-11,qui va gagner les élections présidentielles en france en 2027,0,11,0,5.545454545454546
+2026-12-11,raphaël glucksmann chances,0,1,0,8
+2026-12-11,resultat dernier sondage présidentielle 2027,0,1,0,1
+2026-12-11,resultat sondage election presidentielle,0,1,0,1
+2026-12-11,resultats derniers sondages présidentielles,0,1,0,7
+2026-12-11,rn,0,1,0,4
+2026-12-11,résultat présidentielle marine tondelier,0,1,0,13
+2026-12-11,résultats présidentielle 2007,0,1,0,55
+2026-12-11,résultats présidentielles 2027,0,1,0,5
+2026-12-11,score natacha polony,0,2,0,3.5
+2026-12-11,selon les sondages qui sera président en 2027,0,1,0,3
+2026-12-11,sindages,0,1,0,9
+2026-12-11,somdage,0,1,0,6
+2026-12-11,sonage présidentielle,0,1,0,17
+2026-12-11,sondage,0,7,0,16
+2026-12-11,sondage 1er tour présidentielle,0,1,0,2
+2026-12-11,sondage 1er tour présidentielle 2027,0,1,0,4
+2026-12-11,sondage 2026,1,1,1,1
+2026-12-11,sondage 2027,0,3,0,5.333333333333333
+2026-12-11,sondage 2027 présidentielle,0,1,0,1
+2026-12-11,sondage 2027 wiki,0,2,0,9.5
+2026-12-11,sondage 2eme tour presidentielle 2027,0,1,0,7
+2026-12-11,sondage actuel pour les présidentielles 2027,0,1,0,15
+2026-12-11,sondage blog,0,1,0,31
+2026-12-11,sondage bruno retailleau,0,1,0,18
+2026-12-11,sondage classement,0,1,0,6
+2026-12-11,sondage cluster 17,0,2,0,48
+2026-12-11,sondage cluster17 mélenchon,0,1,0,53
+2026-12-11,sondage dernier,0,1,0,10
+2026-12-11,sondage des candidats à la présidentielle 2027,0,1,0,4
+2026-12-11,sondage des présidentielles 2027,0,1,0,1
+2026-12-11,sondage des présidentielles 2027 en france,0,1,0,4
+2026-12-11,sondage des élections présidentielles,0,1,0,1
+2026-12-11,sondage election,1,1,1,22
+2026-12-11,sondage election 2027,0,1,0,8
+2026-12-11,sondage election 2027 france,0,1,0,1
+2026-12-11,sondage election presidentiel,0,1,0,1
+2026-12-11,sondage election presidentielle,0,5,0,3.2
+2026-12-11,sondage election presidentielle 2027,0,10,0,5.7
+2026-12-11,sondage election présidentielle,0,2,0,3
+2026-12-11,sondage election présidentielle 2027,0,2,0,2
+2026-12-11,sondage elections 2027,0,2,0,2.5
+2026-12-11,sondage elections france,0,1,0,1
+2026-12-11,sondage elections presidentielles 2027,0,1,0,1
+2026-12-11,sondage en france,0,2,0,6.5
+2026-12-11,sondage france presidentielle 2027,0,1,0,1
+2026-12-11,sondage ifop 2027,0,1,0,9
+2026-12-11,sondage ifop lci,0,1,0,3
+2026-12-11,sondage ifop présidentielle 2027,0,2,0,41
+2026-12-11,sondage institut,0,3,0,44.666666666666664
+2026-12-11,sondage jean luc mélenchon,0,1,0,1
+2026-12-11,sondage jean luc mélenchon aujourd hui,0,3,0,6.333333333333333
+2026-12-11,sondage jlm,0,1,0,9
+2026-12-11,sondage lisnard apres heure de verite,0,1,0,1
+2026-12-11,sondage m,0,1,0,5
+2026-12-11,sondage marine le pen 2027,0,1,0,19
+2026-12-11,sondage melanchon,0,4,0,7.25
+2026-12-11,sondage melenchon,0,20,0,7.65
+2026-12-11,sondage memenchon,0,1,0,9
+2026-12-11,sondage mélenchon,0,11,0,8.636363636363637
+2026-12-11,sondage mélenchon 2027,0,2,0,1.5
+2026-12-11,sondage mélenchon bardella second tour,0,1,0,27
+2026-12-11,sondage opinion way,0,1,0,15
+2026-12-11,sondage opinionway,0,1,0,6
+2026-12-11,sondage politique,0,1,0,1
+2026-12-11,sondage pour la présidentielle,0,1,0,1
+2026-12-11,sondage pour les présidentielles,0,3,0,7.333333333333333
+2026-12-11,sondage pour les élections présidentielles 2027,0,1,0,1
+2026-12-11,sondage predidentiel,0,1,0,1
+2026-12-11,sondage presidence,0,1,0,9
+2026-12-11,sondage presidentiel 2027,0,1,0,1
+2026-12-11,sondage presidentielle,0,27,0,7.703703703703703
+2026-12-11,sondage presidentielle 2007,0,1,0,29
+2026-12-11,sondage presidentielle 2027,1,10,0.1,14.4
+2026-12-11,sondage presidentielle 2027 france,0,1,0,30
+2026-12-11,sondage presidentielle 2027 recent,0,1,0,6
+2026-12-11,sondage presidentielle 2027 wiki,0,5,0,8.6
+2026-12-11,sondage presidentielle francaise,0,1,0,1
+2026-12-11,sondage presidentielle france,0,1,0,1
+2026-12-11,sondage presidentielle recent,0,1,0,8
+2026-12-11,sondage presidentielle wiki,0,9,0,7.111111111111111
+2026-12-11,sondage presidentielle wikipedia,0,2,0,8.5
+2026-12-11,sondage presidentielles,0,7,0,1.2857142857142856
+2026-12-11,sondage presidentielles 2027,0,11,0,13.090909090909092
+2026-12-11,sondage presidentielles 2027 france,0,2,0,1.5
+2026-12-11,sondage presidentielles 2027 wiki,0,6,0,8.5
+2026-12-11,sondage président,0,1,0,3
+2026-12-11,sondage présidentiel,0,20,0,9.15
+2026-12-11,sondage présidentiel 2026,0,2,0,8
+2026-12-11,sondage présidentiel 2027,0,5,0,6
+2026-12-11,sondage présidentiel aujourd'hui,0,1,0,1
+2026-12-11,sondage présidentielle,2,50,0.04,9.94
+2026-12-11,sondage présidentielle 2007,0,2,0,10
+2026-12-11,sondage présidentielle 2017,0,1,0,1
+2026-12-11,sondage présidentielle 2017 wiki,0,2,0,10
+2026-12-11,sondage présidentielle 2022 novembre 2021,0,1,0,5
+2026-12-11,sondage présidentielle 2022 wiki,0,4,0,9
+2026-12-11,sondage présidentielle 2027,2,466,0.004291845493562232,2.3648068669527897
+2026-12-11,sondage présidentielle 2027 1er tour,0,1,0,5
+2026-12-11,sondage présidentielle 2027 aujourd hui,0,2,0,2.5
+2026-12-11,sondage présidentielle 2027 aujourd'hui,0,3,0,5
+2026-12-11,sondage présidentielle 2027 courbes,0,1,0,20
+2026-12-11,sondage présidentielle 2027 en ligne,1,1,1,33
+2026-12-11,sondage présidentielle 2027 france,0,1,0,6
+2026-12-11,sondage présidentielle 2027 premier tour,0,2,0,5
+2026-12-11,sondage présidentielle 2027 recent,0,2,0,17.5
+2026-12-11,sondage présidentielle 2027 second tour,0,4,0,4
+2026-12-11,sondage présidentielle 2027 second tour wiki,0,1,0,7
+2026-12-11,sondage présidentielle 2027 second tour wikipédia,0,1,0,8
+2026-12-11,sondage présidentielle 2027 wiki,0,86,0,8.023255813953488
+2026-12-11,sondage présidentielle 2027 wikipedia,0,7,0,9
+2026-12-11,sondage présidentielle 2027 wikipédia,0,1,0,9
+2026-12-11,sondage présidentielle 2027.,0,1,0,1
+2026-12-11,sondage présidentielle 2ème tour,0,1,0,1
+2026-12-11,sondage présidentielle ce jour,0,1,0,1
+2026-12-11,sondage présidentielle france,0,3,0,3.3333333333333335
+2026-12-11,sondage présidentielle france 2027,0,1,0,1
+2026-12-11,sondage présidentielle française 2027,0,1,0,10
+2026-12-11,sondage présidentielle graphique,0,1,0,20
+2026-12-11,sondage présidentielle le plus récent,0,1,0,5
+2026-12-11,sondage présidentielle premier tour,0,1,0,12
+2026-12-11,sondage présidentielle recent,0,1,0,8
+2026-12-11,sondage présidentielle wiki,0,24,0,8.791666666666668
+2026-12-11,sondage présidentielles,1,4,0.25,13
+2026-12-11,sondage présidentielles 2027,0,3,0,5.666666666666667
+2026-12-11,sondage retailleau 2027,0,2,0,47.5
+2026-12-11,sondage rn presidentielle,0,1,0,1
+2026-12-11,sondage toluna,0,2,0,7
+2026-12-11,sondage wiki,1,8,0.125,11.125
+2026-12-11,sondage zemmour,0,1,0,1
+2026-12-11,sondage élection 2027,0,2,0,17.5
+2026-12-11,sondage élection présidentielle,0,1,0,4
+2026-12-11,sondage élection présidentielle 2027,0,1,0,1
+2026-12-11,sondage élection présidentielle 2027 wikipédia,0,1,0,10
+2026-12-11,sondage élection présidentielle en france,0,3,0,3.3333333333333335
+2026-12-11,sondage élection présidentielle france,0,1,0,8
+2026-12-11,sondage élections présidentielles,0,2,0,7
+2026-12-11,sondage élections présidentielles 2027,0,4,0,12.75
+2026-12-11,"sondage élections présidentielles, 2027",0,1,0,1
+2026-12-11,sondage.presidentielle,0,1,0,1
+2026-12-11,sondagens,0,3,0,7
+2026-12-11,sondages,0,4,0,16.5
+2026-12-11,sondages 1er tour,0,1,0,20
+2026-12-11,sondages 2026,1,2,0.5,1
+2026-12-11,sondages 2027,0,5,0,9.4
+2026-12-11,sondages 2027 wiki,0,1,0,9
+2026-12-11,sondages du jour,0,1,0,20
+2026-12-11,sondages election france,0,1,0,1
+2026-12-11,sondages elections,0,2,0,9
+2026-12-11,sondages elections presidentielles france,0,1,0,1
+2026-12-11,sondages france 2027,0,1,0,1
+2026-12-11,sondages glucksman,0,1,0,20
+2026-12-11,sondages glucksmann,1,2,0.5,9.5
+2026-12-11,sondages ifop présidentielle 2027,0,1,0,20
+2026-12-11,sondages jean luc mélenchon,0,1,0,9
+2026-12-11,sondages lisnard,0,1,0,1
+2026-12-11,sondages melanchon,0,4,0,6.5
+2026-12-11,sondages melenchon,0,4,0,7.25
+2026-12-11,sondages melenchon 2022,0,1,0,10
+2026-12-11,sondages mélenchon,0,5,0,7.4
+2026-12-11,sondages presidentielle,0,2,0,2.5
+2026-12-11,sondages presidentielle 2027,0,6,0,10.5
+2026-12-11,sondages presidentielle wiki,0,2,0,9.5
+2026-12-11,sondages presidentielles,0,9,0,7
+2026-12-11,sondages presidentielles 2027,1,3,0.3333333333333333,21.666666666666668
+2026-12-11,sondages presidentielles 2027 wiki,0,1,0,9
+2026-12-11,sondages presidentielles france 2027,0,1,0,18
+2026-12-11,sondages presidentielles melenchon,0,1,0,10
+2026-12-11,sondages présidentielle 2026,0,2,0,3.5
+2026-12-11,sondages présidentielle 2027,2,44,0.045454545454545456,4.659090909090909
+2026-12-11,sondages présidentielle 2027 second tour,0,2,0,23.5
+2026-12-11,sondages présidentielle 2027 wiki,0,1,0,10
+2026-12-11,sondages présidentielle france,0,2,0,6
+2026-12-11,sondages présidentielles,0,10,0,3.8
+2026-12-11,sondages présidentielles 2027,7,104,0.0673076923076923,12.10576923076923
+2026-12-11,sondages présidentielles 2027 wiki,0,38,0,8.157894736842106
+2026-12-11,sondages présidentielles 2027 wikipedia,0,3,0,10
+2026-12-11,sondages présidentielles wiki,0,4,0,9.5
+2026-12-11,sondages tondelier,0,1,0,1
+2026-12-11,sondages wiki,0,3,0,8
+2026-12-11,sondages élection présidentielle française de 2027,0,2,0,1.5
+2026-12-11,sondages élections,0,1,0,25
+2026-12-11,sondages élections françaises,0,1,0,1
+2026-12-11,sondages élections présidentielles 2027,1,4,0.25,15.75
+2026-12-11,sondages-coquins.fr,0,1,0,8
+2026-12-11,sondah,0,1,0,5
+2026-12-11,sondax,80,102,0.7843137254901961,1.4509803921568627
+2026-12-11,ssa wiki sondage,0,7,0,7.571428571428571
+2026-12-11,statistique melenchon,0,1,0,7
+2026-12-11,statistiques elections presidentielles,0,1,0,3
+2026-12-11,stichwahl,0,1,0,3
+2026-12-11,tete des sondages presidentielles,0,1,0,8
+2026-12-11,toluna,0,3,0,9
+2026-12-11,tonula,0,1,0,12
+2026-12-11,vote présidentielle 2027 sondage,0,1,0,1
+2026-12-11,what about phillipe,0,1,0,1
+2026-12-11,wiki sondage,0,1,0,10
+2026-12-11,wiki sondage 2027,0,2,0,7.5
+2026-12-11,wiki sondage presidentielle,0,1,0,9
+2026-12-11,wiki sondage présidentielle,0,1,0,10
+2026-12-11,wiki sondage présidentielle 2027,0,41,0,8.121951219512194
+2026-12-11,wiki sondages,0,2,0,8
+2026-12-11,wiki sondages présidentielle 2027,0,5,0,9
+2026-12-11,wikipedia sondage présidentielle 2027,0,3,0,7.666666666666667
+2026-12-11,wikipedia sondages présidentielle 2027,0,2,0,7.5
+2026-12-11,zemmour,0,1,0,5
+2026-12-11,édouard philipe,0,1,0,4
+2026-12-11,édouard philippe ?,0,1,0,3
+2026-12-11,élection présidentielle 2002 france,0,2,0,43.5
+2026-12-11,élection présidentielle française de 2027,0,1,0,12
+2026-12-11,élections 2027,0,1,0,4
+2026-12-11,élections présidentielles 2027,0,1,0,8
+2026-12-11,élections présidentielles 2027 sondages,0,1,0,28
+2026-12-11,élections présidentielles france 2027 - sondage,0,1,0,1
+2026-12-11,élections présidentielles sondages,0,1,0,1
+2026-12-11,كم بالمئة,0,1,0,10

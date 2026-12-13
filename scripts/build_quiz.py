@@ -29,6 +29,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from balise_time import time_tag
 from site_template import render_page
+import partage_quiz
 
 QUIZ = ROOT / "data" / "quiz"
 PROPOSITIONS_PATH = QUIZ / "propositions.json"
@@ -40,7 +41,7 @@ BASE_URL = "https://sondax.fr/quiz/"
 
 NB_THEMES, NB_CHOIX, NB_ECRAN = 5, 3, 10
 BAREME = (3, 2, 1)
-VERSION_ASSETS = 4
+VERSION_ASSETS = 5
 
 MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août",
         "septembre", "octobre", "novembre", "décembre"]
@@ -326,9 +327,11 @@ def main():
     (OUT / "index.html").write_text(page_jeu(data), encoding="utf-8")
     (OUT / "propositions.html").write_text(page_propositions(props, candidats), encoding="utf-8")
     (OUT / "methode.html").write_text(page_methode(props, progs, candidats), encoding="utf-8")
+    # Partage du résultat : une page (aperçu social) et une image par candidat
+    n_partage = partage_quiz.generer(data["cands"])
     sans_photo = sorted(c for c, f in data["cands"].items() if not f["photo"])
     print(f"Écrit site/quiz/ (index, propositions, methode) : {len(data['props'])} propositions jouables, "
-          f"{len(data['cands'])} candidats, {len(data['themes'])} thèmes"
+          f"{len(data['cands'])} candidats, {len(data['themes'])} thèmes, {n_partage} images de partage"
           + (f" ; sans portrait : {', '.join(sans_photo)}" if sans_photo else ""))
 
 

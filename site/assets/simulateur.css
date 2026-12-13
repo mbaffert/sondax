@@ -137,3 +137,11 @@
   .sim .stepper button { font-size: 12px; padding: 0; }
   .sim .stepper li + li::before { right: calc(50% + 20px); left: calc(-50% + 20px); }
 }
+
+/* partage direct et aperçu de l'image */
+.sim .reseaux { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.sim .reseau { display: inline-flex; align-items: center; min-height: 38px; padding: 0 14px; border: 1px solid var(--bord);
+  border-radius: 999px; background: #fff; color: var(--bleu-nuit); font: 600 13.5px var(--corps); text-decoration: none; }
+.sim .reseau:hover { border-color: var(--bleu-nuit); text-decoration: none; }
+.sim .apercu { display: block; width: 100%; max-width: 560px; height: auto; margin-top: 16px; border: 1px solid var(--bord); border-radius: 10px; }
+.sim .apercu[hidden] { display: none; }

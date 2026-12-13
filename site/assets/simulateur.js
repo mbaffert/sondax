@@ -182,8 +182,14 @@ function renderResult() {
     `<li class="sum">Total des inscrits<b>${mio(INSCRITS)}</b></li></ul>` +
     `<div class="share"><button class="btn" id="partager" type="button">Partager ce scénario</button><button class="btn ghost" id="reset" type="button">Tout remettre à zéro</button>` +
     `<a class="lnk dl" id="dl" download="simulateur-sondax.png">Télécharger l'image</a></div>` +
-    `<input class="lien" id="lien" readonly aria-label="Lien du scénario">`;
+    `<div class="reseaux">${reseaux(R, pa, pb)}</div>` +
+    `<input class="lien" id="lien" readonly aria-label="Lien du scénario">` +
+    `<img class="apercu" id="apercu" alt="Image de ce scénario, à partager" width="1200" height="630" hidden>`;
   $("partager").onclick = partager; $("reset").onclick = reset;
+  $("result").querySelectorAll("[data-canal]").forEach(a => a.onclick = () => {
+    const R2 = calc(); suivre("simulation_partage", { duel: `${R2.A}|${R2.B}`, vainqueur: vainqueur(R2), scenario: encoder(), mode: a.dataset.canal });
+  });
+  if (S.tab === "p4") apercuPlusTard();
 }
 
 /* ---- mesure (Umami) : sans effet si Umami est absent ou bloqué ---- */
@@ -248,6 +254,23 @@ async function image() {
   g.textAlign = "right"; g.fillStyle = "#0A62DC"; g.font = '600 26px "Space Grotesk", sans-serif'; g.fillText("sondax.fr/simulateur", W - 60, 580);
   return new Promise(ok => cv.toBlob(ok, "image/png"));
 }
+/* ---- partage direct sur les réseaux, et aperçu de l'image sous le résultat ---- */
+function reseaux(R, pa, pb) {
+  const url = lienScenario(), txt = `Mon second tour : ${nom(R.A)} ${pa} %, ${nom(R.B)} ${pb} %. Faites le vôtre :`;
+  const u = encodeURIComponent(url), t = encodeURIComponent(txt), tu = encodeURIComponent(`${txt} ${url}`);
+  return [["whatsapp", "WhatsApp", `https://wa.me/?text=${tu}`], ["x", "X", `https://x.com/intent/post?text=${t}&url=${u}`],
+    ["bluesky", "Bluesky", `https://bsky.app/intent/compose?text=${tu}`], ["facebook", "Facebook", `https://www.facebook.com/sharer/sharer.php?u=${u}`]]
+    .map(([k, l, h]) => `<a class="reseau" data-canal="${k}" href="${esc(h)}" target="_blank" rel="noopener">${l}</a>`).join("");
+}
+let minuterieApercu = null, apercuUrl = null;
+function apercuPlusTard() { clearTimeout(minuterieApercu); minuterieApercu = setTimeout(apercu, 250); }
+async function apercu() {
+  let blob = null; try { blob = await image(); } catch (e) { /* aperçu facultatif */ }
+  const im = $("apercu"); if (!blob || !im) return;
+  if (apercuUrl) URL.revokeObjectURL(apercuUrl);
+  apercuUrl = URL.createObjectURL(blob); im.src = apercuUrl; im.hidden = false;
+  const dl = $("dl"); if (dl) { dl.href = apercuUrl; dl.classList.add("on"); }
+}
 async function partager() {
   const url = lienScenario(), b = $("partager"), R = calc(), [pa, pb] = pp(R.pA);
   const mode = matchMedia("(pointer:coarse)").matches && navigator.share ? "natif" : "lien";
@@ -280,6 +303,7 @@ function go(p) {
   });
   document.querySelectorAll("#sim .pane").forEach(x => x.classList.toggle("on", x.id === p));
   if (p === "p4") {
+    apercuPlusTard();
     const sc = encoder();
     if (sc !== dernierEnvoi) {
       dernierEnvoi = sc;

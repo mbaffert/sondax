@@ -303,3 +303,18 @@
 .qz-titre-theme { display: flex; align-items: center; gap: 14px; font-size: clamp(30px, 6vw, 44px); }
 .qz-titre-theme .qz-ticon { flex: none; width: 52px; height: 52px; padding: 10px; border-radius: 16px; background: var(--qz-ciel); color: var(--qz-nuit); }
 .qz-titre-theme + .qz-sous { font-size: 18px; color: #202632; font-weight: 500; }
+
+/* --- partage du résultat --- */
+.qz-partage { background: #fff; border-radius: var(--qz-r); padding: 18px 16px; margin-top: 16px; box-shadow: var(--qz-ombre);
+  display: grid; justify-items: center; gap: 12px; text-align: center; }
+.qz-partage-titre { margin: 0; font: 700 20px 'Space Grotesk', system-ui, sans-serif; color: var(--qz-ink); }
+.qz-partage .qz-btn { width: 100%; max-width: 420px; }
+.qz-btn-jaune { background: var(--qz-jaune); border-color: var(--qz-jaune); color: var(--qz-ink); box-shadow: 0 10px 20px -12px rgba(32, 38, 50, .6); }
+.qz-btn-jaune:hover { background: #F5D52E; border-color: #F5D52E; color: var(--qz-ink); }
+.qz-reseaux { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.qz-reseau { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border: 1.5px solid var(--qz-bord);
+  border-radius: 999px; color: var(--qz-nuit); font: 600 14px 'IBM Plex Sans', system-ui, sans-serif; text-decoration: none; background: #fff; }
+.qz-reseau:hover { border-color: var(--qz-nuit); text-decoration: none; }
+.qz-ami { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; padding: 10px 14px; border-radius: 16px;
+  background: var(--qz-jaune); color: var(--qz-ink); font-size: 15px; line-height: 1.35; text-align: left; }
+.qz-ami .qz-ava { flex: none; }

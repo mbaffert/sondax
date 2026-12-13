@@ -187,11 +187,11 @@ def corps(source):
 
 def page(data, source):
     payload = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-    extra = ('<link rel="stylesheet" href="assets/simulateur.css?v=1">\n'
+    extra = ('<link rel="stylesheet" href="assets/simulateur.css?v=2">\n'
              f'<meta property="og:image:alt" content="Simulez le second tour de la présidentielle 2027">')
     body = (corps(source)
             + f'\n<script type="application/json" id="sim-data">{payload}</script>'
-            + '\n<script defer src="assets/simulateur.js?v=2"></script>')
+            + '\n<script defer src="assets/simulateur.js?v=3"></script>')
     return render_page(title=TITRE, meta_description=html_mod.escape(DESCRIPTION), canonical=URL_PAGE,
                        body_content=body, extra_head=extra, og_image=URL_OG)
 
@@ -199,7 +199,7 @@ def page(data, source):
 def page_veille():
     body = (f'<main class="sim"><h1>Simulez le second tour</h1>'
             f'<p class="chapo">{VEILLE_TEXTE}</p></main>')
-    extra = '<link rel="stylesheet" href="assets/simulateur.css?v=1">'
+    extra = '<link rel="stylesheet" href="assets/simulateur.css?v=2">'
     return render_page(title=TITRE, meta_description=html_mod.escape(VEILLE_TEXTE), canonical=URL_PAGE,
                        body_content=body, extra_head=extra, og_image=URL_OG)
 

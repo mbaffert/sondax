@@ -185,6 +185,58 @@
     try { if (typeof umami !== 'undefined' && umami.track) umami.track(nom, donnees); } catch (e) { /* bloqueur, hors ligne */ }
   }
 
+  /* ---- partage du résultat ----
+   * La page partagée est quiz/resultat/<id>.html (générée par scripts/partage_quiz.py) :
+   * son aperçu (og:image) montre le candidat, puis elle renvoie vers quiz/?r=<id>. */
+  var ICO_PARTAGE = '<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" ' +
+    'stroke-linecap="round" stroke-linejoin="round"><path d="M10 13V3M6 7l4-4 4 4"/><path d="M4 11v5h12v-5"/></svg>';
+  function lienResultat(id) { return new URL('resultat/' + encodeURIComponent(id) + '.html', location.href).href.split('?')[0]; }
+  function texteResultat(nom) { return 'Selon le quiz Sondax, je suis le plus proche de ' + nom + '. Et vous ?'; }
+  function blocPartage(id, nom) {
+    var url = lienResultat(id), txt = texteResultat(nom), u = encodeURIComponent(url), t = encodeURIComponent(txt);
+    var res = [
+      ['whatsapp', 'WhatsApp', 'https://wa.me/?text=' + encodeURIComponent(txt + ' ' + url)],
+      ['x', 'X', 'https://x.com/intent/post?text=' + t + '&url=' + u],
+      ['bluesky', 'Bluesky', 'https://bsky.app/intent/compose?text=' + encodeURIComponent(txt + ' ' + url)],
+      ['facebook', 'Facebook', 'https://www.facebook.com/sharer/sharer.php?u=' + u]
+    ].map(function (r) {
+      return '<a class="qz-reseau" data-canal="' + r[0] + '" href="' + esc(r[2]) + '" target="_blank" rel="noopener">' + r[1] +
+        '<span class="qz-vh"> (nouvel onglet)</span></a>';
+    }).join('');
+    return '<div class="qz-partage">' +
+      '<p class="qz-partage-titre">Défiez vos amis</p>' +
+      '<button type="button" class="qz-btn qz-btn-grand qz-btn-jaune" data-act="partager" data-id="' + esc(id) + '" data-nom="' + esc(nom) + '">' +
+        ICO_PARTAGE + '<span>Partager mon résultat</span></button>' +
+      '<div class="qz-reseaux">' + res +
+        '<a class="qz-reseau" data-canal="image" href="resultat/' + esc(id) + '.jpg" download="quiz-sondax-' + esc(id) + '.jpg">Image</a></div>' +
+    '</div>';
+  }
+  function partager(bouton) {
+    var id = bouton.getAttribute('data-id'), nom = bouton.getAttribute('data-nom');
+    var url = lienResultat(id), txt = texteResultat(nom), lib = bouton.querySelector('span');
+    var natif = navigator.share && window.matchMedia && window.matchMedia('(pointer:coarse)').matches;
+    function copier() {
+      var fait = function () { lib.textContent = 'Lien copié, à vous de le coller\u00a0!'; };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt + ' ' + url).then(fait, function () { window.prompt('Copiez ce lien :', url); });
+      } else { window.prompt('Copiez ce lien :', url); }
+      suivre('quiz-partage', {candidat: nom, canal: 'lien'});
+    }
+    if (!natif) { copier(); return; }
+    var data = {title: 'Le quiz Sondax', text: txt, url: url};
+    var envoyer = function () {
+      navigator.share(data).then(function () { suivre('quiz-partage', {candidat: nom, canal: data.files ? 'natif-image' : 'natif'}); },
+        function (err) { if (!err || err.name !== 'AbortError') copier(); });
+    };
+    if (!window.fetch || !window.File || !navigator.canShare) { envoyer(); return; }
+    fetch('resultat/' + encodeURIComponent(id) + '.jpg').then(function (r) { return r.ok ? r.blob() : null; }).then(function (b) {
+      if (b) {
+        var f = new File([b], 'quiz-sondax-' + id + '.jpg', {type: 'image/jpeg'});
+        if (navigator.canShare({files: [f]})) data.files = [f];
+      }
+    }, function () {}).then(envoyer);
+  }
+
   function demarrer(doc) {
     var noeud = doc.getElementById('quiz-data');
     if (noeud) jeu(doc, JSON.parse(noeud.textContent));
@@ -587,6 +639,7 @@
             note + credit +
           '</div>' +
         '</div>' +
+        blocPartage(top.id, c.nom) +
         '<section class="qz-carte"><h3>Votre classement</h3><ol class="qz-bars">' + barres + '</ol>' +
           (autres > 0 ? '<p class="qz-discret">Les autres candidats n\'ont obtenu aucun point.</p>' : '') + '</section>' +
         '<section class="qz-carte"><h3>Vos 15 propositions</h3>' +
@@ -601,12 +654,31 @@
     }
 
     el.resultat.addEventListener('click', function (ev) {
+      var p = ev.target.closest('button[data-act="partager"]');
+      if (p) { partager(p); return; }
+      var r = ev.target.closest('a[data-canal]');
+      if (r) {
+        var pb = el.resultat.querySelector('[data-act="partager"]');
+        suivre('quiz-partage', {candidat: pb ? pb.getAttribute('data-nom') : '', canal: r.getAttribute('data-canal')});
+        return;
+      }
       var b = ev.target.closest('button[data-act="rejouer"]');
       if (!b) return;
       nouvellePartie();
       rendreThemes();
       montrer('themes', 'h2');
     });
+
+    /* Arrivée par un résultat partagé (quiz/?r=<id>) : on le rappelle au-dessus du titre. */
+    var recu = new URLSearchParams(location.search).get('r');
+    if (recu && D.cands[recu]) {
+      var hero = el.accueil.querySelector('.qz-hero'), ami = doc.createElement('p');
+      ami.className = 'qz-ami';
+      ami.innerHTML = portrait(D.cands[recu], 'qz-ava') + '<span>On vous a partagé ce résultat\u00a0: <b>' +
+        esc(D.cands[recu].nom) + '</b>. Et vous, de qui êtes-vous le plus proche\u00a0?</span>';
+      hero.insertBefore(ami, hero.firstChild);
+      suivre('quiz-lien-partage', {candidat: D.cands[recu].nom});
+    }
 
     var go = doc.getElementById('qz-commencer');
     go.disabled = false;

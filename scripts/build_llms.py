@@ -46,6 +46,7 @@ MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août
 PAGES_PRINCIPALES = [
     ("index.html", "Accueil"),
     ("sondages.html", "Tous les sondages"),
+    ("liste-sondages.html", "Liste complète des sondages"),
     ("modele-sondax.html", "Modèle Sondax"),
     ("simulateur.html", "Simulateur"),
     ("methodologie.html", "Méthode"),

@@ -73,6 +73,7 @@ jobs:
           # Moyenne du jour en JSON (site/donnees/moyenne.json) : avant build_jsonld_dataset et build_llms
           python scripts/build_moyenne_json.py
           python scripts/build_gsc_public.py
+          python scripts/build_datagouv_public.py
           python scripts/build_jsonld_dataset.py
           python scripts/build_jsonld_navigation.py
           python scripts/build_dates.py

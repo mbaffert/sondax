@@ -69,6 +69,26 @@ jobs:
             git push origin HEAD:main
           fi
 
+      # Métriques publiques data.gouv.fr : l'API ne donne que le cumul du mois,
+      # relevé chaque jour il reconstitue une série quotidienne. Non bloquant.
+      - name: Métriques data.gouv.fr
+        id: datagouv_metrics
+        continue-on-error: true
+        run: python scripts/collecte_datagouv_metrics.py
+
+      - name: Publier les métriques data.gouv.fr
+        if: steps.datagouv_metrics.outcome == 'success'
+        run: |
+          if [ -n "$(git status --porcelain -- data/datagouv/)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add data/datagouv/
+            git commit -m "Métriques data.gouv.fr du $(date -u +%Y-%m-%d)"
+            # --autostash : voir l'étape « Publier les données Search Console ».
+            git pull --rebase --autostash origin main
+            git push origin HEAD:main
+          fi
+
       - name: Vérifier les changements
         id: changes
         run: |

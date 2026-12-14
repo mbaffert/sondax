@@ -2,8 +2,9 @@
 """Met à jour les chiffres de la moyenne Sondax sur la fiche data.gouv.fr du jeu
 des sondages (jeu 6ab6292e71cdcf398a7d62ed, organisation Sondax).
 
-Ne modifie que deux champs, jamais le titre, les ressources, les tags ni la licence
+Ne modifie que trois champs, jamais le slug, les ressources, les tags ni la licence
 (le PUT renvoie la valeur actuelle des autres champs : voir CHAMPS_CONSERVES) :
+- title : valeur fixe TITRE ci-dessous, réaffirmée à chaque PUT ;
 - description_short (texte brut, c'est elle qui sort dans Google) ;
 - description (Markdown) : seul le bloc entre <!-- CHIFFRES:DEBUT --> et
   <!-- CHIFFRES:FIN --> est réécrit, le reste est conservé à l'identique ; sans
@@ -37,6 +38,13 @@ from chiffres_moyenne import top_moyenne, phrase_chiffres  # noqa: E402
 import veille  # noqa: E402
 
 DATASET_ID = "6ab6292e71cdcf398a7d62ed"
+# Titre de la fiche. Les mots recherchés ouvrent le titre, la marque ferme entre
+# parenthèses : les fiches concurrentes mieux classées sur Google font toutes
+# ainsi, l'ancien titre commençait par « Sondax » et sortait 6e. Ne jamais
+# remettre la marque en tête. Le slug, lui, ne bouge pas : il est indexé, le site
+# pointe dessus, il n'est pas envoyé dans le PUT et reste dans CHAMPS_CONTROLES.
+TITRE = ("Sondages présidentielle 2027 : tous les sondages d'intentions de vote, "
+         "premier tour et duels de second tour, par institut et par date (Sondax)")
 URL = f"https://www.data.gouv.fr/api/1/datasets/{DATASET_ID}/"
 SERIES_PATH = ROOT / "data" / "derived" / "series-t1.json"
 CANDIDATS_PATH = ROOT / "data" / "candidats.json"
@@ -89,9 +97,10 @@ def remplacer_bloc(description, bloc):
 # Champs de la fiche renvoyés tels quels dans le PUT. L'API remet à zéro les champs
 # de type liste absents du corps (constaté : les tags avaient été effacés par un PUT
 # qui n'envoyait que les deux descriptions) : on renvoie donc la valeur actuelle.
-CHAMPS_CONSERVES = ("title", "acronym", "tags", "license", "frequency", "private",
+CHAMPS_CONSERVES = ("acronym", "tags", "license", "frequency", "private",
                     "extras", "temporal_coverage")
 # Champs comparés avant/après le PUT : tout écart fait échouer l'étape (non bloquante).
+# « title » n'y est plus : il est piloté par TITRE et vérifié à part dans main().
 CHAMPS_CONTROLES = CHAMPS_CONSERVES + ("slug", "spatial", "contact_points", "organization")
 
 
@@ -99,7 +108,8 @@ def corps_put(fiche, court, description):
     """Corps du PUT : les deux descriptions, plus la valeur actuelle des autres
     champs modifiables de la fiche (jamais None)."""
     corps = {k: fiche[k] for k in CHAMPS_CONSERVES if fiche.get(k) is not None}
-    corps.update({"description_short": court, "description": description})
+    corps.update({"title": TITRE, "description_short": court,
+                  "description": description})
     return corps
 
 
@@ -153,11 +163,14 @@ def main():
         return 1
     description = remplacer_bloc(fiche.get("description"), bloc)
     if dry:
+        print("=== title ===\n" + TITRE + "\n")
         print("=== description_short ===\n" + court + "\n")
         print("=== description (début) ===\n" + description[:900])
         print(f"\n[description : {len(description)} caractères, dont {len(fiche.get('description') or '')} avant]")
         return 0
-    if court == fiche.get("description_short") and description == fiche.get("description"):
+    if (court == fiche.get("description_short")
+            and description == fiche.get("description")
+            and fiche.get("title") == TITRE):
         print("Fiche data.gouv.fr déjà à jour")
         return 0
     try:
@@ -166,7 +179,10 @@ def main():
     except (urllib.error.URLError, OSError) as e:
         print(f"ERREUR maj_datagouv : mise à jour impossible ({e})")
         return 1
-    diff = ecarts(fiche, apres)      # garde-fou : seules les deux descriptions doivent changer
+    diff = ecarts(fiche, apres)      # garde-fou : seuls titre et descriptions changent
+    if apres.get("title") != TITRE:
+        print(f"ATTENTION maj_datagouv : titre inattendu après le PUT : {apres.get('title')!r}")
+        return 1
     if diff:
         print(f"ATTENTION maj_datagouv : champs modifiés pendant la mise à jour : {', '.join(diff)}")
         return 1

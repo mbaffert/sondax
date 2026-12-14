@@ -15,6 +15,7 @@ import collections, datetime, json, pathlib, sys
 
 import numpy as np
 from sondages_io import charger as charger_sondages
+from retraits import retires
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SONDAGES_PATH = ROOT / "data" / "sondages.json"
@@ -412,6 +413,8 @@ def calculer(series, sondages, candidats, reglages, maintenant=None,
     config = configuration(sondages, jour)
     if config is None:
         raise SystemExit("modele : aucune hypothèse de référence dans la fenêtre")
+    # Un candidat retiré à la date du calcul ne peut plus être qualifié (§14.4, règle 5)
+    config = config - retires(candidats, maintenant.date())
 
     moyennes, ecartes = {}, []
     for c in sorted(config):

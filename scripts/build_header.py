@@ -19,6 +19,7 @@ import sys
 from pathlib import Path
 from zoneinfo import ZoneInfo
 from sondages_io import charger as charger_sondages
+from retraits import retires
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
@@ -221,6 +222,11 @@ CANDIDATS_PAGES = [
     ("asselineau", "François Asselineau"),
 ]
 
+# Menu « Candidats » du bandeau : les candidats retirés (`retire_le`) en sortent,
+# leur page reste en ligne (CANDIDATS_PAGES liste toujours les pages existantes).
+CANDIDATS_MENU = [(slug, nom) for slug, nom in CANDIDATS_PAGES
+                  if slug not in retires(json.loads((ROOT / "data" / "candidats.json").read_text(encoding="utf-8")))]
+
 # (libellé, href, pages qui l'activent, préfixe qui l'active) ;
 # None à la place du href : menu déroulant des candidats.
 NAV_ITEMS = [
@@ -281,7 +287,7 @@ def header_html(rel_path, cd):
                 h += (f'<div class="menu-candidats">'
                       f'<a href="{base}candidats/" class="menu-candidats-label">Candidats</a>'
                       f'<div class="menu-panneau">')
-                h += "".join(f'<a href="{base}{slug}.html">{nom}</a>' for slug, nom in CANDIDATS_PAGES)
+                h += "".join(f'<a href="{base}{slug}.html">{nom}</a>' for slug, nom in CANDIDATS_MENU)
                 h += "</div></div>"
             else:
                 texte = label + (PASTILLE_NOUVEAU if label in NOUVEAUTES else "")

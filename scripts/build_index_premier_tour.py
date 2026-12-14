@@ -20,6 +20,7 @@ PHOTOS_PATH = ROOT / "data" / "photos.json"
 
 sys.path.insert(0, str(ROOT / "scripts"))
 from instituts import charger_referentiel, lien_institut
+from retraits import retires
 from balise_time import time_tag, time_periode
 from site_template import photo_attrs
 from build_header import (
@@ -91,8 +92,10 @@ def derniers_scores(series_data):
     """{candidat: dernière valeur de tendance} des candidats ayant au moins une
     mesure dans la fenêtre glissante (§4 SPEC)."""
     series = series_data.get("series", {})
+    candidats = load_json(CANDIDATS_PATH)
+    hors_course = retires(candidats)                 # retirés à ce jour (`retire_le`)
     latest = {}
-    for cid in candidates_in_window(series_data, series_data.get("fenetre_jours", 30)):
+    for cid in candidates_in_window(series_data, series_data.get("fenetre_jours", 30)) - hors_course:
         for p in reversed(series.get(cid, [])):
             if p["v"] is not None:
                 latest[cid] = p["v"]

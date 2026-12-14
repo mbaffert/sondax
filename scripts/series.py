@@ -231,6 +231,14 @@ def calculer_series(sondages_raw, candidats=None, jusqu_au=None):
                 "ref": all_ref,
             })
 
+    # Candidat retiré (`retire_le`) : sa courbe s'arrête au jour du retrait.
+    for c, serie in serie_par_candidat.items():
+        retrait = (candidats or {}).get(c, {}).get("retire_le")
+        if retrait:
+            for p in serie:
+                if p["d"] > retrait:
+                    p.update(v=None, n=0, ref=True)
+
     # Date du premier sondage contenant la config de référence
     first_ref_date = None
     for s in sondages:

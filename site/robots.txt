@@ -2,6 +2,7 @@ User-agent: *
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 Disallow: /donnees/gsc.json
+Disallow: /donnees/datagouv.json
 
 Sitemap: https://sondax.fr/sitemap.xml
 Agentmap: https://sondax.fr/.well-known/ai-catalog.json

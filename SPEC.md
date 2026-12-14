@@ -177,6 +177,16 @@ comme déclaré **pour un sondage donné** si `declare_le` est non nul et antér
 au `terrain_fin` du sondage. Ce champ sert au bandeau d'en-tête (§4) et non aux courbes
 de tendance.
 
+`retire_le` (facultatif) : date ISO à laquelle le candidat a retiré sa candidature,
+renseignée à la main ; `rallie_a` (facultatif) : identifiant du candidat qu'il soutient
+désormais. Un candidat retiré reste dans le référentiel, ses sondages et sa page restent
+en ligne. À partir de cette date : il ne compte plus comme déclaré (§4), sa courbe de
+tendance s'arrête (valeurs `null` après `retire_le`), il sort de la moyenne du jour de
+l'accueil, du modèle (§14.4), du menu « Candidats » du bandeau et de la frise de
+l'accueil ; l'index `/candidats/` le range sous « Candidatures retirées » et sa page
+affiche un encadré daté. Premier cas : Marine Tondelier, le 13 décembre 2026, ralliée à
+Jean-Luc Mélenchon.
+
 Aucune création automatique d'entrée : un candidat inconnu fait échouer le run (§8).
 
 Les identifiants sont des **slugs simples** (`le-pen`, `attal`). En cas d'homonymie
@@ -1306,7 +1316,9 @@ La liste des candidats retenus est donc calculée ainsi :
 3. retenir l'ensemble de candidats le plus fréquent parmi ces hypothèses (« Autre »
    exclu) ; en cas d'égalité, celui de l'hypothèse la plus récente ;
 4. retirer tout candidat dont la valeur du jour dans la série est `null` (courbe
-   interrompue), et le signaler sur la page de revue.
+   interrompue), et le signaler sur la page de revue ;
+5. retirer tout candidat dont `retire_le` est antérieur ou égal à la date du calcul
+   (§3.1). L'historique reconstitué n'est pas modifié.
 
 Sur les données de septembre 2026, cela donne onze candidats : Arthaud, Attal,
 Dupont-Aignan, Glucksmann, Le Pen, Mélenchon, Philippe, Retailleau, Roussel, Tondelier,

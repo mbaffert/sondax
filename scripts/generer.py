@@ -218,8 +218,30 @@ def texte_electorat(nom, national, pcs, sexe, ages, genre="m"):
 
 
 # ---------- second tour ----------
-COULEURS = {cid: c.get("couleur", "#9AA2AC") for cid, c in json.load(
-    open(os.path.join(os.path.dirname(__file__), "..", "data", "candidats.json"), encoding="utf-8")).items()}
+REFERENTIEL = json.load(
+    open(os.path.join(os.path.dirname(__file__), "..", "data", "candidats.json"), encoding="utf-8"))
+COULEURS = {cid: c.get("couleur", "#9AA2AC") for cid, c in REFERENTIEL.items()}
+
+
+def bandeau_retrait(slug, fiche):
+    """Encadré en tête de page d'un candidat qui a retiré sa candidature
+    (`retire_le`, `rallie_a` dans candidats.json). Vide sinon."""
+    c = REFERENTIEL.get(slug, {})
+    d = c.get("retire_le")
+    if not d:
+        return ""
+    jour = dt.date.fromisoformat(d)
+    quand = time_tag(d, f"{jour.day}{'er' if jour.day == 1 else ''} {MOIS_LONG[jour.month-1]} {jour.year}")
+    F = fiche.get("genre", "m") == "f"
+    texte = f"A retiré sa candidature le {quand}"
+    allie = REFERENTIEL.get(c.get("rallie_a") or "", {})
+    if allie:
+        nom_allie = f"{allie.get('prenom', '')} {allie['nom']}".strip()
+        lien = f'<a href="{c["rallie_a"]}.html">{nom_allie}</a>'
+        texte += f" et soutient {lien}"
+    texte += (f". Les sondages ci-dessous {'la' if F else 'le'} testaient avant ce retrait ; "
+              "sa courbe s'arrête à cette date.")
+    return f'<p class="retrait"><b>Candidature retirée.</b> {texte}</p>'
 
 
 def carte_duel(slug, adv, moi, lui, noms, detail, page):
@@ -442,7 +464,7 @@ def page(slug, fiche, serie, bruts, n_sondages, crois, base, rangs, ecart_devant
   {portrait_html(slug, nom, fiche)}
   <div class="ident"><span class="parti">{fiche["parti"]}</span><h1>{nom.replace(' ','&nbsp;',1)}<span class="h1-suite">Sondages présidentielle 2027</span></h1>
   <div class="statut">{age(fiche["naissance"])} ans</div></div>
-</div><ul class="bio">{bio}</ul></section>
+</div>{bandeau_retrait(slug, fiche)}<ul class="bio">{bio}</ul></section>
 <section class="carte">
   <div class="pad" style="padding-bottom:12px"><div class="label">Tendance</div>
   <h2>Sondage {nom} : évolution de l'intention de vote</h2>

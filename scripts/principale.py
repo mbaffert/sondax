@@ -10,10 +10,12 @@ blanc existe. Si aucun candidat n'est declare a cette date,
 repli sur le nombre total de candidats.
 """
 import json, sys, collections
+from retraits import est_retire
 
 def est_declare(cand, date_terrain):
+    """Declare a la date du terrain, et pas encore retire (`retire_le`)."""
     d = cand.get("declare_le")
-    return d is not None and d <= date_terrain
+    return d is not None and d <= date_terrain and not est_retire(cand, date_terrain)
 
 def calculer(sondages, candidats):
     anomalies = []

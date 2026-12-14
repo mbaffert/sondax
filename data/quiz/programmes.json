@@ -1,5 +1,5 @@
 {
- "mis_a_jour": "2026-12-12",
+ "mis_a_jour": "2026-12-14",
  "candidats": [
   {
    "id": "arthaud",
@@ -81,9 +81,39 @@
      "date": "2026-12-06",
      "consulte_le": "2026-12-12",
      "officiel": false
+    },
+    {
+     "id": "roussel-franceinfo-nos-services-publics-2026-11-12",
+     "titre": "Présidentielle : Fabien Roussel propose la mise en place de 60 000 policiers, gendarmes et douaniers de proximité (émission « Nos services publics »)",
+     "editeur": "franceinfo",
+     "type": "entretien",
+     "url": "https://www.franceinfo.fr/elections/presidentielle/presidentielle-fabien-roussel-propose-la-mise-en-place-de-60-000-policiers-gendarmes-et-douaniers-de-proximite_8279156.html",
+     "date": "2026-11-12",
+     "consulte_le": "2026-12-14",
+     "officiel": false
+    },
+    {
+     "id": "roussel-franceinfo-france2-2026-12-03",
+     "titre": "« Un candidat unique de la gauche, ça ne permet pas de gagner », assure Fabien Roussel (entretien France 2)",
+     "editeur": "franceinfo",
+     "type": "entretien",
+     "url": "https://www.franceinfo.fr/politique/fabien-roussel/un-candidat-unique-de-la-gauche-ca-ne-permet-pas-de-gagner-assure-fabien-roussel-pour-la-presidentielle-2027_8313348.html",
+     "date": "2026-12-03",
+     "consulte_le": "2026-12-14",
+     "officiel": false
+    },
+    {
+     "id": "roussel-franceinfo-meeting-avion-2026-12-06",
+     "titre": "« Il nous faut une gauche qui sache rassembler » : compte rendu du meeting de Fabien Roussel à Avion",
+     "editeur": "franceinfo",
+     "type": "discours",
+     "url": "https://www.franceinfo.fr/elections/il-nous-faut-une-gauche-qui-sache-rassembler-plaide-le-communiste-fabien-roussel-pour-son-premier-grand-meeting-de-campagne_8317218.html",
+     "date": "2026-12-06",
+     "consulte_le": "2026-12-14",
+     "officiel": false
     }
    ],
-   "notes": "Candidature validée par 72 % des adhérents PCF (vote du 3 au 6 septembre 2026), annoncée au 20h de TF1 le 6 septembre 2026. Aucun programme présidentiel 2027 complet trouvé en ligne au 12/12/2026 (le livret de 180 propositions « La France des jours heureux » date de 2022 et n'a pas été retenu). Sources les plus riches : la base commune du 40e congrès (retraite à 60 ans à taux plein, pôle public de l'énergie, sortie du marché européen de l'électricité, nationalisation de Total évoquée dans le discours de clôture, allocation d'autonomie étudiante) et le meeting d'Avion du 06/12/2026 (SMIC à 2 200 € brut, indexation de tous les salaires sur l'inflation, +10 % du point d'indice) connu uniquement par la presse (aucune transcription officielle trouvée). Le PCF annonce la présentation d'un « plan climat V2 » le 14 décembre 2026, à intégrer ensuite. Le PDF du congrès n'a été lu qu'aux 100 000 premiers caractères. Communistes n° 1098 est pauvre en mesures chiffrées (orientations générales) : à utiliser avec prudence."
+   "notes": "Candidature validée par 72 % des adhérents PCF (vote du 3 au 6 septembre 2026), annoncée au 20h de TF1 le 6 septembre 2026. Aucun programme présidentiel 2027 complet trouvé en ligne au 12/12/2026 (le livret de 180 propositions « La France des jours heureux » date de 2022 et n'a pas été retenu). Sources les plus riches : la base commune du 40e congrès (retraite à 60 ans à taux plein, pôle public de l'énergie, sortie du marché européen de l'électricité, nationalisation de Total évoquée dans le discours de clôture, allocation d'autonomie étudiante) et le meeting d'Avion du 06/12/2026 (SMIC à 2 200 € brut, indexation de tous les salaires sur l'inflation, +10 % du point d'indice) connu uniquement par la presse (aucune transcription officielle trouvée). Le PCF annonce la présentation d'un « plan climat V2 » le 14 décembre 2026, à intégrer ensuite. Le PDF du congrès n'a été lu qu'aux 100 000 premiers caractères. Communistes n° 1098 est pauvre en mesures chiffrées (orientations générales) : à utiliser avec prudence. Veille du 14/12/2026 : propositions de l'émission franceinfo « Nos services publics » (12/11/2026) ajoutées ; « plan climat V2 » du 14/12 non encore trouvé en ligne."
   },
   {
    "id": "melenchon",
@@ -135,7 +165,7 @@
      "officiel": true
     }
    ],
-   "notes": "Candidature officialisée le 3 mai 2026 (date confirmée par Public Sénat, article du 18/09/2026 ; l'article dédié de LCP https://lcp.fr/actualites/presidentielle-jean-luc-melenchon-officialise-sa-candidature-pour-2027-435851 n'a pas pu être ouvert, quota de consultation épuisé). Programme complet publié : livre-programme de 212 pages (éditions La Dispute) paru le 6 novembre 2026, 1 069 mesures dont 238 nouvelles, présenté au Bourget le 7 novembre 2026 ; texte intégral en ligne chapitre par chapitre (vérifié sur https://melenchon2027.fr/programme/livre/une-economie-au-service-des-besoins/chapitre1, rubrique « Mesure clé »). Attention à l'édition : le site cite aussi une « édition 2025 » distincte et la page « Découvrir le programme » parle de 6e édition alors que le dossier de presse parle de 5e édition ; retenir l'édition 2027. Le chiffrage complet est annoncé pour plus tard. Accords de coalition : Les Écologistes (vote des adhérents du 10 au 13 décembre 2026 ; programme commun en 11 priorités selon LCP) et Génération·s. Philippe Poutou (NPA-l'Anticapitaliste) a renoncé et soutient Mélenchon."
+   "notes": "Candidature officialisée le 3 mai 2026 (date confirmée par Public Sénat, article du 18/09/2026 ; l'article dédié de LCP https://lcp.fr/actualites/presidentielle-jean-luc-melenchon-officialise-sa-candidature-pour-2027-435851 n'a pas pu être ouvert, quota de consultation épuisé). Programme complet publié : livre-programme de 212 pages (éditions La Dispute) paru le 6 novembre 2026, 1 069 mesures dont 238 nouvelles, présenté au Bourget le 7 novembre 2026 ; texte intégral en ligne chapitre par chapitre (vérifié sur https://melenchon2027.fr/programme/livre/une-economie-au-service-des-besoins/chapitre1, rubrique « Mesure clé »). Attention à l'édition : le site cite aussi une « édition 2025 » distincte et la page « Découvrir le programme » parle de 6e édition alors que le dossier de presse parle de 5e édition ; retenir l'édition 2027. Le chiffrage complet est annoncé pour plus tard. Accords de coalition : Les Écologistes (vote des adhérents du 10 au 13 décembre 2026 ; programme commun en 11 priorités selon LCP) et Génération·s. Philippe Poutou (NPA-l'Anticapitaliste) a renoncé et soutient Mélenchon. Veille du 14/12/2026 : les adhérents des Écologistes ont approuvé le 13/12/2026 à 67 % l'accord de coalition avec LFI ; Marine Tondelier se retire et soutient Mélenchon (franceinfo https://www.franceinfo.fr/elections/les-militants-des-ecologistes-approuvent-a-67-le-ralliement-a-jean-luc-melenchon-pour-la-presidentielle_8327481.html). Le FLNKS a acté son soutien le 12/12/2026. La page des accords de coalition titre encore « projet de protocole d'accord » (modifiée le 01/12). Plan thématique « sport » publié le 11/12/2026 (https://melenchon2027.fr/wp-content/uploads/2026/12/PLAN-THEMATIQUE-SPORT_WEB-1.pdf). Page « plans d'investissement productif » (https://melenchon2027.fr/programme/plans-investissement/) non encore exploitée."
   },
   {
    "id": "glucksmann",
@@ -267,9 +297,19 @@
      "date": "2026-08-25",
      "consulte_le": "2026-12-12",
      "officiel": true
+    },
+    {
+     "id": "attal-programme-mesures",
+     "titre": "Le programme : index des mesures (fiches /programme/mesures/…)",
+     "editeur": "Campagne Gabriel Attal 2027",
+     "type": "site_campagne",
+     "url": "https://attalpresident.fr/programme",
+     "date": "2026-12-12",
+     "consulte_le": "2026-12-14",
+     "officiel": true
     }
    ],
-   "notes": "Programme présenté le 2 décembre 2026 (livret d'environ 70 pages, '74 engagements', slogan 'Prenons un temps d'avance', selon LCP et parlons-politique.fr du 2 décembre 2026). Le site de campagne affiche 184 mesures et chaque page de priorité précise que 'le programme n'est pas encore achevé' ; Attal annonce d'autres propositions : programme_publie mis à false par prudence (à requalifier si l'on considère le livret du 2/12 comme programme présidentiel). Dates des pages de priorité = date de dernière mise à jour affichée (10/12/2026), date de première publication inconnue. Les pages de priorité donnent surtout des intitulés ; le détail des mesures est dans les sous-pages (ex. /programme/urgences/refonder-l-ecole, /augmenter-les-salaires, /resorber-la-dette-publique, /et-la-dette-climatique) et les fiches /programme/mesures/<slug>, non ouvertes faute de budget de requêtes (liste complète : https://attalpresident.fr/programme#mesures). La page d'index https://attalpresident.fr/programme n'a pas pu être lue (erreur client). Aucun PDF du livret trouvé. Attal plaide pour une primaire/départage du bloc central d'ici Noël, sinon réunion des candidats 'ni RN ni LFI' en janvier 2027 (LCP, 2/12/2026) : sa candidature pourrait évoluer."
+   "notes": "Programme présenté le 2 décembre 2026 (livret d'environ 70 pages, '74 engagements', slogan 'Prenons un temps d'avance', selon LCP et parlons-politique.fr du 2 décembre 2026). Le site de campagne affiche 184 mesures et chaque page de priorité précise que 'le programme n'est pas encore achevé' ; Attal annonce d'autres propositions : programme_publie mis à false par prudence (à requalifier si l'on considère le livret du 2/12 comme programme présidentiel). Dates des pages de priorité = date de dernière mise à jour affichée (10/12/2026), date de première publication inconnue. Les pages de priorité donnent surtout des intitulés ; le détail des mesures est dans les sous-pages (ex. /programme/urgences/refonder-l-ecole, /augmenter-les-salaires, /resorber-la-dette-publique, /et-la-dette-climatique) et les fiches /programme/mesures/<slug>, non ouvertes faute de budget de requêtes (liste complète : https://attalpresident.fr/programme#mesures). La page d'index https://attalpresident.fr/programme n'a pas pu être lue (erreur client). Aucun PDF du livret trouvé. Attal plaide pour une primaire/départage du bloc central d'ici Noël, sinon réunion des candidats 'ni RN ni LFI' en janvier 2027 (LCP, 2/12/2026) : sa candidature pourrait évoluer. Veille du 14/12/2026 : l'index des mesures du site compte environ 224 fiches ; aucune trace officielle de suppression de l'ASS ni de RSA conditionné à 15 h d'activité (cités par la presse)."
   },
   {
    "id": "philippe",
@@ -339,9 +379,19 @@
      "date": "2026-12-12",
      "consulte_le": "2026-12-12",
      "officiel": true
+    },
+    {
+     "id": "philippe-lcp-votations-2026-12",
+     "titre": "Présidentielle 2027 : Edouard Philippe veut des « votations annuelles » pour consulter les Français",
+     "editeur": "LCP",
+     "type": "entretien",
+     "url": "https://lcp.fr/actualites/presidentielle-2027-edouard-philippe-veut-des-votations-annuelles-pour-consulter-les",
+     "date": "2026-12-11",
+     "consulte_le": "2026-12-14",
+     "officiel": false
     }
    ],
-   "notes": "Projet présenté le 18 novembre 2026 comme une 'V1' (livret de 142 mesures selon Public Sénat et Le Temps du 18/11/2026) ; second volet annoncé pour janvier 2027 (culture, sport, santé, institutions) et plan détaillé de finances publiques annoncé : programme_publie = false. Le livret PDF n'est téléchargeable que via un formulaire (https://www.edouardphilippe.fr/programme#livret-coordonnees), pas d'URL directe. Dates des pages = dernière mise à jour affichée. Autres pages thématiques listées sur la page programme mais non ouvertes faute de budget de requêtes : /programme/travail, /entreprises, /ecole, /famille, /immigration, /securite, /justice, /defense, /sante, /logement, /handicap, /energie, /adaptation-climatique, /intelligence-artificielle, /outre-mer, /protection-de-l-enfance (toutes sous https://www.edouardphilippe.fr/programme/). Darmanin (17/08/2026) et Maud Bregeon soutiennent Philippe. Philippe est défavorable à une primaire du bloc central."
+   "notes": "Projet présenté le 18 novembre 2026 comme une 'V1' (livret de 142 mesures selon Public Sénat et Le Temps du 18/11/2026) ; second volet annoncé pour janvier 2027 (culture, sport, santé, institutions) et plan détaillé de finances publiques annoncé : programme_publie = false. Le livret PDF n'est téléchargeable que via un formulaire (https://www.edouardphilippe.fr/programme#livret-coordonnees), pas d'URL directe. Dates des pages = dernière mise à jour affichée. Autres pages thématiques listées sur la page programme mais non ouvertes faute de budget de requêtes : /programme/travail, /entreprises, /ecole, /famille, /immigration, /securite, /justice, /defense, /sante, /logement, /handicap, /energie, /adaptation-climatique, /intelligence-artificielle, /outre-mer, /protection-de-l-enfance (toutes sous https://www.edouardphilippe.fr/programme/). Darmanin (17/08/2026) et Maud Bregeon soutiennent Philippe. Philippe est défavorable à une primaire du bloc central. Veille du 14/12/2026 : plan détaillé de finances publiques toujours non publié ; livre « Le Pari de la vérité » paru début décembre 2026 (votations annuelles, source LCP)."
   },
   {
    "id": "villepin",
@@ -557,9 +607,29 @@
      "date": "2026-12-12",
      "consulte_le": "2026-12-12",
      "officiel": true
+    },
+    {
+     "id": "lisnard-lcp-meeting-lyon-2026-12-13",
+     "titre": "À Lyon, David Lisnard fait le plein et veut faire voler en éclats le scénario d'un duel",
+     "editeur": "LCP",
+     "type": "discours",
+     "url": "https://lcp.fr/actualites/a-lyon-david-lisnard-fait-le-plein-et-veut-faire-voler-en-eclats-le-scenario-d-un-duel",
+     "date": "2026-12-13",
+     "consulte_le": "2026-12-14",
+     "officiel": false
+    },
+    {
+     "id": "lisnard-publicsenat-meeting-lyon-2026-12-13",
+     "titre": "Présidentielle 2027 : devant 15 000 personnes réunies à Lyon, David Lisnard se pose en « candidat du bon sens »",
+     "editeur": "Public Sénat",
+     "type": "discours",
+     "url": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-devant-15-000-personnes-reunies-a-lyon-david-lisnard-denonce-la-violence-et-le-neoracisme-de-lextreme-gauche-et-se-pose-en-candidat-du-bon-sens",
+     "date": "2026-12-13",
+     "consulte_le": "2026-12-14",
+     "officiel": false
     }
    ],
-   "notes": "Déclaré le 31/03/2026 au JT de France 2 (« Je suis candidat »), en quittant LR ; il se présente avec son mouvement Nouvelle Énergie (et non plus sous l'étiquette LR). candidats.json indique declare_le 2025-01-17 et parti LR : à corriger (date de déclaration vérifiée : 2026-03-31). Pas encore de site de campagne au 10/12/2026 selon Toute l'Europe ; le programme de Nouvelle Énergie (3 axes : Être maître de notre destin / Réussir une nouvelle ambition française / Générer un renouveau civique, plus pages thématiques Éducation, Sécurité, Santé, Agriculture, Immigration) tient lieu de projet, sans date de publication affichée (dates = consultation). Intervention devant France Industrie le 02/12/2026, publiée le 04/12/2026. Autre page utile non retenue : /notre-programme/etre-maitre-de-notre-destin/ (Europe, souveraineté)."
+   "notes": "Déclaré le 31/03/2026 au JT de France 2 (« Je suis candidat »), en quittant LR ; il se présente avec son mouvement Nouvelle Énergie (et non plus sous l'étiquette LR). candidats.json indique declare_le 2025-01-17 et parti LR : à corriger (date de déclaration vérifiée : 2026-03-31). Pas encore de site de campagne au 10/12/2026 selon Toute l'Europe ; le programme de Nouvelle Énergie (3 axes : Être maître de notre destin / Réussir une nouvelle ambition française / Générer un renouveau civique, plus pages thématiques Éducation, Sécurité, Santé, Agriculture, Immigration) tient lieu de projet, sans date de publication affichée (dates = consultation). Intervention devant France Industrie le 02/12/2026, publiée le 04/12/2026. Autre page utile non retenue : /notre-programme/etre-maitre-de-notre-destin/ (Europe, souveraineté). Veille du 14/12/2026 : premier grand meeting le 13/12/2026 à Lyon (Eurexpo), propositions connues par la presse ; le site officiel n'a pas pu être consulté (réseau)."
   },
   {
    "id": "le-pen",
@@ -649,9 +719,49 @@
      "date": "2026-12-12",
      "consulte_le": "2026-12-12",
      "officiel": true
+    },
+    {
+     "id": "le-pen-reforme-retraites",
+     "titre": "Marine Le Pen présente sa réforme pour réparer le système de retraites",
+     "editeur": "Campagne Marine Le Pen 2027",
+     "type": "site_campagne",
+     "url": "https://marinelepen.com/actualites/marine-le-pen-presente-sa-reforme-pour-reparer-le-systeme-de-retraites",
+     "date": "2026-11-24",
+     "consulte_le": "2026-12-14",
+     "officiel": true
+    },
+    {
+     "id": "le-pen-plan-logement",
+     "titre": "« Libérer la construction » : Marine Le Pen présente son plan pour le logement",
+     "editeur": "Campagne Marine Le Pen 2027",
+     "type": "site_campagne",
+     "url": "https://marinelepen.com/actualites/liberer-la-construction-au-grand-oral-de-la-construction-marine-le-pen-presente-son-plan-pour-le-logement",
+     "date": "2026-11-19",
+     "consulte_le": "2026-12-14",
+     "officiel": true
+    },
+    {
+     "id": "le-pen-protection-enfance",
+     "titre": "Protection de l'enfance : à Moissac, Marine Le Pen annonce une grande cause nationale",
+     "editeur": "Campagne Marine Le Pen 2027",
+     "type": "site_campagne",
+     "url": "https://marinelepen.com/actualites/protection-de-lenfance-a-moissac-marine-le-pen-annonce-une-grande-cause-nationale",
+     "date": "2026-10-12",
+     "consulte_le": "2026-12-14",
+     "officiel": true
+    },
+    {
+     "id": "le-pen-franceinfo-associations-2026-11",
+     "titre": "Édito : Marine Le Pen veut couper les vivres aux « associations politisées »",
+     "editeur": "franceinfo",
+     "type": "entretien",
+     "url": "https://www.franceinfo.fr/replay-radio/l-edito-politique/edito-marine-le-pen-veut-couper-les-vivres-aux-associations-politisees-comme-le-planning-familial-ou-la-ligue-des-droits-de-l-homme_8273873.html",
+     "date": "2026-11-23",
+     "consulte_le": "2026-12-14",
+     "officiel": false
     }
    ],
-   "notes": "Situation judiciaire : le 07/07/2026, la cour d'appel de Paris a confirmé sa condamnation pour détournement de fonds publics (assistants parlementaires FN) mais a réduit l'inéligibilité à 45 mois dont 30 avec sursis (3 ans de prison dont 1 ferme aménageable sous bracelet) ; la partie ferme de l'inéligibilité (15 mois, courant depuis le jugement du 31/03/2025) est jugée purgée, elle est donc éligible. Elle a annoncé sa candidature le soir même sur TF1 (« Ce soir, je suis candidate à l'élection présidentielle ») et s'est pourvue en cassation (pourvoi suspensif). La Cour de cassation a indiqué pouvoir statuer « au plus tard début avril 2027 » ; Public Sénat (encadré du 11/12/2026) évoque une audience le 4 mars 2027 et une décision environ un mois plus tard, soit juste avant le 1er tour du 18/04/2027 : incertitude résiduelle. C'est bien Marine Le Pen, et non Jordan Bardella, qui porte la candidature RN ; elle présente un « binôme » avec Bardella Premier ministre. Programme complet non publié au 09/12/2026 (Toute l'Europe) ; propositions publiées par thème sur marinelepen.com (site de campagne). Le dossier contre-budget 2027 ne nomme pas explicitement son éditeur (hébergé sur le site des députés RN, attribution déduite) ; tableau partiellement illisible, chiffres à vérifier. Date du plan budgétaire = date de la conférence de presse (06/10/2026), pas de date de publication distincte affichée. Également sur le site : discours de Rome (06/12/2026, https://marinelepen.com/actualites/discours-de-marine-le-pen-a-rome), non ouvert. Pressenti écarté : Jordan Bardella (clé bardella) n'est pas candidat ; il ne serait candidat de repli qu'en cas d'empêchement de Marine Le Pen (ex. décision de cassation défavorable avant le dépôt des parrainages)."
+   "notes": "Situation judiciaire : le 07/07/2026, la cour d'appel de Paris a confirmé sa condamnation pour détournement de fonds publics (assistants parlementaires FN) mais a réduit l'inéligibilité à 45 mois dont 30 avec sursis (3 ans de prison dont 1 ferme aménageable sous bracelet) ; la partie ferme de l'inéligibilité (15 mois, courant depuis le jugement du 31/03/2025) est jugée purgée, elle est donc éligible. Elle a annoncé sa candidature le soir même sur TF1 (« Ce soir, je suis candidate à l'élection présidentielle ») et s'est pourvue en cassation (pourvoi suspensif). La Cour de cassation a indiqué pouvoir statuer « au plus tard début avril 2027 » ; Public Sénat (encadré du 11/12/2026) évoque une audience le 4 mars 2027 et une décision environ un mois plus tard, soit juste avant le 1er tour du 18/04/2027 : incertitude résiduelle. C'est bien Marine Le Pen, et non Jordan Bardella, qui porte la candidature RN ; elle présente un « binôme » avec Bardella Premier ministre. Programme complet non publié au 09/12/2026 (Toute l'Europe) ; propositions publiées par thème sur marinelepen.com (site de campagne). Le dossier contre-budget 2027 ne nomme pas explicitement son éditeur (hébergé sur le site des députés RN, attribution déduite) ; tableau partiellement illisible, chiffres à vérifier. Date du plan budgétaire = date de la conférence de presse (06/10/2026), pas de date de publication distincte affichée. Également sur le site : discours de Rome (06/12/2026, https://marinelepen.com/actualites/discours-de-marine-le-pen-a-rome), non ouvert. Pressenti écarté : Jordan Bardella (clé bardella) n'est pas candidat ; il ne serait candidat de repli qu'en cas d'empêchement de Marine Le Pen (ex. décision de cassation défavorable avant le dépôt des parrainages). Veille du 14/12/2026 : selon LCP (10/12/2026), la Cour de cassation pourrait examiner le pourvoi le 4 mars 2027 (décision vers début avril) si aucune QPC n'est transmise après l'audience du 16/12/2026 ; sinon audience début juin 2027. Discours de Rome du 06/12/2026 (https://marinelepen.com/actualites/discours-de-marine-le-pen-a-rome) consulté : aucune mesure concrète."
   },
   {
    "id": "zemmour",
@@ -680,6 +790,26 @@
      "url": "https://fr.euronews.com/2026/11/10/eric-zemmour-annonce-sa-candidature-a-la-presidentielle",
      "date": "2026-11-10",
      "consulte_le": "2026-12-12",
+     "officiel": false
+    },
+    {
+     "id": "zemmour-franceinfo-services-publics-2026-11-12",
+     "titre": "Présidentielle 2027 : Eric Zemmour souhaite supprimer 800 000 postes dans la fonction publique",
+     "editeur": "franceinfo",
+     "type": "entretien",
+     "url": "https://www.franceinfo.fr/elections/presidentielle/presidentielle-eric-zemmour-souhaite-supprimer-800-000-postes-dans-la-fonction-publique_8279303.html",
+     "date": "2026-11-12",
+     "consulte_le": "2026-12-14",
+     "officiel": false
+    },
+    {
+     "id": "zemmour-franceinfo-meeting-toulon-2026-11-21",
+     "titre": "Premier meeting d'Eric Zemmour à Toulon (compte rendu)",
+     "editeur": "franceinfo",
+     "type": "discours",
+     "url": "https://www.franceinfo.fr/elections/je-serai-le-candidat-de-la-liberte-de-pensee-de-parler-de-dire-ce-que-vous-voyez-clame-eric-zemmour-lors-de-son-premier-meeting-de-campagne-presidentielle_8294024.html",
+     "date": "2026-11-21",
+     "consulte_le": "2026-12-14",
      "officiel": false
     }
    ],
@@ -723,9 +853,49 @@
      "date": "2026-09-08",
      "consulte_le": "2026-12-12",
      "officiel": true
+    },
+    {
+     "id": "dupont-aignan-projet-securite",
+     "titre": "Projet DLF – Sécurité",
+     "editeur": "Debout la France",
+     "type": "document_parti",
+     "url": "https://www.debout-la-france.fr/projet/securite/",
+     "date": "2026-12-04",
+     "consulte_le": "2026-12-14",
+     "officiel": true
+    },
+    {
+     "id": "dupont-aignan-projet-justice",
+     "titre": "Projet DLF – Justice",
+     "editeur": "Debout la France",
+     "type": "document_parti",
+     "url": "https://www.debout-la-france.fr/projet/justice/",
+     "date": "2026-12-04",
+     "consulte_le": "2026-12-14",
+     "officiel": true
+    },
+    {
+     "id": "dupont-aignan-projet-immigration",
+     "titre": "Projet DLF – Immigration et assimilation",
+     "editeur": "Debout la France",
+     "type": "document_parti",
+     "url": "https://www.debout-la-france.fr/projet/immigration-et-assimilation/",
+     "date": "2026-12-04",
+     "consulte_le": "2026-12-14",
+     "officiel": true
+    },
+    {
+     "id": "dupont-aignan-projet-economie",
+     "titre": "Projet DLF – Économie et finances",
+     "editeur": "Debout la France",
+     "type": "document_parti",
+     "url": "https://www.debout-la-france.fr/projet/economie-travail/",
+     "date": "2026-11-18",
+     "consulte_le": "2026-12-14",
+     "officiel": true
     }
    ],
-   "notes": "Candidature annoncée le 08/03/2025 à Yerres (conforme à candidats.json), reconfirmée le 23/04/2026 (« sursaut gaulliste »). DLF indique que son programme est « en cours d'actualisation » pour 2027 : la page projet (32 thèmes, certains marqués « Projet 2027 », modifiée le 08/09/2026) mélange contenus 2022 et 2027 ; date = date de modification. Le livre-programme « 2027 La liberté ou la mort » (Fayard, paru le 22/04/2026 selon info.fr) n'a pas pu être vérifié sur une page de l'éditeur ou de DLF (budget de consultation web épuisé) ; non inclus. L'article DLF du 25/09/2025 reproduit le discours du 08/03/2025. Hors liste candidats.json : Florian Philippot (Les Patriotes) s'est déclaré candidat vers mai 2026 (Sud Radio, La Presse 09/05/2026, non ouverts) ; absent de candidats.json, donc non inclus, à ajouter éventuellement."
+   "notes": "Candidature annoncée le 08/03/2025 à Yerres (conforme à candidats.json), reconfirmée le 23/04/2026 (« sursaut gaulliste »). DLF indique que son programme est « en cours d'actualisation » pour 2027 : la page projet (32 thèmes, certains marqués « Projet 2027 », modifiée le 08/09/2026) mélange contenus 2022 et 2027 ; date = date de modification. Le livre-programme « 2027 La liberté ou la mort » (Fayard, paru le 22/04/2026 selon info.fr) n'a pas pu être vérifié sur une page de l'éditeur ou de DLF (budget de consultation web épuisé) ; non inclus. L'article DLF du 25/09/2025 reproduit le discours du 08/03/2025. Hors liste candidats.json : Florian Philippot (Les Patriotes) s'est déclaré candidat vers mai 2026 (Sud Radio, La Presse 09/05/2026, non ouverts) ; absent de candidats.json, donc non inclus, à ajouter éventuellement. Veille du 14/12/2026 : pages projet DLF (sécurité, justice, immigration, économie) mises à jour du 18/11 au 04/12/2026 et désormais exploitées ; la page économie annonce « diviser par 2 le prix de l'électricité dès la première année » (la base garde electricite-facture-moins-30pc, à arbitrer)."
   },
   {
    "id": "polony",

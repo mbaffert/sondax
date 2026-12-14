@@ -36,6 +36,8 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from chiffres_moyenne import top_moyenne, phrase_chiffres  # noqa: E402
 import veille  # noqa: E402
+from instituts import charger_referentiel, compter_instituts  # noqa: E402
+from sondages_io import charger as charger_sondages  # noqa: E402
 
 DATASET_ID = "6ab6292e71cdcf398a7d62ed"
 # Titre de la fiche. Les mots recherchés ouvrent le titre, la marque ferme entre
@@ -48,6 +50,7 @@ TITRE = ("Sondages présidentielle 2027 : tous les sondages d'intentions de vote
 URL = f"https://www.data.gouv.fr/api/1/datasets/{DATASET_ID}/"
 SERIES_PATH = ROOT / "data" / "derived" / "series-t1.json"
 CANDIDATS_PATH = ROOT / "data" / "candidats.json"
+SONDAGES_PATH = ROOT / "data" / "sondages.json"
 
 DEBUT, FIN = "<!-- CHIFFRES:DEBUT -->", "<!-- CHIFFRES:FIN -->"
 SHORT_MAX = 200          # limite de description_short côté data.gouv.fr
@@ -62,14 +65,25 @@ def date_lettres(jour):
     return f"{'1er' if jour.day == 1 else jour.day} {MOIS[jour.month - 1]} {jour.year}"
 
 
-def description_courte(top, jour):
-    """description_short : chiffres d'abord, « sondax.fr » toujours présent, au plus
+def suite_volume(n_sondages, n_instituts):
+    """Volume de la base, affiché après les chiffres : la fiche concurrente la
+    mieux classée sur Google met son volume en avant, on fait de même. Vide si
+    inconnu."""
+    if not n_sondages or not n_instituts:
+        return ""
+    return (f" {n_sondages}\u00a0sondages de {n_instituts}\u00a0instituts, premier et second "
+            "tours, mis à jour chaque jour sur sondax.fr.")
+
+
+def description_courte(top, jour, n_sondages=None, n_instituts=None):
+    """description_short : chiffres d'abord, puis le volume de la base (nombre de
+    sondages et d'instituts) quand il tient, « sondax.fr » toujours présent, au plus
     SHORT_MAX caractères. Sans chiffres (veille), texte neutre."""
     if not top:
         return "Tous les sondages de la présidentielle 2027, mis à jour chaque jour, sur sondax.fr."
     tete = f"En tête au {date_lettres(jour)} (moyenne Sondax) : {phrase_chiffres(top)}."
-    for suite in (SUITE_SHORT, SUITE_SHORT_COURTE):
-        if len(tete + suite) <= SHORT_MAX:
+    for suite in (suite_volume(n_sondages, n_instituts), SUITE_SHORT, SUITE_SHORT_COURTE):
+        if suite and len(tete + suite) <= SHORT_MAX:
             return tete + suite
     return tete + " sondax.fr"
 
@@ -141,7 +155,10 @@ def textes(jour=None):
     top = [] if veille.en_veille() else top_moyenne(
         json.loads(SERIES_PATH.read_text(encoding="utf-8")),
         json.loads(CANDIDATS_PATH.read_text(encoding="utf-8")))
-    return description_courte(top, jour), bloc_chiffres(top, jour)
+    sondages = charger_sondages(SONDAGES_PATH)
+    n_instituts = compter_instituts(sondages, charger_referentiel())
+    return (description_courte(top, jour, len(sondages), n_instituts),
+            bloc_chiffres(top, jour))
 
 
 def main():

@@ -1,5 +1,5 @@
 {
- "mis_a_jour": "2026-12-12",
+ "mis_a_jour": "2026-12-14",
  "themes": [
   {
    "id": "pouvoir_achat",
@@ -570,6 +570,13 @@
      "source": "retailleau-livret-comptes-publics",
      "url": "https://www.avecretailleau.fr/api/media/file/20261011_Fiches_presse_comptes_publics_mise_en_page%20(1).pdf#page=10",
      "citation": "durée maximale de 18 à 15 mois",
+     "officiel": true
+    },
+    {
+     "candidat": "attal",
+     "source": "attal-programme-france-puissante",
+     "url": "https://attalpresident.fr/programme/mesures/reforme-assurance-chomage-cinq-milliards",
+     "citation": "La réforme porte la durée maximale d'indemnisation à 15 mois",
      "officiel": true
     }
    ]
@@ -1891,6 +1898,13 @@
      "url": "https://www.debout-la-france.fr/wp-content/uploads/2025/03/Livret-Discours-2025-2025_05-09_WEB.pdf#page=7",
      "citation": "L’accord de 1968 avec l’Algérie sera dénoncé",
      "officiel": true
+    },
+    {
+     "candidat": "lisnard",
+     "source": "lisnard-publicsenat-meeting-lyon-2026-12-13",
+     "url": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-devant-15-000-personnes-reunies-a-lyon-david-lisnard-denonce-la-violence-et-le-neoracisme-de-lextreme-gauche-et-se-pose-en-candidat-du-bon-sens",
+     "citation": "Il a promis l’abrogation des accords d’Algérie de 1968",
+     "officiel": false
     }
    ]
   },
@@ -2002,6 +2016,13 @@
      "source": "retailleau-livret-immigration",
      "url": "https://www.avecretailleau.fr/api/media/file/LR_Reprendre%20le%20contro%CC%82le%20de%20l'immigration%20v111126-3.pdf",
      "citation": "Suppression du droit du sol sous toutes ses formes",
+     "officiel": true
+    },
+    {
+     "candidat": "dupont-aignan",
+     "source": "dupont-aignan-projet-immigration",
+     "url": "https://www.debout-la-france.fr/projet/immigration-et-assimilation/",
+     "citation": "Supprimer le droit du sol via un référendum",
      "officiel": true
     }
    ]
@@ -2669,6 +2690,20 @@
      "url": "https://www.npolony.fr/projet/mesures#enfance",
      "citation": "Les viols et agressions sexuelles commis sur des mineurs seront rendus imprescriptibles.",
      "officiel": true
+    },
+    {
+     "candidat": "attal",
+     "source": "attal-programme-vies-meilleures",
+     "url": "https://attalpresident.fr/programme/mesures/imprescriptibilite-crimes-sexuels-mineurs",
+     "citation": "Gabriel Attal veut rendre imprescriptibles les crimes sexuels commis sur les mineurs.",
+     "officiel": true
+    },
+    {
+     "candidat": "philippe",
+     "source": "philippe-programme-vol1",
+     "url": "https://www.edouardphilippe.fr/programme/protection-de-l-enfance#edouard-philippe-veut-il-rendre-imprescriptibles-les-crime",
+     "citation": "Édouard Philippe veut rendre imprescriptibles les crimes commis sur des mineurs",
+     "officiel": true
     }
    ]
   },
@@ -2780,6 +2815,13 @@
      "source": "le-pen-tract-defendons-republique",
      "url": "https://marinelepen.com/materiel-de-campagne/01a21885-6629-7f9d-8970-2f05047d2396/telecharger",
      "citation": "Abaissement de la majorité pénale à 16 ans",
+     "officiel": true
+    },
+    {
+     "candidat": "dupont-aignan",
+     "source": "dupont-aignan-projet-justice",
+     "url": "https://www.debout-la-france.fr/projet/justice/",
+     "citation": "Baisser la majorité pénale à 16 ans.",
      "officiel": true
     }
    ]
@@ -4089,6 +4131,13 @@
      "url": "https://melenchon2027.fr/programme/livre/mettre-en-securite-sociale/chapitre1#construire-la-securite-sociale-integrale",
      "citation": "Instaurer le « 100 % Sécu » en remboursant à 100 % les soins de santé prescrits",
      "officiel": true
+    },
+    {
+     "candidat": "roussel",
+     "source": "roussel-franceinfo-meeting-avion-2026-12-06",
+     "url": "https://www.franceinfo.fr/elections/il-nous-faut-une-gauche-qui-sache-rassembler-plaide-le-communiste-fabien-roussel-pour-son-premier-grand-meeting-de-campagne_8317218.html",
+     "citation": "\"Le 100% Sécu, c'est possible. Et pour financer la Sécu, il faut des emplois\"",
+     "officiel": false
     }
    ]
   },
@@ -4789,6 +4838,13 @@
      "url": "https://www.debout-la-france.fr/wp-content/uploads/2025/03/Livret-Discours-2025-2025_05-09_WEB.pdf#page=8",
      "citation": "le droit national redeviendra supérieur au droit européen",
      "officiel": true
+    },
+    {
+     "candidat": "lisnard",
+     "source": "lisnard-publicsenat-meeting-lyon-2026-12-13",
+     "url": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-devant-15-000-personnes-reunies-a-lyon-david-lisnard-denonce-la-violence-et-le-neoracisme-de-lextreme-gauche-et-se-pose-en-candidat-du-bon-sens",
+     "citation": "la primauté du droit français sur les traités internationaux",
+     "officiel": false
     }
    ]
   },
@@ -5490,6 +5546,13 @@
      "source": "villepin-ch12-pouvoir-de-vivre",
      "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-12.html",
      "citation": "Faciliter l’accès de tous à la location sur le marché privé à travers une Garantie Locative Universelle",
+     "officiel": true
+    },
+    {
+     "candidat": "attal",
+     "source": "attal-programme-mesures",
+     "url": "https://attalpresident.fr/programme/mesures/garantie-universelle-des-loyers",
+     "citation": "L'État se porte caution pour tous les locataires et se charge de recouvrer les impayés.",
      "officiel": true
     }
    ]
@@ -6714,6 +6777,13 @@
      "url": "https://www.unenouvelleenergie.fr/notre-programme/education/",
      "citation": "instauration d'un certificat de fin de primaire, dont la validation conditionnera l'entrée au collège",
      "officiel": true
+    },
+    {
+     "candidat": "attal",
+     "source": "attal-programme-urgences",
+     "url": "https://attalpresident.fr/programme/mesures/certificat-etudes-cm2",
+     "citation": "Gabriel Attal propose de rétablir un certificat d'études à la fin du CM2.",
+     "officiel": true
     }
    ]
   },
@@ -7268,6 +7338,985 @@
      "url": "https://www.unenouvelleenergie.fr/notre-programme/sante/",
      "citation": "l’accès direct aux infirmiers, kinés, pharmaciens",
      "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "blocage-prix-energie-panier",
+   "theme": "pouvoir_achat",
+   "texte": "Bloquer les prix de l'énergie, des carburants et d'un panier de produits essentiels",
+   "jouable": true,
+   "ajoutee_le": "2026-12-14",
+   "porteurs": [
+    {
+     "candidat": "melenchon",
+     "source": "melenchon-accords-coalition-2026-12",
+     "url": "https://melenchon2027.fr/programme/les-accords-de-coalition/",
+     "citation": "Nous bloquerons les prix de l’énergie, du carburant et d’un panier de produits de première nécessité.",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "point-indice-plus-10pc",
+   "theme": "pouvoir_achat",
+   "texte": "Augmenter de 10 % le point d'indice des fonctionnaires",
+   "jouable": true,
+   "ajoutee_le": "2026-12-14",
+   "porteurs": [
+    {
+     "candidat": "melenchon",
+     "source": "melenchon-accords-coalition-2026-12",
+     "url": "https://melenchon2027.fr/programme/les-accords-de-coalition/",
+     "citation": "Très vite, nous déciderons aussi d’une augmentation de 10 % du point d’indice pour les fonctionnaires.",
+     "officiel": true
+    },
+    {
+     "candidat": "roussel",
+     "source": "roussel-franceinfo-nos-services-publics-2026-11-12",
+     "url": "https://www.franceinfo.fr/elections/presidentielle/presidentielle-fabien-roussel-propose-la-mise-en-place-de-60-000-policiers-gendarmes-et-douaniers-de-proximite_8279156.html",
+     "citation": "il promet une \"hausse de 10% du point d'indice tout de suite et de 20 à 30% dans cinq ans\"",
+     "officiel": false
+    }
+   ]
+  },
+  {
+   "id": "conge-accueil-enfant-20-semaines",
+   "theme": "pouvoir_achat",
+   "texte": "Créer un congé d'accueil de l'enfant obligatoire de 20 semaines pour chaque parent",
+   "jouable": true,
+   "ajoutee_le": "2026-12-14",
+   "porteurs": [
+    {
+     "candidat": "melenchon",
+     "source": "melenchon-accords-coalition-2026-12",
+     "url": "https://melenchon2027.fr/programme/les-accords-de-coalition/",
+     "citation": "un congé d’accueil de l’enfant identique et obligatoire pour les deux parents, d’une durée de 20 semaines par parent",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "garantie-autonomie-jeunes-18-ans",
+   "theme": "education",
+   "texte": "Garantir aux jeunes dès 18 ans un revenu au moins égal au seuil de pauvreté",
+   "jouable": true,
+   "ajoutee_le": "2026-12-14",
+   "porteurs": [
+    {
+     "candidat": "melenchon",
+     "source": "melenchon-accords-coalition-2026-12",
+     "url": "https://melenchon2027.fr/programme/les-accords-de-coalition/",
+     "citation": "La garantie d’autonomie, c’est-à-dire le complément de revenu versé pour que personne ne vive en dessous de 1337 euros mensuels (le seuil de pauvreté actuel), sera créée d’abord pour tous les jeunes à partir de 18 ans",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "parcoursup-suppression",
+   "theme": "education",
+   "texte": "Supprimer Parcoursup",
+   "jouable": true,
+   "ajoutee_le": "2026-12-14",
+   "porteurs": [
+    {
+     "candidat": "melenchon",
+     "source": "melenchon-accords-coalition-2026-12",
+     "url": "https://melenchon2027.fr/programme/les-accords-de-coalition/",
+     "citation": "Nous abrogerons Parcoursup et Mon Master",
+     "officiel": true
+    },
+    {
+     "candidat": "roussel",
+     "source": "roussel-franceinfo-nos-services-publics-2026-11-12",
+     "url": "https://www.franceinfo.fr/elections/presidentielle/presidentielle-fabien-roussel-propose-la-mise-en-place-de-60-000-policiers-gendarmes-et-douaniers-de-proximite_8279156.html",
+     "citation": "Fabien Roussel propose d'abord d'abroger la plateforme d'orientation post-bac Parcoursup",
+     "officiel": false
+    }
+   ]
+  },
+  {
+   "id": "nouvelle-caledonie-independance",
+   "theme": "institutions",
+   "texte": "Organiser l'accession de la Nouvelle-Calédonie à l'indépendance",
+   "jouable": true,
+   "ajoutee_le": "2026-12-14",
+   "porteurs": [
+    {
+     "candidat": "melenchon",
+     "source": "melenchon-accords-coalition-2026-12",
+     "url": "https://melenchon2027.fr/programme/les-accords-de-coalition/",
+     "citation": "La France doit également achever le processus de décolonisation en Kanaky-Nouvelle-Calédonie en organisant son accession à l’indépendance.",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "lbd-grenades-manifestations-interdiction",
+   "theme": "securite",
+   "texte": "Interdire les LBD et grenades de désencerclement lors des manifestations",
+   "jouable": true,
+   "ajoutee_le": "2026-12-14",
+   "porteurs": [
+    {
+     "candidat": "melenchon",
+     "source": "melenchon-accords-coalition-2026-12",
+     "url": "https://melenchon2027.fr/programme/les-accords-de-coalition/",
+     "citation": "Nous interdirons les armes mutilantes, comme les grenades de désencerclement ou les LBD dans le contexte d’encadrement de manifestations",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "medias-loi-deconcentration",
+   "theme": "institutions",
+   "texte": "Adopter une loi limitant la concentration de la propriété des médias",
+   "jouable": true,
+   "ajoutee_le": "2026-12-14",
+   "porteurs": [
+    {
+     "candidat": "melenchon",
+     "source": "melenchon-accords-coalition-2026-12",
+     "url": "https://melenchon2027.fr/programme/les-accords-de-coalition/",
+     "citation": "le vote d’une loi de déconcentration de la propriété des médias et des industries culturelles pour empêcher la monopolisation des moyens d’informations dans les mains de quelques milliardaires",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "pass-sport-200-euros",
+   "theme": "education",
+   "texte": "Porter le pass Sport à 200 € et l'ouvrir aux 3-18 ans et aux adultes modestes",
+   "jouable": true,
+   "ajoutee_le": "2026-12-14",
+   "porteurs": [
+    {
+     "candidat": "melenchon",
+     "source": "melenchon-plans-thematiques-2027",
+     "url": "https://melenchon2027.fr/programme/plans-thematiques/sport/",
+     "citation": "Nous augmenterons son montant à 200 € et étendrons son accès aux enfants de 3 à 18 ans et aux adultes à faibles revenus.",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "policiers-proximite-60000",
+   "theme": "securite",
+   "texte": "Recruter 60 000 policiers, gendarmes et douaniers de proximité",
+   "jouable": true,
+   "ajoutee_le": "2026-12-14",
+   "porteurs": [
+    {
+     "candidat": "roussel",
+     "source": "roussel-franceinfo-nos-services-publics-2026-11-12",
+     "url": "https://www.franceinfo.fr/elections/presidentielle/presidentielle-fabien-roussel-propose-la-mise-en-place-de-60-000-policiers-gendarmes-et-douaniers-de-proximite_8279156.html",
+     "citation": "propose de créer, s'il est élu, 60 000 postes de \"policiers, gendarmes et douaniers\" de proximité, pour lutter notamment contre le narcotrafic",
+     "officiel": false
+    }
+   ]
+  },
+  {
+   "id": "fonctionnaires-plus-500000",
+   "theme": "economie",
+   "texte": "Créer 500 000 postes de fonctionnaires",
+   "jouable": true,
+   "ajoutee_le": "2026-12-14",
+   "porteurs": [
+    {
+     "candidat": "roussel",
+     "source": "roussel-franceinfo-nos-services-publics-2026-11-12",
+     "url": "https://www.franceinfo.fr/elections/presidentielle/presidentielle-fabien-roussel-propose-la-mise-en-place-de-60-000-policiers-gendarmes-et-douaniers-de-proximite_8279156.html",
+     "citation": "Fabien Roussel propose de créer 500 000 postes de fonctionnaires.",
+     "officiel": false
+    }
+   ]
+  },
+  {
+   "id": "enseignants-recruter-90000",
+   "theme": "education",
+   "texte": "Recruter 90 000 enseignants",
+   "jouable": true,
+   "ajoutee_le": "2026-12-14",
+   "porteurs": [
+    {
+     "candidat": "roussel",
+     "source": "roussel-franceinfo-nos-services-publics-2026-11-12",
+     "url": "https://www.franceinfo.fr/elections/presidentielle/presidentielle-fabien-roussel-propose-la-mise-en-place-de-60-000-policiers-gendarmes-et-douaniers-de-proximite_8279156.html",
+     "citation": "Il veut également engager un vaste plan de recrutement de 90 000 enseignants.",
+     "officiel": false
+    }
+   ]
+  },
+  {
+   "id": "bac-controle-continu-suppression",
+   "theme": "education",
+   "texte": "Supprimer le contrôle continu au baccalauréat",
+   "jouable": true,
+   "ajoutee_le": "2026-12-14",
+   "porteurs": [
+    {
+     "candidat": "roussel",
+     "source": "roussel-franceinfo-nos-services-publics-2026-11-12",
+     "url": "https://www.franceinfo.fr/elections/presidentielle/presidentielle-fabien-roussel-propose-la-mise-en-place-de-60-000-policiers-gendarmes-et-douaniers-de-proximite_8279156.html",
+     "citation": "qui propose de supprimer le contrôle continu pour le bac",
+     "officiel": false
+    }
+   ]
+  },
+  {
+   "id": "electricite-decarbonee-doubler-2050",
+   "theme": "environnement",
+   "texte": "Doubler la production d'électricité décarbonée d'ici 2050",
+   "jouable": true,
+   "ajoutee_le": "2026-12-14",
+   "porteurs": [
+    {
+     "candidat": "roussel",
+     "source": "roussel-franceinfo-france2-2026-12-03",
+     "url": "https://www.franceinfo.fr/politique/fabien-roussel/un-candidat-unique-de-la-gauche-ca-ne-permet-pas-de-gagner-assure-fabien-roussel-pour-la-presidentielle-2027_8313348.html",
+     "citation": "Nous serons la seule force de gauche avec un plan climat qui trace une trajectoire jusqu'en 2050 qui nous permet de sortir des énergies fossiles, doubler la production d'électricité décarbonée et réindustrialiser la France",
+     "officiel": false
+    }
+   ]
+  },
+  {
+   "id": "ecoles-renover-4000-par-an",
+   "theme": "education",
+   "texte": "Rénover 4 000 écoles primaires par an",
+   "jouable": true,
+   "ajoutee_le": "2026-12-14",
+   "porteurs": [
+    {
+     "candidat": "glucksmann",
+     "source": "glucksmann-revolution-ecologique-site",
+     "url": "https://glucks2027.fr/revolution-ecologique/adaptation/",
+     "citation": "nous viserons la rénovation de 4 000 écoles primaires chaque année et plus de 2800 collèges et lycées",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "loi-programmation-ecologique",
+   "theme": "environnement",
+   "texte": "Voter une loi de programmation écologique pluriannuelle qui s'impose aux budgets",
+   "jouable": true,
+   "ajoutee_le": "2026-12-14",
+   "porteurs": [
+    {
+     "candidat": "glucksmann",
+     "source": "glucksmann-revolution-ecologique-site",
+     "url": "https://glucks2027.fr/revolution-ecologique/adaptation/",
+     "citation": "Une loi de programmation écologique, sur le modèle de la loi de programmation militaire, qui s’impose chaque année aux lois de finances",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "epargne-retraite-naissance-1000-euros",
+   "theme": "pouvoir_achat",
+   "texte": "Ouvrir à chaque naissance une épargne retraite de 1 000 € versés par l'État",
+   "jouable": true,
+   "ajoutee_le": "2026-12-14",
+   "porteurs": [
+    {
+     "candidat": "attal",
+     "source": "attal-programme-vies-meilleures",
+     "url": "https://attalpresident.fr/programme/mesures/mille-euros-par-nouveau-ne",
+     "citation": "Gabriel Attal propose qu'à la naissance de chaque enfant, l'État ouvre un plan d'épargne retraite abondé à hauteur de 1 000 euros.",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "reseaux-sociaux-moins-15-ans",
+   "theme": "education",
+   "texte": "Interdire les réseaux sociaux aux moins de 15 ans",
+   "jouable": true,
+   "ajoutee_le": "2026-12-14",
+   "porteurs": [
+    {
+     "candidat": "attal",
+     "source": "attal-programme-vies-meilleures",
+     "url": "https://attalpresident.fr/programme/mesures/reseaux-sociaux-moins-de-quinze-ans",
+     "citation": "Soumettre directement aux Français, par référendum, l'interdiction des réseaux sociaux avant quinze ans",
+     "officiel": true
+    },
+    {
+     "candidat": "philippe",
+     "source": "philippe-programme-vol1",
+     "url": "https://www.edouardphilippe.fr/programme/protection-de-l-enfance",
+     "citation": "Réécrire la loi d’interdiction des réseaux sociaux aux moins de 15 ans.",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "annee-blanche-2028",
+   "theme": "economie",
+   "texte": "Appliquer une année blanche budgétaire en 2028, en protégeant les petites retraites",
+   "jouable": true,
+   "ajoutee_le": "2026-12-14",
+   "porteurs": [
+    {
+     "candidat": "attal",
+     "source": "attal-programme-urgences",
+     "url": "https://attalpresident.fr/programme/mesures/zero-deficit-2037",
+     "citation": "année blanche en 2028 avec les petites retraites protégées",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "zero-deficit-2037",
+   "theme": "economie",
+   "texte": "Atteindre l'équilibre des comptes publics (zéro déficit) en 2037",
+   "jouable": true,
+   "ajoutee_le": "2026-12-14",
+   "porteurs": [
+    {
+     "candidat": "attal",
+     "source": "attal-programme-urgences",
+     "url": "https://attalpresident.fr/programme/mesures/zero-deficit-2037",
+     "citation": "Atteindre l'équilibre des comptes publics en dix ans, en 2037.",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "defense-3pc-2032-3-5pc-2035",
+   "theme": "international",
+   "texte": "Porter la défense à 3 % du PIB en 2032 puis à 3,5 % en 2035",
+   "jouable": true,
+   "ajoutee_le": "2026-12-14",
+   "porteurs": [
+    {
+     "candidat": "attal",
+     "source": "attal-programme-mesures",
+     "url": "https://attalpresident.fr/programme/mesures/effort-de-defense-3-pour-cent-2032-3-5-pour-cent-2035",
+     "citation": "Porter le budget de la défense à 3 % du PIB d'ici 2032 puis à 3,5 % en 2035.",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "police-municipale-armee-10000-hab",
+   "theme": "securite",
+   "texte": "Doter chaque ville de plus de 10 000 habitants d'une police municipale armée",
+   "jouable": true,
+   "ajoutee_le": "2026-12-14",
+   "porteurs": [
+    {
+     "candidat": "attal",
+     "source": "attal-programme-mesures",
+     "url": "https://attalpresident.fr/programme/mesures/police-municipale-armee-villes-10-000-habitants",
+     "citation": "Une police municipale armée et formée dans chaque ville de plus de 10 000 habitants.",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "viols-mineurs-peine-meurtre",
+   "theme": "securite",
+   "texte": "Punir les viols sur mineurs comme les meurtres, jusqu'à la perpétuité",
+   "jouable": true,
+   "ajoutee_le": "2026-12-14",
+   "porteurs": [
+    {
+     "candidat": "attal",
+     "source": "attal-programme-france-puissante",
+     "url": "https://attalpresident.fr/programme/mesures/perpetuite-reelle-predateurs",
+     "citation": "Gabriel Attal veut que les viols sur mineurs soient punis comme les meurtres, jusqu'à la perpétuité.",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "brevet-condition-entree-lycee",
+   "theme": "education",
+   "texte": "Exiger le brevet pour entrer au lycée",
+   "jouable": true,
+   "ajoutee_le": "2026-12-14",
+   "porteurs": [
+    {
+     "candidat": "attal",
+     "source": "attal-programme-urgences",
+     "url": "https://attalpresident.fr/programme/mesures/brevet-obligatoire-entree-lycee",
+     "citation": "le brevet devient la condition d'entrée en seconde générale, technologique ou professionnelle",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "voiture-electrique-10000-euros",
+   "theme": "environnement",
+   "texte": "Rendre accessible une voiture électrique française à 10 000 €",
+   "jouable": true,
+   "ajoutee_le": "2026-12-14",
+   "porteurs": [
+    {
+     "candidat": "attal",
+     "source": "attal-programme-vies-meilleures",
+     "url": "https://attalpresident.fr/programme/mesures/voiture-electrique-dix-mille-euros",
+     "citation": "Réunir les conditions pour qu'une voiture électrique française soit accessible à 10 000 euros.",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "semaine-quatre-jours-heures-constantes",
+   "theme": "pouvoir_achat",
+   "texte": "Encourager la semaine de quatre jours, à nombre d'heures constant",
+   "jouable": true,
+   "ajoutee_le": "2026-12-14",
+   "porteurs": [
+    {
+     "candidat": "attal",
+     "source": "attal-programme-vies-meilleures",
+     "url": "https://attalpresident.fr/programme/mesures/semaine-quatre-jours",
+     "citation": "Encourager la semaine en quatre jours là où c'est possible, à nombre d'heures mensuelles constant.",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "allocation-familiale-350-premier-enfant",
+   "theme": "pouvoir_achat",
+   "texte": "Verser dès le premier enfant une allocation familiale allant jusqu'à 350 € par mois",
+   "jouable": true,
+   "ajoutee_le": "2026-12-14",
+   "porteurs": [
+    {
+     "candidat": "philippe",
+     "source": "philippe-programme-vol1",
+     "url": "https://www.edouardphilippe.fr/programme/famille#c-est-quoi-l-allocation-familiale-de-350-proposee-par-edou",
+     "citation": "Verser une allocation familiale de 350 € par mois dès le premier enfant.",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "impot-revenu-exoneration-3-ans-naissance",
+   "theme": "economie",
+   "texte": "Exonérer d'impôt sur le revenu les classes moyennes les trois années suivant une naissance",
+   "jouable": true,
+   "ajoutee_le": "2026-12-14",
+   "porteurs": [
+    {
+     "candidat": "philippe",
+     "source": "philippe-programme-vol1",
+     "url": "https://www.edouardphilippe.fr/programme/famille#edouard-philippe-veut-il-supprimer-l-impot-des-parents-de",
+     "citation": "Supprimer l’impôt sur le revenu des classes moyennes les trois premières années de l’enfant.",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "pret-taux-zero-naissance",
+   "theme": "pouvoir_achat",
+   "texte": "Accorder un prêt à taux zéro à chaque naissance",
+   "jouable": true,
+   "ajoutee_le": "2026-12-14",
+   "porteurs": [
+    {
+     "candidat": "philippe",
+     "source": "philippe-programme-vol1",
+     "url": "https://www.edouardphilippe.fr/programme/famille#edouard-philippe-propose-t-il-un-pret-a-taux-zero-a-chaque",
+     "citation": "Accorder un prêt à taux zéro à chaque naissance.",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "rsa-suspendu-delinquants",
+   "theme": "securite",
+   "texte": "Suspendre automatiquement le RSA des délinquants condamnés",
+   "jouable": true,
+   "ajoutee_le": "2026-12-14",
+   "porteurs": [
+    {
+     "candidat": "philippe",
+     "source": "philippe-programme-vol1",
+     "url": "https://www.edouardphilippe.fr/programme/securite#edouard-philippe-veut-il-supprimer-le-rsa-des-delinquants",
+     "citation": "Suspendre automatiquement le RSA pour les délinquants condamnés.",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "etat-urgence-narco",
+   "theme": "securite",
+   "texte": "Instaurer un « état d'urgence narco » dans les zones les plus touchées",
+   "jouable": true,
+   "ajoutee_le": "2026-12-14",
+   "porteurs": [
+    {
+     "candidat": "philippe",
+     "source": "philippe-programme-vol1",
+     "url": "https://www.edouardphilippe.fr/programme/securite#c-est-quoi-l-etat-d-urgence-narco-propose-par-edouard-phil",
+     "citation": "Un « état d’urgence narco » qui donne des moyens exceptionnels dans les zones les plus touchées par le narcotrafic.",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "impots-production-moins-50-md",
+   "theme": "economie",
+   "texte": "Baisser de 50 Md€ les impôts de production en supprimant 50 Md€ d'aides publiques",
+   "jouable": true,
+   "ajoutee_le": "2026-12-14",
+   "porteurs": [
+    {
+     "candidat": "philippe",
+     "source": "philippe-programme-vol1",
+     "url": "https://www.edouardphilippe.fr/programme/entreprises#edouard-philippe-va-t-il-baisser-les-impots-des-entreprise",
+     "citation": "Un pacte fiscal massif : 50 milliards d’euros d’impôts de production en moins contre 50 milliards d’euros d’aides en moins.",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "votations-annuelles-consultatives",
+   "theme": "institutions",
+   "texte": "Consulter chaque année les citoyens par des votations sur de grandes orientations",
+   "jouable": true,
+   "ajoutee_le": "2026-12-14",
+   "porteurs": [
+    {
+     "candidat": "philippe",
+     "source": "philippe-lcp-votations-2026-12",
+     "url": "https://lcp.fr/actualites/presidentielle-2027-edouard-philippe-veut-des-votations-annuelles-pour-consulter-les",
+     "citation": "votations annuelles sur de grandes orientations",
+     "officiel": false
+    }
+   ]
+  },
+  {
+   "id": "retraites-reforme-2023-abrogation-2028",
+   "theme": "pouvoir_achat",
+   "texte": "Abroger la réforme des retraites de 2023 au 1er janvier 2028",
+   "jouable": true,
+   "ajoutee_le": "2026-12-14",
+   "porteurs": [
+    {
+     "candidat": "le-pen",
+     "source": "le-pen-reforme-retraites",
+     "url": "https://marinelepen.com/actualites/marine-le-pen-presente-sa-reforme-pour-reparer-le-systeme-de-retraites",
+     "citation": "la candidate a annoncé l’abrogation de la réforme d’Emmanuel Macron au 1er janvier 2028",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "retraite-capitalisation-obligatoire-1pc-logement",
+   "theme": "pouvoir_achat",
+   "texte": "Créer une retraite par capitalisation obligatoire financée par le 1 % logement",
+   "jouable": true,
+   "ajoutee_le": "2026-12-14",
+   "porteurs": [
+    {
+     "candidat": "le-pen",
+     "source": "le-pen-reforme-retraites",
+     "url": "https://marinelepen.com/actualites/marine-le-pen-presente-sa-reforme-pour-reparer-le-systeme-de-retraites",
+     "citation": "Marine Le Pen annonce un pilier de capitalisation obligatoire",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "seniors-taux-plein-exoneres-cotisations",
+   "theme": "pouvoir_achat",
+   "texte": "Exonérer de cotisations retraite et chômage les seniors à taux plein qui travaillent",
+   "jouable": true,
+   "ajoutee_le": "2026-12-14",
+   "porteurs": [
+    {
+     "candidat": "le-pen",
+     "source": "le-pen-reforme-retraites",
+     "url": "https://marinelepen.com/actualites/marine-le-pen-presente-sa-reforme-pour-reparer-le-systeme-de-retraites",
+     "citation": "celui qui a tous ses droits et continue à travailler sera exempté de cotisations retraite et chômage",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "normes-surtransposition-suppression",
+   "theme": "economie",
+   "texte": "Supprimer toutes les normes françaises plus strictes que le minimum européen",
+   "jouable": true,
+   "ajoutee_le": "2026-12-14",
+   "porteurs": [
+    {
+     "candidat": "le-pen",
+     "source": "le-pen-plan-logement",
+     "url": "https://marinelepen.com/actualites/liberer-la-construction-au-grand-oral-de-la-construction-marine-le-pen-presente-son-plan-pour-le-logement",
+     "citation": "Son objectif est de supprimer toutes les normes qui vont au-delà du minimum européen.",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "taxe-embauche-etranger-extra-ue-1000",
+   "theme": "immigration",
+   "texte": "Faire payer 1 000 € par an aux employeurs par salarié étranger non européen",
+   "jouable": true,
+   "ajoutee_le": "2026-12-14",
+   "porteurs": [
+    {
+     "candidat": "le-pen",
+     "source": "le-pen-plan-logement",
+     "url": "https://marinelepen.com/actualites/liberer-la-construction-au-grand-oral-de-la-construction-marine-le-pen-presente-son-plan-pour-le-logement",
+     "citation": "la candidate prévoit que l’embauche d’un étranger extracommunautaire coûte 1 000 euros par an",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "proxenetisme-mineurs-crime",
+   "theme": "securite",
+   "texte": "Criminaliser le proxénétisme sur les mineurs de moins de 15 ans",
+   "jouable": true,
+   "ajoutee_le": "2026-12-14",
+   "porteurs": [
+    {
+     "candidat": "le-pen",
+     "source": "le-pen-protection-enfance",
+     "url": "https://marinelepen.com/actualites/protection-de-lenfance-a-moissac-marine-le-pen-annonce-une-grande-cause-nationale",
+     "citation": "criminalisation du proxénétisme sur les mineurs de moins de quinze ans et des peines fortement alourdies",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "octroi-de-mer-recentrer",
+   "theme": "economie",
+   "texte": "Limiter l'octroi de mer aux produits qui concurrencent la production locale",
+   "jouable": true,
+   "ajoutee_le": "2026-12-14",
+   "porteurs": [
+    {
+     "candidat": "le-pen",
+     "source": "le-pen-outre-mer",
+     "url": "https://marinelepen.com/actualites/la-france-au-grand-large-une-vision-pour-loutre-mer",
+     "citation": "L'octroi de mer, cette surtaxe injuste , ne visera plus que les produits qui concurrencent la production locale.",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "associations-politisees-subventions-fin",
+   "theme": "institutions",
+   "texte": "Supprimer les subventions publiques aux associations jugées politisées",
+   "jouable": true,
+   "ajoutee_le": "2026-12-14",
+   "porteurs": [
+    {
+     "candidat": "le-pen",
+     "source": "le-pen-franceinfo-associations-2026-11",
+     "url": "https://www.franceinfo.fr/replay-radio/l-edito-politique/edito-marine-le-pen-veut-couper-les-vivres-aux-associations-politisees-comme-le-planning-familial-ou-la-ligue-des-droits-de-l-homme_8273873.html",
+     "citation": "elle coupera les subventions publiques aux associations qu’elle considère comme \"politisées\"",
+     "officiel": false
+    },
+    {
+     "candidat": "dupont-aignan",
+     "source": "dupont-aignan-projet-economie",
+     "url": "https://www.debout-la-france.fr/projet/economie-travail/",
+     "citation": "Supprimer les subventions aux associations clientélistes et immigrationnistes, contraires à l’intérêt général",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "policiers-presomption-legitime-defense",
+   "theme": "securite",
+   "texte": "Instaurer une présomption de légitime défense pour les policiers",
+   "jouable": true,
+   "ajoutee_le": "2026-12-14",
+   "porteurs": [
+    {
+     "candidat": "dupont-aignan",
+     "source": "dupont-aignan-projet-securite",
+     "url": "https://www.debout-la-france.fr/projet/securite/",
+     "citation": "Instaurer une présomption de légitime défense pour permettre aux policiers de se défendre contre des agresseurs.",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "prisons-40000-places",
+   "theme": "securite",
+   "texte": "Créer 40 000 nouvelles places de prison",
+   "jouable": true,
+   "ajoutee_le": "2026-12-14",
+   "porteurs": [
+    {
+     "candidat": "dupont-aignan",
+     "source": "dupont-aignan-projet-securite",
+     "url": "https://www.debout-la-france.fr/projet/securite/",
+     "citation": "Créer 40 000 places de prison nouvelles",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "prison-guyane-haute-securite",
+   "theme": "securite",
+   "texte": "Ouvrir en Guyane une prison ultra-sécurisée pour terroristes et chefs du narcotrafic",
+   "jouable": true,
+   "ajoutee_le": "2026-12-14",
+   "porteurs": [
+    {
+     "candidat": "dupont-aignan",
+     "source": "dupont-aignan-projet-securite",
+     "url": "https://www.debout-la-france.fr/projet/securite/",
+     "citation": "créer un établissement ultra‑sécurisé en Guyane pour terroristes et barons du narcotrafic",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "peine-mort-meurtres-enfants-referendum",
+   "theme": "securite",
+   "texte": "Soumettre à référendum le rétablissement de la peine de mort pour les meurtres d'enfants",
+   "jouable": true,
+   "ajoutee_le": "2026-12-14",
+   "porteurs": [
+    {
+     "candidat": "dupont-aignan",
+     "source": "dupont-aignan-projet-justice",
+     "url": "https://www.debout-la-france.fr/projet/justice/",
+     "citation": "soumettre à référendum le rétablissement de la peine de mort pour les meurtres d’enfants",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "delit-sejour-irregulier",
+   "theme": "immigration",
+   "texte": "Rétablir le délit de séjour irrégulier",
+   "jouable": true,
+   "ajoutee_le": "2026-12-14",
+   "porteurs": [
+    {
+     "candidat": "dupont-aignan",
+     "source": "dupont-aignan-projet-immigration",
+     "url": "https://www.debout-la-france.fr/projet/immigration-et-assimilation/",
+     "citation": "Rétablir le délit de séjour irrégulier puni d’emprisonnement ferme.",
+     "officiel": true
+    },
+    {
+     "candidat": "lisnard",
+     "source": "lisnard-publicsenat-meeting-lyon-2026-12-13",
+     "url": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-devant-15-000-personnes-reunies-a-lyon-david-lisnard-denonce-la-violence-et-le-neoracisme-de-lextreme-gauche-et-se-pose-en-candidat-du-bon-sens",
+     "citation": "le retour du délit de séjour irrégulier",
+     "officiel": false
+    }
+   ]
+  },
+  {
+   "id": "schengen-sortie",
+   "theme": "immigration",
+   "texte": "Sortir de l'espace Schengen pour rétablir le contrôle des frontières",
+   "jouable": true,
+   "ajoutee_le": "2026-12-14",
+   "porteurs": [
+    {
+     "candidat": "dupont-aignan",
+     "source": "dupont-aignan-projet-immigration",
+     "url": "https://www.debout-la-france.fr/projet/immigration-et-assimilation/",
+     "citation": "Rétablir le contrôle aux frontières en sortant de Schengen",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "capital-naissance-10000-euros",
+   "theme": "pouvoir_achat",
+   "texte": "Doter chaque nouveau-né d'un capital de 10 000 € bloqué jusqu'à la retraite",
+   "jouable": true,
+   "ajoutee_le": "2026-12-14",
+   "porteurs": [
+    {
+     "candidat": "dupont-aignan",
+     "source": "dupont-aignan-projet-economie",
+     "url": "https://www.debout-la-france.fr/projet/economie-travail/",
+     "citation": "Doter chaque nouveau-né français d’un capital de 10 000 euros qui sera bloqué jusqu’à sa retraite",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "gaz-russe-reautoriser",
+   "theme": "international",
+   "texte": "Réautoriser les importations de gaz russe",
+   "jouable": true,
+   "ajoutee_le": "2026-12-14",
+   "porteurs": [
+    {
+     "candidat": "dupont-aignan",
+     "source": "dupont-aignan-projet-economie",
+     "url": "https://www.debout-la-france.fr/projet/economie-travail/",
+     "citation": "nous réautoriserons les importations de gaz russe parce qu’il est bon marché",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "ukraine-aides-fin",
+   "theme": "international",
+   "texte": "Mettre fin aux aides à l'Ukraine",
+   "jouable": true,
+   "ajoutee_le": "2026-12-14",
+   "porteurs": [
+    {
+     "candidat": "dupont-aignan",
+     "source": "dupont-aignan-projet-economie",
+     "url": "https://www.debout-la-france.fr/projet/economie-travail/",
+     "citation": "Mettre fin aux aides à l’Ukraine",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "fonctionnaires-moins-800000",
+   "theme": "economie",
+   "texte": "Supprimer 800 000 emplois publics en ne remplaçant pas les départs à la retraite",
+   "jouable": true,
+   "ajoutee_le": "2026-12-14",
+   "porteurs": [
+    {
+     "candidat": "zemmour",
+     "source": "zemmour-franceinfo-services-publics-2026-11-12",
+     "url": "https://www.franceinfo.fr/elections/presidentielle/presidentielle-eric-zemmour-souhaite-supprimer-800-000-postes-dans-la-fonction-publique_8279303.html",
+     "citation": "compte ne pas renouveler 800 000 emplois dans ce secteur",
+     "officiel": false
+    }
+   ]
+  },
+  {
+   "id": "medecins-retraites-exoneration-impot",
+   "theme": "sante",
+   "texte": "Exonérer d'impôt sur le revenu les médecins retraités qui reprennent une activité",
+   "jouable": true,
+   "ajoutee_le": "2026-12-14",
+   "porteurs": [
+    {
+     "candidat": "zemmour",
+     "source": "zemmour-franceinfo-services-publics-2026-11-12",
+     "url": "https://www.franceinfo.fr/elections/presidentielle/presidentielle-eric-zemmour-souhaite-supprimer-800-000-postes-dans-la-fonction-publique_8279303.html",
+     "citation": "Leur revenu sera dispensé d'impôt sur le revenu pour les appâter",
+     "officiel": false
+    }
+   ]
+  },
+  {
+   "id": "peines-cumul-fin-confusion",
+   "theme": "securite",
+   "texte": "Additionner les peines prononcées au lieu de les confondre",
+   "jouable": true,
+   "ajoutee_le": "2026-12-14",
+   "porteurs": [
+    {
+     "candidat": "zemmour",
+     "source": "zemmour-franceinfo-services-publics-2026-11-12",
+     "url": "https://www.franceinfo.fr/elections/presidentielle/presidentielle-eric-zemmour-souhaite-supprimer-800-000-postes-dans-la-fonction-publique_8279303.html",
+     "citation": "Le candidat Reconquête propose par ailleurs une \"accumulation des peines\" , comme aux Etats-Unis, et non une confusion des peines",
+     "officiel": false
+    }
+   ]
+  },
+  {
+   "id": "arcom-suppression",
+   "theme": "institutions",
+   "texte": "Supprimer l'Arcom, le régulateur de l'audiovisuel",
+   "jouable": true,
+   "ajoutee_le": "2026-12-14",
+   "porteurs": [
+    {
+     "candidat": "zemmour",
+     "source": "zemmour-franceinfo-meeting-toulon-2026-11-21",
+     "url": "https://www.franceinfo.fr/elections/je-serai-le-candidat-de-la-liberte-de-pensee-de-parler-de-dire-ce-que-vous-voyez-clame-eric-zemmour-lors-de-son-premier-meeting-de-campagne-presidentielle_8294024.html",
+     "citation": "il a notamment promis, en cas d'élection en mai, de supprimer l'Arcom, le régulateur de l'audiovisuel",
+     "officiel": false
+    }
+   ]
+  },
+  {
+   "id": "anonymat-internet-garantir",
+   "theme": "institutions",
+   "texte": "Garantir le droit à l'anonymat sur internet",
+   "jouable": true,
+   "ajoutee_le": "2026-12-14",
+   "porteurs": [
+    {
+     "candidat": "zemmour",
+     "source": "zemmour-franceinfo-meeting-toulon-2026-11-21",
+     "url": "https://www.franceinfo.fr/elections/je-serai-le-candidat-de-la-liberte-de-pensee-de-parler-de-dire-ce-que-vous-voyez-clame-eric-zemmour-lors-de-son-premier-meeting-de-campagne-presidentielle_8294024.html",
+     "citation": "Le candidat de Reconquête entend également protéger la liberté des citoyens sur internet en préservant leur anonymat.",
+     "officiel": false
+    }
+   ]
+  },
+  {
+   "id": "subsidiarite-constitution",
+   "theme": "institutions",
+   "texte": "Inscrire le principe de subsidiarité dans la Constitution",
+   "jouable": true,
+   "ajoutee_le": "2026-12-14",
+   "porteurs": [
+    {
+     "candidat": "lisnard",
+     "source": "lisnard-lcp-meeting-lyon-2026-12-13",
+     "url": "https://lcp.fr/actualites/a-lyon-david-lisnard-fait-le-plein-et-veut-faire-voler-en-eclats-le-scenario-d-un-duel",
+     "citation": "\"Nous inscrirons la subsidiarité dans la Constitution\", a affirmé le maire de Cannes",
+     "officiel": false
+    }
+   ]
+  },
+  {
+   "id": "35-heures-sortir",
+   "theme": "pouvoir_achat",
+   "texte": "Sortir des 35 heures comme durée légale du travail",
+   "jouable": true,
+   "ajoutee_le": "2026-12-14",
+   "porteurs": [
+    {
+     "candidat": "lisnard",
+     "source": "lisnard-lcp-meeting-lyon-2026-12-13",
+     "url": "https://lcp.fr/actualites/a-lyon-david-lisnard-fait-le-plein-et-veut-faire-voler-en-eclats-le-scenario-d-un-duel",
+     "citation": "\"sortir du carcan rigide des 35 heures\"",
+     "officiel": false
+    }
+   ]
+  },
+  {
+   "id": "jeunes-entrepreneurs-cotisations-1-an",
+   "theme": "economie",
+   "texte": "Supprimer les cotisations sociales des jeunes entrepreneurs pendant leur première année",
+   "jouable": true,
+   "ajoutee_le": "2026-12-14",
+   "porteurs": [
+    {
+     "candidat": "lisnard",
+     "source": "lisnard-lcp-meeting-lyon-2026-12-13",
+     "url": "https://lcp.fr/actualites/a-lyon-david-lisnard-fait-le-plein-et-veut-faire-voler-en-eclats-le-scenario-d-un-duel",
+     "citation": "supprimer les cotisations sociales pendant douze mois pour les jeunes entrepreneurs",
+     "officiel": false
+    }
+   ]
+  },
+  {
+   "id": "decheance-nationalite-crimes-delits",
+   "theme": "immigration",
+   "texte": "Étendre la déchéance de nationalité aux auteurs de crimes et délits graves",
+   "jouable": true,
+   "ajoutee_le": "2026-12-14",
+   "porteurs": [
+    {
+     "candidat": "lisnard",
+     "source": "lisnard-lcp-meeting-lyon-2026-12-13",
+     "url": "https://lcp.fr/actualites/a-lyon-david-lisnard-fait-le-plein-et-veut-faire-voler-en-eclats-le-scenario-d-un-duel",
+     "citation": "appelant à en élargir aux crimes et aux délits les critères à ce jour réservés au terrorisme",
+     "officiel": false
     }
    ]
   }

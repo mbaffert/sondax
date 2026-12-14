@@ -67,6 +67,14 @@ def test_description_courte_datagouv():
         for jour in (dt.date(2026, 12, 1), dt.date(2026, 9, 30)):
             t = md.description_courte(top, jour)
             assert "sondax.fr" in t and cm.phrase_chiffres(top) in t and len(t) <= md.SHORT_MAX, t
+    t = md.description_courte(TOP, dt.date(2026, 12, 14), 65, 9)
+    assert t == ("En tête au 14 décembre 2026 (moyenne Sondax) : " + cm.phrase_chiffres(TOP)
+                 + ". 65\u00a0sondages de 9\u00a0instituts, premier et second tours, "
+                 "mis à jour chaque jour sur sondax.fr."), t
+    for top in (TOP, LONGS):                                      # volume abandonné s'il ne tient pas
+        for jour in (dt.date(2026, 12, 1), dt.date(2026, 9, 30)):
+            t = md.description_courte(top, jour, 1234, 12)
+            assert "sondax.fr" in t and cm.phrase_chiffres(top) in t and len(t) <= md.SHORT_MAX, t
     assert md.date_lettres(dt.date(2027, 1, 1)) == "1er janvier 2027"
     assert "sondax.fr" in md.description_courte([], dt.date(2026, 12, 4))      # veille : sans chiffres
 
@@ -98,7 +106,7 @@ FICHE = {"title": "Sondax", "acronym": None, "tags": ["sondages", "présidentiel
 def test_put_conserve_les_tags_et_autres_champs():
     corps = md.corps_put(FICHE, "court", "longue")
     assert corps["tags"] == ["sondages", "présidentielle"]            # jamais effacés
-    assert corps["title"] == "Sondax" and corps["license"] == "cc-by-sa" and corps["extras"] == {"a": 1}
+    assert corps["title"] == md.TITRE and corps["license"] == "cc-by-sa" and corps["extras"] == {"a": 1}
     assert "acronym" not in corps and "temporal_coverage" not in corps  # None : non envoyés
     assert corps["description_short"] == "court" and corps["description"] == "longue"
     assert "resources" not in corps

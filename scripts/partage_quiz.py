@@ -5,7 +5,7 @@ Appelé par build_quiz.py. Pour chaque candidat du quiz, écrit dans
 site/quiz/resultat/ (dossier généré, ignoré par git) :
 - <id>.jpg : image 1200 × 630, portrait pop art (même traitement que les
   vignettes du quiz : 4 cases gris contrasté sur fonds vifs, trame de points),
-  « Selon le quiz Sondax, je suis le plus proche de X. Et vous ? » ;
+  « Selon le test Sondax, je suis le plus proche de X. Et toi ? » ;
 - <id>.html : la page qu'on partage. Elle porte og:image et og:title propres au
   candidat, pour l'aperçu sur WhatsApp, X, Bluesky, Facebook…, puis renvoie
   aussitôt le visiteur vers /quiz/?r=<id>. Redirection noindex, hors sitemap,
@@ -99,7 +99,7 @@ def image_resultat(nom, photo, initiales):
 
     d = ImageDraw.Draw(im)
     x, larg = 590, W - 590 - 56
-    d.text((x, 108), "Selon le quiz Sondax,", font=police("corps", 34), fill=BLANC)
+    d.text((x, 108), "Selon le test Sondax,", font=police("corps", 34), fill=BLANC)
     d.text((x, 152), "je suis le plus proche de", font=police("corps", 34), fill=BLANC)
     taille = 76
     while True:
@@ -112,20 +112,20 @@ def image_resultat(nom, photo, initiales):
     for l in ls:
         d.text((x, y), l, font=fnt, fill=BLANC)
         y += int(taille * 1.08)
-    # pastille « Et vous ? »
+    # pastille « Et toi ? » (le texte partagé tutoie : c'est le joueur qui écrit à ses amis)
     fnt = police("titre", 36)
-    tw = d.textlength("Et vous ?", font=fnt)
+    tw = d.textlength("Et toi ?", font=fnt)
     y += 26
     d.rounded_rectangle([x, y, x + tw + 52, y + 64], radius=32, fill=JAUNE)
-    d.text((x + 26, y + 32), "Et vous ?", font=fnt, fill=ENCRE, anchor="lm")
+    d.text((x + 26, y + 32), "Et toi ?", font=fnt, fill=ENCRE, anchor="lm")
     d.text((W - 56, H - 46), "sondax.fr/quiz", font=police("titre2", 28), fill=JAUNE, anchor="rs")
     return im
 
 
 def page_redirection(cid, nom):
-    titre = f"Selon le quiz Sondax, je suis le plus proche de {nom}. Et vous ?"
-    desc = ("Classez des propositions anonymes sur 5 thèmes et découvrez de quel candidat "
-            "à la présidentielle 2027 vous êtes le plus proche.")
+    titre = f"Selon le test Sondax, je suis le plus proche de {nom}. Et toi, tu es plus proche de qui ?"
+    desc = ("Pour qui voter en 2027 ? Le test : choisissez des propositions anonymes sur 5 thèmes "
+            "et découvrez de quel candidat à la présidentielle vous êtes le plus proche.")
     cible = f"../?r={cid}"
     return f'''<!DOCTYPE html>
 <html lang="fr">
@@ -149,7 +149,7 @@ def page_redirection(cid, nom):
 <script>location.replace("{cible}");</script>
 </head>
 <body>
-<p>Redirection vers <a href="{cible}">le quiz Sondax</a>.</p>
+<p>Redirection vers <a href="{cible}">le test Sondax « Pour qui voter en 2027 ? »</a>.</p>
 </body>
 </html>
 '''

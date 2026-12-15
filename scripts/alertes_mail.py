@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Mail d'alerte aux abonnés quand de nouveaux sondages sont mis en ligne (Brevo).
 
-Lancé par pages.yml après le déploiement, sur les seuls push sur main (merge
-d'une collecte) : jamais sur le cron quotidien ni sur workflow_dispatch.
+Lancé par pages.yml après le déploiement, sur un push sur main ou après une fusion
+automatique (collecte.yml) : jamais sur le cron quotidien.
 
     python scripts/alertes_mail.py --avant <sha du push précédent> [--dry-run]
 

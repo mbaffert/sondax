@@ -6,36 +6,97 @@ on:
     - cron: '17 6 * * *'
     # 14h17 CET
     - cron: '17 13 * * *'
+    # Veille des nouveaux sondages : rien d'autre que Wikipédia et les saisies manuelles.
+    # GitHub lance les tâches planifiées avec des heures de retard et en saute : deux
+    # passages par heure, jour et nuit, pour en obtenir à peu près un par heure. Les
+    # passages de nuit (avant 7 h, heure de Paris) s'arrêtent à la première étape.
+    - cron: '7,37 * * * *'
+  # Un sondage saisi à la main part en ligne dès que sa pull request est fusionnée.
+  push:
+    branches: [main]
+    paths: [data/sondages_manuels.json]
   workflow_dispatch: {}
 
 permissions:
   contents: write
   pull-requests: write
+  actions: write        # lancer pages.yml après la fusion automatique
+
+# Jamais deux collectes en même temps.
+concurrency:
+  group: collecte
+  cancel-in-progress: false
+
+env:
+  # Passage de veille : silencieux (ni mail ni échec), sauf s'il trouve un sondage.
+  # Une erreur y est signalée par les deux collectes complètes du jour.
+  VEILLE: ${{ github.event.schedule == '7,37 * * * *' }}
+  # Collecte complète : Polymarket, Search Console et data.gouv.fr en plus.
+  COMPLETE: ${{ github.event_name != 'push' && github.event.schedule != '7,37 * * * *' }}
 
 jobs:
   collecte:
     runs-on: ubuntu-latest
     steps:
+      - name: Passage de nuit ?
+        id: heure
+        run: |
+          if [ "$VEILLE" = "true" ] && [ "$(TZ=Europe/Paris date +%-H)" -lt 7 ]; then
+            echo "actif=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "actif=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - uses: actions/checkout@v4
+        if: steps.heure.outputs.actif == 'true'
 
       - uses: actions/setup-python@v5
+        if: steps.heure.outputs.actif == 'true'
         with:
           python-version: '3.12'
 
       - name: Collecte Wikipedia
+        id: wikipedia
+        if: steps.heure.outputs.actif == 'true'
+        continue-on-error: ${{ env.VEILLE == 'true' }}
         run: python scripts/collecte_wikipedia.py
 
+      # Une collecte complète va toujours au bout. Les autres passages s'arrêtent ici si
+      # rien n'a changé, ou si le changement attend déjà une relecture.
+      - name: Du nouveau ?
+        id: nouveautes
+        if: steps.wikipedia.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ "$COMPLETE" = "true" ]; then
+            echo "continuer=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          REFS=()
+          for B in $(gh pr list --state open --json headRefName --jq '.[].headRefName | select(startswith("collecte/"))'); do
+            git fetch -q --depth 1 origin "+refs/heads/$B:refs/remotes/origin/$B" && REFS+=("origin/$B")
+          done
+          python scripts/publication_auto.py --nouveautes --comparer "${REFS[@]}"
+
       - name: Collecte Polymarket
+        if: steps.nouveautes.outputs.continuer == 'true' && env.COMPLETE == 'true'
         run: python scripts/collecte_polymarket.py
 
       - name: Validation
         id: validation
+        if: steps.nouveautes.outputs.continuer == 'true'
+        continue-on-error: ${{ env.VEILLE == 'true' }}
         run: python scripts/validation.py
 
       - name: Calcul des séries
+        if: steps.validation.outcome == 'success'
         run: python scripts/series.py
 
       - name: Modèle Sondax
+        id: modele
+        if: steps.validation.outcome == 'success'
+        continue-on-error: ${{ env.VEILLE == 'true' }}
         run: |
           pip install -r requirements.txt
           python scripts/modele.py --historiser
@@ -45,6 +106,7 @@ jobs:
       # fait échouer le run (étape « Échec GSC ») et aucun CSV GSC n'est écrit.
       - name: Collecte Google Search Console
         id: gsc
+        if: steps.modele.outcome == 'success' && env.COMPLETE == 'true'
         continue-on-error: true
         env:
           GSC_SERVICE_ACCOUNT: ${{ secrets.GSC_SERVICE_ACCOUNT }}
@@ -73,6 +135,7 @@ jobs:
       # relevé chaque jour il reconstitue une série quotidienne. Non bloquant.
       - name: Métriques data.gouv.fr
         id: datagouv_metrics
+        if: steps.modele.outcome == 'success' && env.COMPLETE == 'true'
         continue-on-error: true
         run: python scripts/collecte_datagouv_metrics.py
 
@@ -91,12 +154,24 @@ jobs:
 
       - name: Vérifier les changements
         id: changes
+        if: steps.modele.outcome == 'success'
         run: |
           if git diff --quiet data/sondages.json data/polymarket.json data/snapshots/ data/modele_history.json \
              && [ -z "$(git status --porcelain -- data/gsc/)" ]; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
           else
             echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      # Contrôles plus stricts que la validation : un score ou un total inhabituel laisse
+      # la pull request ouverte, à relire et à fusionner à la main.
+      - name: Publication automatique ?
+        id: decision
+        if: steps.changes.outputs.changed == 'true'
+        run: |
+          python scripts/publication_auto.py --decider
+          if [ -s data/derived/publication_auto.txt ] && [ -f data/derived/revue.md ]; then
+            { echo; echo "### À relire avant de fusionner"; echo; cat data/derived/publication_auto.txt; } >> data/derived/revue.md
           fi
 
       - name: Ouvrir ou mettre à jour la pull request
@@ -151,6 +226,28 @@ jobs:
 
           echo "url=${PR_URL}" >> "$GITHUB_OUTPUT"
 
+      # Une fusion faite avec GITHUB_TOKEN ne déclenche pas pages.yml : on le lance, en lui
+      # donnant le commit d'avant pour l'alerte aux abonnés et IndexNow.
+      - name: Fusionner et mettre en ligne
+        id: fusion
+        if: steps.decision.outputs.auto == 'true' && steps.pr.outputs.url != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_URL: ${{ steps.pr.outputs.url }}
+        run: |
+          git fetch -q --depth 1 origin main
+          AVANT=$(git rev-parse FETCH_HEAD)
+          for i in 1 2 3 4 5; do
+            if gh pr merge "$PR_URL" --merge; then
+              gh workflow run pages.yml --ref main -f avant="$AVANT"
+              echo "en_ligne=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            sleep 10   # GitHub calcule encore si la pull request est fusionnable
+          done
+          echo "::error::Fusion automatique impossible : $PR_URL est à fusionner à la main."
+          exit 1
+
       - name: Échec GSC
         if: steps.gsc.outcome == 'failure'
         run: |
@@ -159,7 +256,7 @@ jobs:
 
       - name: Préparer le corps du mail
         id: mail
-        if: always()
+        if: always() && (env.VEILLE != 'true' || steps.pr.outputs.url != '')
         run: |
           ADDED="${{ steps.validation.outputs.added }}"
           MODIFIED="${{ steps.validation.outputs.modified }}"
@@ -182,6 +279,14 @@ jobs:
             fi
 
             echo ""
+            if [ "${{ steps.fusion.outputs.en_ligne }}" = "true" ]; then
+              echo "Mis en ligne automatiquement : https://sondax.fr/"
+            elif [ -n "$PR_URL" ]; then
+              echo "⚠ Pas mis en ligne : la pull request est à relire et à fusionner."
+              if [ -f data/derived/publication_auto.txt ]; then
+                cat data/derived/publication_auto.txt
+              fi
+            fi
             if [ -n "$PR_URL" ]; then
               echo "PR : ${PR_URL}"
             fi
@@ -197,7 +302,7 @@ jobs:
           } >> "$GITHUB_OUTPUT"
 
       - name: Notification par mail
-        if: always()
+        if: always() && steps.mail.outcome == 'success'
         uses: dawidd6/action-send-mail@v4
         with:
           server_address: smtp.gmail.com
@@ -208,5 +313,5 @@ jobs:
           to: maxime.baffert@gmail.com
           from: Sondax <${{ secrets.MAIL_USERNAME }}>
           subject: >-
-            Sondax — ${{ steps.validation.outputs.added || '0' }} nouveau(x)${{ job.status == 'failure' && ' — ÉCHEC' || '' }}
+            Sondax — ${{ steps.validation.outputs.added || '0' }} nouveau(x)${{ steps.fusion.outputs.en_ligne == 'true' && ', en ligne' || steps.pr.outputs.url != '' && ', À VALIDER' || '' }}${{ job.status == 'failure' && ' — ÉCHEC' || '' }}
           body: ${{ steps.mail.outputs.body }}

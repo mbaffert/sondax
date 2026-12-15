@@ -423,8 +423,7 @@
       }
       el.themes.innerHTML =
         '<div class="qz-tete"><span class="qz-etape">Avant de jouer</span></div>' +
-        '<h2 id="qz-themes-titre" tabindex="-1">Choisissez <span class="qz-mark">5 thèmes</span></h2>' +
-        '<p class="qz-sous">Ceux qui comptent le plus pour vous&nbsp;: touchez-les ou faites-les glisser dans vos priorités. Ils sont affichés dans un ordre tiré au hasard.</p>' +
+        '<h2 id="qz-themes-titre" tabindex="-1">Choisissez les thèmes <span class="qz-mark">les plus importants</span> pour vous</h2>' +
         '<div class="qz-podium qz-podium-t"><p class="qz-podtit">Vos priorités</p><ol class="qz-tslots">' + cases + '</ol></div>' +
         '<div class="qz-grille-themes" data-drop="tliste">' + puces + '</div>' +
         '<div class="qz-barre">' +

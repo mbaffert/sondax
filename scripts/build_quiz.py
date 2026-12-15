@@ -146,7 +146,7 @@ def corps_jeu(nb_props, nb_cands):
     <div class="qz-hero">
       <span class="qz-sticker">Le quiz Sondax</span>
       <h1 id="qz-titre" tabindex="-1">Pour qui voter en 2027&nbsp;? <span class="qz-mark">Le test</span></h1>
-      <p class="qz-lead">Vous ne savez pas encore pour qui voter&nbsp;? Choisissez les propositions qui vous parlent, sans savoir qui les porte. À la fin, on révèle de quel candidat vous êtes vraiment proche.</p>
+      <p class="qz-lead">Choisissez les propositions qui vous parlent, sans savoir qui les porte. À la fin, on révèle les candidats derrière vos choix.</p>
       <ul class="qz-stats" aria-label="Le quiz en bref">
         <li><b>5</b><span>thèmes</span></li>
         <li><b>15</b><span>propositions</span></li>
@@ -156,13 +156,6 @@ def corps_jeu(nb_props, nb_cands):
       <p class="qz-liens"><a href="methode.html">Comment ça marche&nbsp;?</a><span aria-hidden="true">·</span><a href="propositions.html">Les {nb_props} propositions</a></p>
     </div>
     <noscript><p class="qz-noscript">Le quiz a besoin de JavaScript. Vous pouvez consulter <a href="propositions.html">toutes les propositions et leurs candidats</a>.</p></noscript>
-    <section class="qz-apropos" aria-labelledby="qz-apropos-titre">
-      <h2 id="qz-apropos-titre">Un test pour savoir pour qui voter, sans étiquette</h2>
-      <p>Ce quiz ne vous demande pas si vous êtes d'accord avec un candidat&nbsp;: il vous montre ses idées sans son nom.
-      Vous choisissez 5 thèmes parmi 10, puis vos 3 propositions préférées sur chacun, tirées des programmes des
-      {nb_cands} candidats déclarés à la présidentielle 2027. Le test dure environ 3 minutes et chaque proposition renvoie à sa source.
-      C'est un point de départ pour découvrir les programmes, pas une consigne de vote.</p>
-    </section>
   </section>
   <section class="qz-ecran" id="qz-themes" aria-labelledby="qz-themes-titre" hidden></section>
   <section class="qz-ecran" id="qz-jeu" aria-labelledby="qz-jeu-titre" hidden></section>

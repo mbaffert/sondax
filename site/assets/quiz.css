@@ -65,9 +65,6 @@
 .qz-liens span { display: none; }
 .qz-noscript { margin-top: 16px; text-align: center; }
 .qz-pied { margin-top: 26px; font-size: 13px; color: var(--qz-gris); text-align: center; }
-.qz-apropos { margin: 22px auto 0; max-width: 40em; padding: 0 4px; color: var(--qz-gris); font-size: 14.5px; line-height: 1.55; }
-.qz-apropos h2 { font-size: 18px; color: var(--qz-ink); margin: 0 0 6px; }
-.qz-apropos p { margin: 0; }
 
 /* --- en-tête des écrans --- */
 .qz-tete { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }

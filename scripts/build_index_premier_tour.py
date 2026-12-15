@@ -20,6 +20,7 @@ PHOTOS_PATH = ROOT / "data" / "photos.json"
 
 sys.path.insert(0, str(ROOT / "scripts"))
 from instituts import charger_referentiel, lien_institut
+import build_alertes
 from balise_time import time_tag, time_periode
 from site_template import photo_attrs
 from build_header import (
@@ -324,8 +325,8 @@ def generate_bloc_dernier_sondage(sondages, candidats, series_data):
             lines.append(f"    <span>{contenu}</span>")
         lines.append("  </div>")
 
-    # Lien discret vers le formulaire d'alertes du pied de page (build_alertes.py)
-    lines.append('  <div class="ds-alerte"><a href="#alertes">Inscrivez-vous pour être informé lorsqu’un nouveau sondage est publié \u2193</a></div>')
+    # Inscription aux alertes par mail (même formulaire que le pied de page)
+    lines.append(build_alertes.bloc_accueil())
 
     lines.append("</div>")
     return "\n".join(lines)

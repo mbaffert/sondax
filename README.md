@@ -38,9 +38,10 @@ sondax.fr.
 
 ## Fonctionnement
 
-Une collecte automatique (GitHub Actions) lit le wikitexte de la page Wikipédia deux fois
-par jour, valide les données et ouvre une pull request relue avant fusion. Le site est
-statique, régénéré à chaque fusion. Règles de méthode et modèle de données : `SPEC.md`.
+Une collecte automatique (GitHub Actions) lit le wikitexte de la page Wikipédia environ une
+fois par heure en journée, valide les données et ouvre une pull request. Elle est fusionnée
+automatiquement si les contrôles passent (`scripts/publication_auto.py`), relue à la main
+sinon. Le site est statique, régénéré à chaque fusion. Règles de méthode et modèle de données : `SPEC.md`.
 
 Erreur dans les chiffres : le mieux est de la corriger sur Wikipédia, la correction
 remonte ici à la collecte suivante. Sinon : contact@sondax.fr.

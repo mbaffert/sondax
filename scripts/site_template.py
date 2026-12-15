@@ -25,9 +25,10 @@ def _prefix(depth):
 
 # Polices auto-hébergées (assets/fonts/, licence OFL : assets/fonts/LICENSE).
 # Seules deux polices sont préchargées : celles visibles dès le haut de page
-# (texte courant IBM Plex Sans 400, titres et logo Space Grotesk 700).
-POLICES_PRELOAD = ("ibm-plex-sans-latin-400-normal.woff2",
-                   "space-grotesk-latin-700-normal.woff2")
+# (texte courant IBM Plex Sans, titres et logo Space Grotesk), en version variable
+# (un fichier pour toutes les graisses).
+POLICES_PRELOAD = ("ibm-plex-sans-latin-wght-normal.woff2",
+                   "space-grotesk-latin-wght-normal.woff2")
 
 
 def head_commun(p=""):
@@ -38,7 +39,7 @@ def head_commun(p=""):
         f'<link rel="preload" href="{p}assets/fonts/{f}" as="font" type="font/woff2" crossorigin>'
         for f in POLICES_PRELOAD)
     return (f'{preload}\n'
-            f'<link rel="stylesheet" href="{p}assets/fonts.css?v=1">\n'
+            f'<link rel="stylesheet" href="{p}assets/fonts.css?v=2">\n'
             f'<link rel="ard" href="/.well-known/ard.json">\n'
             f'<link rel="ai-catalog" href="/.well-known/ai-catalog.json">')
 

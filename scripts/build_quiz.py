@@ -41,7 +41,7 @@ BASE_URL = "https://sondax.fr/quiz/"
 
 NB_THEMES, NB_CHOIX, NB_ECRAN = 5, 3, 10
 BAREME = (3, 2, 1)
-VERSION_ASSETS = 6
+VERSION_ASSETS = 7
 
 MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août",
         "septembre", "octobre", "novembre", "décembre"]

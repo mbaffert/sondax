@@ -145,3 +145,22 @@
 .sim .reseau:hover { border-color: var(--bleu-nuit); text-decoration: none; }
 .sim .apercu { display: block; width: 100%; max-width: 560px; height: auto; margin-top: 16px; border: 1px solid var(--bord); border-radius: 10px; }
 .sim .apercu[hidden] { display: none; }
+
+/* partage au cœur du résultat : phrase d'appel, image envoyée, gros bouton */
+.sim .partage-bloc { margin: 20px 0 6px; padding: 18px 16px 16px; border-radius: 14px; background: var(--bleu-nuit, #0B2E6F); color: #fff;
+  display: grid; justify-items: center; text-align: center; gap: 10px; }
+.sim .partage-titre { margin: 0; font: 700 21px/1.2 var(--titre); text-wrap: balance; }
+.sim .partage-sous { margin: -4px 0 2px; font-size: 14px; opacity: .85; }
+.sim .apercu-cadre { width: 100%; max-width: 560px; aspect-ratio: 1200 / 630; border-radius: 10px; background: rgba(255, 255, 255, .1); }
+.sim .apercu-cadre[hidden] { display: none; }
+.sim .partage-bloc .apercu { margin: 0; border: 3px solid #fff; border-radius: 10px; box-shadow: 0 14px 28px -14px rgba(0, 0, 0, .6); }
+.sim .btn-partage { width: 100%; max-width: 420px; min-height: 54px; border-radius: 999px; font: 700 17px var(--titre);
+  background: #FFE14D; border-color: #FFE14D; color: #202632; }
+.sim .btn-partage:hover { background: #F5D52E; border-color: #F5D52E; }
+.sim .partage-bloc .reseaux { justify-content: center; margin-top: 2px; }
+.sim .partage-bloc .reseau { background: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .35); color: #fff; }
+.sim .partage-bloc .reseau:hover { border-color: #fff; }
+.sim .partage-bloc .reseau.dl { display: none; }
+.sim .partage-bloc .reseau.dl.on { display: inline-flex; }
+.sim .partage-bloc .lien { max-width: 560px; }
+.sim .partage-bloc :focus-visible { outline-color: #FFE14D; }

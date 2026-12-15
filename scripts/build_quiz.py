@@ -41,7 +41,7 @@ BASE_URL = "https://sondax.fr/quiz/"
 
 NB_THEMES, NB_CHOIX, NB_ECRAN = 5, 3, 10
 BAREME = (3, 2, 1)
-VERSION_ASSETS = 5
+VERSION_ASSETS = 6
 
 MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août",
         "septembre", "octobre", "novembre", "décembre"]
@@ -145,7 +145,7 @@ def corps_jeu(nb_props, nb_cands):
   <section class="qz-ecran is-on" id="qz-accueil" aria-labelledby="qz-titre">
     <div class="qz-hero">
       <span class="qz-sticker">Le quiz Sondax</span>
-      <h1 id="qz-titre" tabindex="-1">De quel candidat êtes-vous <span class="qz-mark">vraiment</span> proche&nbsp;?</h1>
+      <h1 id="qz-titre" tabindex="-1">Pour qui voter en 2027&nbsp;? <span class="qz-mark">Le test</span></h1>
       <p class="qz-lead">Choisissez les propositions qui vous parlent, sans savoir qui les porte. À la fin, on révèle les candidats derrière vos choix.</p>
       <ul class="qz-stats" aria-label="Le quiz en bref">
         <li><b>5</b><span>thèmes</span></li>
@@ -167,9 +167,9 @@ def corps_jeu(nb_props, nb_cands):
 
 def page_jeu(data):
     payload = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-    titre = "Quiz : de quel candidat êtes-vous vraiment proche ? Présidentielle 2027 — sondax.fr"
-    desc = ("Choisissez vos propositions préférées sur 5 thèmes, sans savoir qui les porte, "
-            "et découvrez le candidat à la présidentielle 2027 dont vous êtes le plus proche.")
+    titre = "Pour qui voter en 2027 ? Le test : quel candidat vous correspond — sondax.fr"
+    desc = ("Vous ne savez pas pour qui voter ? Ce test vous fait choisir des propositions anonymes "
+            "sur 5 thèmes, puis révèle le candidat 2027 dont vous êtes le plus proche.")
     extra = f'<link rel="stylesheet" href="../assets/quiz.css?v={VERSION_ASSETS}">'
     body = (corps_jeu(len(data["props"]), len(data["cands"]))
             + f'\n<script type="application/json" id="quiz-data">{payload}</script>'
@@ -215,7 +215,7 @@ def page_propositions(props, candidats):
                         f'<span class="qz-nb">{len(items)}</span></h2><ul class="qz-plist">{"".join(items)}</ul></section>')
 
     body = f'''<main class="quiz qz-doc">
-  <nav class="fil" aria-label="Fil d'Ariane"><a href="../">Sondax</a> › <a href="./">Quiz</a> › Toutes les propositions</nav>
+  <nav class="fil" aria-label="Fil d'Ariane"><a href="../">Sondax</a> › <a href="./">Pour qui voter en 2027&nbsp;?</a> › Toutes les propositions</nav>
   <h1>Toutes les propositions du quiz</h1>
   <p class="qz-chapo">{n_total} propositions courtes, réécrites à partir des programmes et sites officiels des candidats,
   dont {n_jouables} sont tirées au hasard dans le <a href="./">quiz</a>. Chacune renvoie vers sa source.</p>
@@ -230,7 +230,7 @@ def page_propositions(props, candidats):
   {"".join(sections)}
   <p class="qz-fin"><a class="qz-btn" href="./">Jouer au quiz</a> <a class="qz-btn qz-btn-ghost" href="methode.html">Comment ça marche&nbsp;?</a></p>
 </main>'''
-    titre = "Toutes les propositions des candidats à la présidentielle 2027 — Quiz sondax.fr"
+    titre = "Toutes les propositions des candidats à la présidentielle 2027 — Test pour qui voter, sondax.fr"
     desc = (f"Les {n_total} propositions du quiz Sondax, classées par thème, avec le ou les candidats "
             "qui les portent et le lien vers leur source.")
     extra = f'<link rel="stylesheet" href="../assets/quiz.css?v={VERSION_ASSETS}">'
@@ -265,7 +265,7 @@ def page_methode(props, progs, candidats):
                      f'<ul>{srcs}</ul></details>')
 
     body = f'''<main class="quiz qz-doc">
-  <nav class="fil" aria-label="Fil d'Ariane"><a href="../">Sondax</a> › <a href="./">Quiz</a> › Comment ça marche</nav>
+  <nav class="fil" aria-label="Fil d'Ariane"><a href="../">Sondax</a> › <a href="./">Pour qui voter en 2027&nbsp;?</a> › Comment ça marche</nav>
   <h1>Comment ça marche&nbsp;?</h1>
   <p class="qz-chapo">Le <a href="./">quiz</a> vous fait choisir des propositions sans vous dire qui les porte.
   Voici d'où elles viennent et comment le résultat est calculé.</p>
@@ -312,9 +312,9 @@ def page_methode(props, progs, candidats):
   <div class="qz-cands">{"".join(blocs)}</div>
   <p class="qz-fin"><a class="qz-btn" href="./">Jouer au quiz</a> <a class="qz-btn qz-btn-ghost" href="propositions.html">Toutes les propositions</a></p>
 </main>'''
-    titre = "Quiz d'affinité : comment ça marche ? — sondax.fr"
+    titre = "Test « Pour qui voter en 2027 ? » : comment ça marche — sondax.fr"
     desc = ("Origine des propositions, tirage au hasard, barème 3-2-1, limites et confidentialité : "
-            "la méthode du quiz d'affinité avec les candidats à la présidentielle 2027.")
+            "la méthode du test « Pour qui voter en 2027 ? » de Sondax.")
     extra = f'<link rel="stylesheet" href="../assets/quiz.css?v={VERSION_ASSETS}">'
     return render_page(title=titre, meta_description=e(desc), canonical=BASE_URL + "methode.html",
                        body_content=body, extra_head=extra, depth=1)

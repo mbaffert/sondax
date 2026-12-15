@@ -176,15 +176,19 @@ function renderResult() {
     `<div class="duo"><div>${av(A, 96)}<div class="n">${esc(full(A))}</div><div class="p">${pa} %</div></div><div>${av(B, 96)}<div class="n">${esc(full(B))}</div><div class="p">${pb} %</div></div></div>` +
     `<div class="bar"><i style="width:${R.pA}%;background:${C[A].couleur}"></i><i style="width:${100 - R.pA}%;background:${C[B].couleur}"></i><span class="mid"></span></div>` +
     `<div class="absbig"><b>${Math.round(100 - exprT2)} %</b><span>d'abstention, blancs et nuls</span></div>` +
+    `<section class="partage-bloc" aria-labelledby="tPartage">` +
+      `<p class="partage-titre" id="tPartage">Et vos amis, ils voient quel second tour&nbsp;?</p>` +
+      `<p class="partage-sous">Envoyez-leur votre scénario&nbsp;: le lien ouvre le simulateur avec vos réglages.</p>` +
+      `<div class="apercu-cadre" id="apercuCadre"><img class="apercu" id="apercu" alt="Image de votre scénario : ${esc(full(A))} ${pa} %, ${esc(full(B))} ${pb} %" width="1200" height="630" hidden></div>` +
+      `<button class="btn btn-partage" id="partager" type="button">Partager mon scénario</button>` +
+      `<div class="reseaux">${reseaux(R, pa, pb)}<a class="reseau dl" id="dl" data-canal="image" download="simulateur-sondax.png">Image</a></div>` +
+      `<input class="lien" id="lien" readonly aria-label="Lien du scénario">` +
+    `</section>` +
     `<ul class="tot"><li><i style="background:${C[A].couleur}"></i>${esc(full(A))}<b>${mio(R.VA)}</b></li>` +
     `<li><i style="background:${C[B].couleur}"></i>${esc(full(B))}<b>${mio(R.VB)}</b></li>` +
     `<li><i style="background:var(--abst)"></i>Abstention, blancs et nuls<b>${mio(R.nonExpr)}</b></li>` +
     `<li class="sum">Total des inscrits<b>${mio(INSCRITS)}</b></li></ul>` +
-    `<div class="share"><button class="btn" id="partager" type="button">Partager ce scénario</button><button class="btn ghost" id="reset" type="button">Tout remettre à zéro</button>` +
-    `<a class="lnk dl" id="dl" download="simulateur-sondax.png">Télécharger l'image</a></div>` +
-    `<div class="reseaux">${reseaux(R, pa, pb)}</div>` +
-    `<input class="lien" id="lien" readonly aria-label="Lien du scénario">` +
-    `<img class="apercu" id="apercu" alt="Image de ce scénario, à partager" width="1200" height="630" hidden>`;
+    `<div class="share"><button class="btn ghost" id="reset" type="button">Tout remettre à zéro</button></div>`;
   $("partager").onclick = partager; $("reset").onclick = reset;
   $("result").querySelectorAll("[data-canal]").forEach(a => a.onclick = () => {
     const R2 = calc(); suivre("simulation_partage", { duel: `${R2.A}|${R2.B}`, vainqueur: vainqueur(R2), scenario: encoder(), mode: a.dataset.canal });
@@ -256,7 +260,7 @@ async function image() {
 }
 /* ---- partage direct sur les réseaux, et aperçu de l'image sous le résultat ---- */
 function reseaux(R, pa, pb) {
-  const url = lienScenario(), txt = `Mon second tour : ${nom(R.A)} ${pa} %, ${nom(R.B)} ${pb} %. Faites le vôtre :`;
+  const url = lienScenario(), txt = `Mon second tour : ${nom(R.A)} ${pa} %, ${nom(R.B)} ${pb} %. Et toi, tu le vois comment ?`;
   const u = encodeURIComponent(url), t = encodeURIComponent(txt), tu = encodeURIComponent(`${txt} ${url}`);
   return [["whatsapp", "WhatsApp", `https://wa.me/?text=${tu}`], ["x", "X", `https://x.com/intent/post?text=${t}&url=${u}`],
     ["bluesky", "Bluesky", `https://bsky.app/intent/compose?text=${tu}`], ["facebook", "Facebook", `https://www.facebook.com/sharer/sharer.php?u=${u}`]]
@@ -266,7 +270,8 @@ let minuterieApercu = null, apercuUrl = null;
 function apercuPlusTard() { clearTimeout(minuterieApercu); minuterieApercu = setTimeout(apercu, 250); }
 async function apercu() {
   let blob = null; try { blob = await image(); } catch (e) { /* aperçu facultatif */ }
-  const im = $("apercu"); if (!blob || !im) return;
+  const im = $("apercu"), cadre = $("apercuCadre"); if (!im) return;
+  if (!blob) { if (cadre) cadre.hidden = true; return; }
   if (apercuUrl) URL.revokeObjectURL(apercuUrl);
   apercuUrl = URL.createObjectURL(blob); im.src = apercuUrl; im.hidden = false;
   const dl = $("dl"); if (dl) { dl.href = apercuUrl; dl.classList.add("on"); }
@@ -276,7 +281,7 @@ async function partager() {
   const mode = matchMedia("(pointer:coarse)").matches && navigator.share ? "natif" : "lien";
   const evt = { duel: `${R.A}|${R.B}`, vainqueur: vainqueur(R), scenario: encoder(), mode };
   if (mode === "lien") suivre("simulation_partage", evt);
-  const texte = `Mon second tour : ${nom(R.A)} ${pa} %, ${nom(R.B)} ${pb} %`;
+  const texte = `Mon second tour : ${nom(R.A)} ${pa} %, ${nom(R.B)} ${pb} %. Et toi, tu le vois comment ?`;
   let blob = null; try { blob = await image(); } catch (e) { /* image facultative */ }
   if (blob) { const dl = $("dl"); dl.href = URL.createObjectURL(blob); dl.classList.add("on"); }
   const mobile = matchMedia("(pointer:coarse)").matches && navigator.share;

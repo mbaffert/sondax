@@ -191,7 +191,8 @@
   var ICO_PARTAGE = '<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" ' +
     'stroke-linecap="round" stroke-linejoin="round"><path d="M10 13V3M6 7l4-4 4 4"/><path d="M4 11v5h12v-5"/></svg>';
   function lienResultat(id) { return new URL('resultat/' + encodeURIComponent(id) + '.html', location.href).href.split('?')[0]; }
-  function texteResultat(nom) { return 'Selon le quiz Sondax, je suis le plus proche de ' + nom + '. Et vous ?'; }
+  function texteResultat(nom) { return 'Selon le test Sondax, je suis le plus proche de ' + nom + '. Et toi, tu es plus proche de qui ?'; }
+  /* Le partage est le cœur de l'écran final : l'image exacte qui part avec le lien, puis le gros bouton. */
   function blocPartage(id, nom) {
     var url = lienResultat(id), txt = texteResultat(nom), u = encodeURIComponent(url), t = encodeURIComponent(txt);
     var res = [
@@ -203,13 +204,18 @@
       return '<a class="qz-reseau" data-canal="' + r[0] + '" href="' + esc(r[2]) + '" target="_blank" rel="noopener">' + r[1] +
         '<span class="qz-vh"> (nouvel onglet)</span></a>';
     }).join('');
-    return '<div class="qz-partage">' +
-      '<p class="qz-partage-titre">Défiez vos amis</p>' +
-      '<button type="button" class="qz-btn qz-btn-grand qz-btn-jaune" data-act="partager" data-id="' + esc(id) + '" data-nom="' + esc(nom) + '">' +
-        ICO_PARTAGE + '<span>Partager mon résultat</span></button>' +
-      '<div class="qz-reseaux">' + res +
-        '<a class="qz-reseau" data-canal="image" href="resultat/' + esc(id) + '.jpg" download="quiz-sondax-' + esc(id) + '.jpg">Image</a></div>' +
-    '</div>';
+    return '<figure class="qz-image-res">' +
+        '<img src="resultat/' + esc(id) + '.jpg" width="1200" height="630" alt="Votre carte de résultat : « Selon le test Sondax, je suis le plus proche de ' + esc(nom) + '. Et toi ? »">' +
+        '<span class="qz-sticker qz-sticker-match">Votre match&nbsp;!</span>' +
+      '</figure>' +
+      '<div class="qz-partage">' +
+        '<p class="qz-partage-titre">Et vos amis, ils sont plus proches de qui&nbsp;?</p>' +
+        '<p class="qz-partage-sous">Envoyez-leur votre carte&nbsp;: le lien les amène au test.</p>' +
+        '<button type="button" class="qz-btn qz-btn-grand qz-btn-jaune" data-act="partager" data-id="' + esc(id) + '" data-nom="' + esc(nom) + '">' +
+          ICO_PARTAGE + '<span>Partager mon résultat</span></button>' +
+        '<div class="qz-reseaux">' + res +
+          '<a class="qz-reseau" data-canal="image" href="resultat/' + esc(id) + '.jpg" download="quiz-sondax-' + esc(id) + '.jpg">Image</a></div>' +
+      '</div>';
   }
   function partager(bouton) {
     var id = bouton.getAttribute('data-id'), nom = bouton.getAttribute('data-nom');
@@ -223,7 +229,7 @@
       suivre('quiz-partage', {candidat: nom, canal: 'lien'});
     }
     if (!natif) { copier(); return; }
-    var data = {title: 'Le quiz Sondax', text: txt, url: url};
+    var data = {title: 'Pour qui voter en 2027 ? Le test Sondax', text: txt, url: url};
     var envoyer = function () {
       navigator.share(data).then(function () { suivre('quiz-partage', {candidat: nom, canal: data.files ? 'natif-image' : 'natif'}); },
         function (err) { if (!err || err.name !== 'AbortError') copier(); });
@@ -631,15 +637,15 @@
 
       el.resultat.innerHTML =
         '<div class="qz-match">' +
-          '<div class="qz-match-fig">' + caricature(c) + '<span class="qz-sticker qz-sticker-match">Votre match&nbsp;!</span></div>' +
           '<div class="qz-match-txt">' +
             '<p class="qz-match-sur">Vous êtes le plus proche de</p>' +
             '<h2 id="qz-res-titre" tabindex="-1">' + esc(c.nom) + '</h2>' +
             '<p class="qz-score"><b>' + top.points + '</b><span>points sur ' + max + '</span></p>' +
-            note + credit +
+            note +
           '</div>' +
+          blocPartage(top.id, c.nom) +
+          credit +
         '</div>' +
-        blocPartage(top.id, c.nom) +
         '<section class="qz-carte"><h3>Votre classement</h3><ol class="qz-bars">' + barres + '</ol>' +
           (autres > 0 ? '<p class="qz-discret">Les autres candidats n\'ont obtenu aucun point.</p>' : '') + '</section>' +
         '<section class="qz-carte"><h3>Vos 15 propositions</h3>' +

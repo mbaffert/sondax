@@ -310,9 +310,31 @@
   /* Zone cliquable >= 24 px de haut, sans changer la hauteur de la ligne (marge négative) */
   .ds-others .ds-lien { display: inline-block; padding: 3px 0; margin: -3px 0; }
   .ds-others .ds-lien:hover { color: var(--bleu-vif); }
-  .ds-alerte { margin-top: 14px; font-size: 16px; font-weight: 600; }
-  .ds-alerte a { display: inline-block; padding: 4px 0; color: var(--bleu-vif); text-decoration: underline; }
-  .ds-alerte a:hover { color: var(--bleu-nuit); }
+  /* Inscription aux alertes (build_alertes.bloc_accueil) */
+  .ds-alerte { display: grid; grid-template-columns: 1fr minmax(0, 400px); gap: 4px 24px; align-items: start;
+    margin-top: 16px; padding: 14px 16px; border-radius: 10px; background: #EEF3FC; }
+  .ds-alerte .al-intro { margin: 0; line-height: 1.35; font-size: 16px; font-weight: 600; color: #0B2E6F; padding-top: 10px; }
+  .ds-alerte form { margin: 0; min-width: 0; }
+  .ds-alerte .al-ligne { display: flex; gap: 8px; }
+  .ds-alerte input[type="email"] { flex: 1 1 0; min-width: 0; height: 44px; padding: 0 12px; box-sizing: border-box;
+    border: 1px solid #C3CDDF; border-radius: 8px; background: #fff; color: #202632; font: inherit; font-size: 16px; }
+  .ds-alerte input[type="email"]::placeholder { color: #66707D; opacity: 1; }
+  .ds-alerte button { flex: none; height: 44px; padding: 0 16px; border: 0; border-radius: 8px; background: #0A62DC;
+    color: #fff; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
+  .ds-alerte button:hover { background: #0B2E6F; }
+  .ds-alerte button:disabled { opacity: .6; cursor: default; }
+  .ds-alerte input:focus-visible, .ds-alerte button:focus-visible { outline: 2px solid #0A62DC; outline-offset: 2px; }
+  .ds-alerte .al-opt { display: flex; gap: 8px; align-items: flex-start; margin-top: 10px;
+    font-size: 13px; line-height: 1.4; color: #4A5462; cursor: pointer; }
+  .ds-alerte .al-opt input { flex: none; width: 18px; height: 18px; margin: 0; accent-color: #0A62DC; }
+  .ds-alerte .al-piege { display: none; }
+  .ds-alerte .al-msg { margin: 8px 0 0; font-size: 13.5px; color: #B3261E; }
+  .ds-alerte .al-ok { grid-column: 1 / -1; margin: 0; font-size: 16px; font-weight: 600; color: #0B2E6F; }
+  .ds-alerte [hidden] { display: none; }
+  @media (max-width: 700px) {
+    .ds-alerte { grid-template-columns: 1fr; gap: 10px; padding: 14px 12px; }
+    .ds-alerte .al-intro { padding-top: 0; }
+  }
 
   /* Mobile */
   @media (max-width: 600px) {

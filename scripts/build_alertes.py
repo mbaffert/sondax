@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Colonne « Alertes » (formulaire d'inscription Brevo) dans le pied de page de toutes les pages.
+"""Formulaire d'inscription aux alertes (Brevo) : pied de page de toutes les pages et accueil.
+
+Sur l'accueil, il est aussi sous « Dernier sondage » : build_index_premier_tour.py y place
+`bloc_accueil()`. Le reste de ce fichier concerne la colonne « Alertes » du pied de page.
 
 À lancer en fin de build, une fois toutes les pages générées, sur le modèle de
 `build_header.py --injecter` (avant inline_css.py, qui intègre alertes.css en <style>) :
@@ -27,11 +30,7 @@ URL_BREVO = ("https://0e3faef2.sibforms.com/serve/MUIFAGNvXYmZf3bC18apYwOWxNKLCy
 DEBUT = "<!-- BEGIN:alertes -->"
 FIN = "<!-- END:alertes -->"
 
-COLONNE = f"""    {DEBUT}
-    <div class="footer-alertes" id="alertes">
-      <div class="footer-col-title">Alertes</div>
-      <p class="al-intro">Un mail à chaque nouveau sondage.</p>
-      <form action="{URL_BREVO}" method="post">
+FORMULAIRE = f"""      <form action="{URL_BREVO}" method="post">
         <div class="al-ligne">
           <input type="email" name="EMAIL" placeholder="votre e-mail" aria-label="Votre adresse e-mail" autocomplete="email" required>
           <button type="submit">M’abonner</button>
@@ -42,9 +41,23 @@ COLONNE = f"""    {DEBUT}
         <input type="hidden" name="html_type" value="simple">
         <p class="al-msg" role="alert" hidden></p>
       </form>
-    </div>
+"""
+
+COLONNE = f"""    {DEBUT}
+    <div class="footer-alertes" id="alertes" data-alertes>
+      <div class="footer-col-title">Alertes</div>
+      <p class="al-intro">Un mail à chaque nouveau sondage.</p>
+{FORMULAIRE}    </div>
     {FIN}
 """
+
+
+def bloc_accueil():
+    """Formulaire affiché sous le dernier sondage, sur l'accueil."""
+    return ('  <div class="ds-alerte" data-alertes>\n'
+            '    <p class="al-intro">Recevez un mail à chaque nouveau sondage</p>\n'
+            f'{FORMULAIRE}  </div>')
+
 
 BLOC = re.compile(r"[ ]*" + re.escape(DEBUT) + r".*?" + re.escape(FIN) + r"\n?", re.S)
 OUVERTURE = re.compile(r'<div class="footer-inner( al-grille)?">')
@@ -75,9 +88,10 @@ def injecter_page(html, prefixe):
     if "assets/alertes.css" not in html:
         lien = f'<link rel="stylesheet" href="{prefixe}assets/alertes.css?v=1">\n'
         html = html.replace("</head>", lien + "</head>", 1)
+    html = re.sub(r"assets/alertes\.js\?v=\d+", "assets/alertes.js?v=2", html)
     if "assets/alertes.js" not in html:
         k = html.rindex("</body>")
-        html = html[:k] + f'<script defer src="{prefixe}assets/alertes.js?v=1"></script>\n' + html[k:]
+        html = html[:k] + f'<script defer src="{prefixe}assets/alertes.js?v=2"></script>\n' + html[k:]
     return html
 
 

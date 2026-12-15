@@ -1,4 +1,4 @@
-/* Formulaire d'alertes du pied de page (scripts/build_alertes.py ; intégré en <style> par inline_css.py) */
+/* Formulaire d'alertes du pied de page ; celui de l'accueil est stylé dans index.html (scripts/build_alertes.py ; intégré en <style> par inline_css.py) */
 @media (min-width: 901px) {
   footer .footer-inner.al-grille { grid-template-columns: .9fr 1.3fr 1fr 1.3fr 1.2fr; }
 }

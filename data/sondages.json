@@ -1,5 +1,87 @@
 [
  {
+  "id": "opinionway-2026-12-15",
+  "institut": "OpinionWay",
+  "terrain_debut": "2026-12-14",
+  "terrain_fin": "2026-12-15",
+  "echantillon": 1032.0,
+  "url_source": "https://www.cnews.fr/france/2026-12-15/sondage-david-lisnard-donne-vainqueur-face-marine-le-pen-au-second-tour-de-la",
+  "hypotheses": [
+   {
+    "tour": 1,
+    "echantillon": null,
+    "candidats": [
+     "arthaud",
+     "attal",
+     "dupont-aignan",
+     "glucksmann",
+     "le-pen",
+     "lisnard",
+     "melenchon",
+     "philippe",
+     "retailleau",
+     "riner",
+     "roussel",
+     "villepin",
+     "zemmour"
+    ],
+    "scores": {
+     "arthaud": 1.0,
+     "melenchon": 19.0,
+     "roussel": 1.0,
+     "glucksmann": 12.0,
+     "attal": 2.0,
+     "philippe": 7.0,
+     "villepin": 2.0,
+     "retailleau": 3.0,
+     "lisnard": 18.0,
+     "dupont-aignan": 1.0,
+     "le-pen": 32.0,
+     "zemmour": 2.0,
+     "riner": 1.0
+    }
+   },
+   {
+    "tour": 2,
+    "echantillon": null,
+    "candidats": [
+     "glucksmann",
+     "le-pen"
+    ],
+    "scores": {
+     "glucksmann": 45.0,
+     "le-pen": 55.0
+    }
+   },
+   {
+    "tour": 2,
+    "echantillon": null,
+    "candidats": [
+     "le-pen",
+     "lisnard"
+    ],
+    "scores": {
+     "lisnard": 51.0,
+     "le-pen": 49.0
+    }
+   },
+   {
+    "tour": 2,
+    "echantillon": null,
+    "candidats": [
+     "le-pen",
+     "melenchon"
+    ],
+    "scores": {
+     "melenchon": 32.0,
+     "le-pen": 68.0
+    }
+   }
+  ],
+  "revid": 242342296,
+  "integre_le": "2026-12-16"
+ },
+ {
   "id": "elabe-2026-12-11",
   "institut": "Elabe",
   "commanditaire": "BFMTV et La Tribune Dimanche",

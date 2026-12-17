@@ -19,7 +19,7 @@ CANDIDATS_PATH = ROOT / "data" / "candidats.json"
 PHOTOS_PATH = ROOT / "data" / "photos.json"
 
 sys.path.insert(0, str(ROOT / "scripts"))
-from instituts import charger_referentiel, lien_institut
+from instituts import charger_referentiel, lien_institut, slug_institut
 import build_alertes
 from balise_time import time_tag, time_periode
 from site_template import photo_attrs
@@ -53,6 +53,18 @@ def date_lettres(iso):
 
 def fmt_pct(v):
     return f"{v:.1f}".replace(".", ",") + "\u00a0%"
+
+
+def fmt_score(v):
+    """Score d'un sondage à la française, sans « % » : « 31,5 »."""
+    return f"{v:.1f}".replace(".", ",")
+
+
+def fmt_pct_entier(v):
+    """Score de la moyenne arrondi à l'entier (0,5 vers le haut), comme le
+    <title> et la meta description (chiffres_moyenne.classement_moyenne) :
+    l'extrait Google et le titre donnent ainsi le même chiffre."""
+    return f"{int(v + 0.5)}\u00a0%"
 
 
 def fmt_ech(n):
@@ -128,33 +140,53 @@ def faits_premier_tour(series_data, sondages):
     }
 
 
-def generate_chapeau(series_data, sondages, candidats):
-    """Une phrase : le leader et ses deux suivants.
+def generate_chapeau(series_data, sondages, candidats, maj=None):
+    """Une phrase datée : le leader et ses deux suivants dans la moyenne, puis le
+    dernier sondage. Google la reprend comme extrait du résultat de l'accueil :
+    elle doit se lire seule et donner les mêmes chiffres que le <title>
+    (arrondis à l'entier).
 
     Seuls les candidats ayant au moins une mesure dans la fenêtre glissante
-    de 30 jours (§4 SPEC) sont retenus.
+    de 30 jours (§4 SPEC) sont retenus. `maj` : date ISO de mise à jour (celle
+    du compteur sous le H1), aujourd'hui par défaut.
     """
     faits = faits_premier_tour(series_data, sondages)
     if not faits:
         return '<p class="subtitle">Aucune donnée de premier tour disponible.</p>'
 
-    # Top 3 par score décroissant
     top = faits["top"]
-
-    # Phrase 1 : leader
     leader_cid, leader_v = top[0]
     leader_nom = candidate_full_name(leader_cid, candidats)
-    others = []
-    for cid, v in top[1:]:
-        others.append(f"{candidate_full_name(cid, candidats)} ({fmt_pct(v)})")
+    others = [f"{candidate_full_name(cid, candidats)} ({fmt_pct_entier(v)})"
+              for cid, v in top[1:]]
 
-    phrase1 = f"{leader_nom} est en tête avec {fmt_pct(leader_v)} des intentions de vote"
+    maj = maj or date.today().isoformat()
+    y, m, d = maj.split("-")
+    jour = "1er" if int(d) == 1 else str(int(d))
+    phrase1 = (f"Au {time_tag(maj, f'{jour} {MOIS[int(m) - 1]} {y}')}, {leader_nom} "
+               f"est en tête de la moyenne des sondages avec {fmt_pct_entier(leader_v)}")
     if others:
         phrase1 += f", devant {enumeration_fr(others)}"
     phrase1 += "."
 
-    # Accueil allégé : la phrase du leader suffit ; le nombre de sondages
-    # figure sous le graphique et dans la FAQ.
+    choix = sondage_affiche(sondages, candidats)
+    if choix:
+        latest = choix[0]
+        ref = charger_referentiel()
+        slug = slug_institut(latest["institut"], ref)
+        institut = ref[slug]["nom"] if slug else latest["institut"]
+        td, tf = latest["terrain_debut"], latest["terrain_fin"]
+        _, tm, tdj = tf.split("-")
+        fin = f"{int(tdj)} {MOIS[int(tm) - 1]}"
+        if td == tf:
+            periode = time_tag(tf, fin)
+        elif td[:7] == tf[:7]:
+            periode = time_periode(td, tf, str(int(td[8:])), fin, "-")
+        else:
+            periode = time_periode(td, tf, f"{int(td[8:])} {MOIS[int(td[5:7]) - 1]}",
+                                   fin, " - ")
+        phrase1 += f" Dernier sondage : {html_mod.escape(institut)}, {periode}."
+
     return f'<p class="subtitle">{phrase1}</p>'
 
 
@@ -283,7 +315,7 @@ def generate_bloc_dernier_sondage(sondages, candidats, series_data):
         meta_parts.append(f"{ech_str}\u00a0personnes")
     lines.append(f'    <span class="ds-meta">{" · ".join(meta_parts)}</span>')
     lines.append(
-        f'    <a href="sondages/{html_mod.escape(latest["id"])}.html" class="ds-fiche">Voir la fiche \u2192</a>'
+        f'    <a href="sondages/{html_mod.escape(latest["id"])}.html" class="ds-fiche" data-nosnippet>Voir la fiche \u2192</a>'
     )
     lines.append("  </div>")
 
@@ -298,7 +330,7 @@ def generate_bloc_dernier_sondage(sondages, candidats, series_data):
         lines.append('    <div class="ds-cand">')
         corps = [portrait(cid, c.get("nom", cid), couleur, photos),
                  f'<div class="ds-cand-name">{nom}</div>',
-                 f'<div class="ds-cand-score">{v:.1f}<span class="pct"> %</span></div>']
+                 f'<div class="ds-cand-score">{fmt_score(v)}<span class="pct"> %</span></div>']
         if cid in pages:
             lines.append(f'      <a class="ds-lien" href="{cid}.html">')
             lines.extend(f"        {x}" for x in corps)
@@ -319,7 +351,7 @@ def generate_bloc_dernier_sondage(sondages, candidats, series_data):
             nom = html_mod.escape(c.get("nom", cid))
             couleur = c.get("couleur", "#888")
             contenu = (f'<span class="ds-other-dot" style="background:{couleur}"></span>'
-                       f'{nom} <b>{v:.1f}\u00a0%</b>')
+                       f'{nom} <b>{fmt_score(v)}\u00a0%</b>')
             if cid in pages:
                 contenu = f'<a class="ds-lien" href="{cid}.html">{contenu}</a>'
             lines.append(f"    <span>{contenu}</span>")

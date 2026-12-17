@@ -119,6 +119,30 @@ def test_sha_vide():
     assert am.sha_vide("") and am.sha_vide("0" * 40) and not am.sha_vide("abc123")
 
 
+def _faux_brevo(statuts):
+    """Remplace appel_brevo : rend successivement les statuts donnés pour la campagne."""
+    suite = iter(statuts)
+    return lambda chemin, cle, donnees=None: {"status": next(suite)}
+
+
+def test_statut_brouillon_detecte():
+    vrai = am.appel_brevo
+    try:
+        am.appel_brevo = _faux_brevo(["draft"] * am.ESSAIS_STATUT)
+        assert am.statut_final("cle", 12, attendre=lambda s: None) == "draft"
+        am.appel_brevo = _faux_brevo(["draft", "in_process"])
+        assert am.statut_final("cle", 12, attendre=lambda s: None) == "in_process"
+    finally:
+        am.appel_brevo = vrai
+
+
+def test_credits_restants():
+    assert am.credits_restants({"plan": [{"type": "free", "creditsType": "sendLimit", "credits": 0},
+                                         {"type": "sms", "credits": 50}]}) == 0
+    assert am.credits_restants({"plan": [{"type": "free", "credits": 300}]}) == 300
+    assert am.credits_restants({}) is None
+
+
 if __name__ == "__main__":
     for nom, fn in list(globals().items()):
         if nom.startswith("test_"):

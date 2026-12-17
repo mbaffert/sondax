@@ -123,11 +123,18 @@ def inject_accueil(html_content, textes):
 
 
 TITRE_ACCUEIL = "Sondage présidentielle 2027 : moyenne et derniers sondages (màj {maj}) — sondax.fr"
-# Titre avec les chiffres : les deux premiers de la moyenne et la date, pour que le
-# résultat Google montre d'emblée « qui est à combien » (meilleur taux de clic).
-# Hors suffixe « — sondax.fr ». Sans chiffres ou en veille : TITRE_ACCUEIL.
-TITRE_ACCUEIL_CHIFFRES = "Sondage présidentielle 2027 : {chiffres} (au {maj})"
+# Titre avec les chiffres : les deux premiers de la moyenne, pour que le résultat
+# Google montre d'emblée « qui est à combien » (meilleur taux de clic). Google coupe
+# vers 60 caractères : l'ancien titre « … : Le Pen 32 %, Mélenchon 18 % (au 17/12)
+# — sondax.fr » s'affichait « … Mélenchon 18 ... », date perdue. On garde donc le
+# premier gabarit qui tient dans TITRE_MAX : avec la date si elle tient, sinon sans
+# (la date ouvre alors la phrase du bloc premier tour, que Google prend pour
+# extrait). Pas de suffixe « — sondax.fr » : Google affiche déjà le nom du site
+# au-dessus du titre. Sans chiffres ou en veille : TITRE_ACCUEIL, avec suffixe.
+TITRES_ACCUEIL_CHIFFRES = ("Sondage présidentielle 2027 au {maj} : {chiffres}",
+                           "Sondage présidentielle 2027 : {chiffres}")
 TITRE_NB = 2
+TITRE_MAX = 60
 DESCRIPTION_MAX = 160
 # Gabarit de la description : les chiffres de la moyenne Sondax d'abord, jamais retirés.
 DESCRIPTION_ACCUEIL = ("Sondage présidentielle 2027 : {chiffres} (moyenne Sondax au {maj}). "
@@ -192,15 +199,18 @@ def accueil_textes(sondages, candidats, referentiel, build_date, top=None):
 
     _, m, d = build_date.split("-")
     titre = TITRE_ACCUEIL.format(maj=f"{d}/{m}").removesuffix(" — sondax.fr")
+    suffixe = " — sondax.fr"
     if top and not veille.en_veille():
-        titre = TITRE_ACCUEIL_CHIFFRES.format(chiffres=phrase_chiffres(top[:TITRE_NB]),
-                                              maj=f"{int(d)}/{m}")
+        essais = [g.format(chiffres=phrase_chiffres(top[:nb]), maj=f"{int(d)}/{m}")
+                  for nb in range(TITRE_NB, 0, -1) for g in TITRES_ACCUEIL_CHIFFRES]
+        titre = next((t for t in essais if len(t) <= TITRE_MAX), essais[-1])
+        suffixe = ""
         description = description_accueil(top, f"{int(d)}/{m}", institut, dates)
     else:
         description = premier_qui_tient(DESCRIPTION_ACCUEIL_VEILLE, DESCRIPTION_MAX)
     titre, description = html_mod.escape(titre), html_mod.escape(description)
     return {
-        r'<title>.*?</title>': f'<title>{titre} — sondax.fr</title>',
+        r'<title>.*?</title>': f'<title>{titre}{suffixe}</title>',
         r'<meta name="description" content="[^"]*">': f'<meta name="description" content="{description}">',
         r'<meta property="og:title" content="[^"]*">': f'<meta property="og:title" content="{titre}">',
         r'<meta property="og:description" content="[^"]*">': f'<meta property="og:description" content="{description}">',

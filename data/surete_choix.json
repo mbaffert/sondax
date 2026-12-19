@@ -92,6 +92,54 @@
       "url_rapport": "https://www.ifopgroup.com/wp-content/uploads/2026/12/123014-resultats-ensemble.pdf",
       "page_pdf": 9,
       "notice": null
+    },
+    {
+      "id": "ifop-2026-12-16",
+      "institut": "ifop",
+      "commanditaires": [
+        "lci",
+        "le-figaro",
+        "sud-radio"
+      ],
+      "terrain_debut": "2026-12-14",
+      "terrain_fin": "2026-12-16",
+      "publiee_le": "2026-12-16",
+      "echantillon": 1703,
+      "dont_inscrits": 1605,
+      "effectifs_utiles": null,
+      "question": "Diriez-vous que vous êtes sûr(e) de votre choix ou que vous pouvez encore changer d’avis ?",
+      "items": [
+        "Sûr(e) de mon choix"
+      ],
+      "base": null,
+      "configuration": "ifop-t1-elargie",
+      "configuration_libelle": "1er tour, hypothèse élargie",
+      "configuration_note": "offre la plus large testée, avec T. Riner et N. Polony",
+      "nb_configurations_t1": 4,
+      "ensemble": 70,
+      "candidats": {
+        "le-pen": 87,
+        "melenchon": 79,
+        "zemmour": 79,
+        "dupont-aignan": 73,
+        "glucksmann": 66,
+        "riner": 55,
+        "attal": 54,
+        "philippe": 51,
+        "retailleau": 51,
+        "lisnard": 51,
+        "roussel": 41,
+        "polony": 40,
+        "villepin": 24
+      },
+      "omis": [
+        "arthaud"
+      ],
+      "omis_motif": "non publié par l'institut",
+      "url_publication": "https://www.ifopgroup.com/article/lintention-de-vote-a-lelection-presidentielle-2027/",
+      "url_rapport": "https://www.ifopgroup.com/wp-content/uploads/2026/12/123025-resultats-ensemble.pdf",
+      "page_pdf": 8,
+      "notice": null
     }
   ]
 }

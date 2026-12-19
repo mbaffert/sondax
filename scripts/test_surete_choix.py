@@ -52,7 +52,7 @@ def rejette(data, morceau):
 
 def test_donnees_reelles_valides():
     assert sc.valider(REEL, CANDIDATS)
-    assert [v["id"] for v in REEL["vagues"]] == ["ifop-2026-11-16", "ifop-2026-12-09"]
+    assert [v["id"] for v in REEL["vagues"]] == ["ifop-2026-11-16", "ifop-2026-12-09", "ifop-2026-12-16"]
     v = REEL["vagues"][0]
     assert v["institut"] == "ifop" and v["commanditaires"] == ["tf1", "lci", "le-figaro", "sud-radio"]
     assert (v["terrain_debut"], v["terrain_fin"], v["publiee_le"]) == ("2026-11-13", "2026-11-16", "2026-11-18")
@@ -78,7 +78,8 @@ def test_vague_ifop_decembre():
 
 
 def test_vue_decembre_evolutions_contre_novembre():
-    vue = sc.vue(REEL, dt.date(2026, 12, 12), CANDIDATS)
+    dec9 = {**REEL, "vagues": REEL["vagues"][:2]}
+    vue = sc.vue(dec9, dt.date(2026, 12, 12), CANDIDATS)
     assert vue["vague"]["id"] == "ifop-2026-12-09"
     assert vue["precedente"]["id"] == "ifop-2026-11-16"
     ev = vue["evolutions"]
@@ -91,6 +92,22 @@ def test_vue_decembre_evolutions_contre_novembre():
     assert sc.ligne_fiche(vue, "tondelier", "f") == ""
     bloc = bi.generate_bloc(vue, CANDIDATS)
     assert "Évolution" in bloc and "LCI et Sud Radio, 7-9 déc." in bloc
+
+
+def test_vague_ifop_mi_decembre_hypothese_elargie():
+    v = REEL["vagues"][2]
+    assert v["configuration"] == "ifop-t1-elargie" and v["page_pdf"] == 8
+    assert (v["terrain_debut"], v["terrain_fin"], v["echantillon"], v["dont_inscrits"]) == (
+        "2026-12-14", "2026-12-16", 1703, 1605)
+    assert v["commanditaires"] == ["lci", "le-figaro", "sud-radio"] and v["omis"] == ["arthaud"]
+    assert v["ensemble"] == 70 and len(v["candidats"]) == 13
+    assert (v["candidats"]["le-pen"], v["candidats"]["villepin"], v["candidats"]["riner"]) == (87, 24, 55)
+    vue = sc.vue(REEL, dt.date(2026, 12, 19), CANDIDATS)
+    assert vue["vague"]["id"] == "ifop-2026-12-16"
+    assert vue["precedente"] is None, "autre hypothèse : pas d'évolution"
+    assert "Évolution" not in bi.generate_bloc(vue, CANDIDATS)
+    assert sc.ligne_fiche(vue, "riner", "m") and sc.ligne_fiche(vue, "polony", "f")
+    assert sc.ligne_fiche(vue, "tondelier", "f") == ""
 
 
 def test_aucune_evolution_stockee():

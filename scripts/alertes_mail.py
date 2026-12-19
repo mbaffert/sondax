@@ -16,7 +16,9 @@ Seule la clé API est secrète (BREVO_API_KEY). Sans clé, ou avec --dry-run :
 aucun appel réseau, l'aperçu est écrit dans data/derived/alerte_apercu.html
 et affiché sur la sortie standard.
 
-Sortie 0 quand il n'y a rien à envoyer ; 1 si l'API Brevo refuse l'envoi.
+Après sendNow, le statut de la campagne est relu : Brevo peut accepter l'envoi et
+la laisser en brouillon (quota épuisé). Sortie 0 quand il n'y a rien à envoyer ou
+que la campagne est partie ; 1 si Brevo refuse l'envoi ou si elle reste en brouillon.
 """
 
 import argparse
@@ -28,6 +30,7 @@ import pathlib
 import re
 import subprocess
 import sys
+import time
 import urllib.error
 import urllib.request
 from zoneinfo import ZoneInfo
@@ -165,13 +168,57 @@ def corps_texte(sondages):
 
 # --- Envoi Brevo ------------------------------------------------------------
 
-def appel_brevo(chemin, cle, donnees):
+def appel_brevo(chemin, cle, donnees=None):
+    """POST avec `donnees`, GET sans."""
+    corps = None if donnees is None else json.dumps(donnees).encode("utf-8")
     req = urllib.request.Request(
-        f"{API}{chemin}", data=json.dumps(donnees).encode("utf-8"), method="POST",
+        f"{API}{chemin}", data=corps, method="GET" if donnees is None else "POST",
         headers={"api-key": cle, "content-type": "application/json", "accept": "application/json"})
     with urllib.request.urlopen(req, timeout=30) as rep:
         brut = rep.read().decode("utf-8")
     return json.loads(brut) if brut else {}
+
+
+# Statuts Brevo d'une campagne réellement partie (ou en train de partir).
+STATUTS_PARTIS = {"sent", "queued", "in_process"}
+ESSAIS_STATUT = 6                          # relectures du statut après sendNow
+PAUSE_STATUT = 5                           # secondes entre deux relectures
+
+
+def credits_restants(compte):
+    """Crédits d'envoi d'e-mails restants d'après GET /account, ou None si illisible."""
+    total = None
+    for offre in compte.get("plan") or []:
+        if offre.get("type") == "sms":
+            continue
+        if isinstance(offre.get("credits"), (int, float)):
+            total = (total or 0) + offre["credits"]
+    return total
+
+
+def verifier_quota(cle):
+    """Avertit (sans bloquer) quand les crédits restants ne couvrent pas la liste."""
+    try:
+        credits = credits_restants(appel_brevo("/account", cle))
+        abonnes = appel_brevo(f"/contacts/lists/{liste_id()}", cle).get("uniqueSubscribers")
+    except (urllib.error.URLError, OSError, ValueError):
+        return
+    print(f"Brevo : {credits} crédits d'envoi restants, {abonnes} abonnés sur la liste {liste_id()}.")
+    if isinstance(credits, (int, float)) and isinstance(abonnes, int) and credits < abonnes:
+        print(f"::warning::Crédits Brevo insuffisants ({credits} pour {abonnes} abonnés) : "
+              "la campagne risque de rester en brouillon.")
+
+
+def statut_final(cle, identifiant, attendre=time.sleep):
+    """Statut de la campagne une fois sortie du brouillon, ou le dernier lu."""
+    statut = None
+    for essai in range(ESSAIS_STATUT):
+        statut = appel_brevo(f"/emailCampaigns/{identifiant}", cle).get("status")
+        if statut in STATUTS_PARTIS:
+            return statut
+        if essai < ESSAIS_STATUT - 1:
+            attendre(PAUSE_STATUT)
+    return statut
 
 
 def envoyer(sondages, sujet, html, cle):
@@ -221,15 +268,23 @@ def main(argv=None):
         print(f"Objet : {sujet}\n\n--- HTML ---\n{html}\n\n--- Texte ---\n{corps_texte(sondages)}")
         return 0
 
+    verifier_quota(cle)
     try:
         identifiant = envoyer(sondages, sujet, html, cle)
+        # sendNow peut répondre 204 et laisser la campagne en brouillon (quota épuisé,
+        # 17/12/2026) : seul le statut relu dit si elle est vraiment partie.
+        statut = statut_final(cle, identifiant)
     except urllib.error.HTTPError as e:
         print(f"::error::Brevo a refusé l'envoi : HTTP {e.code} {e.read().decode('utf-8', 'replace')[:300]}")
         return 1
     except (urllib.error.URLError, OSError) as e:
         print(f"::error::Brevo injoignable : {e}")
         return 1
-    print(f"Campagne Brevo {identifiant} envoyée : « {sujet} »")
+    if statut not in STATUTS_PARTIS:
+        print(f"::error::Campagne Brevo {identifiant} non partie (statut « {statut} ») : "
+              "vérifier les crédits Brevo puis l'envoyer depuis app.brevo.com.")
+        return 1
+    print(f"Campagne Brevo {identifiant} partie (statut « {statut} ») : « {sujet} »")
     return 0
 
 

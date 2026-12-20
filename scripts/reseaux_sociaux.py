@@ -21,8 +21,8 @@ Veille électorale (loi du 19 juillet 1977, SPEC §10) : rien n'est publié la v
 ni le jour d'un tour.
 
 Secrets (variables d'environnement) ; une plateforme sans ses secrets est sautée :
-    X_CLIENT_ID, X_CLIENT_SECRET, X_REFRESH_TOKEN   OAuth 2.0 de l'appli X, autorisée
-        par @Sondax_Fr avec scripts/x_autoriser.py. X fait tourner le refresh token
+    X_CLIENT_ID, X_REFRESH_TOKEN   OAuth 2.0 de l'appli X (client public, sans secret client),
+        autorisée par @Sondax_Fr avec scripts/x_autoriser.py. X fait tourner le refresh token
         à chaque usage : le nouveau est écrit dans le fichier X_REFRESH_TOKEN_SORTIE,
         que le workflow réenregistre aussitôt comme secret.
     BLUESKY_HANDLE, BLUESKY_APP_PASSWORD             mot de passe d'application Bluesky.
@@ -245,12 +245,11 @@ def octets_en_ligne(chemin):
 class X:
     """Client X API v2, OAuth 2.0 utilisateur (refresh token tournant)."""
 
-    def __init__(self, client_id, client_secret, refresh_token, sortie_token):
-        basic = base64.b64encode(f"{client_id}:{client_secret}".encode()).decode()
+    def __init__(self, client_id, refresh_token, sortie_token):
         corps = urllib.parse.urlencode({"grant_type": "refresh_token", "refresh_token": refresh_token,
                                         "client_id": client_id}).encode()
         rep = json.loads(requete(f"{X_API}/oauth2/token", brut=corps, entetes={
-            "Authorization": f"Basic {basic}", "Content-Type": "application/x-www-form-urlencoded"}))
+            "Content-Type": "application/x-www-form-urlencoded"}))
         # Le refresh token reçu remplace l'ancien, aussitôt invalidé : à enregistrer avant tout.
         if sortie_token and rep.get("refresh_token"):
             pathlib.Path(sortie_token).write_text(rep["refresh_token"], encoding="utf-8")
@@ -338,10 +337,9 @@ def clients(dry_run):
     """[(nom, client ou None)] ; None : plateforme sautée (dry-run ou secrets absents)."""
     env = os.environ.get
     sortie = []
-    if not dry_run and env("X_CLIENT_ID") and env("X_CLIENT_SECRET") and env("X_REFRESH_TOKEN"):
+    if not dry_run and env("X_CLIENT_ID") and env("X_REFRESH_TOKEN"):
         try:
-            sortie.append(("X", X(env("X_CLIENT_ID"), env("X_CLIENT_SECRET"), env("X_REFRESH_TOKEN"),
-                                  env("X_REFRESH_TOKEN_SORTIE"))))
+            sortie.append(("X", X(env("X_CLIENT_ID"), env("X_REFRESH_TOKEN"), env("X_REFRESH_TOKEN_SORTIE"))))
         except urllib.error.HTTPError as e:
             print(f"::error::X refuse le refresh token : HTTP {e.code} {e.read().decode('utf-8', 'replace')[:300]}"
                   " — relancer scripts/x_autoriser.py")

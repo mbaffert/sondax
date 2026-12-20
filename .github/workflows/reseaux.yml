@@ -47,8 +47,8 @@ jobs:
           AVANT: ${{ inputs.avant }}
           FORMAT: ${{ inputs.format }}
           APERCU: ${{ inputs.apercu }}
-          X_CLIENT_ID: ${{ secrets.X_CLIENT_ID }}
-          X_CLIENT_SECRET: ${{ secrets.X_CLIENT_SECRET }}
+          # ID client de l'appli X (client public : pas de secret client, l'ID n'est pas confidentiel).
+          X_CLIENT_ID: QXdTWW51dXUwMURIQ21Yb21YNVo6MTpjaQ
           # Sans SECRETS_PAT, le nouveau refresh token ne pourrait pas être réenregistré :
           # X est alors sauté plutôt que de perdre l'autorisation.
           X_REFRESH_TOKEN: ${{ secrets.SECRETS_PAT && secrets.X_REFRESH_TOKEN || '' }}

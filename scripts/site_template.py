@@ -185,7 +185,7 @@ def render_page(*, title, meta_description, canonical, body_content,
 
 <div id="site-header" class="sh"></div>
 <script defer src="{p}assets/header-data.js?v=3"></script>
-<script defer src="{p}assets/header.js?v=9"></script>
+<script defer src="{p}assets/header.js?v=10"></script>
 
 {body_content}
 

@@ -384,6 +384,23 @@ def publier(posts, dry_run):
     return echecs
 
 
+def verifier():
+    """Connexion à chaque plateforme, sans publier : compte utilisé ou erreur."""
+    echecs = 0
+    cibles = clients(False)
+    if not cibles:
+        print("Aucun secret de réseau social : rien à vérifier.")
+    for nom, client in cibles:
+        if client == "erreur":
+            echecs += 1
+        elif nom == "X":
+            moi = json.loads(requete(f"{X_API}/users/me", entetes=client._entetes()))
+            print(f"X : connecté en tant que @{moi['data']['username']}")
+        else:
+            print(f"Bluesky : connecté en tant que @{client.handle}")
+    return 1 if echecs else 0
+
+
 def posts_modele():
     partage = json_en_ligne("partage/modele.json")
     texte = post_modele(partage)
@@ -405,10 +422,14 @@ def main(argv=None):
     g = p.add_mutually_exclusive_group(required=True)
     g.add_argument("--nouveaux", action="store_true", help="nouveaux sondages et mouvement du modèle")
     g.add_argument("--hebdo", action="store_true", help="post hebdomadaire (modèle ou Rétro-Sondax)")
+    g.add_argument("--verifier", action="store_true", help="vérifie les accès sans rien publier")
     p.add_argument("--avant", default="", help="sha de main avant la collecte (avec --nouveaux)")
     p.add_argument("--format", choices=["modele", "retro"], help="avec --hebdo : impose le format")
     p.add_argument("--dry-run", action="store_true", help="aucun appel aux réseaux sociaux")
     a = p.parse_args(argv)
+
+    if a.verifier:
+        return verifier()
 
     aujourd_hui = datetime.datetime.now(ZoneInfo("Europe/Paris")).date()
     if veille.en_veille(aujourd_hui):

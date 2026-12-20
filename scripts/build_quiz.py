@@ -41,7 +41,7 @@ BASE_URL = "https://sondax.fr/quiz/"
 
 NB_THEMES, NB_CHOIX, NB_ECRAN = 5, 3, 10
 BAREME = (3, 2, 1)
-VERSION_ASSETS = 7
+VERSION_ASSETS = 8
 
 MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août",
         "septembre", "octobre", "novembre", "décembre"]
@@ -140,14 +140,79 @@ def donnees_jeu(props, candidats, photos):
     }
 
 
-def corps_jeu(nb_props, nb_cands):
+# Questions fréquentes de l'accueil du test : texte lisible par Google, pour les
+# recherches « pour qui voter en 2027 », « test pour qui voter », « quiz présidentielle ».
+FAQ_TEST = [
+    ("Comment savoir pour qui voter en 2027 ?",
+     "Le plus sûr est de comparer ce que proposent les candidats sur les sujets qui comptent pour vous. "
+     "Ce test, ou quiz, le fait à l’aveugle : vous choisissez des propositions sans savoir qui les porte, "
+     "puis on révèle les candidats dont vous êtes le plus proche. C’est un point de départ pour aller "
+     "lire leurs programmes, pas une consigne de vote."),
+    ("Le test est-il neutre ?",
+     "Les propositions sont présentées sans nom ni parti et les thèmes dans un ordre tiré au hasard à "
+     "chaque partie. Le calcul est le même pour tous les candidats : {b1}, {b2} ou {b3} point au candidat "
+     "qui porte la proposition que vous classez 1re, 2e ou 3e."),
+    ("D’où viennent les propositions ?",
+     "Des programmes, sites officiels et déclarations publiques des {nb_cands} candidats déclarés. "
+     "Chaque proposition est reliée à sa source, consultable sur la page des propositions. "
+     "La base est complétée chaque semaine au fil des annonces de campagne."),
+    ("Combien de temps dure le test ?",
+     "Environ 3 minutes : vous choisissez {nb_themes} thèmes sur {nb_total_themes}, puis, pour chacun, "
+     "vous classez les {nb_choix} propositions qui vous parlent le plus parmi une dizaine."),
+    ("Faut-il donner son nom ou son e-mail ?",
+     "Non. Le test se fait sans compte ni inscription, et le résultat s’affiche tout de suite. "
+     "Vous pouvez le partager si vous le souhaitez."),
+]
+
+
+def bloc_explications(data):
+    """Texte sous le bouton « Commencer » : étapes, thèmes, candidats, questions
+    fréquentes. Dans l'écran d'accueil, il disparaît avec lui quand la partie commence."""
+    themes = "".join(f"<li>{e(t['nom'])}</li>" for t in data["themes"])
+    cands = sorted(data["cands"].items(), key=lambda kv: kv[1]["tri"])
+    lis = []
+    for cid, f in cands:
+        nom = e(f["nom"])
+        lis.append(f'<li><a href="../{cid}.html">{nom}</a></li>' if (SITE / f"{cid}.html").exists()
+                   else f"<li><span>{nom}</span></li>")
+    vals = {"nb_cands": len(cands), "nb_themes": NB_THEMES, "nb_total_themes": len(data["themes"]),
+            "nb_choix": NB_CHOIX, "b1": BAREME[0], "b2": BAREME[1], "b3": BAREME[2]}
+    faq = "".join(f'<details class="qz-q"><summary>{e(q)}</summary><p>{e(r.format(**vals))}</p></details>'
+                  for q, r in FAQ_TEST)
+    return f'''<div class="qz-explications">
+      <section aria-labelledby="qz-x-titre">
+        <h2 id="qz-x-titre">Un test pour savoir pour qui voter en 2027</h2>
+        <p>Ce test vous aide à voir de quels candidats à la présidentielle vous êtes le plus proche, à partir de leurs propositions et non de leur image.</p>
+        <ol class="qz-x-etapes">
+          <li><b>Choisissez {NB_THEMES} thèmes</b><span>parmi {len(data["themes"])}, ceux qui comptent le plus pour vous.</span></li>
+          <li><b>Classez {NB_CHOIX} propositions</b><span>par thème, sans savoir quel candidat les porte.</span></li>
+          <li><b>Découvrez vos candidats</b><span>avec, pour chaque proposition, son auteur et sa source.</span></li>
+        </ol>
+      </section>
+      <section aria-labelledby="qz-x-themes">
+        <h2 id="qz-x-themes">Les {len(data["themes"])} thèmes du test</h2>
+        <ul class="qz-x-puces">{themes}</ul>
+      </section>
+      <section aria-labelledby="qz-x-cands">
+        <h2 id="qz-x-cands">Les {len(cands)} candidats du test</h2>
+        <p>Leur page Sondax donne leurs intentions de vote et leur électorat.</p>
+        <ul class="qz-x-puces qz-x-cands">{"".join(lis)}</ul>
+      </section>
+      <section aria-labelledby="qz-x-faq">
+        <h2 id="qz-x-faq">Questions fréquentes</h2>
+        {faq}
+      </section>
+    </div>'''
+
+
+def corps_jeu(nb_props, nb_cands, explications=""):
     return f'''<main class="quiz" id="quiz">
   <section class="qz-ecran is-on" id="qz-accueil" aria-labelledby="qz-titre">
     <div class="qz-hero">
-      <span class="qz-sticker">Le quiz Sondax</span>
+      <span class="qz-sticker">Le test Sondax</span>
       <h1 id="qz-titre" tabindex="-1">Pour qui voter en 2027&nbsp;? <span class="qz-mark">Le test</span></h1>
       <p class="qz-lead">Choisissez les propositions qui vous parlent, sans savoir qui les porte. À la fin, on révèle les candidats derrière vos choix.</p>
-      <ul class="qz-stats" aria-label="Le quiz en bref">
+      <ul class="qz-stats" aria-label="Le test en bref">
         <li><b>5</b><span>thèmes</span></li>
         <li><b>15</b><span>propositions</span></li>
         <li><b>3</b><span>minutes</span></li>
@@ -155,7 +220,8 @@ def corps_jeu(nb_props, nb_cands):
       <button type="button" class="qz-btn qz-btn-grand" id="qz-commencer" disabled>Commencer</button>
       <p class="qz-liens"><a href="methode.html">Comment ça marche&nbsp;?</a><span aria-hidden="true">·</span><a href="propositions.html">Les {nb_props} propositions</a></p>
     </div>
-    <noscript><p class="qz-noscript">Le quiz a besoin de JavaScript. Vous pouvez consulter <a href="propositions.html">toutes les propositions et leurs candidats</a>.</p></noscript>
+    {explications}
+    <noscript><p class="qz-noscript">Le test a besoin de JavaScript. Vous pouvez consulter <a href="propositions.html">toutes les propositions et leurs candidats</a>.</p></noscript>
   </section>
   <section class="qz-ecran" id="qz-themes" aria-labelledby="qz-themes-titre" hidden></section>
   <section class="qz-ecran" id="qz-jeu" aria-labelledby="qz-jeu-titre" hidden></section>
@@ -171,7 +237,7 @@ def page_jeu(data):
     desc = ("Vous ne savez pas pour qui voter ? Ce test vous fait choisir des propositions anonymes "
             "sur 5 thèmes, puis révèle le candidat 2027 dont vous êtes le plus proche.")
     extra = f'<link rel="stylesheet" href="../assets/quiz.css?v={VERSION_ASSETS}">'
-    body = (corps_jeu(len(data["props"]), len(data["cands"]))
+    body = (corps_jeu(len(data["props"]), len(data["cands"]), bloc_explications(data))
             + f'\n<script type="application/json" id="quiz-data">{payload}</script>'
             + f'\n<script defer src="../assets/quiz.js?v={VERSION_ASSETS}"></script>')
     return render_page(title=titre, meta_description=e(desc), canonical=BASE_URL,
@@ -216,9 +282,9 @@ def page_propositions(props, candidats):
 
     body = f'''<main class="quiz qz-doc">
   <nav class="fil" aria-label="Fil d'Ariane"><a href="../">Sondax</a> › <a href="./">Pour qui voter en 2027&nbsp;?</a> › Toutes les propositions</nav>
-  <h1>Toutes les propositions du quiz</h1>
+  <h1>Toutes les propositions du test</h1>
   <p class="qz-chapo">{n_total} propositions courtes, réécrites à partir des programmes et sites officiels des candidats,
-  dont {n_jouables} sont tirées au hasard dans le <a href="./">quiz</a>. Chacune renvoie vers sa source.</p>
+  dont {n_jouables} sont tirées au hasard dans le <a href="./">test « Pour qui voter en 2027 ? »</a>. Chacune renvoie vers sa source.</p>
   <p class="qz-maj">Base mise à jour le {date_longue(props["mis_a_jour"])}. Elle est complétée chaque semaine au fil de la publication
   des programmes&nbsp;; pour la plupart des candidats, ces programmes sont encore incomplets.</p>
   <div class="qz-filtre">
@@ -228,10 +294,10 @@ def page_propositions(props, candidats):
   </div>
   <nav class="qz-sommaire" aria-label="Thèmes">{sommaire}</nav>
   {"".join(sections)}
-  <p class="qz-fin"><a class="qz-btn" href="./">Jouer au quiz</a> <a class="qz-btn qz-btn-ghost" href="methode.html">Comment ça marche&nbsp;?</a></p>
+  <p class="qz-fin"><a class="qz-btn" href="./">Faire le test</a> <a class="qz-btn qz-btn-ghost" href="methode.html">Comment ça marche&nbsp;?</a></p>
 </main>'''
     titre = "Toutes les propositions des candidats à la présidentielle 2027 — Test pour qui voter, sondax.fr"
-    desc = (f"Les {n_total} propositions du quiz Sondax, classées par thème, avec le ou les candidats "
+    desc = (f"Les {n_total} propositions du test Sondax, classées par thème, avec le ou les candidats "
             "qui les portent et le lien vers leur source.")
     extra = f'<link rel="stylesheet" href="../assets/quiz.css?v={VERSION_ASSETS}">'
     body += f'\n<script defer src="../assets/quiz.js?v={VERSION_ASSETS}"></script>'
@@ -267,7 +333,7 @@ def page_methode(props, progs, candidats):
     body = f'''<main class="quiz qz-doc">
   <nav class="fil" aria-label="Fil d'Ariane"><a href="../">Sondax</a> › <a href="./">Pour qui voter en 2027&nbsp;?</a> › Comment ça marche</nav>
   <h1>Comment ça marche&nbsp;?</h1>
-  <p class="qz-chapo">Le <a href="./">quiz</a> vous fait choisir des propositions sans vous dire qui les porte.
+  <p class="qz-chapo">Le <a href="./">test</a> vous fait choisir des propositions sans vous dire qui les porte.
   Voici d'où elles viennent et comment le résultat est calculé.</p>
 
   <div class="qz-etapes">
@@ -283,7 +349,7 @@ def page_methode(props, progs, candidats):
     ils partagent la même proposition. Toutes s'affichent de la même façon, sans couleur de camp.</p></section>
 
     <section><h2><span class="qz-num">3</span>Comment sont-elles tirées&nbsp;?</h2>
-    <p>Vous choisissez 5 thèmes parmi 10, présentés dans un ordre tiré au hasard. Pour chaque thème, le quiz tire
+    <p>Vous choisissez 5 thèmes parmi 10, présentés dans un ordre tiré au hasard. Pour chaque thème, le test tire
     {NB_ECRAN} propositions au hasard, en en prenant au plus une par candidat&nbsp;: aucun candidat n'est
     surreprésenté. S'il y a moins de {NB_ECRAN} candidats sur un thème, certains en ont une deuxième, tirée au hasard.
     Le bouton «&nbsp;Autres propositions&nbsp;» refait le tirage.</p></section>
@@ -297,7 +363,7 @@ def page_methode(props, progs, candidats):
     <section><h2><span class="qz-num">5</span>Les limites</h2>
     <p>Un candidat qui n'a rien publié sur un thème ne peut pas marquer de points sur ce thème. Or les programmes sont encore
     incomplets pour la plupart des candidats ({n_complets} sur {len(declares)} ont publié un programme complet)&nbsp;: la base
-    est complétée chaque semaine. Le quiz est un jeu pour découvrir les propositions, pas une consigne de vote.</p></section>
+    est complétée chaque semaine. Le test est un jeu pour découvrir les propositions, pas une consigne de vote.</p></section>
 
     <section><h2><span class="qz-num">6</span>Vos réponses restent anonymes</h2>
     <p>Le calcul se fait entièrement dans votre navigateur. Pour savoir quels thèmes intéressent et quels résultats sortent,
@@ -310,7 +376,7 @@ def page_methode(props, progs, candidats):
   <p class="qz-maj">Sources à jour au {date_longue(progs["mis_a_jour"])}&nbsp;; propositions mises à jour le {date_longue(props["mis_a_jour"])}.
   <a href="propositions.html">Voir toutes les propositions</a>.</p>
   <div class="qz-cands">{"".join(blocs)}</div>
-  <p class="qz-fin"><a class="qz-btn" href="./">Jouer au quiz</a> <a class="qz-btn qz-btn-ghost" href="propositions.html">Toutes les propositions</a></p>
+  <p class="qz-fin"><a class="qz-btn" href="./">Faire le test</a> <a class="qz-btn qz-btn-ghost" href="propositions.html">Toutes les propositions</a></p>
 </main>'''
     titre = "Test « Pour qui voter en 2027 ? » : comment ça marche — sondax.fr"
     desc = ("Origine des propositions, tirage au hasard, barème 3-2-1, limites et confidentialité : "

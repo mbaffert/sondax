@@ -408,6 +408,32 @@ def descriptions_meta(nom, dernier):
           f"Intentions de vote, second tour et électorat.")
     return html_mod.escape(desc, quote=True), html_mod.escape(og, quote=True)
 
+# Mêmes abréviations que le bloc « Dernier sondage » de l'accueil (MOIS_ABBREV)
+MOIS_COURTS_TITRE = ['janv.', 'fév.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août',
+                     'sept.', 'oct.', 'nov.', 'déc.']
+TITRE_MAX = 60   # Google coupe vers 60 caractères (même règle que le titre de l'accueil)
+
+
+def titre_page(slug, nom, dernier):
+    """<title> d'une page candidat, texte brut. Avec un dernier sondage, le score
+    et sa source y figurent, pour que le résultat Google dise d'emblée « combien »
+    (comme le titre de l'accueil) : on garde le premier gabarit qui tient en
+    TITRE_MAX, de « Sondage X 2027 : 17 % (dernier sondage Ifop, 30 nov.) » à
+    « Sondage X 2027 : 17 % ». Sans sondage, candidat retiré ou en veille
+    électorale (loi de 1977) : l'ancien titre sans chiffre, suffixé « — sondax.fr »."""
+    import veille
+    sans_chiffre = f"{nom} : sondages présidentielle 2027 — sondax.fr"
+    if not dernier or REFERENTIEL.get(slug, {}).get("retire_le") or veille.en_veille():
+        return sans_chiffre
+    institut, _, fin, score = dernier
+    jour = dt.date.fromisoformat(fin)
+    date = f"{jour.day}{'er' if jour.day == 1 else ''} {MOIS_COURTS_TITRE[jour.month - 1]}"
+    tete = f"Sondage {nom} 2027 : {fmt_score(score).replace(chr(160), ' ')}"
+    essais = [f"{tete} (dernier sondage {institut}, {date})", f"{tete} ({institut}, {date})",
+              f"{tete} ({date})", tete]
+    return next((t for t in essais if len(t) <= TITRE_MAX), essais[-1])
+
+
 def page(slug, fiche, serie, bruts, n_sondages, crois, base, rangs, ecart_devant,
          duels=None, noms=None, pages=None, succession=None, derniers="", dernier=None,
          faq="", recents="", surete=""):
@@ -444,12 +470,13 @@ def page(slug, fiche, serie, bruts, n_sondages, crois, base, rangs, ecart_devant
 
     bio = "".join(f"<li>{baliser_dates(x)}</li>" for x in fiche["bio"])
     meta_desc, og_desc = descriptions_meta(nom, dernier)
+    titre = titre_page(slug, nom, dernier)
     return f'''<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{nom} : sondages présidentielle 2027 — sondax.fr</title>
+<title>{html_mod.escape(titre)}</title>
 <meta name="description" content="{meta_desc}">
 <link rel="canonical" href="https://sondax.fr/{slug}.html">
-<meta property="og:title" content="{nom} — sondages présidentielle 2027">
+<meta property="og:title" content="{html_mod.escape(titre.removesuffix(' — sondax.fr'), quote=True)}">
 <meta property="og:description" content="{og_desc}">
 <meta property="og:type" content="article">
 {head_commun()}

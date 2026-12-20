@@ -236,16 +236,16 @@ NAV_ITEMS = [
     ("Instituts", "instituts.html", ["instituts.html"], None),
     ("Élections passées", "precedentes-elections.html", ["precedentes-elections.html"], "presidentielle-"),
     ("Simulateur", "simulateur.html", ["simulateur.html"], None),
-    ("Quiz", "quiz/", [], None),
+    ("Test", "quiz/", [], None),
     ("Modèle Sondax", "modele-sondax.html", ["modele-sondax.html"], None),
 ]
 
 # Rubriques signalées par une pastille « Nouveau » dans le bandeau.
-NOUVEAUTES = {"Simulateur", "Quiz"}
+NOUVEAUTES = {"Simulateur", "Test"}
 PASTILLE_NOUVEAU = '<span class="sh-new">Nouveau</span>'
 
 SOUS_DOSSIERS = ("second-tour", "sondages", "instituts", "candidats", "partage", "quiz")
-RUBRIQUES = {"sondages": "Tous les sondages", "instituts": "Instituts", "quiz": "Quiz"}
+RUBRIQUES = {"sondages": "Tous les sondages", "instituts": "Instituts", "quiz": "Test"}
 
 
 def compte_a_rebours(premier_tour, second_tour, aujourd_hui):

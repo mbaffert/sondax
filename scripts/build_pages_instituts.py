@@ -155,6 +155,87 @@ def chapeau(inst, liste):
     return " ".join(phrases).replace(" :", "\u00a0:")
 
 
+# ---------- dernier sondage (haut de page et <title>) ----------
+
+MOIS_COURTS = ["janv.", "fév.", "mars", "avr.", "mai", "juin",
+               "juil.", "août", "sept.", "oct.", "nov.", "déc."]
+TITRE_MAX = 60     # Google coupe vers 60 caractères (même règle que l'accueil)
+TITRE_NB = 2       # candidats cités dans le titre
+NB_DERNIER = 5     # candidats listés dans le bloc « Dernier sondage »
+
+
+def fmt_pct(v):
+    """31.0 → « 31 % », 17.5 → « 17,5 % » (espace insécable)."""
+    v = round(v, 1)
+    txt = str(int(v)) if v == int(v) else f"{v:.1f}".replace(".", ",")
+    return f"{txt}\u00a0%"
+
+
+def dernier_premier_tour(liste):
+    """(sondage, [(cid, score)] décroissant, « autre » exclu) du dernier sondage
+    de l'institut qui a une hypothèse principale de premier tour, ou None.
+    `liste` est déjà triée du plus récent au plus ancien."""
+    for s in liste:
+        h = hypothese_principale(s)
+        if h:
+            scores = sorted(((c, v) for c, v in h["scores"].items() if c != "autre"),
+                            key=lambda cv: -cv[1])
+            if scores:
+                return s, scores
+    return None
+
+
+def nom_candidat(cid):
+    return candidats.get(cid, {}).get("nom", cid)
+
+
+def titre_institut(inst, dernier):
+    """<title> d'une page institut. Avec un dernier sondage de premier tour, ses
+    deux premiers et la date de fin de terrain, pour que le résultat Google
+    réponde à « dernier sondage Ifop » ; premier gabarit qui tient en TITRE_MAX.
+    Sans sondage de premier tour ou en veille électorale : titre sans chiffre."""
+    import veille
+    sans_chiffre = f"Sondages {inst['nom_complet']} — présidentielle 2027"
+    if not dernier or veille.en_veille():
+        return sans_chiffre
+    s, scores = dernier
+    jour = datetime.date.fromisoformat(s["terrain_fin"])
+    date = f"{jour.day}{'er' if jour.day == 1 else ''} {MOIS_COURTS[jour.month - 1]}"
+    essais = []
+    for nb in range(TITRE_NB, 0, -1):
+        chiffres = ", ".join(f"{nom_candidat(c)} {fmt_pct(v).replace(chr(160), ' ')}"
+                             for c, v in scores[:nb])
+        # Nom court (« Harris ») : celui que les internautes tapent dans Google
+        tete = f"Dernier sondage {inst['nom']} 2027 : {chiffres}"
+        essais += [f"{tete} ({date})", tete]
+    return next((t for t in essais if len(t) <= TITRE_MAX), sans_chiffre)
+
+
+def bloc_dernier(dernier, prefix):
+    """Bloc « Dernier sondage » en haut de page : les premiers de l'hypothèse
+    principale du premier tour, la période et le lien vers la fiche. Vide sans
+    sondage de premier tour ou en veille électorale."""
+    import veille
+    if not dernier or veille.en_veille():
+        return ""
+    s, scores = dernier
+    lignes = []
+    for c, v in scores[:NB_DERNIER]:
+        nom = ESC(nom_candidat(c))
+        if c in bios:
+            nom = f'<a href="{prefix}{ESC(c)}.html">{nom}</a>'
+        lignes.append(f'<li><span class="id-nom">{nom}</span>'
+                      f'<span class="id-score">{fmt_pct(v)}</span></li>')
+    comm = nom_commanditaire(s)
+    pour = f" pour {ESC(comm)}" if comm else ""
+    return f"""<section class="inst-dernier">
+      <h2>Dernier sondage</h2>
+      <p class="note">Terrain {periode(s["terrain_debut"] or s["terrain_fin"], s["terrain_fin"], balise=True)}{pour}. Premier tour, hypothèse principale.</p>
+      <ol class="id-liste">{"".join(lignes)}</ol>
+      <p class="id-fiche"><a href="{prefix}sondages/{ESC(s["id"])}.html">Voir la fiche complète du sondage</a></p>
+    </section>"""
+
+
 # ---------- page institut ----------
 
 EXTRA_CSS = """<style>
@@ -185,6 +266,18 @@ EXTRA_CSS = """<style>
 .institut-page th.num { text-align: right; }
 .date a { font-weight: 500; }
 .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+/* Bloc « Dernier sondage » en haut de page institut */
+.inst-dernier { background: var(--carte, #fff); border: 1px solid var(--bord); border-radius: 16px;
+  padding: 16px 20px; margin: 20px 0; max-width: 520px; }
+.inst-dernier h2 { margin: 0 0 2px; }
+.id-liste { list-style: none; margin: 12px 0 0; padding: 0; }
+.id-liste li { display: flex; justify-content: space-between; gap: 12px; padding: 5px 0;
+  border-bottom: 1px solid var(--bord); font-size: 15px; }
+.id-liste li:last-child { border-bottom: none; }
+.id-score { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.id-fiche { margin: 10px 0 0; font-size: 14px; }
+.id-fiche a { font-weight: 500; }
 
 /* Liste des instituts : grille de cartes (logo, nom, nombre de sondages, dernier) */
 .ic-grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; margin-top: 22px; }
@@ -373,7 +466,8 @@ def table_sondages(liste, prefix):
 def build_page_institut(slug, inst, liste):
     prefix = "../"
     nom = inst["nom_complet"]
-    titre = f"Sondages {nom} — présidentielle 2027"
+    dernier = dernier_premier_tour(liste)
+    titre = titre_institut(inst, dernier)
     canonical = f"{BASE}/instituts/{slug}.html"
     n = len(liste)
     debut = min(s["terrain_fin"] for s in liste)
@@ -399,6 +493,7 @@ def build_page_institut(slug, inst, liste):
     <h1>Sondages {ESC(nom)} — présidentielle 2027</h1>
     {site_html}
     <p class="inst-chapeau">{chapeau(inst, liste)}</p>
+    {bloc_dernier(dernier, prefix)}
     {bloc_graphique(inst, graph) if graph else ""}
     {table_sondages(liste, prefix)}
   </div>

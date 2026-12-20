@@ -109,7 +109,7 @@
       { label: 'Instituts', href: 'instituts.html', match: ['instituts.html'] },
       { label: 'Élections passées', href: 'precedentes-elections.html', match: ['precedentes-elections.html'], prefixe: 'presidentielle-' },
       { label: 'Simulateur', href: 'simulateur.html', match: ['simulateur.html'], nouveau: true },
-      { label: 'Quiz', href: 'quiz/', match: [], nouveau: true },
+      { label: 'Test', href: 'quiz/', match: [], nouveau: true },
       { label: 'Modèle Sondax', href: 'modele-sondax.html', match: ['modele-sondax.html'] }
     ];
 
@@ -118,7 +118,7 @@
     var baseHref = sousDossier ? '../' : '';
 
     // Rubrique d'une page de sous-dossier (fiches sondage, pages institut)
-    var rubriques = { sondages: 'Tous les sondages', instituts: 'Instituts', quiz: 'Quiz' };
+    var rubriques = { sondages: 'Tous les sondages', instituts: 'Instituts', quiz: 'Test' };
 
     function isActive(item) {
       if (sousDossier) {

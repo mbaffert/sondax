@@ -329,3 +329,23 @@
   background: var(--qz-jaune); color: var(--qz-ink); font-size: 15px; line-height: 1.35; text-align: left; }
 .qz-ami .qz-ava { flex: none; }
 .qz-match .qz-score b { font-size: 44px; }
+
+/* --- accueil : texte sous le bouton (étapes, thèmes, candidats, questions) --- */
+.qz-explications { margin-top: 30px; text-align: left; }
+.qz-explications section { margin: 0 0 26px; }
+.qz-explications h2 { font: 700 24px/1.15 'Space Grotesk', system-ui, sans-serif; color: var(--qz-ink); margin: 0 0 10px; letter-spacing: -.01em; }
+.qz-explications p { color: var(--qz-gris); line-height: 1.55; margin: 0 0 12px; }
+.qz-x-etapes { list-style: none; counter-reset: e; padding: 0; margin: 14px 0 0; display: grid; gap: 10px; }
+.qz-x-etapes li { counter-increment: e; background: #fff; border-radius: 18px; padding: 14px 16px 14px 58px; position: relative;
+  box-shadow: 0 2px 6px -2px rgba(11, 46, 111, .08); }
+.qz-x-etapes li::before { content: counter(e); position: absolute; left: 16px; top: 14px; width: 30px; height: 30px; border-radius: 50%;
+  background: var(--qz-ciel); color: var(--qz-nuit); font: 700 16px/30px 'Space Grotesk', system-ui, sans-serif; text-align: center; }
+.qz-x-etapes b { display: block; color: var(--qz-nuit); }
+.qz-x-etapes span { color: var(--qz-gris); font-size: 15px; }
+.qz-x-puces { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.qz-x-puces li { background: #fff; border: 1px solid var(--qz-bord); border-radius: 999px; padding: 7px 13px; font-size: 14.5px; color: var(--qz-ink); }
+.qz-x-cands li { padding: 0; }
+.qz-x-cands a, .qz-x-cands span { display: block; padding: 7px 13px; text-decoration: none; font-weight: 500; }
+.qz-q { background: #fff; border-radius: 16px; margin: 0 0 8px; border: 1px solid var(--qz-bord); }
+.qz-q summary { cursor: pointer; padding: 12px 16px; font-weight: 600; color: var(--qz-nuit); min-height: 44px; display: flex; align-items: center; }
+.qz-q p { padding: 0 16px 14px; margin: 0; }

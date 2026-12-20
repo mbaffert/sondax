@@ -89,6 +89,8 @@ jobs:
           python scripts/build_header.py --injecter
           # Colonne « Alertes » (formulaire Brevo) dans le pied de page de toutes les pages
           python scripts/build_alertes.py --injecter
+          # <meta name="robots" content="max-image-preview:large"> (grandes images dans Google Discover)
+          python scripts/meta_robots.py
           # Petites feuilles CSS intégrées en <style> dans chaque page (après toute écriture de page)
           python scripts/inline_css.py
           python scripts/build_sitemap.py

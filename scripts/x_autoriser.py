@@ -34,7 +34,7 @@ RAPPEL = "http://127.0.0.1:8080/callback"
 SCOPES = "tweet.read tweet.write users.read media offline.access"
 AUTORISER = "https://x.com/i/oauth2/authorize"
 JETON = "https://api.x.com/2/oauth2/token"
-PAGE_SECRET = "https://github.com/mbaffert/sondax/settings/secrets/actions/new"
+PAGE_SECRET = "https://github.com/mbaffert/sondax/settings/secrets/actions/X_REFRESH_TOKEN"
 
 
 def attendre_code(etat):
@@ -104,7 +104,7 @@ def main():
         sys.exit("pbcopy introuvable : lancer ce script sur un Mac.")
     subprocess.run(["pbcopy"], input=refresh, text=True, check=True)
     print("Refresh token copié dans le presse-papiers (non affiché).")
-    print(f"Sur la page GitHub qui s'ouvre : Name = X_REFRESH_TOKEN, Secret = Cmd+V, puis « Add secret ».")
+    print("Sur la page GitHub qui s'ouvre (Update secret X_REFRESH_TOKEN) : Cmd+V dans la case, puis « Update secret ».")
     webbrowser.open(PAGE_SECRET)
 
 

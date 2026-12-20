@@ -5,7 +5,7 @@ Même convention que test_modele.py : fonctions test_* sans dépendance, sortie 
 au premier échec. Lancé par `python scripts/test_chiffres_moyenne.py`.
 """
 
-import datetime as dt, pathlib, sys
+import datetime as dt, pathlib, re, sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 
@@ -122,7 +122,25 @@ def test_garde_fou_ecarts():
 def test_bloc_veille_sans_chiffres():
     bloc = md.bloc_chiffres([], dt.date(2026, 12, 4))
     assert "En tête" not in bloc and "sondax.fr" in bloc and bloc.startswith(md.DEBUT)
+    bloc = md.bloc_chiffres([], dt.date(2026, 12, 4), {"id": "x-2026-12-17", "institut": "X"})
+    assert "Dernier sondage" not in bloc                                     # veille : rien du dernier sondage
 
+
+def test_bloc_complet_datagouv():
+    bloc = md.bloc_chiffres(TOP, dt.date(2026, 12, 20), {"id": "harris-2026-12-17", "institut": "Harris"})
+    lignes = bloc.split("\n\n")
+    assert lignes[0].endswith(f"**En tête au 20 décembre 2026 (moyenne Sondax) : {cm.phrase_chiffres(TOP)}.**"), lignes[0]
+    assert lignes[1].startswith("Courbes, derniers sondages et seconds tours : [sondax.fr](https://sondax.fr/?utm_source=datagouv&utm_content=courbes)"), lignes[1]
+    assert lignes[2] == ("**Dernier sondage :** Harris → [voir le sondage](https://sondax.fr/sondages/"
+                         "harris-2026-12-17.html?utm_source=datagouv&utm_content=dernier)"), lignes[2]
+    assert "%" not in lignes[2] and "En un mois" not in bloc
+    assert bloc.index("candidat par candidat") < bloc.index("second tour ? Tous")     # candidats en tête
+    d = md.description_complete(bloc)
+    liens = re.findall(r"\]\((https?://[^)]+)\)", d)
+    assert liens and all("utm_source=datagouv&utm_content=" in u for u in liens), liens   # tous les liens suivis
+    contenus = [u.split("utm_content=")[1] for u in liens]
+    assert len(contenus) == len(set(contenus)) == 2 + len(md.LIENS) + 2, contenus      # un marqueur par lien
+    assert d.startswith(md.DEBUT) and "À propos des données" in d
 
 if __name__ == "__main__":
     for nom, f in sorted(globals().items()):

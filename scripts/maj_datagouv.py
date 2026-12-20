@@ -6,9 +6,14 @@ Ne modifie que trois champs, jamais le slug, les ressources, les tags ni la lice
 (le PUT renvoie la valeur actuelle des autres champs : voir CHAMPS_CONSERVES) :
 - title : valeur fixe TITRE ci-dessous, réaffirmée à chaque PUT ;
 - description_short (texte brut, c'est elle qui sort dans Google) ;
-- description (Markdown) : seul le bloc entre <!-- CHIFFRES:DEBUT --> et
-  <!-- CHIFFRES:FIN --> est réécrit, le reste est conservé à l'identique ; sans
-  marqueurs, le bloc est inséré au tout début.
+- description (Markdown) : entièrement écrite par ce script. Le bloc entre
+  <!-- CHIFFRES:DEBUT --> et <!-- CHIFFRES:FIN --> (chiffres, lien vers le site,
+  dernier sondage, liste de liens) change chaque jour ; il est suivi du
+  texte fixe A_PROPOS. Toute retouche faite à la main sur data.gouv.fr est donc
+  écrasée au passage suivant : modifier A_PROPOS ici.
+
+Chaque lien vers sondax.fr porte utm_source=datagouv et un utm_content propre,
+pour savoir dans Umami lequel est cliqué.
 
 Les chiffres viennent de chiffres_moyenne.top_moyenne (même source que le bloc
 premier tour de l'accueil et que sa meta description). Pendant la veille
@@ -38,6 +43,7 @@ from chiffres_moyenne import top_moyenne, phrase_chiffres  # noqa: E402
 import veille  # noqa: E402
 from instituts import charger_referentiel, compter_instituts  # noqa: E402
 from sondages_io import charger as charger_sondages  # noqa: E402
+from build_index_premier_tour import sondage_affiche  # noqa: E402
 
 DATASET_ID = "6ab6292e71cdcf398a7d62ed"
 # Titre de la fiche. Les mots recherchés ouvrent le titre, la marque ferme entre
@@ -58,7 +64,54 @@ MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août
         "septembre", "octobre", "novembre", "décembre"]
 SUITE_SHORT = " Tous les sondages de la présidentielle 2027, mis à jour chaque jour, sur sondax.fr."
 SUITE_SHORT_COURTE = " Tous les sondages de la présidentielle 2027 sur sondax.fr."
-LIGNE_LIENS = "Courbes, derniers sondages et seconds tours : [sondax.fr](https://sondax.fr)"
+SITE = "https://sondax.fr/"
+# Liens de la liste « Sur sondax.fr », dans l'ordre d'affichage : (libellé, chemin,
+# utm_content). Le premier est celui que Maxime veut en tête (20/12/2026).
+LIENS = [
+    ("Les sondages candidat par candidat", "candidats/", "candidats"),
+    ("Qui gagnerait au second tour ? Tous les duels testés", "second-tour/", "duels"),
+    ("Simulez le second tour avec vos propres reports de voix", "simulateur.html", "simulateur"),
+    ("Pour qui voter ? Le quiz des programmes", "quiz/", "quiz"),
+]
+A_PROPOS = (
+    "**À propos des données**\n\n"
+    "Tous les sondages publiés pour l'élection présidentielle 2027, premier et second tours, "
+    "depuis février 2026. Une ligne par candidat et par configuration testée : un sondage qui "
+    "teste plusieurs listes de candidats ou plusieurs duels occupe plusieurs blocs de lignes. "
+    "Les mesures sont celles publiées par les instituts, pas une moyenne. Chaque sondage renvoie "
+    "vers sa notice déposée à la Commission des sondages.\n\n"
+    "Voir aussi : [les sondages par institut]({instituts}) · "
+    "[les sondages des précédentes élections]({historique})"
+)
+
+
+def url_suivie(chemin, contenu, ancre=""):
+    """URL de sondax.fr marquée pour Umami (utm_source=datagouv)."""
+    return f"{SITE}{chemin}?utm_source=datagouv&utm_content={contenu}{ancre}"
+
+
+def texte_a_propos():
+    return A_PROPOS.format(instituts=url_suivie("instituts.html", "instituts"),
+                           historique=url_suivie("precedentes-elections.html", "historique"))
+
+
+
+
+def ligne_dernier_sondage(dernier):
+    """dernier = {"id", "institut"} ; None : pas de ligne."""
+    if not dernier:
+        return None
+    return (f"**Dernier sondage :** {dernier['institut']} → "
+            f"[voir le sondage]({url_suivie('sondages/' + dernier['id'] + '.html', 'dernier')})")
+
+
+def ligne_courbes():
+    return f"Courbes, derniers sondages et seconds tours : [sondax.fr]({url_suivie('', 'courbes')})"
+
+
+def ligne_liens():
+    return "**Sur sondax.fr :**\n\n" + "\n".join(
+        f"- [{libelle}]({url_suivie(chemin, contenu)})" for libelle, chemin, contenu in LIENS)
 
 
 def date_lettres(jour):
@@ -88,14 +141,33 @@ def description_courte(top, jour, n_sondages=None, n_instituts=None):
     return tete + " sondax.fr"
 
 
-def bloc_chiffres(top, jour):
-    """Bloc Markdown encadré par les marqueurs : une ligne de chiffres en gras
-    (absente en veille) et une ligne de liens, en deux paragraphes."""
+def bloc_chiffres(top, jour, dernier=None):
+    """Bloc Markdown encadré par les marqueurs : chiffres de la moyenne en gras
+    (absents en veille), lien vers le site, dernier sondage, puis la liste des
+    liens vers le site."""
     lignes = []
     if top:
         lignes.append(f"**En tête au {date_lettres(jour)} (moyenne Sondax) : {phrase_chiffres(top)}.**")
-    lignes.append(LIGNE_LIENS)
+    lignes.append(ligne_courbes())
+    if top and ligne_dernier_sondage(dernier):
+        lignes.append(ligne_dernier_sondage(dernier))
+    lignes.append(ligne_liens())
     return DEBUT + "\n" + "\n\n".join(lignes) + "\n" + FIN
+
+
+def description_complete(bloc):
+    """Description entière de la fiche : le bloc du jour, puis le texte fixe."""
+    return bloc + "\n\n" + texte_a_propos() + "\n"
+
+
+
+def infos_dernier_sondage(sondages, candidats):
+    """Dernier sondage tel que le montre le bloc « Dernier sondage » de l'accueil
+    (même sélection)."""
+    choix = sondage_affiche(sondages, candidats)
+    if not choix:
+        return None
+    return {"id": choix[0]["id"], "institut": choix[0]["institut"]}
 
 
 def remplacer_bloc(description, bloc):
@@ -152,13 +224,14 @@ def requete(methode="GET", corps=None, cle=None):
 
 def textes(jour=None):
     jour = jour or datetime.date.today()
-    top = [] if veille.en_veille() else top_moyenne(
-        json.loads(SERIES_PATH.read_text(encoding="utf-8")),
-        json.loads(CANDIDATS_PATH.read_text(encoding="utf-8")))
+    series = json.loads(SERIES_PATH.read_text(encoding="utf-8"))
+    candidats = json.loads(CANDIDATS_PATH.read_text(encoding="utf-8"))
+    top = [] if veille.en_veille() else top_moyenne(series, candidats)
     sondages = charger_sondages(SONDAGES_PATH)
     n_instituts = compter_instituts(sondages, charger_referentiel())
+    dernier = infos_dernier_sondage(sondages, candidats) if top else None
     return (description_courte(top, jour, len(sondages), n_instituts),
-            bloc_chiffres(top, jour))
+            bloc_chiffres(top, jour, dernier))
 
 
 def main():
@@ -178,7 +251,7 @@ def main():
             return 0
         print(f"ERREUR maj_datagouv : lecture de la fiche impossible ({e})")
         return 1
-    description = remplacer_bloc(fiche.get("description"), bloc)
+    description = description_complete(bloc)
     if dry:
         print("=== title ===\n" + TITRE + "\n")
         print("=== description_short ===\n" + court + "\n")

@@ -318,6 +318,7 @@
       "second_tour": "0x688510fa5349e5503fab2abb3173164849e7c81ec1ad409c0b1106718c832bdd"
     },
     "declare_le": null,
+    "retire_le": "2026-11-21",
     "prenom": "François",
     "genre": "m"
   },

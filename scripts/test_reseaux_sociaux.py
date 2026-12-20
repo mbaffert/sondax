@@ -92,6 +92,21 @@ def test_post_retro():
     assert rs.post_retro({"elections": {}}, 119) is None
 
 
+def test_images():
+    import images_reseaux as ir
+    cands = {k: {"nom": v["nom"], "couleur": "#123456"} for k, v in CANDIDATS.items()}
+    ancien = dict(sondage(), id="ifop-2026-12-09", terrain_debut="2026-12-08", terrain_fin="2026-12-09")
+    png = ir.image_sondage(sondage("Le Figaro"), [ancien, sondage("Le Figaro")], cands)
+    assert png[:8] == b"\x89PNG\r\n\x1a\n" and len(png) < 900_000   # Bluesky : 1 Mo au plus
+    assert ir.precedent(sondage(), [ancien])["id"] == "ifop-2026-12-09"
+    def el(n):
+        return {"candidats": {k: {"nom_court": k.upper(), "couleur": "#999999"} for k in "xyz"},
+                "jours": {"119": {"top": [{"id": "x", "v": 30.0}, {"id": "y", "v": 20.0}, {"id": "z", "v": 10.0}]}}}
+    png = ir.image_retro({"elections": {a: el(a) for a in ("2027", "2022", "2017", "2012")}}, 119)
+    assert png[:4] == b"\x89PNG" and len(png) < 900_000
+    assert ir.image_retro({"elections": {}}, 119) is None
+
+
 if __name__ == "__main__":
     for nom, fn in list(globals().items()):
         if nom.startswith("test_"):

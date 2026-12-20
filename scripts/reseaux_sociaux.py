@@ -50,7 +50,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 import veille  # noqa: E402
 from alertes_mail import a_alerter, charger_avant, sha_vide  # noqa: E402
-from sondages_io import charger_tous  # noqa: E402
+from sondages_io import actifs, charger_tous  # noqa: E402
+import images_reseaux  # noqa: E402
 
 # --- Réglages ---------------------------------------------------------------
 SITE_URL = "https://sondax.fr"
@@ -362,7 +363,8 @@ def publier(posts, dry_run):
     echecs = sum(1 for _, c in cibles if c == "erreur")
     actifs = [(n, c) for n, c in cibles if c != "erreur"]
     for post in posts:
-        print(f"--- Post ({longueur_x(post['texte'])} car. X) ---\n{post['texte']}\n")
+        print(f"--- Post ({longueur_x(post['texte'])} car. X{', avec image' if post.get('image') else ''}) ---"
+              f"\n{post['texte']}\n")
         if not actifs:
             continue
         carte = carte_lien(post["carte_url"]) if post.get("carte_url") else None
@@ -382,6 +384,15 @@ def publier(posts, dry_run):
     if not cibles:
         print("[aperçu] --dry-run ou aucun secret : rien n'a été envoyé.")
     return echecs
+
+
+def image_sure(fonction, *args):
+    """Image PNG du post, ou None si le dessin échoue : le post part alors sans image."""
+    try:
+        return fonction(*args)
+    except Exception as e:  # noqa: BLE001 — une image ratée ne doit jamais bloquer le post
+        print(f"::warning::image non produite ({fonction.__name__}) : {e}")
+        return None
 
 
 def verifier():
@@ -451,10 +462,14 @@ def main(argv=None):
         if alerte:
             print(f"::warning::{alerte}")
             sondages = []
+        tous = actifs(charger_tous(ROOT / "data" / "sondages.json"))
         for s in sorted(sondages, key=lambda s: s["terrain_fin"]):
             texte = post_sondage(s, candidats)
             if texte:
-                posts.append({"texte": texte, "carte_url": f"{SITE_URL}/sondages/{s['id']}.html"})
+                posts.append({"texte": texte, "carte_url": f"{SITE_URL}/sondages/{s['id']}.html",
+                              "image": image_sure(images_reseaux.image_sondage, s, tous, candidats),
+                              "alt": f"Intentions de vote au premier tour, sondage {s['institut']} : "
+                                     + texte.split("1er tour : ", 1)[-1].split("\n")[0]})
 
         historique = json.loads((ROOT / "data" / "modele_history.json").read_text(encoding="utf-8"))
         try:
@@ -473,9 +488,12 @@ def main(argv=None):
         if fmt == "modele":
             posts += posts_modele()
         else:
-            texte = post_retro(json_en_ligne("data/derived/retro.json"), j_moins(aujourd_hui))
+            retro, x = json_en_ligne("data/derived/retro.json"), j_moins(aujourd_hui)
+            texte = post_retro(retro, x)
             if texte:
-                posts.append({"texte": texte, "carte_url": f"{SITE_URL}/precedentes-elections.html"})
+                posts.append({"texte": texte, "carte_url": f"{SITE_URL}/precedentes-elections.html",
+                              "image": image_sure(images_reseaux.image_retro, retro, x),
+                              "alt": texte.split("\n\n")[1] if "\n\n" in texte else texte})
 
     return 1 if publier(posts, a.dry_run) else 0
 

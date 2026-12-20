@@ -371,6 +371,8 @@ def valider_modele():
     test_fusion.main()
     import test_surete_choix
     test_surete_choix.main()
+    import test_electorats
+    test_electorats.main()
 
 
 def main():

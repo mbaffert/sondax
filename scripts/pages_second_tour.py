@@ -168,7 +168,7 @@ def header(title_text, depth=1):
     return f"""\
 <div id="site-header" class="sh"></div>
 <script defer src="{prefix}assets/header-data.js"></script>
-<script defer src="{prefix}assets/header.js?v=9"></script>"""
+<script defer src="{prefix}assets/header.js?v=10"></script>"""
 
 
 def footer(depth=1):

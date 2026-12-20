@@ -406,7 +406,7 @@ def wrap_in_site_template(slug, fiche, raw_html):
 
 <div id="site-header" class="sh"></div>
 <script defer src="assets/header-data.js?v=3"></script>
-<script defer src="assets/header.js?v=9"></script>
+<script defer src="assets/header.js?v=10"></script>
 
 <div class="bsim bsim--plein"><span class="bsim-tag">NOUVEAU</span><span>Qui peut gagner au second tour&nbsp;?</span><a class="bsim-cta" href="/simulateur.html">Ouvrir le simulateur</a></div>
 

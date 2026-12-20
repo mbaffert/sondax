@@ -427,7 +427,7 @@ def tete_page(titre, description, og_titre, url, extra_css=()):
 
 <div id="site-header" class="sh"></div>
 <script defer src="assets/header-data.js"></script>
-<script defer src="assets/header.js?v=9"></script>
+<script defer src="assets/header.js?v=10"></script>
 
 """
 

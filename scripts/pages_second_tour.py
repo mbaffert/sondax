@@ -14,7 +14,9 @@ SONDAGES_PATH = ROOT / "data" / "sondages.json"
 CANDIDATS_PATH = ROOT / "data" / "candidats.json"
 DEFAULT_OUT = ROOT / "site" / "second-tour"
 
-TITRE_MAX = 48  # longueur max du <title> « dernier sondage », hors suffixe « — sondax.fr » (12 caractères ; 60 au total)
+TITRE_MAX = 60  # Google coupe vers 60 caractères (même règle que l'accueil et les pages candidat)
+MOIS_COURTS_TITRE = ['janv.', 'fév.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août',
+                     'sept.', 'oct.', 'nov.', 'déc.']
 
 SEUIL = 5  # mesures à partir desquelles un duel a un graphique (et une carte sur l'index)
 
@@ -157,6 +159,62 @@ def phrase_dernier_sondage(entries, cid_a, cid_b, candidats):
     else:
         resultat = f"{nom_a} obtient {fmt_score(sa)} contre {fmt_score(sb)} pour {nom_b}"
     return f"Dans {quel} ({source}), {resultat}."
+
+
+def date_titre(iso):
+    """'2026-12-17' → '17 déc.'"""
+    y, m, d = iso.split("-")
+    return f"{int(d)}{'er' if int(d) == 1 else ''} {MOIS_COURTS_TITRE[int(m) - 1]}"
+
+
+def score_titre(v):
+    """57.0 → '57 %', 57.5 → '57,5 %' (espace simple : texte brut du <title>)."""
+    return fmt_score(v).replace("\u00a0", " ")
+
+
+def titre_duel(entries, cid_a, cid_b, candidats):
+    """<title> d'une page de duel, texte brut. Les scores du dernier sondage y
+    figurent, vainqueur en premier (« Sondage second tour 2027 : Le Pen 66 % –
+    Mélenchon 34 % (Harris, 17 déc.) »), pour que le résultat de recherche dise
+    d'emblée le rapport de force ; on garde le premier gabarit qui tient en
+    TITRE_MAX. En veille électorale (loi de 1977) : l'ancien titre sans chiffre."""
+    import veille
+    nom_a, nom_b = nom_court(cid_a, candidats), nom_court(cid_b, candidats)
+    sans_chiffre = f"Sondages second tour 2027 : {nom_a} – {nom_b} — sondax.fr"
+    if not entries or veille.en_veille():
+        return sans_chiffre
+    e = entries[0]
+    sa, sb = e["scores"][cid_a], e["scores"][cid_b]
+    if sb > sa:
+        nom_a, nom_b, sa, sb = nom_b, nom_a, sb, sa
+    duel = f"{nom_a} {score_titre(sa)} – {nom_b} {score_titre(sb)}"
+    date = date_titre(e["terrain_fin"])
+    essais = [f"Sondage second tour 2027 : {duel} ({e['institut']}, {date})",
+              f"Sondage second tour 2027 : {duel} ({date})",
+              f"Sondage second tour 2027 : {duel}",
+              f"Second tour 2027 : {duel} ({date})",
+              f"Second tour 2027 : {duel}"]
+    return next((t for t in essais if len(t) <= TITRE_MAX), essais[-1])
+
+
+def titre_index(duels, candidats):
+    """<title> de /second-tour/ : le duel le plus testé (puis le plus récent),
+    avec ses scores, s'il tient en TITRE_MAX ; sinon l'ancien titre."""
+    import veille
+    defaut = "Sondages second tour présidentielle 2027 — sondax.fr"
+    if not duels or veille.en_veille():
+        return defaut
+    slug = max(duels, key=lambda s: (len(duels[s]), duels[s][0]["terrain_fin"]))
+    cid_a, cid_b = find_pair_from_slug(slug, candidats)
+    e = duels[slug][0]
+    sa, sb = e["scores"][cid_a], e["scores"][cid_b]
+    nom_a, nom_b = nom_court(cid_a, candidats), nom_court(cid_b, candidats)
+    if sb > sa:
+        nom_a, nom_b, sa, sb = nom_b, nom_a, sb, sa
+    duel = f"{nom_a} {score_titre(sa)} – {nom_b} {score_titre(sb)}"
+    essais = [f"Sondages second tour 2027 : {duel} et autres duels",
+              f"Sondages second tour 2027 : {duel}"]
+    return next((t for t in essais if len(t) <= TITRE_MAX), defaut)
 
 
 # ---------------------------------------------------------------------------
@@ -432,10 +490,7 @@ def generate_duel_page(slug, entries, candidats, out_dir):
     nom_b = nom_court(cid_b, candidats)
     title = f"Sondages second tour 2027 : {nom_a} – {nom_b}"   # H1 et fil d'Ariane
     e = entries[0]
-    # <title> : « dernier sondage {institut} » seulement s'il tient, sans troncature
-    title_seo = f"Sondage second tour 2027 : {nom_a} – {nom_b}, dernier sondage {e['institut']}"
-    if len(title_seo) > TITRE_MAX:
-        title_seo = title
+    title_seo = titre_duel(entries, cid_a, cid_b, candidats)
     terrain = re.sub(r"<[^>]+>", "", terrain_court(e["terrain_debut"], e["terrain_fin"]))
     description = (f"Dernier sondage\u00a0: {e['institut']}, {terrain}, "
                    f"{nom_a} {fmt_score(e['scores'][cid_a])} – {nom_b} {fmt_score(e['scores'][cid_b])}. "
@@ -462,7 +517,7 @@ def generate_duel_page(slug, entries, candidats, out_dir):
 <html lang="fr">
 <head>
 {HEAD_COMMON.format(prefix=prefix, polices=head_commun(prefix))}
-<title>{html_mod.escape(title_seo)} — sondax.fr</title>
+<title>{html_mod.escape(title_seo)}</title>
 <meta name="description" content="{html_mod.escape(description)}">
 <link rel="canonical" href="{canonical}">
 <style>
@@ -578,7 +633,7 @@ def generate_index_page(duels, candidats, out_dir):
 <html lang="fr">
 <head>
 {HEAD_COMMON.format(prefix=prefix, polices=head_commun(prefix))}
-<title>Sondages second tour présidentielle 2027 — sondax.fr</title>
+<title>{html_mod.escape(titre_index(duels, candidats))}</title>
 <meta name="description" content="Tous les duels de second tour testés par les sondages de la présidentielle 2027 : courbes, tableaux par institut et sources. Mis à jour chaque jour.">
 <link rel="canonical" href="{canonical}">
 <style>

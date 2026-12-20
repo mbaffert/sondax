@@ -1,0 +1,77 @@
+name: Réseaux sociaux
+
+# Posts automatiques sur X (@Sondax_Fr) et Bluesky : scripts/reseaux_sociaux.py.
+on:
+  # Chaque lundi vers 9 h (heure de Paris en hiver) : modèle (semaines paires) ou Rétro-Sondax.
+  schedule:
+    - cron: '0 8 * * 1'
+  # Lancé par pages.yml une fois le site déployé après une collecte, avec le commit
+  # de main d'avant la collecte : un post par nouveau sondage, et le modèle s'il a bougé.
+  workflow_dispatch:
+    inputs:
+      avant:
+        description: Commit de main avant la collecte (vide = post hebdomadaire)
+        default: ''
+      format:
+        description: Post hebdomadaire seulement (modele ou retro ; vide = selon la semaine)
+        default: ''
+      apercu:
+        description: Aperçu seulement, rien n'est publié
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+# Jamais deux runs en même temps, et jamais d'annulation en cours de route : X fait
+# tourner le refresh token à chaque usage, un run interrompu le perdrait.
+concurrency:
+  group: reseaux
+  cancel-in-progress: false
+
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    steps:
+      # Historique : data/sondages.json et data/modele_history.json au commit `avant`.
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Publier
+        env:
+          AVANT: ${{ inputs.avant }}
+          FORMAT: ${{ inputs.format }}
+          APERCU: ${{ inputs.apercu }}
+          X_CLIENT_ID: ${{ secrets.X_CLIENT_ID }}
+          X_CLIENT_SECRET: ${{ secrets.X_CLIENT_SECRET }}
+          # Sans SECRETS_PAT, le nouveau refresh token ne pourrait pas être réenregistré :
+          # X est alors sauté plutôt que de perdre l'autorisation.
+          X_REFRESH_TOKEN: ${{ secrets.SECRETS_PAT && secrets.X_REFRESH_TOKEN || '' }}
+          X_REFRESH_TOKEN_SORTIE: ${{ runner.temp }}/x_refresh_token
+          BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
+          BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
+        run: |
+          ARGS=()
+          if [ -n "$AVANT" ]; then
+            ARGS+=(--nouveaux --avant "$AVANT")
+          else
+            ARGS+=(--hebdo)
+            [ -n "$FORMAT" ] && ARGS+=(--format "$FORMAT")
+          fi
+          [ "$APERCU" = "true" ] && ARGS+=(--dry-run)
+          python scripts/reseaux_sociaux.py "${ARGS[@]}"
+
+      # Même si la publication a échoué : le refresh token reçu de X remplace l'ancien.
+      - name: Enregistrer le nouveau refresh token X
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.SECRETS_PAT }}
+        run: |
+          [ -s "$RUNNER_TEMP/x_refresh_token" ] || exit 0
+          gh secret set X_REFRESH_TOKEN --repo "$GITHUB_REPOSITORY" < "$RUNNER_TEMP/x_refresh_token"
+          rm -f "$RUNNER_TEMP/x_refresh_token"

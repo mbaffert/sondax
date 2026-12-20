@@ -1,5 +1,81 @@
 [
  {
+  "id": "harris-2026-12-17",
+  "institut": "Harris",
+  "commanditaire": "M6, RTL et L'Express",
+  "terrain_debut": "2026-12-15",
+  "terrain_fin": "2026-12-17",
+  "echantillon": 2059,
+  "url_source": "https://www.rtl.fr/actu/politique/sondage-rtl-presidentielle-2027-melenchon-en-legere-progression-et-lisnard-solide-les-candidats-au-coude-a-coude-pour-le-second-tour-7900709381",
+  "source": "manuel",
+  "saisi_le": "2026-12-20",
+  "revid": null,
+  "hypotheses": [
+   {
+    "tour": 1,
+    "libelle": "Attal et Philippe",
+    "echantillon": null,
+    "principale": true,
+    "scores": {
+     "arthaud": 1.0,
+     "melenchon": 19.0,
+     "roussel": 1.0,
+     "glucksmann": 10.0,
+     "attal": 5.0,
+     "philippe": 6.0,
+     "villepin": 2.0,
+     "lisnard": 17.0,
+     "retailleau": 3.0,
+     "dupont-aignan": 1.0,
+     "le-pen": 31.0,
+     "zemmour": 3.0,
+     "riner": 1.0
+    }
+   },
+   {
+    "tour": 1,
+    "libelle": "Philippe candidat unique du centre",
+    "echantillon": null,
+    "principale": false,
+    "scores": {
+     "arthaud": 1.0,
+     "melenchon": 19.0,
+     "roussel": 2.0,
+     "glucksmann": 10.0,
+     "philippe": 8.0,
+     "villepin": 2.0,
+     "lisnard": 18.0,
+     "retailleau": 3.0,
+     "dupont-aignan": 1.0,
+     "le-pen": 31.0,
+     "zemmour": 4.0,
+     "riner": 1.0
+    }
+   },
+   {
+    "tour": 1,
+    "libelle": "Attal candidat unique du centre",
+    "echantillon": null,
+    "principale": false,
+    "scores": {
+     "arthaud": 1.0,
+     "melenchon": 18.0,
+     "roussel": 2.0,
+     "glucksmann": 11.0,
+     "attal": 6.0,
+     "villepin": 2.0,
+     "lisnard": 18.0,
+     "retailleau": 4.0,
+     "dupont-aignan": 1.0,
+     "le-pen": 32.0,
+     "zemmour": 4.0,
+     "riner": 1.0
+    }
+   }
+  ],
+  "integre_le": "2026-12-20"
+ },
+ {
   "id": "ifop-2026-12-16",
   "institut": "Ifop",
   "commanditaire": "LCI, Le Figaro et Sud Radio",

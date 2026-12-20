@@ -55,9 +55,9 @@ def bloc_banniere(top, candidats, emplacement):
     cases = "".join(case(cid, COULEURS[i], f"{nom(candidats[cid])} façon pop art") for i, cid in enumerate(top))
     return (f'{LIEN_CSS}\n<a class="pq" href="/quiz/" data-umami-event="quiz-promo" '
             f'data-umami-event-emplacement="{emplacement}">\n'
-            f'  <span class="pq-texte"><span class="pq-tag">Nouveau · le quiz Sondax</span>'
+            f'  <span class="pq-texte"><span class="pq-tag">Nouveau · le test Sondax</span>'
             f'<span class="pq-titre">De quel candidat êtes&#8209;vous <em>vraiment</em> proche&nbsp;?</span>'
-            f'<span class="pq-cta">Faire le quiz {FLECHE}</span></span>\n'
+            f'<span class="pq-cta">Faire le test {FLECHE}</span></span>\n'
             f'  <span class="pq-pop">{cases}</span>\n</a>')
 
 
@@ -67,10 +67,10 @@ def bloc_candidat(cid, candidats):
     return (f'{LIEN_CSS}\n<a class="pq pq--carte" href="/quiz/" data-umami-event="quiz-promo" '
             f'data-umami-event-emplacement="candidat-{cid}">\n'
             f'  <span class="pq-pop">{cases}</span>\n'
-            f'  <span class="pq-texte"><span class="pq-tag">Le quiz Sondax</span>'
+            f'  <span class="pq-texte"><span class="pq-tag">Le test Sondax</span>'
             f'<span class="pq-titre">{e(n).replace(" ", "&nbsp;", 1)} est-{"elle" if candidats[cid].get("genre", "").lower() == "f" else "il"} '
             f'<em>votre match</em>&nbsp;?</span>'
-            f'<span class="pq-cta">Faire le quiz {FLECHE}</span></span>\n</a>')
+            f'<span class="pq-cta">Faire le test {FLECHE}</span></span>\n</a>')
 
 
 def injecter(chemin, ancre, bloc):

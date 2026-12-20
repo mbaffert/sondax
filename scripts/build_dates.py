@@ -171,6 +171,16 @@ def dates_courtes(iso):
             f"{int(d):02d}/{m}"]
 
 
+def image_partage_accueil():
+    """URL de l'image datée du graphique du premier tour (partage_premier_tour.py,
+    1200 × 630, chiffres du jour), ou None si elle n'a pas été produite (veille
+    électorale). Image de partage de l'accueil : un lien partagé, et Google Discover,
+    montrent les courbes du jour au lieu du logo. Datée, elle échappe aux caches
+    des réseaux, qui ne rechargent pas une image sous la même URL."""
+    images = sorted((SITE / "partage").glob("premier-tour-*.png"))
+    return f"https://sondax.fr/partage/{images[-1].name}" if images else None
+
+
 def accueil_textes(sondages, candidats, referentiel, build_date, top=None):
     """Textes de index.html qui portent le dernier sondage, ou None sans sondage.
 
@@ -209,7 +219,10 @@ def accueil_textes(sondages, candidats, referentiel, build_date, top=None):
     else:
         description = premier_qui_tient(DESCRIPTION_ACCUEIL_VEILLE, DESCRIPTION_MAX)
     titre, description = html_mod.escape(titre), html_mod.escape(description)
+    image = image_partage_accueil() if top and not veille.en_veille() else None
     return {
+        **({r'<meta property="og:image" content="[^"]*">':
+            f'<meta property="og:image" content="{image}">'} if image else {}),
         r'<title>.*?</title>': f'<title>{titre}{suffixe}</title>',
         r'<meta name="description" content="[^"]*">': f'<meta name="description" content="{description}">',
         r'<meta property="og:title" content="[^"]*">': f'<meta property="og:title" content="{titre}">',

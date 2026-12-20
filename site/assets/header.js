@@ -98,7 +98,6 @@
       { slug: 'glucksmann', nom: 'Raphaël Glucksmann' },
       { slug: 'attal', nom: 'Gabriel Attal' },
       { slug: 'retailleau', nom: 'Bruno Retailleau' },
-      { slug: 'tondelier', nom: 'Marine Tondelier' },
       { slug: 'zemmour', nom: 'Éric Zemmour' },
       { slug: 'roussel', nom: 'Fabien Roussel' }
     ];

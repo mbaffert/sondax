@@ -318,6 +318,7 @@
       "second_tour": "0x688510fa5349e5503fab2abb3173164849e7c81ec1ad409c0b1106718c832bdd"
     },
     "declare_le": null,
+    "retire_le": "2026-11-21",
     "prenom": "François",
     "genre": "m"
   },
@@ -334,6 +335,8 @@
       "second_tour": "0xc27f87aff86fbc6e2b6f972e61592c4eb571532ac75675f966f2117199876527"
     },
     "declare_le": "2025-10-22",
+    "retire_le": "2026-12-13",
+    "rallie_a": "melenchon",
     "prenom": "Marine",
     "genre": "f"
   },

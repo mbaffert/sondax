@@ -104,3 +104,5 @@
 .page-candidat .surete-ligne{font-size:15px;font-weight:500;margin:0 0 6px}
 .page-candidat .surete-mentions{font-size:12px;line-height:1.5;color:var(--gris)}
 .page-candidat .surete-mentions p{margin:0 0 4px}
+.page-candidat .retrait{margin:0 30px 16px;padding:12px 16px;border-radius:10px;background:#FFF4E5;border:1px solid #F5C88B;font-size:14px;line-height:1.5;color:var(--texte)}
+@media(max-width:620px){.page-candidat .retrait{margin:0 20px 14px}}

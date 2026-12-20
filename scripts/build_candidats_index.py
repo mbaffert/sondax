@@ -17,6 +17,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from site_template import render_page, photo_attrs
 from balise_time import time_tag
 from sondages_io import charger as charger_sondages
+from retraits import retires
 
 # ---------- chargement ----------
 
@@ -107,12 +108,17 @@ for slug, cand in candidats.items():
         "has_page": slug in bios,
     }
 
+# Groupe 3 : candidats qui ont retiré leur candidature (`retire_le`), retrait le plus récent d'abord
+hors_course = retires(candidats)
+group3 = [all_rows[s] for s in hors_course if s in all_rows]
+group3.sort(key=lambda r: candidats[r["slug"]]["retire_le"], reverse=True)
+
 # Groupe 1 : candidats de l'hypothèse principale du dernier sondage, par score desc
-group1 = [all_rows[s] for s in sorted(latest_principale_cids) if s in all_rows]
+group1 = [all_rows[s] for s in sorted(latest_principale_cids - hors_course) if s in all_rows]
 group1.sort(key=lambda r: -r["score"])
 
 # Groupe 2 : les autres, par date de dernière mesure décroissante
-group2 = [r for s, r in all_rows.items() if s not in latest_principale_cids]
+group2 = [r for s, r in all_rows.items() if s not in latest_principale_cids and s not in hors_course]
 group2.sort(key=lambda r: r["date"], reverse=True)
 
 # ---------- construction du HTML ----------
@@ -134,7 +140,10 @@ def make_card(r, score_max):
         visuel = f'<span class="cg-ini">{initiales(r["display_name"])}</span>'
     largeur = max(2, round(100 * r["score"] / score_max)) if score_max else 0
     date = ""
-    if r.get("ancien"):
+    retrait = candidats[slug].get("retire_le")
+    if r.get("retire") and retrait:
+        date = f'<span class="cg-date">Candidature retirée le\u00a0{time_tag(retrait, date_lettres(retrait))}</span>'
+    elif r.get("ancien"):
         date = f'<span class="cg-date">Dernière mesure\u00a0: {time_tag(r["date"], date_lettres(r["date"]))}</span>'
     contenu = (
         f'<span class="cg-photo" style="border-color:{couleur}">{visuel}</span>'
@@ -144,7 +153,7 @@ def make_card(r, score_max):
         f'<span class="cg-bar"><span style="width:{largeur}%;background:{couleur}"></span></span></span>'
         f'{date}</span>'
     )
-    classe = "cg-carte cg-ancien" if r.get("ancien") else "cg-carte"
+    classe = "cg-carte cg-ancien" if r.get("ancien") or r.get("retire") else "cg-carte"
     if r["has_page"]:
         return f'      <a class="{classe}" href="../{slug}.html">{contenu}</a>'
     return f'      <div class="{classe}">{contenu}</div>'
@@ -157,6 +166,11 @@ cartes = [make_card(r, score_max) for r in group1]
 if group2:
     cartes.append('      <h2 class="cg-sep">Plus testés récemment</h2>')
     cartes.extend(make_card(r, score_max) for r in group2)
+for r in group3:
+    r["retire"] = True
+if group3:
+    cartes.append('      <h2 class="cg-sep">Candidatures retirées</h2>')
+    cartes.extend(make_card(r, score_max) for r in group3)
 
 CSS_GRILLE = """<style>
 .cg { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }

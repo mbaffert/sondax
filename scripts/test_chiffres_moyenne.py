@@ -122,6 +122,40 @@ def test_garde_fou_ecarts():
 def test_bloc_veille_sans_chiffres():
     bloc = md.bloc_chiffres([], dt.date(2026, 12, 4))
     assert "En tête" not in bloc and "sondax.fr" in bloc and bloc.startswith(md.DEBUT)
+    dernier = {"id": "x-2026-12-17", "institut": "X", "commanditaire": None,
+               "terrain_debut": "2026-12-15", "terrain_fin": "2026-12-17", "top": [("A", 31)]}
+    bloc = md.bloc_chiffres([], dt.date(2026, 12, 4), dernier, [("A", 3.0)])
+    assert "Dernier sondage" not in bloc and "En un mois" not in bloc      # veille : aucun chiffre
+
+
+DERNIER = {"id": "harris-2026-12-17", "institut": "Harris", "commanditaire": "M6, RTL et L'Express",
+           "terrain_debut": "2026-12-15", "terrain_fin": "2026-12-17",
+           "top": [("Le Pen", 31.0), ("Mélenchon", 19.5), ("Lisnard", 17.0)]}
+
+
+def test_bloc_complet_datagouv():
+    bloc = md.bloc_chiffres(TOP, dt.date(2026, 12, 20), DERNIER, [("Le Pen", -0.4), ("Lisnard", 7.7)])
+    lignes = bloc.split("\n\n")
+    assert lignes[0].endswith(f"**En tête au 20 décembre 2026 (moyenne Sondax) : {cm.phrase_chiffres(TOP)}.**"), lignes[0]
+    assert "Harris pour M6, RTL et L'Express, terrain du 15 au 17 décembre" in lignes[1], lignes[1]
+    assert "Mélenchon 19,5\u00a0%" in lignes[1] and "sondages/harris-2026-12-17.html?utm_source=datagouv&utm_content=dernier" in lignes[1]
+    assert "**En un mois :** Lisnard +8\u00a0pts, Le Pen stable." in lignes[2], lignes[2]
+    assert bloc.index("candidat par candidat") < bloc.index("second tour ? Tous")     # candidats en tête
+    assert bloc.count("utm_source=datagouv") == 2 + len(md.LIENS)
+    d = md.description_complete(bloc)
+    assert d.startswith(md.DEBUT) and "À propos des données" in d and "utm_content=historique" in d
+
+
+def test_evolution_et_periodes():
+    assert md.ligne_evolution([]) is None
+    assert "Attal −1\u00a0pt," in md.ligne_evolution([("Attal", -1.2), ("B", 0.1)])
+    assert md.periode_terrain("2026-11-28", "2026-12-02") == "du 28 novembre au 2 décembre"
+    assert md.periode_terrain("2026-12-01", "2026-12-01") == "le 1er décembre"
+    series = {"date_fin": "2026-12-31", "series": {
+        "a": [{"d": "2026-11-30", "v": 10.0}, {"d": "2026-12-01", "v": 11.0}, {"d": "2026-12-31", "v": 14.0}],
+        "b": [{"d": "2026-12-15", "v": 5.0}, {"d": "2026-12-31", "v": 6.0}]}}
+    ev = md.evolutions_moyenne(series, [("Le Pen", 14), ("Mélenchon", 6)], CANDIDATS)
+    assert ev == [("Le Pen", 3.0)], ev          # b sans valeur il y a 30 jours : omis
 
 
 if __name__ == "__main__":

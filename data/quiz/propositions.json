@@ -1,5 +1,5 @@
 {
- "mis_a_jour": "2026-12-14",
+ "mis_a_jour": "2026-12-21",
  "themes": [
   {
    "id": "pouvoir_achat",
@@ -88,6 +88,13 @@
      "url": "https://melenchon2027.fr/programme/livre/une-economie-au-service-des-besoins/chapitre2#augmenter-les-salaires",
      "citation": "Porter immédiatement le SMIC mensuel à 1 700 euros net",
      "officiel": true
+    },
+    {
+     "candidat": "glucksmann",
+     "source": "publicsenat-salaires-candidats-2026-10-30",
+     "url": "https://www.publicsenat.fr/actualites/economie/presidentielle-que-proposent-les-candidats-pour-augmenter-les-salaires",
+     "citation": "Raphaël Glucksmann promet lui aussi une revalorisation du SMIC à 1 700 euros net par mois",
+     "officiel": false
     }
    ]
   },
@@ -2498,6 +2505,13 @@
      "url": "https://marinelepen.com/materiel-de-campagne/01a21885-6629-7f9d-8970-2f05047d2396/telecharger",
      "citation": "Rétablissement des peines plancher",
      "officiel": true
+    },
+    {
+     "candidat": "lisnard",
+     "source": "lisnard-ne-cr-meeting-lyon",
+     "url": "https://www.unenouvelleenergie.fr/a-lyon-le-souffle-de-lespoir-15-000-francais-reunis-autour-de-david-lisnard/",
+     "citation": "Le rétablissement des peines planchers pour les récidivistes et les agresseurs des forces de l’ordre.",
+     "officiel": true
     }
    ]
   },
@@ -2822,6 +2836,13 @@
      "source": "dupont-aignan-projet-justice",
      "url": "https://www.debout-la-france.fr/projet/justice/",
      "citation": "Baisser la majorité pénale à 16 ans.",
+     "officiel": true
+    },
+    {
+     "candidat": "lisnard",
+     "source": "lisnard-ne-cr-meeting-lyon",
+     "url": "https://www.unenouvelleenergie.fr/a-lyon-le-souffle-de-lespoir-15-000-francais-reunis-autour-de-david-lisnard/",
+     "citation": "L’abaissement de la majorité pénale à 16 ans.",
      "officiel": true
     }
    ]
@@ -3204,6 +3225,13 @@
      "source": "roussel-pcf-base-commune-40e-congres",
      "url": "https://assets.nationbuilder.com/pcf/pages/42499/attachments/original/1784128307/document_1095_CommunisteS_40e_Congre%CC%80s.pdf#page=8",
      "citation": "sortie du marché spéculatif européen de l'électricité",
+     "officiel": true
+    },
+    {
+     "candidat": "dupont-aignan",
+     "source": "dupont-aignan-plan-agriculture",
+     "url": "https://www.debout-la-france.fr/actualite/communique-plan-de-sauvetage-pour-notre-agriculture/",
+     "citation": "La sortie immédiate du marché européen de l’électricité permet de diviser par deux le prix de l’électricité",
      "officiel": true
     }
    ]
@@ -5412,6 +5440,13 @@
      "url": "https://melenchon2027.fr/programme/livre/fonder-la-6e-republique/chapitre1",
      "citation": "Donner le droit de vote à 16 ans",
      "officiel": true
+    },
+    {
+     "candidat": "glucksmann",
+     "source": "publicsenat-vote-16-ans-2026-10-16",
+     "url": "https://www.publicsenat.fr/actualites/politique/vote-a-16-ans-la-jeunesse-doit-elle-avoir-son-mot-a-dire-dans-les-urnes",
+     "citation": "Raphaël Glucksmann et Marine Tondelier défendent aussi la mesure.",
+     "officiel": false
     }
    ]
   },
@@ -6194,6 +6229,13 @@
      "url": "https://melenchon2027.fr/programme/livre/mettre-en-securite-sociale/chapitre2",
      "citation": "Créer un corps de fonctionnaires pour les personnels d’accompagnement des élèves en situation de handicap",
      "officiel": true
+    },
+    {
+     "candidat": "polony",
+     "source": "polony-livret-handicap",
+     "url": "https://www.npolony.fr/projet/handicap",
+     "citation": "Je ferai des AESH des fonctionnaires à part entière.",
+     "officiel": true
     }
    ]
   },
@@ -6513,6 +6555,13 @@
      "source": "attal-programme-vies-meilleures",
      "url": "https://attalpresident.fr/programme/vies-meilleures/le-droit-d-etre-en-bonne-sante",
      "citation": "Un assistant médical IA pour chaque Français et plus de temps médical",
+     "officiel": true
+    },
+    {
+     "candidat": "philippe",
+     "source": "philippe-sante",
+     "url": "https://www.edouardphilippe.fr/programme/sante",
+     "citation": "Un assistant médical personnel fondé sur l’intelligence artificielle pour chaque Français",
      "officiel": true
     }
    ]
@@ -7999,6 +8048,13 @@
      "url": "https://marinelepen.com/actualites/la-france-au-grand-large-une-vision-pour-loutre-mer",
      "citation": "L'octroi de mer, cette surtaxe injuste , ne visera plus que les produits qui concurrencent la production locale.",
      "officiel": true
+    },
+    {
+     "candidat": "polony",
+     "source": "polony-livret-outre-mer",
+     "url": "https://www.npolony.fr/projet/outre-mer",
+     "citation": "Le maintenir lorsqu’il protège une production locale, le supprimer progressivement sur les produits sans équivalent local.",
+     "officiel": true
     }
    ]
   },
@@ -8316,6 +8372,1085 @@
      "source": "lisnard-lcp-meeting-lyon-2026-12-13",
      "url": "https://lcp.fr/actualites/a-lyon-david-lisnard-fait-le-plein-et-veut-faire-voler-en-eclats-le-scenario-d-un-duel",
      "citation": "appelant à en élargir aux crimes et aux délits les critères à ce jour réservés au terrorisme",
+     "officiel": false
+    }
+   ]
+  },
+  {
+   "id": "ukraine-adhesion-ue-progressive",
+   "theme": "international",
+   "texte": "Faire entrer progressivement l'Ukraine dans l'Union européenne",
+   "jouable": true,
+   "ajoutee_le": "2026-12-21",
+   "porteurs": [
+    {
+     "candidat": "attal",
+     "source": "attal-bfmtv-kyiv-2026-12",
+     "url": "https://attalpresident.fr/actualites/gabriel-attal-bfmtv-kyiv-ukraine-destin-europeen",
+     "citation": "Gabriel Attal propose une adhésion progressive de l'Ukraine, pour protéger nos intérêts, notamment agricoles.",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "ministre-education-tout-le-mandat",
+   "theme": "education",
+   "texte": "Garder un seul ministre de l'Éducation pendant tout le quinquennat",
+   "jouable": true,
+   "ajoutee_le": "2026-12-21",
+   "porteurs": [
+    {
+     "candidat": "attal",
+     "source": "attal-projet-ecole-2026-12",
+     "url": "https://attalpresident.fr/programme/mesures/un-seul-ministre-education",
+     "citation": "Un seul ministre de l'Éducation nationale pendant tout le quinquennat, pour que les réformes aillent jusqu'au bout.",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "redoublement-retablir",
+   "theme": "education",
+   "texte": "Rétablir le redoublement comme décision pédagogique ordinaire",
+   "jouable": true,
+   "ajoutee_le": "2026-12-21",
+   "porteurs": [
+    {
+     "candidat": "attal",
+     "source": "attal-programme-mesures",
+     "url": "https://attalpresident.fr/programme/mesures/retablir-redoublement",
+     "citation": "Le redoublement doit redevenir une décision pédagogique ordinaire",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "fermer-100-colleges-difficulte",
+   "theme": "education",
+   "texte": "Fermer les 100 collèges les plus en difficulté et scolariser leurs élèves ailleurs",
+   "jouable": true,
+   "ajoutee_le": "2026-12-21",
+   "porteurs": [
+    {
+     "candidat": "attal",
+     "source": "attal-programme-mesures",
+     "url": "https://attalpresident.fr/programme/mesures/fermer-cent-colleges-difficulte",
+     "citation": "Fermer les cent collèges qui concentrent le plus de difficultés et accueillir les élèves dans d'autres établissements",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "service-civique-obligatoire-1-mois",
+   "theme": "education",
+   "texte": "Instaurer un mois de service civique obligatoire avant 25 ans",
+   "jouable": true,
+   "ajoutee_le": "2026-12-21",
+   "porteurs": [
+    {
+     "candidat": "attal",
+     "source": "attal-programme-mesures",
+     "url": "https://attalpresident.fr/programme/mesures/mois-engagement-civique-jeunes",
+     "citation": "Chaque jeune donne un mois de son temps aux autres ou à la collectivité avant ses 25 ans, par un service civique obligatoire.",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "magistrats-greffiers-3000",
+   "theme": "securite",
+   "texte": "Recruter 3 000 magistrats et greffiers supplémentaires",
+   "jouable": true,
+   "ajoutee_le": "2026-12-21",
+   "porteurs": [
+    {
+     "candidat": "attal",
+     "source": "attal-programme-mesures",
+     "url": "https://attalpresident.fr/programme/mesures/trois-mille-magistrats-greffiers",
+     "citation": "Gabriel Attal veut recruter 3 000 magistrats et greffiers supplémentaires.",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "expulsion-acceleree-trafiquants-hlm",
+   "theme": "securite",
+   "texte": "Créer une procédure accélérée pour expulser les trafiquants des logements sociaux",
+   "jouable": true,
+   "ajoutee_le": "2026-12-21",
+   "porteurs": [
+    {
+     "candidat": "attal",
+     "source": "attal-programme-mesures",
+     "url": "https://attalpresident.fr/programme/mesures/expulser-trafiquants-logements-sociaux",
+     "citation": "Créer une procédure accélérée pour expulser les trafiquants de drogue des logements sociaux.",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "retention-3000-places-2030",
+   "theme": "immigration",
+   "texte": "Créer 3 000 places supplémentaires en centres de rétention d'ici 2030",
+   "jouable": true,
+   "ajoutee_le": "2026-12-21",
+   "porteurs": [
+    {
+     "candidat": "attal",
+     "source": "attal-programme-mesures",
+     "url": "https://attalpresident.fr/programme/mesures/places-de-retention-3-000-en-plus-2030",
+     "citation": "Créer 3 000 places supplémentaires dans les centres de rétention administrative d'ici 2030.",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "itf-tout-delit-sejour-irregulier",
+   "theme": "immigration",
+   "texte": "Interdire du territoire tout étranger en situation irrégulière auteur d'un délit",
+   "jouable": true,
+   "ajoutee_le": "2026-12-21",
+   "porteurs": [
+    {
+     "candidat": "attal",
+     "source": "attal-programme-mesures",
+     "url": "https://attalpresident.fr/programme/mesures/interdiction-territoire-delit-etranger-irregulier",
+     "citation": "Prononcer l'interdiction du territoire français pour tout délit commis par un étranger en situation irrégulière.",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "aide-developpement-conditionnee-retours",
+   "theme": "immigration",
+   "texte": "Conditionner l'aide au développement à la reprise des personnes expulsées",
+   "jouable": true,
+   "ajoutee_le": "2026-12-21",
+   "porteurs": [
+    {
+     "candidat": "attal",
+     "source": "attal-programme-mesures",
+     "url": "https://attalpresident.fr/programme/mesures/aide-au-developpement-conditionnee-aux-retours",
+     "citation": "Mener une diplomatie européenne qui conditionne l'aide au développement à la reprise des ressortissants expulsés.",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "plus-value-immobiliere-2-ans-exoneree",
+   "theme": "logement",
+   "texte": "Supprimer pendant deux ans l'impôt sur la plus-value de vente d'un logement",
+   "jouable": true,
+   "ajoutee_le": "2026-12-21",
+   "porteurs": [
+    {
+     "candidat": "attal",
+     "source": "attal-programme-mesures",
+     "url": "https://attalpresident.fr/programme/mesures/deux-ans-sans-impot-plus-value-immobiliere",
+     "citation": "Gabriel Attal veut supprimer pendant deux ans l'impôt sur la plus-value lors de la vente d'un logement.",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "bilan-fertilite-gratuit",
+   "theme": "sante",
+   "texte": "Rendre gratuit le bilan de fertilité pour tous, hommes compris",
+   "jouable": true,
+   "ajoutee_le": "2026-12-21",
+   "porteurs": [
+    {
+     "candidat": "attal",
+     "source": "attal-programme-mesures",
+     "url": "https://attalpresident.fr/programme/mesures/bilan-de-fertilite-gratuit",
+     "citation": "Rendre le bilan de fertilité gratuit pour toutes et tous, hommes compris.",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "ministere-de-l-eau",
+   "theme": "environnement",
+   "texte": "Créer un ministère de plein exercice consacré à l'eau",
+   "jouable": true,
+   "ajoutee_le": "2026-12-21",
+   "porteurs": [
+    {
+     "candidat": "attal",
+     "source": "attal-programme-mesures",
+     "url": "https://attalpresident.fr/programme/mesures/ministere-de-l-eau",
+     "citation": "Un ministère de plein exercice consacré à l'eau, compétence aujourd'hui éclatée entre de nombreuses administrations.",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "bonus-electrique-occasion",
+   "theme": "environnement",
+   "texte": "Étendre l'aide à l'achat d'une voiture électrique aux véhicules d'occasion",
+   "jouable": true,
+   "ajoutee_le": "2026-12-21",
+   "porteurs": [
+    {
+     "candidat": "attal",
+     "source": "attal-programme-mesures",
+     "url": "https://attalpresident.fr/programme/mesures/bonus-voiture-electrique-occasion",
+     "citation": "Étendre le bonus électrique aux voitures d'occasion",
+     "officiel": true
+    },
+    {
+     "candidat": "philippe",
+     "source": "philippe-energie",
+     "url": "https://www.edouardphilippe.fr/programme/energie",
+     "citation": "Édouard Philippe veut verser la même aide pour l’achat d’une voiture électrique d’occasion que pour une neuve.",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "mercosur-refus-en-l-etat",
+   "theme": "international",
+   "texte": "Refuser en l'état le traité de libre-échange avec le Mercosur",
+   "jouable": true,
+   "ajoutee_le": "2026-12-21",
+   "porteurs": [
+    {
+     "candidat": "attal",
+     "source": "attal-programme-mesures",
+     "url": "https://attalpresident.fr/programme/mesures/refuser-mercosur",
+     "citation": "Refuser le traité Mercosur en l'état, faute de garanties sur les normes sanitaires et environnementales.",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "bouclier-europeen-missiles-drones",
+   "theme": "international",
+   "texte": "Construire un bouclier européen contre les missiles et les drones",
+   "jouable": true,
+   "ajoutee_le": "2026-12-21",
+   "porteurs": [
+    {
+     "candidat": "attal",
+     "source": "attal-programme-mesures",
+     "url": "https://attalpresident.fr/programme/mesures/dome-de-fer-europeen",
+     "citation": "Gabriel Attal veut construire un dôme de fer européen capable d'intercepter ces missiles et ces drones.",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "prisons-30000-places-peines-courtes",
+   "theme": "securite",
+   "texte": "Construire 30 000 places de prison réservées aux peines courtes",
+   "jouable": true,
+   "ajoutee_le": "2026-12-21",
+   "porteurs": [
+    {
+     "candidat": "philippe",
+     "source": "philippe-justice",
+     "url": "https://www.edouardphilippe.fr/programme/justice",
+     "citation": "Construire 30 000 places de prison pour les peines courtes, avec une loi d’accélération des prisons.",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "juges-de-paix-retour",
+   "theme": "securite",
+   "texte": "Rétablir des juges de paix pour une justice civile plus rapide et proche",
+   "jouable": true,
+   "ajoutee_le": "2026-12-21",
+   "porteurs": [
+    {
+     "candidat": "philippe",
+     "source": "philippe-justice",
+     "url": "https://www.edouardphilippe.fr/programme/justice",
+     "citation": "Le retour des juges de paix : une justice civile plus rapide et plus proche.",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "magistrats-syndicats-interdits",
+   "theme": "institutions",
+   "texte": "Interdire aux magistrats de se syndiquer",
+   "jouable": true,
+   "ajoutee_le": "2026-12-21",
+   "porteurs": [
+    {
+     "candidat": "philippe",
+     "source": "philippe-justice",
+     "url": "https://www.edouardphilippe.fr/programme/justice",
+     "citation": "Interdire aux magistrats de se syndiquer.",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "cannabis-amende-selon-revenus",
+   "theme": "securite",
+   "texte": "Infliger aux acheteurs de cannabis une amende proportionnelle à leurs revenus",
+   "jouable": true,
+   "ajoutee_le": "2026-12-21",
+   "porteurs": [
+    {
+     "candidat": "philippe",
+     "source": "philippe-sante",
+     "url": "https://www.edouardphilippe.fr/programme/sante",
+     "citation": "il propose une amende proportionnelle à leurs revenus",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "medecins-14000-formes-par-an",
+   "theme": "sante",
+   "texte": "Former 14 000 médecins par an pendant le quinquennat",
+   "jouable": true,
+   "ajoutee_le": "2026-12-21",
+   "porteurs": [
+    {
+     "candidat": "philippe",
+     "source": "philippe-sante",
+     "url": "https://www.edouardphilippe.fr/programme/sante",
+     "citation": "14 000 médecins formés par an pendant le quinquennat",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "bilan-sante-mentale-6-12-ans",
+   "theme": "sante",
+   "texte": "Faire un bilan de santé mentale à l'école pour chaque enfant à 6 et 12 ans",
+   "jouable": true,
+   "ajoutee_le": "2026-12-21",
+   "porteurs": [
+    {
+     "candidat": "philippe",
+     "source": "philippe-sante",
+     "url": "https://www.edouardphilippe.fr/programme/sante",
+     "citation": "Un bilan de santé mentale à l’école pour chaque enfant, à six et à douze ans.",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "reservistes-250000",
+   "theme": "international",
+   "texte": "Porter le nombre de réservistes militaires de 45 000 à 250 000",
+   "jouable": true,
+   "ajoutee_le": "2026-12-21",
+   "porteurs": [
+    {
+     "candidat": "philippe",
+     "source": "philippe-defense",
+     "url": "https://www.edouardphilippe.fr/programme/defense",
+     "citation": "passer de 45 000 à 250 000 réservistes",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "fret-ferroviaire-20pc",
+   "theme": "environnement",
+   "texte": "Porter la part du fret ferroviaire à 20 % d'ici la fin du quinquennat",
+   "jouable": true,
+   "ajoutee_le": "2026-12-21",
+   "porteurs": [
+    {
+     "candidat": "philippe",
+     "source": "philippe-energie",
+     "url": "https://www.edouardphilippe.fr/programme/energie",
+     "citation": "Lancer un grand plan fret ferroviaire : porter sa part à 20 % à la fin du quinquennat, contre moins de 10 % aujourd’hui.",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "trois-jours-carence-public-prive",
+   "theme": "pouvoir_achat",
+   "texte": "Instaurer trois jours de carence en arrêt maladie, dans le privé comme le public",
+   "jouable": true,
+   "ajoutee_le": "2026-12-21",
+   "porteurs": [
+    {
+     "candidat": "philippe",
+     "source": "philippe-travail",
+     "url": "https://www.edouardphilippe.fr/programme/travail",
+     "citation": "Trois jours de carence pour tous, dans le privé comme dans le public.",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "cotisation-patronale-apres-37h-supprimee",
+   "theme": "economie",
+   "texte": "Supprimer les cotisations patronales au-delà de la 37e heure de travail par semaine",
+   "jouable": true,
+   "ajoutee_le": "2026-12-21",
+   "porteurs": [
+    {
+     "candidat": "philippe",
+     "source": "philippe-travail",
+     "url": "https://www.edouardphilippe.fr/programme/travail",
+     "citation": "ne paieront plus de cotisation patronale au-delà de la 37e heure",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "dette-detenue-par-francais",
+   "theme": "economie",
+   "texte": "Faire financer la dette publique principalement par des prêteurs français",
+   "jouable": true,
+   "ajoutee_le": "2026-12-21",
+   "porteurs": [
+    {
+     "candidat": "riner",
+     "source": "riner-site-campagne",
+     "url": "https://riner2027.fr/",
+     "citation": "Bâtir une France souveraine, qui s’endette principalement auprès des Français, pour investir dans sa défense, son industrie,",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "revenu-familial-240-par-enfant",
+   "theme": "pouvoir_achat",
+   "texte": "Verser 240 € par mois pour chaque enfant mineur",
+   "jouable": true,
+   "ajoutee_le": "2026-12-21",
+   "porteurs": [
+    {
+     "candidat": "retailleau",
+     "source": "retailleau-theme-famille",
+     "url": "https://www.avecretailleau.fr/projet/theme/famille",
+     "citation": "Verser 240 euros par mois par enfant mineur.",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "revenu-familial-double-3e-enfant",
+   "theme": "pouvoir_achat",
+   "texte": "Doubler l'allocation familiale versée pour le troisième enfant",
+   "jouable": true,
+   "ajoutee_le": "2026-12-21",
+   "porteurs": [
+    {
+     "candidat": "retailleau",
+     "source": "retailleau-theme-famille",
+     "url": "https://www.avecretailleau.fr/projet/theme/famille",
+     "citation": "Doubler le Revenu familial pour le troisième enfant.",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "conge-naissance-six-mois",
+   "theme": "pouvoir_achat",
+   "texte": "Prolonger le congé de naissance jusqu'aux six mois de l'enfant",
+   "jouable": true,
+   "ajoutee_le": "2026-12-21",
+   "porteurs": [
+    {
+     "candidat": "retailleau",
+     "source": "retailleau-theme-famille",
+     "url": "https://www.avecretailleau.fr/projet/theme/famille",
+     "citation": "Prolonger le congé jusqu'aux six mois de l'enfant.",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "castration-chimique-pedocriminels",
+   "theme": "securite",
+   "texte": "Imposer la castration chimique aux pédocriminels dangereux avant toute sortie de prison",
+   "jouable": true,
+   "ajoutee_le": "2026-12-21",
+   "porteurs": [
+    {
+     "candidat": "retailleau",
+     "source": "retailleau-livret-proteger-enfants",
+     "url": "https://www.avecretailleau.fr/api/media/file/BR%20Dossier%20presse%20Proteger%20nos%20enfants.pdf",
+     "citation": "Pour les pédocriminels les plus dangereux, la castration chimique devient obligatoire : elle sera la condition de toute sortie de prison.",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "controle-annuel-adultes-enfants",
+   "theme": "securite",
+   "texte": "Vérifier chaque année les antécédents de tout adulte travaillant auprès d'enfants",
+   "jouable": true,
+   "ajoutee_le": "2026-12-21",
+   "porteurs": [
+    {
+     "candidat": "retailleau",
+     "source": "retailleau-livret-proteger-enfants",
+     "url": "https://www.avecretailleau.fr/api/media/file/BR%20Dossier%20presse%20Proteger%20nos%20enfants.pdf",
+     "citation": "Un fichier national unique recense les condamnations et les interdictions d'exercer. C'est l'employeur qui demande l'attestation, à l'embauche puis chaque année.",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "plateformes-amende-30pc-mineurs",
+   "theme": "securite",
+   "texte": "Punir d'une amende jusqu'à 30 % du chiffre d'affaires les plateformes exposant des mineurs",
+   "jouable": true,
+   "ajoutee_le": "2026-12-21",
+   "porteurs": [
+    {
+     "candidat": "retailleau",
+     "source": "retailleau-livret-proteger-enfants",
+     "url": "https://www.avecretailleau.fr/api/media/file/BR%20Dossier%20presse%20Proteger%20nos%20enfants.pdf",
+     "citation": "La société doit s'acquitter d'une amende pouvant aller jusqu'à 30 % de son chiffre d'affaires",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "mineurs-places-retenus-nuit",
+   "theme": "securite",
+   "texte": "Permettre aux éducateurs de foyer d'empêcher un mineur placé de sortir la nuit",
+   "jouable": true,
+   "ajoutee_le": "2026-12-21",
+   "porteurs": [
+    {
+     "candidat": "retailleau",
+     "source": "retailleau-livret-proteger-enfants",
+     "url": "https://www.avecretailleau.fr/api/media/file/BR%20Dossier%20presse%20Proteger%20nos%20enfants.pdf",
+     "citation": "La loi donnera aux éducateurs, sous le contrôle du juge, le droit de retenir un mineur qui veut sortir la nuit.",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "maison-enfants-par-tribunal-2030",
+   "theme": "securite",
+   "texte": "Ouvrir d'ici 2030 une unité d'audition des enfants victimes dans chaque tribunal",
+   "jouable": true,
+   "ajoutee_le": "2026-12-21",
+   "porteurs": [
+    {
+     "candidat": "retailleau",
+     "source": "retailleau-livret-proteger-enfants",
+     "url": "https://www.avecretailleau.fr/api/media/file/BR%20Dossier%20presse%20Proteger%20nos%20enfants.pdf",
+     "citation": "Objectif : au moins une par tribunal judiciaire d'ici 2030.",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "csg-moins-3-points-travail",
+   "theme": "pouvoir_achat",
+   "texte": "Baisser la CSG sur les revenus du travail de 9,2 % à 6,2 %",
+   "jouable": true,
+   "ajoutee_le": "2026-12-21",
+   "porteurs": [
+    {
+     "candidat": "lisnard",
+     "source": "lisnard-ne-cr-meeting-lyon",
+     "url": "https://www.unenouvelleenergie.fr/a-lyon-le-souffle-de-lespoir-15-000-francais-reunis-autour-de-david-lisnard/",
+     "citation": "Une baisse de trois points de la CSG sur les revenus du travail, de 9,2 % à 6,2 %",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "accise-electricite-part-etat-suppression",
+   "theme": "pouvoir_achat",
+   "texte": "Supprimer la part de l'État dans la taxe (accise) sur l'électricité",
+   "jouable": true,
+   "ajoutee_le": "2026-12-21",
+   "porteurs": [
+    {
+     "candidat": "lisnard",
+     "source": "lisnard-ne-cr-meeting-lyon",
+     "url": "https://www.unenouvelleenergie.fr/a-lyon-le-souffle-de-lespoir-15-000-francais-reunis-autour-de-david-lisnard/",
+     "citation": "La suppression de la part de l’État dans l’accise sur l’électricité",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "fonctionnaires-moins-450000",
+   "theme": "economie",
+   "texte": "Supprimer 450 000 postes dans la fonction publique en cinq ans",
+   "jouable": true,
+   "ajoutee_le": "2026-12-21",
+   "porteurs": [
+    {
+     "candidat": "lisnard",
+     "source": "lisnard-ne-cr-meeting-lyon",
+     "url": "https://www.unenouvelleenergie.fr/a-lyon-le-souffle-de-lespoir-15-000-francais-reunis-autour-de-david-lisnard/",
+     "citation": "Une réduction de 450 000 postes dans la fonction publique sur cinq ans",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "economies-80md-premiere-annee",
+   "theme": "economie",
+   "texte": "Réaliser 80 milliards d'euros d'économies dès la première année budgétaire pleine",
+   "jouable": true,
+   "ajoutee_le": "2026-12-21",
+   "porteurs": [
+    {
+     "candidat": "lisnard",
+     "source": "lisnard-ne-cr-meeting-lyon",
+     "url": "https://www.unenouvelleenergie.fr/a-lyon-le-souffle-de-lespoir-15-000-francais-reunis-autour-de-david-lisnard/",
+     "citation": "Un objectif de 80 milliards d’euros d’économies dès le premier exercice budgétaire plein.",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "prisons-20000-30000-places",
+   "theme": "securite",
+   "texte": "Construire 20 000 à 30 000 places de prison supplémentaires",
+   "jouable": true,
+   "ajoutee_le": "2026-12-21",
+   "porteurs": [
+    {
+     "candidat": "lisnard",
+     "source": "lisnard-ne-cr-meeting-lyon",
+     "url": "https://www.unenouvelleenergie.fr/a-lyon-le-souffle-de-lespoir-15-000-francais-reunis-autour-de-david-lisnard/",
+     "citation": "La construction de 20 000 à 30 000 places de prison supplémentaires.",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "juridictions-correctionnelles-doubler",
+   "theme": "securite",
+   "texte": "Doubler les effectifs des tribunaux correctionnels",
+   "jouable": true,
+   "ajoutee_le": "2026-12-21",
+   "porteurs": [
+    {
+     "candidat": "lisnard",
+     "source": "lisnard-ne-cr-meeting-lyon",
+     "url": "https://www.unenouvelleenergie.fr/a-lyon-le-souffle-de-lespoir-15-000-francais-reunis-autour-de-david-lisnard/",
+     "citation": "Le doublement des effectifs des juridictions correctionnelles.",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "prestations-etrangers-10-ans",
+   "theme": "immigration",
+   "texte": "Réserver les aides non contributives aux étrangers en séjour régulier depuis 10 ans",
+   "jouable": true,
+   "ajoutee_le": "2026-12-21",
+   "porteurs": [
+    {
+     "candidat": "lisnard",
+     "source": "lisnard-ne-cr-meeting-lyon",
+     "url": "https://www.unenouvelleenergie.fr/a-lyon-le-souffle-de-lespoir-15-000-francais-reunis-autour-de-david-lisnard/",
+     "citation": "de conditionner l’accès aux prestations sociales non contributives à dix années de résidence régulière",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "silence-administration-vaut-accord",
+   "theme": "institutions",
+   "texte": "Généraliser la règle selon laquelle le silence de l'administration vaut accord",
+   "jouable": true,
+   "ajoutee_le": "2026-12-21",
+   "porteurs": [
+    {
+     "candidat": "lisnard",
+     "source": "lisnard-ne-cr-meeting-lyon",
+     "url": "https://www.unenouvelleenergie.fr/a-lyon-le-souffle-de-lespoir-15-000-francais-reunis-autour-de-david-lisnard/",
+     "citation": "généralisation du principe selon lequel le silence de l’administration vaut accord",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "medecins-liberte-installation-incitations",
+   "theme": "sante",
+   "texte": "Maintenir la liberté d'installation des médecins avec des incitations dans les déserts",
+   "jouable": true,
+   "ajoutee_le": "2026-12-21",
+   "porteurs": [
+    {
+     "candidat": "lisnard",
+     "source": "lisnard-ne-cr-meeting-lyon",
+     "url": "https://www.unenouvelleenergie.fr/a-lyon-le-souffle-de-lespoir-15-000-francais-reunis-autour-de-david-lisnard/",
+     "citation": "liberté d’installation des médecins accompagnée d’incitations contre les déserts médicaux",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "double-gestion-secu-complementaires-fin",
+   "theme": "sante",
+   "texte": "Mettre fin à la double gestion entre Assurance maladie et complémentaires santé",
+   "jouable": true,
+   "ajoutee_le": "2026-12-21",
+   "porteurs": [
+    {
+     "candidat": "lisnard",
+     "source": "lisnard-ne-rtl-2026-12-15",
+     "url": "https://www.unenouvelleenergie.fr/sur-rtl-david-lisnard-precise-son-projet-liberer-le-travail-sauver-notre-modele-social-et-restaurer-lautorite/",
+     "citation": "mettre fin à la double gestion administrative entre l’Assurance maladie et les complémentaires santé",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "college-trois-filieres-4e",
+   "theme": "education",
+   "texte": "Proposer dès la 4e trois filières : générale, professionnelle et technologique",
+   "jouable": true,
+   "ajoutee_le": "2026-12-21",
+   "porteurs": [
+    {
+     "candidat": "lisnard",
+     "source": "lisnard-ne-va-education",
+     "url": "https://www.unenouvelleenergie.fr/dans-valeurs-actuelles-david-lisnard-detaille-sa-revolution-educative/",
+     "citation": "En quatrième, trois filières seraient proposées : générale, professionnelle et technologique.",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "handicap-20000-enfants-pris-en-charge",
+   "theme": "education",
+   "texte": "Prendre en charge 20 000 enfants handicapés de plus sur le quinquennat",
+   "jouable": true,
+   "ajoutee_le": "2026-12-21",
+   "porteurs": [
+    {
+     "candidat": "lisnard",
+     "source": "lisnard-ne-va-education",
+     "url": "https://www.unenouvelleenergie.fr/dans-valeurs-actuelles-david-lisnard-detaille-sa-revolution-educative/",
+     "citation": "Je veux un plan permettant de prendre en charge 20 000 enfants supplémentaires sur le quinquennat.",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "defense-3pc-trois-ans",
+   "theme": "international",
+   "texte": "Porter l'effort de défense à 3 % du PIB en trois ans",
+   "jouable": true,
+   "ajoutee_le": "2026-12-21",
+   "porteurs": [
+    {
+     "candidat": "lisnard",
+     "source": "lisnard-ne-cr-meeting-lyon",
+     "url": "https://www.unenouvelleenergie.fr/a-lyon-le-souffle-de-lespoir-15-000-francais-reunis-autour-de-david-lisnard/",
+     "citation": "Le candidat a annoncé sa volonté de porter l’effort de défense à 3 % du PIB en trois ans",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "referendum-immigration",
+   "theme": "immigration",
+   "texte": "Organiser un référendum national sur l'immigration",
+   "jouable": true,
+   "ajoutee_le": "2026-12-21",
+   "porteurs": [
+    {
+     "candidat": "le-pen",
+     "source": "le-pen-discours-boueni",
+     "url": "https://marinelepen.com/actualites/discours-de-marine-a",
+     "citation": "j’organiserai un grand référendum national sur l'immigration.",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "conge-handicap-16-semaines",
+   "theme": "sante",
+   "texte": "Créer un congé rémunéré de 16 semaines lié au handicap",
+   "jouable": true,
+   "ajoutee_le": "2026-12-21",
+   "porteurs": [
+    {
+     "candidat": "polony",
+     "source": "polony-livret-handicap",
+     "url": "https://www.npolony.fr/projet/handicap",
+     "citation": "Je créerai un congé handicap rémunéré de 16 semaines.",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "cumul-salaire-allocation-handicap",
+   "theme": "pouvoir_achat",
+   "texte": "Garantir aux personnes handicapées le cumul d'un salaire et d'une allocation",
+   "jouable": true,
+   "ajoutee_le": "2026-12-21",
+   "porteurs": [
+    {
+     "candidat": "polony",
+     "source": "polony-livret-handicap",
+     "url": "https://www.npolony.fr/projet/handicap",
+     "citation": "Je garantirai le cumul d’un salaire pour le travail et d’une allocation pour le handicap.",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "depistage-troubles-rembourse-100",
+   "theme": "sante",
+   "texte": "Rembourser à 100 % les bilans de dépistage dès la suspicion d'un trouble",
+   "jouable": true,
+   "ajoutee_le": "2026-12-21",
+   "porteurs": [
+    {
+     "candidat": "polony",
+     "source": "polony-livret-handicap",
+     "url": "https://www.npolony.fr/projet/handicap",
+     "citation": "Je rembourserai à 100 % les bilans de dépistage dès la suspicion d’un trouble.",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "eau-guadeloupe-2-3-milliards",
+   "theme": "environnement",
+   "texte": "Investir 2,3 milliards d'euros pour reconstruire le réseau d'eau de la Guadeloupe",
+   "jouable": true,
+   "ajoutee_le": "2026-12-21",
+   "porteurs": [
+    {
+     "candidat": "melenchon",
+     "source": "melenchon-plan-eau-guadeloupe-2026-12",
+     "url": "https://melenchon2027.fr/wp-content/uploads/2026/12/PLAN_THEMATIQUE_EAU_GUADELOUPE_ST.pdf",
+     "citation": "L’État prendra en charge intégralement la reconstruction du réseau d’eau en Guadeloupe.",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "corrida-abolition",
+   "theme": "environnement",
+   "texte": "Abolir la corrida",
+   "jouable": true,
+   "ajoutee_le": "2026-12-21",
+   "porteurs": [
+    {
+     "candidat": "melenchon",
+     "source": "melenchon-plan-condition-animale-2026-12",
+     "url": "https://melenchon2027.fr/wp-content/uploads/2026/12/PLAN-CONDITION-ANIMAL_version-web.pdf",
+     "citation": "Abolir la corrida",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "chasse-a-courre-interdiction",
+   "theme": "environnement",
+   "texte": "Interdire la chasse à courre et la vénerie sous terre",
+   "jouable": true,
+   "ajoutee_le": "2026-12-21",
+   "porteurs": [
+    {
+     "candidat": "melenchon",
+     "source": "melenchon-plan-condition-animale-2026-12",
+     "url": "https://melenchon2027.fr/wp-content/uploads/2026/12/PLAN-CONDITION-ANIMAL_version-web.pdf",
+     "citation": "La chasse à courre et les chasses présidentielles réintroduites par Emmanuel Macron, la chasse en enclos, en parc, la vénerie sous terre",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "chasse-jours-sans-week-end-vacances",
+   "theme": "environnement",
+   "texte": "Interdire la chasse le week-end, les jours fériés et pendant les vacances scolaires",
+   "jouable": true,
+   "ajoutee_le": "2026-12-21",
+   "porteurs": [
+    {
+     "candidat": "melenchon",
+     "source": "melenchon-plan-condition-animale-2026-12",
+     "url": "https://melenchon2027.fr/wp-content/uploads/2026/12/PLAN-CONDITION-ANIMAL_version-web.pdf",
+     "citation": "en instaurant des jours sans chasse les week-ends, les jours fériés et durant les vacances scolaires",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "fermes-usines-interdiction",
+   "theme": "environnement",
+   "texte": "Interdire et fermer les élevages industriels de type « fermes-usines »",
+   "jouable": true,
+   "ajoutee_le": "2026-12-21",
+   "porteurs": [
+    {
+     "candidat": "melenchon",
+     "source": "melenchon-plan-condition-animale-2026-12",
+     "url": "https://melenchon2027.fr/wp-content/uploads/2026/12/PLAN-CONDITION-ANIMAL_version-web.pdf",
+     "citation": "Interdirons et fermerons au plus vite les fermes-usines",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "outre-mer-distribution-25pc-marche",
+   "theme": "economie",
+   "texte": "Interdire aux groupes de distribution de détenir plus de 25 % du marché outre-mer",
+   "jouable": true,
+   "ajoutee_le": "2026-12-21",
+   "porteurs": [
+    {
+     "candidat": "melenchon",
+     "source": "melenchon-plan-outre-mer-2026-12",
+     "url": "https://melenchon2027.fr/wp-content/uploads/2026/12/PLAN-OUTRE-MER_ST_web.pdf",
+     "citation": "en interdisant aux groupes de distribution de détenir plus de 25 % de parts de marché",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "outre-mer-billets-avion-prix",
+   "theme": "pouvoir_achat",
+   "texte": "Contrôler, voire bloquer, le prix des billets d'avion entre outre-mer et Hexagone",
+   "jouable": true,
+   "ajoutee_le": "2026-12-21",
+   "porteurs": [
+    {
+     "candidat": "melenchon",
+     "source": "melenchon-plan-outre-mer-2026-12",
+     "url": "https://melenchon2027.fr/wp-content/uploads/2026/12/PLAN-OUTRE-MER_ST_web.pdf",
+     "citation": "Contrôlant (et bloquant si nécessaire) le prix des billets d’avion entre les dits Outre-mer et l’Hexagone",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "apl-plus-10pc",
+   "theme": "logement",
+   "texte": "Augmenter de 10 % les aides personnalisées au logement (APL)",
+   "jouable": true,
+   "ajoutee_le": "2026-12-21",
+   "porteurs": [
+    {
+     "candidat": "melenchon",
+     "source": "melenchon-plans-thematiques-2027",
+     "url": "https://melenchon2027.fr/plans-thematiques/pauvrete/",
+     "citation": "Revaloriser les APL de 10 %",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "ceremonies-religieuses-elus-interdiction",
+   "theme": "institutions",
+   "texte": "Interdire aux ministres et élus en fonction d'assister aux cérémonies religieuses",
+   "jouable": true,
+   "ajoutee_le": "2026-12-21",
+   "porteurs": [
+    {
+     "candidat": "melenchon",
+     "source": "melenchon-plan-laicite-2026-12",
+     "url": "https://melenchon2027.fr/wp-content/uploads/2026/12/PLAN_THEMATIQUE_LAICITE_Version-Web.pdf",
+     "citation": "Interdire la présence aux cérémonies religieuses de ministres, préfet·es et élu·es locaux·ales dans l’exercice de leurs fonctions",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "loi-carle-abrogation-prive",
+   "theme": "education",
+   "texte": "Supprimer les financements publics facultatifs à l'enseignement privé (loi Carle)",
+   "jouable": true,
+   "ajoutee_le": "2026-12-21",
+   "porteurs": [
+    {
+     "candidat": "melenchon",
+     "source": "melenchon-plan-laicite-2026-12",
+     "url": "https://melenchon2027.fr/wp-content/uploads/2026/12/PLAN_THEMATIQUE_LAICITE_Version-Web.pdf",
+     "citation": "en interdisant les subventions facultatives à l’investissement des collectivités et en abrogeant la loi Carle",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "lyon-turin-seine-nord-abandon",
+   "theme": "environnement",
+   "texte": "Abandonner les projets de canal Seine-Nord et de liaison ferroviaire Lyon-Turin",
+   "jouable": true,
+   "ajoutee_le": "2026-12-21",
+   "porteurs": [
+    {
+     "candidat": "melenchon",
+     "source": "melenchon-accords-coalition-2026-12",
+     "url": "https://melenchon2027.fr/programme/les-accords-de-coalition/",
+     "citation": "abandonnerons le projet de Canal Seine-Nord et le Lyon-Turin.",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "pfas-perturbateurs-interdiction",
+   "theme": "sante",
+   "texte": "Interdire tous les PFAS et les perturbateurs endocriniens",
+   "jouable": true,
+   "ajoutee_le": "2026-12-21",
+   "porteurs": [
+    {
+     "candidat": "melenchon",
+     "source": "melenchon-accords-coalition-2026-12",
+     "url": "https://melenchon2027.fr/programme/les-accords-de-coalition/",
+     "citation": "Nous interdirons l’ensemble des polluants éternels (PFAS) et des perturbateurs endocriniens en application du principe de précaution.",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "service-civique-obligatoire-10-mois",
+   "theme": "education",
+   "texte": "Instaurer un service civique obligatoire de dix mois pour tous les jeunes",
+   "jouable": true,
+   "ajoutee_le": "2026-12-21",
+   "porteurs": [
+    {
+     "candidat": "glucksmann",
+     "source": "glucksmann-publicsenat-propositions-2026-08-24",
+     "url": "https://www.publicsenat.fr/actualites/politique/fiscalite-ecole-immigration-ce-que-propose-raphael-glucksmann",
+     "citation": "Tous les jeunes Français et toutes les jeunes Françaises consacreront dix mois de leur vie à la nation.",
+     "officiel": false
+    }
+   ]
+  },
+  {
+   "id": "mega-heritages-salaire-net",
+   "theme": "pouvoir_achat",
+   "texte": "Taxer les 1 % plus gros héritages pour augmenter le salaire net",
+   "jouable": true,
+   "ajoutee_le": "2026-12-21",
+   "porteurs": [
+    {
+     "candidat": "glucksmann",
+     "source": "glucksmann-publicsenat-propositions-2026-08-24",
+     "url": "https://www.publicsenat.fr/actualites/politique/fiscalite-ecole-immigration-ce-que-propose-raphael-glucksmann",
+     "citation": "Nous augmenterons la rémunération nette des travailleurs français et nous le financerons en taxant les méga héritages, les 1% des plus gros héritages.",
+     "officiel": false
+    }
+   ]
+  },
+  {
+   "id": "stages-gratification-1000-euros",
+   "theme": "pouvoir_achat",
+   "texte": "Porter à 1 000 € la gratification minimale des stages de plus de deux mois",
+   "jouable": true,
+   "ajoutee_le": "2026-12-21",
+   "porteurs": [
+    {
+     "candidat": "glucksmann",
+     "source": "publicsenat-salaires-candidats-2026-10-30",
+     "url": "https://www.publicsenat.fr/actualites/economie/presidentielle-que-proposent-les-candidats-pour-augmenter-les-salaires",
+     "citation": "Raphaël Glucksmann a annoncé qu’il souhaitait faire passer à 1 000 euros la rémunération minimum pour tout stage de plus de deux mois",
      "officiel": false
     }
    ]

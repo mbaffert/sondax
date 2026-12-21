@@ -86,3 +86,7 @@ propositions sont réellement équivalentes (même mesure, même ampleur).
 conteste (« Interdire les pesticides dangereux »), formule trop vague (« Appliquer la
 tolérance zéro »). Tirée dans le jeu, elle donnerait les points de presque tous les
 joueurs à son seul auteur (cas Asselineau, décembre 2026).
+
+Aucune source antérieure à la campagne 2027 : pas de programme 2022 (ni plus ancien),
+même pour un candidat qui n'a pas encore publié son programme 2027. Ce candidat reste
+hors du test tant qu'il n'a rien publié pour 2027 (décision de Maxime, 21/12/2026).

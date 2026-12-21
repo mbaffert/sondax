@@ -92,22 +92,6 @@
    ]
   },
   {
-   "id": "smic-plus-24-pourcent",
-   "theme": "pouvoir_achat",
-   "texte": "Augmenter le SMIC brut de 24 % en cinq ans",
-   "jouable": true,
-   "ajoutee_le": "2026-12-12",
-   "porteurs": [
-    {
-     "candidat": "asselineau",
-     "source": "asselineau-upr-programme-2022",
-     "url": "https://upr.fr/notre-programme/programme-2022#1--pouvoir-dachat-pour-tous-smic-24",
-     "citation": "Nous augmenterons le SMIC brut de +24% sur le quinquennat",
-     "officiel": true
-    }
-   ]
-  },
-  {
    "id": "indexation-salaires-inflation",
    "theme": "pouvoir_achat",
    "texte": "Indexer tous les salaires sur l'inflation, dans le privé et le public",
@@ -641,22 +625,6 @@
      "source": "polony-15-mesures",
      "url": "https://www.npolony.fr/projet/mesures#salaires",
      "citation": "J'augmenterai de 250 € le salaire net mensuel des Français jusqu'à 4 500 € brut.",
-     "officiel": true
-    }
-   ]
-  },
-  {
-   "id": "retraite-repartition-maintien",
-   "theme": "pouvoir_achat",
-   "texte": "Maintenir le système de retraites par répartition",
-   "jouable": false,
-   "ajoutee_le": "2026-12-12",
-   "porteurs": [
-    {
-     "candidat": "asselineau",
-     "source": "asselineau-upr-programme-2022",
-     "url": "https://upr.fr/notre-programme/programme-2022#18--garantir-les-retraites",
-     "citation": "Nous sauvegarderons le système de retraites par répartition",
      "officiel": true
     }
    ]
@@ -1467,54 +1435,6 @@
    ]
   },
   {
-   "id": "sortie-euro",
-   "theme": "economie",
-   "texte": "Sortir de l'euro",
-   "jouable": true,
-   "ajoutee_le": "2026-12-12",
-   "porteurs": [
-    {
-     "candidat": "asselineau",
-     "source": "asselineau-upr-programme-2022",
-     "url": "https://upr.fr/notre-programme/programme-2022",
-     "citation": "de sortir de l’UE et de l’euro",
-     "officiel": true
-    }
-   ]
-  },
-  {
-   "id": "charges-pme-moins-50pc",
-   "theme": "economie",
-   "texte": "Diviser par deux les charges patronales des PME",
-   "jouable": true,
-   "ajoutee_le": "2026-12-12",
-   "porteurs": [
-    {
-     "candidat": "asselineau",
-     "source": "asselineau-upr-programme-2022",
-     "url": "https://upr.fr/notre-programme/programme-2022#2--charges-patronales-pme--50",
-     "citation": "Nous diminuerons les charges patronales de 50% pour les petites et moyennes entreprises",
-     "officiel": true
-    }
-   ]
-  },
-  {
-   "id": "impot-tres-grandes-fortunes",
-   "theme": "economie",
-   "texte": "Créer un impôt exceptionnel sur les très grandes fortunes",
-   "jouable": true,
-   "ajoutee_le": "2026-12-12",
-   "porteurs": [
-    {
-     "candidat": "asselineau",
-     "source": "asselineau-upr-programme-2022",
-     "url": "https://upr.fr/notre-programme/programme-2022#6--fiscalité--soulager-les-classes-moyennes",
-     "citation": "un impôt exceptionnel de solidarité pour les quelques dizaines de très grandes fortunes",
-     "officiel": true
-    }
-   ]
-  },
-  {
    "id": "cabinets-conseil-divises-par-10",
    "theme": "economie",
    "texte": "Diviser par dix les dépenses de l'État en cabinets de conseil",
@@ -1574,22 +1494,6 @@
      "source": "lisnard-france-industrie-2026-12",
      "url": "https://www.unenouvelleenergie.fr/face-a-france-industrie-david-lisnard-presente-ses-propositions-pour-refaire-de-la-france-une-grande-puissance-industrielle/",
      "citation": "un moratoire sur la production normative et de mettre fin à la surenchère réglementaire européenne",
-     "officiel": true
-    }
-   ]
-  },
-  {
-   "id": "renationalisation-services-publics",
-   "theme": "economie",
-   "texte": "Renationaliser les services publics privatisés",
-   "jouable": true,
-   "ajoutee_le": "2026-12-12",
-   "porteurs": [
-    {
-     "candidat": "asselineau",
-     "source": "asselineau-upr-programme-2022",
-     "url": "https://upr.fr/notre-programme/programme-2022#7--retour-des-services-publics",
-     "citation": "Nous renationaliserons ou cesserons le processus de privatisation rampante",
      "officiel": true
     }
    ]
@@ -2142,13 +2046,6 @@
      "source": "le-pen-discours-orleans",
      "url": "https://www.marinelepen.com/index.php/actualites/discours-de-marine-le-pen-a-orleans",
      "citation": "Nous rétablirons nos frontières et même une double frontière française et européenne.",
-     "officiel": true
-    },
-    {
-     "candidat": "asselineau",
-     "source": "asselineau-upr-programme-2022",
-     "url": "https://upr.fr/notre-programme/programme-2022#22--contrôler-limmigration",
-     "citation": "Nous ferons respecter nos frontières dès la première année du quinquennat",
      "officiel": true
     }
    ]
@@ -2708,38 +2605,6 @@
    ]
   },
   {
-   "id": "budgets-police-justice-plus-20pc",
-   "theme": "securite",
-   "texte": "Augmenter de 20 % les budgets de la police et de la justice",
-   "jouable": true,
-   "ajoutee_le": "2026-12-12",
-   "porteurs": [
-    {
-     "candidat": "asselineau",
-     "source": "asselineau-upr-programme-2022",
-     "url": "https://upr.fr/notre-programme/programme-2022#23--sécurité--renforcement-police-et-justice",
-     "citation": "Nous augmenterons de 20% le budget de la justice et de 20% le budget de la police",
-     "officiel": true
-    }
-   ]
-  },
-  {
-   "id": "perpetuite-incompressible",
-   "theme": "securite",
-   "texte": "Introduire la perpétuité incompressible dans le droit pénal",
-   "jouable": true,
-   "ajoutee_le": "2026-12-12",
-   "porteurs": [
-    {
-     "candidat": "asselineau",
-     "source": "asselineau-upr-programme-2022",
-     "url": "https://upr.fr/notre-programme/programme-2022#24--lutter-vraiment-contre-le-terrorisme",
-     "citation": "Nous introduirons dans notre droit pénal la peine de perpétuité incompressible",
-     "officiel": true
-    }
-   ]
-  },
-  {
    "id": "detenus-payent-detention",
    "theme": "securite",
    "texte": "Faire payer aux détenus le coût de leur détention",
@@ -3044,38 +2909,6 @@
      "source": "dupont-aignan-discours-candidature-yerres",
      "url": "https://www.debout-la-france.fr/wp-content/uploads/2025/03/Livret-Discours-2025-2025_05-09_WEB.pdf#page=10",
      "citation": "à partir d’un million de signatures d’électeurs inscrits",
-     "officiel": true
-    }
-   ]
-  },
-  {
-   "id": "ric-adopte-par-referendum",
-   "theme": "institutions",
-   "texte": "Soumettre au référendum la création d'un référendum d'initiative citoyenne",
-   "jouable": true,
-   "ajoutee_le": "2026-12-12",
-   "porteurs": [
-    {
-     "candidat": "asselineau",
-     "source": "asselineau-upr-programme-2022",
-     "url": "https://upr.fr/notre-programme/programme-2022#13--le-ric-et-la-démocratisation",
-     "citation": "Nous proposerons aux Français d’adopter le référendum d’initiative citoyenne",
-     "officiel": true
-    }
-   ]
-  },
-  {
-   "id": "proportionnelle-partielle",
-   "theme": "institutions",
-   "texte": "Introduire une part de proportionnelle aux élections législatives",
-   "jouable": true,
-   "ajoutee_le": "2026-12-12",
-   "porteurs": [
-    {
-     "candidat": "asselineau",
-     "source": "asselineau-upr-programme-2022",
-     "url": "https://upr.fr/notre-programme/programme-2022#13--le-ric-et-la-démocratisation",
-     "citation": "Introduire un système de proportionnelle partielle aux élections législatives",
      "officiel": true
     }
    ]
@@ -3568,22 +3401,6 @@
    ]
   },
   {
-   "id": "pesticides-dangereux-interdiction",
-   "theme": "environnement",
-   "texte": "Interdire les pesticides dangereux pour la santé et la biodiversité",
-   "jouable": false,
-   "ajoutee_le": "2026-12-12",
-   "porteurs": [
-    {
-     "candidat": "asselineau",
-     "source": "asselineau-upr-programme-2022",
-     "url": "https://upr.fr/notre-programme/programme-2022#15--revenus-des-agriculteurs-25",
-     "citation": "Nous interdirons les pesticides dangereux pour la santé humaine et la biodiversité",
-     "officiel": true
-    }
-   ]
-  },
-  {
    "id": "politique-agricole-nationale",
    "theme": "environnement",
    "texte": "Remplacer la politique agricole commune par une politique nationale",
@@ -3856,22 +3673,6 @@
    ]
   },
   {
-   "id": "logements-80000-par-an",
-   "theme": "logement",
-   "texte": "Construire 80 000 logements de plus par an",
-   "jouable": true,
-   "ajoutee_le": "2026-12-12",
-   "porteurs": [
-    {
-     "candidat": "asselineau",
-     "source": "asselineau-upr-programme-2022",
-     "url": "https://upr.fr/notre-programme/programme-2022#20--plus-400-000-logements",
-     "citation": "Nous construirons 80.000 logements supplémentaires par an",
-     "officiel": true
-    }
-   ]
-  },
-  {
    "id": "quota-logements-sociaux-suppression",
    "theme": "logement",
    "texte": "Supprimer le quota de logements sociaux imposé aux communes",
@@ -4066,22 +3867,6 @@
      "source": "polony-15-mesures",
      "url": "https://www.npolony.fr/projet/mesures#filieres",
      "citation": "il ne faut conserver dans les lycées professionnels que les formations qui insèrent vraiment les élèves",
-     "officiel": true
-    }
-   ]
-  },
-  {
-   "id": "baccalaureat-cadre-national",
-   "theme": "education",
-   "texte": "Rétablir un cadre national pour le baccalauréat",
-   "jouable": true,
-   "ajoutee_le": "2026-12-12",
-   "porteurs": [
-    {
-     "candidat": "asselineau",
-     "source": "asselineau-upr-programme-2022",
-     "url": "https://upr.fr/notre-programme/programme-2022#8--reconstruire-lécole",
-     "citation": "nous rétablirons le cadre de référence national du Baccalauréat",
      "officiel": true
     }
    ]
@@ -4309,22 +4094,6 @@
    ]
   },
   {
-   "id": "hopital-30000-lits",
-   "theme": "sante",
-   "texte": "Rouvrir 30 000 lits dans l'hôpital public",
-   "jouable": true,
-   "ajoutee_le": "2026-12-12",
-   "porteurs": [
-    {
-     "candidat": "asselineau",
-     "source": "asselineau-upr-programme-2022",
-     "url": "https://upr.fr/notre-programme/programme-2022#11--hôpital--30-000-lits",
-     "citation": "Nous rouvrirons 30 000 lits dans l’hôpital public durant le quinquennat",
-     "officiel": true
-    }
-   ]
-  },
-  {
    "id": "armement-profits-confisques",
    "theme": "international",
    "texte": "Confisquer les profits de l'armement pour financer hôpitaux et écoles",
@@ -4384,13 +4153,6 @@
      "source": "roussel-pcf-base-commune-40e-congres",
      "url": "https://assets.nationbuilder.com/pcf/pages/42499/attachments/original/1784128307/document_1095_CommunisteS_40e_Congre%CC%80s.pdf#page=30",
      "citation": "Par la sortie immédiate de l’OTAN, première étape vers sa dissolution",
-     "officiel": true
-    },
-    {
-     "candidat": "asselineau",
-     "source": "asselineau-upr-programme-2022",
-     "url": "https://upr.fr/notre-programme/programme-2022#27--être-une-puissance-déquilibre",
-     "citation": "Nous engagerons notre retrait de l’OTAN",
      "officiel": true
     }
    ]
@@ -4789,38 +4551,6 @@
      "source": "le-pen-bruxelles-renaissance-europeenne",
      "url": "https://www.marinelepen.com/index.php/actualites/deplacement-a-bruxelles-pour-une-renaissance-europeenne",
      "citation": "nous refuserons tout élargissement de l’Union",
-     "officiel": true
-    }
-   ]
-  },
-  {
-   "id": "sortie-ue",
-   "theme": "international",
-   "texte": "Faire sortir la France de l'Union européenne",
-   "jouable": true,
-   "ajoutee_le": "2026-12-12",
-   "porteurs": [
-    {
-     "candidat": "asselineau",
-     "source": "asselineau-upr-programme-2022",
-     "url": "https://upr.fr/notre-programme/programme-2022",
-     "citation": "dénoncer juridiquement les traités européens, de sortir de l’UE et de l’euro",
-     "officiel": true
-    }
-   ]
-  },
-  {
-   "id": "defense-3pc",
-   "theme": "international",
-   "texte": "Porter le budget de la défense à 3 % du PIB d'ici la fin du quinquennat",
-   "jouable": true,
-   "ajoutee_le": "2026-12-12",
-   "porteurs": [
-    {
-     "candidat": "asselineau",
-     "source": "asselineau-upr-programme-2022",
-     "url": "https://upr.fr/notre-programme/programme-2022#26--la-france-et-son-armée",
-     "citation": "Nous porterons le budget de la défense à 3% du PIB en fin de quinquennat",
      "officiel": true
     }
    ]

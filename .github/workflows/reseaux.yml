@@ -46,6 +46,10 @@ jobs:
         with:
           python-version: '3.12'
 
+      # Pillow (images des posts, scripts/images_reseaux.py) et le reste des dépendances du site.
+      - name: Installer les dépendances
+        run: pip install -r requirements.txt
+
       - name: Publier
         env:
           AVANT: ${{ inputs.avant }}

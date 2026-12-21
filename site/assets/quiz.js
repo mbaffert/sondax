@@ -180,7 +180,7 @@
     return '<div class="caric-pop" role="img" aria-label="Portrait de ' + esc(c.nom) + ' façon pop art">' + cases + '</div>';
   }
 
-  /* Mesure d'audience anonyme (Umami) : thèmes choisis et candidat final, rien d'autre. */
+  /* Mesure d'audience anonyme (Umami) : thèmes choisis, propositions classées et candidat final. */
   function suivre(nom, donnees) {
     try { if (typeof umami !== 'undefined' && umami.track) umami.track(nom, donnees); } catch (e) { /* bloqueur, hors ligne */ }
   }
@@ -599,6 +599,12 @@
       var top = marques[0], c = D.cands[top.id];
       var exaequo = marques.filter(function (r) { return r !== top && r.points === top.points; });
       suivre('quiz-resultat', {candidat: c.nom, egalite: exaequo.length ? 'oui' : 'non'});
+      manches.forEach(function (m) {
+        m.classement.forEach(function (id, rang) {
+          suivre('quiz-choix', {theme: nomTheme[m.theme], proposition: id, rang: rang + 1,
+            candidats: porteursDe(parId[id]).join(' ')});
+        });
+      });
 
       var note = '';
       if (exaequo.length) {

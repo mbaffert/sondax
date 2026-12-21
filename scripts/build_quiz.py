@@ -5,8 +5,9 @@
   les données utiles sont écrites au build dans <script id="quiz-data"> :
   thèmes, propositions jouables (texte, porteurs, liens), candidats (nom
   affiché, portrait, crédit photo). Tout le calcul se fait dans le navigateur ;
-  seuls les thèmes choisis et le candidat final sont comptés, anonymement, dans
-  Umami (événements quiz-theme et quiz-resultat, envoyés par quiz.js).
+  seuls les thèmes choisis, les propositions classées et le candidat final sont
+  comptés, anonymement, dans Umami (événements quiz-theme, quiz-choix et
+  quiz-resultat, envoyés par quiz.js).
 - site/quiz/propositions.html : toutes les propositions de la base, par thème,
   avec leurs candidats et leurs sources (filtre par candidat en JS).
 - site/quiz/methode.html : « Comment ça marche ? » (sources par candidat issues
@@ -41,7 +42,7 @@ BASE_URL = "https://sondax.fr/quiz/"
 
 NB_THEMES, NB_CHOIX, NB_ECRAN = 5, 3, 10
 BAREME = (3, 2, 1)
-VERSION_ASSETS = 8
+VERSION_ASSETS = 9
 
 MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août",
         "septembre", "octobre", "novembre", "décembre"]
@@ -346,7 +347,9 @@ def page_methode(props, progs, candidats):
     <section><h2><span class="qz-num">2</span>Comment sont-elles écrites&nbsp;?</h2>
     <p>Chaque proposition est réécrite en une phrase courte et neutre&nbsp;: une seule idée, aucun nom de candidat ou de parti,
     aucun slogan, les chiffres conservés quand ils font la mesure. Si deux candidats proposent vraiment la même chose,
-    ils partagent la même proposition. Toutes s'affichent de la même façon, sans couleur de camp.</p></section>
+    ils partagent la même proposition. Toutes s'affichent de la même façon, sans couleur de camp. Une proposition trop
+    générale pour départager les candidats (garder ce qui existe déjà, interdire ce qui est dangereux…) reste dans la base
+    mais n'est pas tirée dans le test&nbsp;: elle donnerait des points à son seul auteur pour une idée que presque tous partagent.</p></section>
 
     <section><h2><span class="qz-num">3</span>Comment sont-elles tirées&nbsp;?</h2>
     <p>Vous choisissez 5 thèmes parmi 10, présentés dans un ordre tiré au hasard. Pour chaque thème, le test tire
@@ -367,9 +370,9 @@ def page_methode(props, progs, candidats):
 
     <section><h2><span class="qz-num">6</span>Vos réponses restent anonymes</h2>
     <p>Le calcul se fait entièrement dans votre navigateur. Pour savoir quels thèmes intéressent et quels résultats sortent,
-    Sondax compte de façon anonyme les 5&nbsp;thèmes que vous choisissez et le candidat dont vous êtes le plus proche, avec
-    Umami, l'outil de mesure d'audience du site (sans cookie ni compte). Les propositions que vous classez ne sont jamais
-    envoyées. Rien n'est gardé en mémoire après la fermeture de la page, ni écrit dans son adresse.</p></section>
+    Sondax compte de façon anonyme les 5&nbsp;thèmes que vous choisissez, les propositions que vous classez et le candidat
+    dont vous êtes le plus proche, avec Umami, l'outil de mesure d'audience du site (sans cookie ni compte). Rien de tout
+    cela n'est relié à votre identité. Rien n'est gardé en mémoire après la fermeture de la page, ni écrit dans son adresse.</p></section>
   </div>
 
   <h2 id="sources">Les sources, candidat par candidat</h2>

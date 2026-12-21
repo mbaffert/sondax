@@ -649,7 +649,7 @@
    "id": "retraite-repartition-maintien",
    "theme": "pouvoir_achat",
    "texte": "Maintenir le système de retraites par répartition",
-   "jouable": true,
+   "jouable": false,
    "ajoutee_le": "2026-12-12",
    "porteurs": [
     {
@@ -3571,7 +3571,7 @@
    "id": "pesticides-dangereux-interdiction",
    "theme": "environnement",
    "texte": "Interdire les pesticides dangereux pour la santé et la biodiversité",
-   "jouable": true,
+   "jouable": false,
    "ajoutee_le": "2026-12-12",
    "porteurs": [
     {
@@ -4145,7 +4145,7 @@
    "id": "substances-dangereuses-interdiction",
    "theme": "sante",
    "texte": "Interdire les substances dont la dangerosité est avérée",
-   "jouable": true,
+   "jouable": false,
    "ajoutee_le": "2026-12-12",
    "porteurs": [
     {

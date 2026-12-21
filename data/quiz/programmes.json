@@ -939,16 +939,6 @@
    "programme_publie": false,
    "sources": [
     {
-     "id": "asselineau-upr-programme-2022",
-     "titre": "Notre programme de libération nationale pour 2022 (27 propositions)",
-     "editeur": "Union populaire républicaine",
-     "type": "document_parti",
-     "url": "https://upr.fr/notre-programme/programme-2022",
-     "date": "2026-12-12",
-     "consulte_le": "2026-12-12",
-     "officiel": true
-    },
-    {
      "id": "asselineau-tv-finance-2026-07",
      "titre": "François Asselineau : « En 2027, je serai le seul candidat à la présidence de la République française »",
      "editeur": "Union populaire républicaine",
@@ -959,7 +949,7 @@
      "officiel": true
     }
    ],
-   "notes": "Statut à confirmer : aucune déclaration formelle datée n'a été trouvée ; le site de l'UPR (07/07/2026, entretien sur TV Finance) indique qu'il « a confirmé sa candidature » et vise les 500 parrainages, et Public Sénat (18/09/2026) le cite parmi les candidats des petites formations. Date de déclaration retenue = date de cette page UPR, faute de mieux. Le programme 2027 de l'UPR est « en cours d'élaboration » (upr.fr/notre-programme) ; à défaut, programme 2022 du parti (PDF : https://upr.fr/post-img/uploads/2022/10/20220215_Programme-presi-leg-2022.pdf, daté d'après le nom de fichier du 15/02/2022 ; page sans date, date = consultation). Pages doctrinales complémentaires non ouvertes : upr.fr/le-frexit, upr.fr/le-retour-au-franc."
+   "notes": "Statut à confirmer : aucune déclaration formelle datée n'a été trouvée ; le site de l'UPR (07/07/2026, entretien sur TV Finance) indique qu'il « a confirmé sa candidature » et vise les 500 parrainages, et Public Sénat (18/09/2026) le cite parmi les candidats des petites formations. Date de déclaration retenue = date de cette page UPR, faute de mieux. Le programme 2027 de l'UPR est « en cours d'élaboration » (upr.fr/notre-programme) ; à défaut, programme 2022 du parti (PDF : https://upr.fr/post-img/uploads/2022/10/20220215_Programme-presi-leg-2022.pdf, daté d'après le nom de fichier du 15/02/2022 ; page sans date, date = consultation). Pages doctrinales complémentaires non ouvertes : upr.fr/le-frexit, upr.fr/le-retour-au-franc. 21/12/2026 : propositions tirées du programme 2022 retirées à la demande de Maxime (aucune source antérieure à la campagne 2027) ; le candidat reviendra dans le test quand l'UPR publiera son programme 2027."
   }
  ]
 }

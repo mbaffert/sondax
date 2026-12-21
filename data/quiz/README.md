@@ -80,3 +80,13 @@ Règles de rédaction du texte : verbe à l'infinitif, une seule idée, aucun no
 candidat ou de parti, aucun slogan ni mot marqué d'un camp, chiffres conservés
 quand ils font la proposition. Deux candidats ne partagent une entrée que si leurs
 propositions sont réellement équivalentes (même mesure, même ampleur).
+
+`jouable: false` pour une proposition qui ne départage pas : maintien de l'existant
+(« Maintenir le système de retraites par répartition »), énoncé que personne ne
+conteste (« Interdire les pesticides dangereux »), formule trop vague (« Appliquer la
+tolérance zéro »). Tirée dans le jeu, elle donnerait les points de presque tous les
+joueurs à son seul auteur (cas Asselineau, décembre 2026).
+
+Aucune source antérieure à la campagne 2027 : pas de programme 2022 (ni plus ancien),
+même pour un candidat qui n'a pas encore publié son programme 2027. Ce candidat reste
+hors du test tant qu'il n'a rien publié pour 2027 (décision de Maxime, 21/12/2026).

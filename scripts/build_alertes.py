@@ -55,7 +55,7 @@ COLONNE = f"""    {DEBUT}
 def bloc_accueil():
     """Formulaire affiché sous le dernier sondage, sur l'accueil."""
     return ('  <div class="ds-alerte" data-alertes data-nosnippet>\n'
-            '    <p class="al-intro">Recevez un mail à chaque nouveau sondage</p>\n'
+            '    <p class="al-intro">Soyez informé de chaque nouveau sondage</p>\n'
             f'{FORMULAIRE}  </div>')
 
 

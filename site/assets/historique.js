@@ -2,7 +2,7 @@
    (pages générées par scripts/build_pages_elections.py). Deux graphiques, chacun avec
    son sélecteur de période : #periode-t1 (premier tour) et #periode-t2 (second tour). */
 
-const TOUR1_2027 = new Date(2027, 3, 18);
+const TOUR1_2027 = new Date(2027, 3, 11);
 const IS_MOBILE = window.innerWidth < 600;
 const LABEL_PAD_TOP = 24;
 
@@ -19,7 +19,7 @@ function joursAvant2027() {
   if (window._joursAvantT1_2027 != null) return window._joursAvantT1_2027;
   const p = new Date().toLocaleDateString('en-CA', {timeZone: 'Europe/Paris'});
   const today = new Date(p + 'T00:00:00');
-  return Math.round((new Date(2027,3,18) - today) / 86400000);
+  return Math.round((new Date(2027,3,11) - today) / 86400000);
 }
 
 // --- Jour ↔ date ---

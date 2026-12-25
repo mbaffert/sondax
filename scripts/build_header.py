@@ -35,8 +35,10 @@ def load_json(path):
 # Repères factuels — textes en dur, regroupés ici (un seul endroit).
 # Ces textes sont datés et devront être révisés :
 # - à la publication du décret de convocation des électeurs ;
-# - à la clôture des parrainages (12 mars 2027) ;
-# - le jour du premier tour (18 avril 2027).
+# - à la clôture des parrainages (5 mars 2027) ;
+# - le jour du premier tour (11 avril 2027).
+# Les dates elles-mêmes viennent de data/config.json (avancées d'une semaine par
+# l'Élysée le 23 décembre 2026 : 11 et 25 avril au lieu du 18 avril et du 2 mai).
 # Le booléen `officielles` de config.json ne sert plus à distinguer
 # l'hypothèse du fait (les dates sont confirmées) mais à basculer la
 # formulation si elles devaient changer.
@@ -50,11 +52,14 @@ def _jour_long(iso):
     return f"{int(d)}\u00a0{mois[int(m) - 1]}\u00a0{y}"
 
 
-CLOTURE_PARRAINAGES = load_json(ROOT / "data" / "config.json")["election"]["cloture_parrainages"]
+ELECTION = load_json(ROOT / "data" / "config.json")["election"]
+PREMIER_TOUR = ELECTION["premier_tour"]
+SECOND_TOUR = ELECTION["second_tour"]
+CLOTURE_PARRAINAGES = ELECTION["cloture_parrainages"]
 
 REPERES_T1 = (
     'Le premier tour de l\u2019élection présidentielle se tient le dimanche '
-    '<time datetime="2027-04-18">18\u00a0avril\u00a02027</time>. Les deux candidats arrivés en tête s\u2019affrontent '
+    f'<time datetime="{PREMIER_TOUR}">{_jour_long(PREMIER_TOUR)}</time>. Les deux candidats arrivés en tête s\u2019affrontent '
     'au second tour, sauf si l\u2019un obtient la majorité absolue des suffrages '
     'exprimés dès le premier tour \u2014 ce qui n\u2019est jamais arrivé sous la '
     'V\u1d49\u00a0République. La liste officielle des candidats ne sera connue '
@@ -65,7 +70,7 @@ REPERES_T1 = (
 )
 
 REPERES_T2 = (
-    'Le second tour se tient le dimanche <time datetime="2027-05-02">2\u00a0mai\u00a02027</time>. Est élu le '
+    f'Le second tour se tient le dimanche <time datetime="{SECOND_TOUR}">{_jour_long(SECOND_TOUR)}</time>. Est élu le '
     'candidat qui obtient le plus de voix parmi les suffrages exprimés, les '
     'votes blancs et nuls étant décomptés à part et sans effet sur le résultat.'
 )
@@ -74,7 +79,7 @@ JSONLD_T1 = {
     "@context": "https://schema.org",
     "@type": "Event",
     "name": "Élection présidentielle française 2027 \u2014 premier tour",
-    "startDate": "2027-04-18",
+    "startDate": PREMIER_TOUR,
     "location": {"@type": "Country", "name": "France"},
 }
 
@@ -82,7 +87,7 @@ JSONLD_T2 = {
     "@context": "https://schema.org",
     "@type": "Event",
     "name": "Élection présidentielle française 2027 \u2014 second tour",
-    "startDate": "2027-05-02",
+    "startDate": SECOND_TOUR,
     "location": {"@type": "Country", "name": "France"},
 }
 
@@ -256,11 +261,11 @@ def compte_a_rebours(premier_tour, second_tour, aujourd_hui):
     d1 = (datetime.date.fromisoformat(premier_tour) - aujourd_hui).days
     d2 = (datetime.date.fromisoformat(second_tour) - aujourd_hui).days
     if d1 > 0:
-        return f"J\u2212{d1}", "1<sup>er</sup> tour · 18 avril 2027", "18 avril"
+        return f"J\u2212{d1}", f"1<sup>er</sup> tour · {format_date_fr(premier_tour)}", format_date_mobile(premier_tour)
     if d1 == 0:
         return "J0", "1<sup>er</sup> tour · aujourd\u2019hui", "aujourd\u2019hui"
     if d2 > 0:
-        return f"J\u2212{d2}", "2<sup>d</sup> tour · 2 mai 2027", "2 mai"
+        return f"J\u2212{d2}", f"2<sup>d</sup> tour · {format_date_fr(second_tour)}", format_date_mobile(second_tour)
     if d2 == 0:
         return "J0", "2<sup>d</sup> tour · aujourd\u2019hui", "aujourd\u2019hui"
     return None
@@ -345,13 +350,9 @@ def inject_header(content, inner):
 
 
 def injecter():
-    config_path = DATA / "config.json"
-    config = load_json(config_path) if config_path.exists() else {}
-    election = config.get("election", {})
     # Jour courant à Paris, comme header.js (le build tourne chaque jour)
     aujourd_hui = datetime.datetime.now(ZoneInfo("Europe/Paris")).date()
-    cd = compte_a_rebours(election.get("premier_tour", "2027-04-18"),
-                          election.get("second_tour", "2027-05-02"), aujourd_hui)
+    cd = compte_a_rebours(PREMIER_TOUR, SECOND_TOUR, aujourd_hui)
 
     count = 0
     for html_path in sorted(SITE.rglob("*.html")):
@@ -381,18 +382,13 @@ def main():
     institutes = set(s["institut"] for s in sondages)
     institute_count = len(institutes)
 
-    # Dates de l'élection depuis config.json
-    config_path = DATA / "config.json"
-    config = load_json(config_path) if config_path.exists() else {}
-    election = config.get("election", {})
-
     # Données pour le bandeau
     header_data = {
         "pollCount": poll_count,
         "instituteCount": institute_count,
         "electionDates": {
-            "premierTour": election.get("premier_tour", "2027-04-18"),
-            "secondTour": election.get("second_tour", "2027-05-02"),
+            "premierTour": PREMIER_TOUR,
+            "secondTour": SECOND_TOUR,
         },
     }
 

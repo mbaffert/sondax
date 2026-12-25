@@ -23,29 +23,32 @@
 
   // --- Compte à rebours (dates depuis config.json via HEADER_DATA) ---
   var ed = D.electionDates || {};
-  var T1 = ed.premierTour ? new Date(ed.premierTour + 'T00:00:00') : new Date(2027, 3, 18);
-  var T2 = ed.secondTour ? new Date(ed.secondTour + 'T00:00:00') : new Date(2027, 4, 2);
+  var T1 = ed.premierTour ? new Date(ed.premierTour + 'T00:00:00') : new Date(2027, 3, 11);
+  var T2 = ed.secondTour ? new Date(ed.secondTour + 'T00:00:00') : new Date(2027, 3, 25);
   var p = new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/Paris' });
   var today = new Date(p + 'T00:00:00');
   var d1 = Math.round((T1 - today) / 864e5);
   var d2 = Math.round((T2 - today) / 864e5);
   window._joursAvantT1_2027 = d1;
 
+  // « 11 avril » : libellé tiré de la date, pour ne pas la répéter en dur
+  function jourMois(d) { return d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' }); }
+
   var cdBig, cdDate, cdDateCourte;
   var hideCountdown = d2 < 0;
 
   if (d1 > 0) {
     cdBig = 'J−' + d1;
-    cdDate = '1<sup>er</sup> tour · 18 avril 2027';
-    cdDateCourte = '18 avril';
+    cdDate = '1<sup>er</sup> tour · ' + jourMois(T1) + ' ' + T1.getFullYear();
+    cdDateCourte = jourMois(T1);
   } else if (d1 === 0) {
     cdBig = 'J0';
     cdDate = '1<sup>er</sup> tour · aujourd’hui';
     cdDateCourte = 'aujourd’hui';
   } else if (d2 > 0) {
     cdBig = 'J−' + d2;
-    cdDate = '2<sup>d</sup> tour · 2 mai 2027';
-    cdDateCourte = '2 mai';
+    cdDate = '2<sup>d</sup> tour · ' + jourMois(T2) + ' ' + T2.getFullYear();
+    cdDateCourte = jourMois(T2);
   } else if (d2 === 0) {
     cdBig = 'J0';
     cdDate = '2<sup>d</sup> tour · aujourd’hui';

@@ -13,7 +13,9 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 HISTORIQUE_PATH = ROOT / "data" / "historique.json"
 OUTPUT_PATH = ROOT / "data" / "derived" / "historique.json"
 
-TOUR1_2027 = datetime.date(2027, 4, 18)
+CONFIG_PATH = ROOT / "data" / "config.json"
+TOUR1_2027 = datetime.date.fromisoformat(
+    json.loads(CONFIG_PATH.read_text(encoding="utf-8"))["election"]["premier_tour"])
 
 # Couleurs par parti (identiques à ref/build_prototype.py)
 PARTI_COUL = {

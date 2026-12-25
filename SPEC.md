@@ -63,7 +63,7 @@ l'interaction (sélecteurs, graphiques, onglets).
 du premier tour dans la section premier tour, celui du second tour dans la section
 second tour. Ces textes sont écrits en dur dans `build_header.py` (`REPERES_T1`,
 `REPERES_T2`) et sont datés : ils devront être révisés à la publication du décret de
-convocation, à la clôture des parrainages (12 mars 2027) et le jour du scrutin. Le
+convocation, à la clôture des parrainages (5 mars 2027) et le jour du scrutin. Le
 JSON-LD `Event` est scindé de la même façon (un événement par section). Le booléen
 `officielles` de `config.json` est conservé pour basculer la formulation si les dates
 devaient changer.
@@ -2074,7 +2074,7 @@ wording sur les chiffres réels ; tests de compréhension (§14.21).
 **Objet.** Un bloc de la page d'accueil répond chaque jour à la question « À J-x de la
 présidentielle, qui était en tête des sondages ? » pour 2022, 2017, 2012 et 2007. x est
 recalculé à chaque build à partir de la date du premier tour 2027
-(`series_historique.TOUR1_2027`, 18 avril 2027). Hors de J-365 à J-1, le bloc n'est pas
+(`series_historique.TOUR1_2027`, 11 avril 2027, lue dans `data/config.json`). Hors de J-365 à J-1, le bloc n'est pas
 rendu.
 
 Pas de résultats électoraux, pas de mention « qualifié » ou « élu ». Uniquement ce que
@@ -2137,7 +2137,7 @@ l'exécution, non bloquant (données figées, §12).
 
 ```json
 {
-  "premier_tour_2027": "2027-04-18",
+  "premier_tour_2027": "2027-04-11",
   "elections": {
     "2017": {
       "premier_tour": "2017-04-23",

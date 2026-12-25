@@ -20,7 +20,7 @@
     if (window._joursAvantT1_2027 != null) return window._joursAvantT1_2027;
     var p = new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/Paris' });
     var today = new Date(p + 'T00:00:00');
-    return Math.round((new Date(2027, 3, 18) - today) / 864e5);
+    return Math.round((new Date(2027, 3, 11) - today) / 864e5);
   }
 
   // html.escape de Python (quote=True)

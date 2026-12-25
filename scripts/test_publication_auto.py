@@ -69,7 +69,7 @@ def test_corrections():
 
 
 def test_veille_electorale():
-    assert refus(AVANT, datetime.date(2027, 4, 17)) and refus(AVANT, datetime.date(2027, 4, 18))
+    assert refus(AVANT, datetime.date(2027, 4, 10)) and refus(AVANT, datetime.date(2027, 4, 11))
 
 
 def main():

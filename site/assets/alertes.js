@@ -52,7 +52,9 @@
         if (res.ok) return fini();
         bouton.disabled = false;
         var e = res.json && res.json.errors && res.json.errors.EMAIL;
-        erreur(typeof e === 'string' && e ? e : 'Adresse e-mail invalide.', champ);
+        // Sans motif sur l'adresse (blocage, quota, panne chez Brevo), ne pas accuser l'adresse
+        if (typeof e === 'string' && e) return erreur(e, champ);
+        erreur('Inscription impossible pour le moment, réessayez plus tard ou écrivez à contact@sondax.fr.');
       }, function () {
         bouton.disabled = false;
         erreur('Envoi impossible pour le moment, réessayez plus tard.');

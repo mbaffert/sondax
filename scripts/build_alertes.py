@@ -88,10 +88,10 @@ def injecter_page(html, prefixe):
     if "assets/alertes.css" not in html:
         lien = f'<link rel="stylesheet" href="{prefixe}assets/alertes.css?v=1">\n'
         html = html.replace("</head>", lien + "</head>", 1)
-    html = re.sub(r"assets/alertes\.js\?v=\d+", "assets/alertes.js?v=2", html)
+    html = re.sub(r"assets/alertes\.js\?v=\d+", "assets/alertes.js?v=3", html)
     if "assets/alertes.js" not in html:
         k = html.rindex("</body>")
-        html = html[:k] + f'<script defer src="{prefixe}assets/alertes.js?v=2"></script>\n' + html[k:]
+        html = html[:k] + f'<script defer src="{prefixe}assets/alertes.js?v=3"></script>\n' + html[k:]
     return html
 
 

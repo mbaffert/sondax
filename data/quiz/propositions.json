@@ -9184,6 +9184,166 @@
      "officiel": false
     }
    ]
+  },
+  {
+   "id": "ecoles-climatisation",
+   "theme": "education",
+   "texte": "Climatiser toutes les écoles",
+   "jouable": true,
+   "ajoutee_le": "2026-12-27",
+   "porteurs": [
+    {
+     "candidat": "le-pen",
+     "source": "le-pen-lcp-brevet-presidentiel-2026-11",
+     "url": "https://lcp.fr/actualites/permis-gratuit-apl-climatisation-des-ecoles-marine-le-pen-passe-son-brevet-presidentiel",
+     "citation": "Face aux fortes chaleurs, elle s’engage à climatiser toutes les écoles, ainsi que les Ehpad et les hôpitaux.",
+     "officiel": false
+    }
+   ]
+  },
+  {
+   "id": "hopitaux-ehpad-climatisation",
+   "theme": "sante",
+   "texte": "Climatiser tous les hôpitaux et les Ehpad",
+   "jouable": true,
+   "ajoutee_le": "2026-12-27",
+   "porteurs": [
+    {
+     "candidat": "le-pen",
+     "source": "le-pen-lcp-brevet-presidentiel-2026-11",
+     "url": "https://lcp.fr/actualites/permis-gratuit-apl-climatisation-des-ecoles-marine-le-pen-passe-son-brevet-presidentiel",
+     "citation": "elle s’engage à climatiser toutes les écoles, ainsi que les Ehpad et les hôpitaux.",
+     "officiel": false
+    }
+   ]
+  },
+  {
+   "id": "lyceens-casseurs-exclusion",
+   "theme": "education",
+   "texte": "Exclure de leur lycée les élèves de plus de 16 ans qui commettent des dégradations",
+   "jouable": true,
+   "ajoutee_le": "2026-12-27",
+   "porteurs": [
+    {
+     "candidat": "le-pen",
+     "source": "le-pen-franceinfo-parcoursup-2026-10",
+     "url": "https://www.franceinfo.fr/societe/education/parcoursup/parcoursup/marine-le-pen-veut-la-transparence-totale-dans-la-selection-sur-parcoursup_8239534.html",
+     "citation": "« ceux qui cassent au lycée et qui ont plus de 16 ans » devaient être « exclus » de leur établissement",
+     "officiel": false
+    }
+   ]
+  },
+  {
+   "id": "parcoursup-criteres-transparence",
+   "theme": "education",
+   "texte": "Rendre publics tous les critères de sélection des universités et des écoles après le bac",
+   "jouable": true,
+   "ajoutee_le": "2026-12-27",
+   "porteurs": [
+    {
+     "candidat": "le-pen",
+     "source": "le-pen-franceinfo-parcoursup-2026-10",
+     "url": "https://www.franceinfo.fr/societe/education/parcoursup/parcoursup/marine-le-pen-veut-la-transparence-totale-dans-la-selection-sur-parcoursup_8239534.html",
+     "citation": "Ce que nous souhaitons, c'est qu'il y ait une transparence totale dans les critères qui sont choisis par les différentes universités ou les différentes écoles",
+     "officiel": false
+    }
+   ]
+  },
+  {
+   "id": "protection-enfance-ministere",
+   "theme": "education",
+   "texte": "Créer un ministère de plein exercice de la protection de l'enfance",
+   "jouable": true,
+   "ajoutee_le": "2026-12-27",
+   "porteurs": [
+    {
+     "candidat": "le-pen",
+     "source": "le-pen-protection-enfance",
+     "url": "https://marinelepen.com/actualites/protection-de-lenfance-a-moissac-marine-le-pen-annonce-une-grande-cause-nationale",
+     "citation": "Avec Marine Le Pen, la reprise en main de l’aide sociale à l’enfance commence par plusieurs mesures structurelles : un ministère de plein exercice",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "protection-enfance-regles-nationales",
+   "theme": "education",
+   "texte": "Fixer des règles nationales identiques pour la protection de l'enfance dans tous les départements",
+   "jouable": true,
+   "ajoutee_le": "2026-12-27",
+   "porteurs": [
+    {
+     "candidat": "le-pen",
+     "source": "le-pen-protection-enfance",
+     "url": "https://marinelepen.com/actualites/protection-de-lenfance-a-moissac-marine-le-pen-annonce-une-grande-cause-nationale",
+     "citation": "des règles nationales et identiques sur tout le territoire pour la prise en charge, l’évaluation, le placement et l’accueil",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "ase-accompagnement-apres-18-ans",
+   "theme": "education",
+   "texte": "Prolonger après 18 ans l'accompagnement des jeunes de l'aide sociale à l'enfance",
+   "jouable": true,
+   "ajoutee_le": "2026-12-27",
+   "porteurs": [
+    {
+     "candidat": "le-pen",
+     "source": "le-pen-protection-enfance",
+     "url": "https://marinelepen.com/actualites/protection-de-lenfance-a-moissac-marine-le-pen-annonce-une-grande-cause-nationale",
+     "citation": "L’accompagnement sera élargi au-delà des 18 ans.",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "dissuasion-nucleaire-exclusive",
+   "theme": "international",
+   "texte": "Garder l'arme nucléaire sous le seul contrôle de la France, sans la partager",
+   "jouable": true,
+   "ajoutee_le": "2026-12-27",
+   "porteurs": [
+    {
+     "candidat": "le-pen",
+     "source": "le-pen-discours-orleans",
+     "url": "https://marinelepen.com/actualites/discours-de-marine-le-pen-a-orleans",
+     "citation": "nous garderons la disposition exclusive de notre arme nucléaire. Toute concession de cet instrument de notre souveraineté et de notre sécurité nationale est, pour moi, un acte de trahison.",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "alliance-italie-espagne-ue",
+   "theme": "international",
+   "texte": "S'allier avec l'Italie et l'Espagne pour changer l'orientation de l'Union européenne",
+   "jouable": true,
+   "ajoutee_le": "2026-12-27",
+   "porteurs": [
+    {
+     "candidat": "le-pen",
+     "source": "le-pen-discours-rome",
+     "url": "https://marinelepen.com/actualites/discours-de-marine-le-pen-a-rome",
+     "citation": "l’Alliance des trois nations latines et méditerranéennes, l’Italie, la France et maintenant l’Espagne, qui œuvreront de concert pour donner à l’Union européenne une nouvelle direction",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "mayotte-commission-ocean-indien",
+   "theme": "international",
+   "texte": "Faire entrer Mayotte dans la Commission de l'océan Indien",
+   "jouable": true,
+   "ajoutee_le": "2026-12-27",
+   "porteurs": [
+    {
+     "candidat": "le-pen",
+     "source": "le-pen-discours-boueni",
+     "url": "https://marinelepen.com/actualites/discours-de-marine-a",
+     "citation": "nous porterons avec détermination l'intégration pleine et entière de Mayotte, département français à part entière, au sein de la Commission de l'océan Indien.",
+     "officiel": true
+    }
+   ]
   }
  ]
 }

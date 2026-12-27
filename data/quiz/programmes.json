@@ -969,6 +969,36 @@
      "date": "2026-12-13",
      "consulte_le": "2026-12-21",
      "officiel": true
+    },
+    {
+     "id": "le-pen-discours-rome",
+     "titre": "Discours de Marine Le Pen à Rome",
+     "editeur": "Marine Le Pen (marinelepen.com)",
+     "type": "discours",
+     "url": "https://marinelepen.com/actualites/discours-de-marine-le-pen-a-rome",
+     "date": "2026-12-06",
+     "consulte_le": "2026-12-27",
+     "officiel": true
+    },
+    {
+     "id": "le-pen-lcp-brevet-presidentiel-2026-11",
+     "titre": "Permis gratuit, APL, climatisation des écoles : Marine Le Pen passe son « Brevet présidentiel »",
+     "editeur": "LCP",
+     "type": "entretien",
+     "url": "https://lcp.fr/actualites/permis-gratuit-apl-climatisation-des-ecoles-marine-le-pen-passe-son-brevet-presidentiel",
+     "date": "2026-11-15",
+     "consulte_le": "2026-12-27",
+     "officiel": false
+    },
+    {
+     "id": "le-pen-franceinfo-parcoursup-2026-10",
+     "titre": "Marine Le Pen veut la « transparence totale » dans la sélection sur Parcoursup",
+     "editeur": "franceinfo",
+     "type": "entretien",
+     "url": "https://www.franceinfo.fr/societe/education/parcoursup/parcoursup/marine-le-pen-veut-la-transparence-totale-dans-la-selection-sur-parcoursup_8239534.html",
+     "date": "2026-10-16",
+     "consulte_le": "2026-12-27",
+     "officiel": false
     }
    ],
    "notes": "Situation judiciaire : le 07/07/2026, la cour d'appel de Paris a confirmé sa condamnation pour détournement de fonds publics (assistants parlementaires FN) mais a réduit l'inéligibilité à 45 mois dont 30 avec sursis (3 ans de prison dont 1 ferme aménageable sous bracelet) ; la partie ferme de l'inéligibilité (15 mois, courant depuis le jugement du 31/03/2025) est jugée purgée, elle est donc éligible. Elle a annoncé sa candidature le soir même sur TF1 (« Ce soir, je suis candidate à l'élection présidentielle ») et s'est pourvue en cassation (pourvoi suspensif). La Cour de cassation a indiqué pouvoir statuer « au plus tard début avril 2027 » ; Public Sénat (encadré du 11/12/2026) évoque une audience le 4 mars 2027 et une décision environ un mois plus tard, soit juste avant le 1er tour du 18/04/2027 : incertitude résiduelle. C'est bien Marine Le Pen, et non Jordan Bardella, qui porte la candidature RN ; elle présente un « binôme » avec Bardella Premier ministre. Programme complet non publié au 09/12/2026 (Toute l'Europe) ; propositions publiées par thème sur marinelepen.com (site de campagne). Le dossier contre-budget 2027 ne nomme pas explicitement son éditeur (hébergé sur le site des députés RN, attribution déduite) ; tableau partiellement illisible, chiffres à vérifier. Date du plan budgétaire = date de la conférence de presse (06/10/2026), pas de date de publication distincte affichée. Également sur le site : discours de Rome (06/12/2026, https://marinelepen.com/actualites/discours-de-marine-le-pen-a-rome), non ouvert. Pressenti écarté : Jordan Bardella (clé bardella) n'est pas candidat ; il ne serait candidat de repli qu'en cas d'empêchement de Marine Le Pen (ex. décision de cassation défavorable avant le dépôt des parrainages). Veille du 14/12/2026 : selon LCP (10/12/2026), la Cour de cassation pourrait examiner le pourvoi le 4 mars 2027 (décision vers début avril) si aucune QPC n'est transmise après l'audience du 16/12/2026 ; sinon audience début juin 2027. Discours de Rome du 06/12/2026 (https://marinelepen.com/actualites/discours-de-marine-le-pen-a-rome) consulté : aucune mesure concrète. 16/12/2026 : la Cour de cassation a écarté ses QPC sans les transmettre ; audience sur le pourvoi le 4 mars 2027, décision attendue environ un mois plus tard (LCP)."

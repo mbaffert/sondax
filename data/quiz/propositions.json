@@ -1,5 +1,5 @@
 {
- "mis_a_jour": "2026-12-21",
+ "mis_a_jour": "2026-12-28",
  "themes": [
   {
    "id": "pouvoir_achat",
@@ -271,13 +271,6 @@
    "ajoutee_le": "2026-12-12",
    "porteurs": [
     {
-     "candidat": "attal",
-     "source": "attal-programme-urgences",
-     "url": "https://attalpresident.fr/programme/mesures/droit-au-brut",
-     "citation": "Jusqu'à 270 euros nets de plus par mois pour tous les salariés",
-     "officiel": true
-    },
-    {
      "candidat": "zemmour",
      "source": "zemmour-priorites-2027",
      "url": "https://www.ericzemmour.fr/priorites#depenser-moins",
@@ -354,6 +347,13 @@
      "url": "https://www.unenouvelleenergie.fr/notre-programme/reussir-une-nouvelle-ambition-francaise/#section-2",
      "citation": "la norme de l’âge légal de 65 ans est un impératif national urgent pour des raisons d’équilibre financier.",
      "officiel": true
+    },
+    {
+     "candidat": "zemmour",
+     "source": "zemmour-lcp-retraites-2026-12-20",
+     "url": "https://lcp.fr/actualites/faut-il-faire-payer-davantage-les-retraites-les-plus-aises-ce-qu-en-pensent-les",
+     "citation": "relever l’âge de départ à 64 ans, puis à 65 ans",
+     "officiel": false
     }
    ]
   },
@@ -800,7 +800,7 @@
    "id": "electricite-facture-moins-30pc",
    "theme": "pouvoir_achat",
    "texte": "Baisser d'au moins 30 % la facture d'électricité",
-   "jouable": true,
+   "jouable": false,
    "ajoutee_le": "2026-12-12",
    "porteurs": [
     {
@@ -1364,7 +1364,7 @@
   {
    "id": "droits-succession-suppression",
    "theme": "economie",
-   "texte": "Supprimer les droits de succession",
+   "texte": "Supprimer les droits de succession entre parents et enfants",
    "jouable": true,
    "ajoutee_le": "2026-12-12",
    "porteurs": [
@@ -1373,6 +1373,13 @@
      "source": "zemmour-priorites-2027",
      "url": "https://www.ericzemmour.fr/priorites#depenser-moins",
      "citation": "la fin des droits de succession",
+     "officiel": true
+    },
+    {
+     "candidat": "lisnard",
+     "source": "lisnard-ne-faq",
+     "url": "https://www.unenouvelleenergie.fr/questions/quel-candidat-veut-supprimer-les-droits-de-succession/",
+     "citation": "de supprimer les droits de mutation, l’IFI et les droits de succession en ligne directe",
      "officiel": true
     }
    ]
@@ -1389,6 +1396,13 @@
      "source": "zemmour-priorites-2027",
      "url": "https://www.ericzemmour.fr/priorites#depenser-moins",
      "citation": "la fin des droits de succession et de l’impôt sur la fortune.",
+     "officiel": true
+    },
+    {
+     "candidat": "lisnard",
+     "source": "lisnard-ne-faq",
+     "url": "https://www.unenouvelleenergie.fr/questions/quel-candidat-veut-supprimer-les-droits-de-succession/",
+     "citation": "de supprimer les droits de mutation, l’IFI et les droits de succession en ligne directe",
      "officiel": true
     }
    ]
@@ -1958,6 +1972,13 @@
      "url": "https://www.ericzemmour.fr/priorites#preference-nationale",
      "citation": "Supprimer l’AME",
      "officiel": true
+    },
+    {
+     "candidat": "dupont-aignan",
+     "source": "dupont-aignan-projet-economie",
+     "url": "https://www.debout-la-france.fr/projet/economie-travail/",
+     "citation": "supprimer l’AME",
+     "officiel": true
     }
    ]
   },
@@ -2440,6 +2461,13 @@
      "source": "philippe-programme-vol1",
      "url": "https://www.edouardphilippe.fr/programme/justice#avec-edouard-philippe-les-peines-seront-elles-vraiment-app",
      "citation": "La suppression du juge d’application des peines : une peine prononcée sera une peine exécutée.",
+     "officiel": true
+    },
+    {
+     "candidat": "attal",
+     "source": "attal-programme-mesures",
+     "url": "https://attalpresident.fr/programme/mesures/suppression-juge-application-peines",
+     "citation": "Gabriel Attal veut supprimer le juge de l'application des peines.",
      "officiel": true
     }
    ]
@@ -3464,7 +3492,7 @@
    "id": "zan-moratoire",
    "theme": "environnement",
    "texte": "Suspendre l'objectif de zéro artificialisation nette des sols",
-   "jouable": true,
+   "jouable": false,
    "ajoutee_le": "2026-12-12",
    "porteurs": [
     {
@@ -3552,6 +3580,13 @@
      "source": "retailleau-projet-2027",
      "url": "https://www.avecretailleau.fr/projet/mesure/cesser-de-subventionner-ce-qui-fait-monter-la-facture-les",
      "citation": "Cesser de subventionner les éoliennes qui font monter la facture.",
+     "officiel": true
+    },
+    {
+     "candidat": "dupont-aignan",
+     "source": "dupont-aignan-projet-economie",
+     "url": "https://www.debout-la-france.fr/projet/economie-travail/",
+     "citation": "Supprimer les aides de l’État à l’installation des éoliennes",
      "officiel": true
     }
    ]
@@ -4101,6 +4136,13 @@
      "source": "le-pen-plan-redressement-budgetaire",
      "url": "https://marinelepen.com/actualites/marine-le-pen-presente-un-plan-de-redressement-budgetaire-pour-la-france",
      "citation": "une infirmière scolaire dans chaque établissement",
+     "officiel": true
+    },
+    {
+     "candidat": "dupont-aignan",
+     "source": "dupont-aignan-projet-sante",
+     "url": "https://www.debout-la-france.fr/projet/sante/",
+     "citation": "Garantir une présence infirmière dans chaque établissement scolaire",
      "officiel": true
     }
    ]
@@ -5319,6 +5361,13 @@
      "url": "https://attalpresident.fr/programme/mesures/garantie-universelle-des-loyers",
      "citation": "L'État se porte caution pour tous les locataires et se charge de recouvrer les impayés.",
      "officiel": true
+    },
+    {
+     "candidat": "dupont-aignan",
+     "source": "dupont-aignan-projet-logement",
+     "url": "https://www.debout-la-france.fr/projet/logement/",
+     "citation": "Mettre en place une garantie universelle des loyers impayés",
+     "officiel": true
     }
    ]
   },
@@ -6412,6 +6461,13 @@
      "url": "https://www.edouardphilippe.fr/programme/ecole",
      "citation": "Recréer des écoles normales pour former les professeurs.",
      "officiel": true
+    },
+    {
+     "candidat": "polony",
+     "source": "polony-livret-ecole",
+     "url": "https://www.npolony.fr/projet/ecole",
+     "citation": "recréer les Écoles normales pour former les professeurs aux méthodes qui fonctionnent",
+     "officiel": true
     }
    ]
   },
@@ -6524,6 +6580,13 @@
      "url": "https://www.unenouvelleenergie.fr/notre-programme/education/",
      "citation": "Il faut abroger la carte scolaire qui enferme les familles dans leur quartier",
      "officiel": true
+    },
+    {
+     "candidat": "retailleau",
+     "source": "retailleau-projet-2027",
+     "url": "https://www.avecretailleau.fr/projet/mesure/instaurer-une-veritable-gestion-des-ressources-humaines-et",
+     "citation": "Supprimer la carte scolaire",
+     "officiel": true
     }
    ]
   },
@@ -6563,6 +6626,13 @@
      "url": "https://attalpresident.fr/programme/mesures/certificat-etudes-cm2",
      "citation": "Gabriel Attal propose de rétablir un certificat d'études à la fin du CM2.",
      "officiel": true
+    },
+    {
+     "candidat": "dupont-aignan",
+     "source": "dupont-aignan-projet-education",
+     "url": "https://www.debout-la-france.fr/projet/instruction-publique/",
+     "citation": "dont les résultats conditionneront l’entrée au collège",
+     "officiel": true
     }
    ]
   },
@@ -6594,6 +6664,13 @@
      "source": "retailleau-projet-2027",
      "url": "https://www.avecretailleau.fr/projet/theme/education",
      "citation": "Rétablir les notes chiffrées.",
+     "officiel": true
+    },
+    {
+     "candidat": "dupont-aignan",
+     "source": "dupont-aignan-projet-education",
+     "url": "https://www.debout-la-france.fr/projet/instruction-publique/",
+     "citation": "Rétablir à tous les niveaux des notes chiffrées",
      "officiel": true
     }
    ]
@@ -6713,6 +6790,13 @@
      "source": "le-pen-lettre-maires",
      "url": "https://marinelepen.com/documents/LettreMarineLePen_Maires.pdf",
      "citation": "supprimerons toutes les contraintes locatives basées sur le DPE",
+     "officiel": true
+    },
+    {
+     "candidat": "dupont-aignan",
+     "source": "dupont-aignan-projet-logement",
+     "url": "https://www.debout-la-france.fr/projet/logement/",
+     "citation": "Abandonner l’interdiction de location de logements sur la base du DPE",
      "officiel": true
     }
    ]
@@ -6847,6 +6931,13 @@
      "url": "https://marinelepen.com/documents/LettreMarineLePen_Maires.pdf",
      "citation": "Nous supprimerons le ZAN et rendrons aux communes",
      "officiel": true
+    },
+    {
+     "candidat": "dupont-aignan",
+     "source": "dupont-aignan-projet-logement",
+     "url": "https://www.debout-la-france.fr/projet/logement/",
+     "citation": "mettre fin à l’objectif de Zéro Artificialisation Nette (ZAN)",
+     "officiel": true
     }
    ]
   },
@@ -6908,6 +6999,13 @@
      "source": "le-pen-lettre-maires",
      "url": "https://marinelepen.com/documents/LettreMarineLePen_Maires.pdf",
      "citation": "la transformation des 9 millions de m² de bureaux vacants en logements",
+     "officiel": true
+    },
+    {
+     "candidat": "dupont-aignan",
+     "source": "dupont-aignan-projet-logement",
+     "url": "https://www.debout-la-france.fr/projet/logement/",
+     "citation": "Permettre la conversion de bureaux inutilisés en logements",
      "officiel": true
     }
    ]
@@ -7021,6 +7119,13 @@
      "url": "https://marinelepen.com/documents/LettreMarineLePen_Maires.pdf",
      "citation": "rendrons aux maires l’essentiel de leurs pouvoirs perdus depuis la loi NOTRe",
      "officiel": true
+    },
+    {
+     "candidat": "dupont-aignan",
+     "source": "dupont-aignan-projet-democratie",
+     "url": "https://www.debout-la-france.fr/projet/refonder-et-moraliser-notre-democratie/",
+     "citation": "Rendre aux communes leur autonomie en abrogeant la loi NOTRe de 2015.",
+     "officiel": true
     }
    ]
   },
@@ -7052,6 +7157,13 @@
      "source": "lisnard-ne-sante",
      "url": "https://www.unenouvelleenergie.fr/notre-programme/sante/",
      "citation": "Nous voulons supprimer les ARS, transférer les responsabilités aux préfets et aux élus",
+     "officiel": true
+    },
+    {
+     "candidat": "dupont-aignan",
+     "source": "dupont-aignan-projet-economie",
+     "url": "https://www.debout-la-france.fr/projet/economie-travail/",
+     "citation": "Supprimer progressivement les agences d’État : ADEME, ARS",
      "officiel": true
     }
    ]
@@ -8263,6 +8375,13 @@
      "url": "https://attalpresident.fr/programme/mesures/aide-au-developpement-conditionnee-aux-retours",
      "citation": "Mener une diplomatie européenne qui conditionne l'aide au développement à la reprise des ressortissants expulsés.",
      "officiel": true
+    },
+    {
+     "candidat": "retailleau",
+     "source": "retailleau-projet-2027",
+     "url": "https://www.avecretailleau.fr/projet/mesure/conditionner-visas-aides-et-accords-aux-reconduites",
+     "citation": "suspendre l'aide publique au développement et les avantages douaniers aux États défaillants",
+     "officiel": true
     }
    ]
   },
@@ -9268,7 +9387,7 @@
   {
    "id": "protection-enfance-regles-nationales",
    "theme": "education",
-   "texte": "Fixer des règles nationales identiques pour la protection de l'enfance dans tous les départements",
+   "texte": "Fixer des règles nationales identiques pour la protection de l'enfance",
    "jouable": true,
    "ajoutee_le": "2026-12-27",
    "porteurs": [
@@ -9341,6 +9460,1412 @@
      "source": "le-pen-discours-boueni",
      "url": "https://marinelepen.com/actualites/discours-de-marine-a",
      "citation": "nous porterons avec détermination l'intégration pleine et entière de Mayotte, département français à part entière, au sein de la Commission de l'océan Indien.",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "coupes-rases-interdiction",
+   "theme": "environnement",
+   "texte": "Interdire les coupes rases en forêt, sauf urgence sanitaire",
+   "jouable": true,
+   "ajoutee_le": "2026-12-28",
+   "porteurs": [
+    {
+     "candidat": "melenchon",
+     "source": "melenchon-plan-nature-2026-12",
+     "url": "https://melenchon2027.fr/programme/plans-investissement/restauration-nature/",
+     "citation": "Les coupes rases seront interdites, sauf impasse sanitaire avérée",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "foret-libre-evolution-25pc",
+   "theme": "environnement",
+   "texte": "Laisser 25 % de la forêt française évoluer sans intervention humaine",
+   "jouable": true,
+   "ajoutee_le": "2026-12-28",
+   "porteurs": [
+    {
+     "candidat": "melenchon",
+     "source": "melenchon-plan-nature-2026-12",
+     "url": "https://melenchon2027.fr/programme/plans-investissement/restauration-nature/",
+     "citation": "25 % de la forêt française seront laissés en libre évolution",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "megabassines-moratoire",
+   "theme": "environnement",
+   "texte": "Suspendre la construction de mégabassines agricoles",
+   "jouable": true,
+   "ajoutee_le": "2026-12-28",
+   "porteurs": [
+    {
+     "candidat": "melenchon",
+     "source": "melenchon-plan-nature-2026-12",
+     "url": "https://melenchon2027.fr/programme/plans-investissement/restauration-nature/",
+     "citation": "un moratoire sur les mégabassines sera décrété",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "cadmium-engrais-zero-2032",
+   "theme": "sante",
+   "texte": "Éliminer totalement le cadmium des engrais phosphatés d'ici 2032",
+   "jouable": true,
+   "ajoutee_le": "2026-12-28",
+   "porteurs": [
+    {
+     "candidat": "melenchon",
+     "source": "melenchon-plan-nature-2026-12",
+     "url": "https://melenchon2027.fr/programme/plans-investissement/restauration-nature/",
+     "citation": "nous fixerons un objectif 0 cadmium dans les engrais phosphatés en 2032",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "glyphosate-neonicotinoides-interdiction",
+   "theme": "environnement",
+   "texte": "Interdire immédiatement le glyphosate et les néonicotinoïdes",
+   "jouable": true,
+   "ajoutee_le": "2026-12-28",
+   "porteurs": [
+    {
+     "candidat": "melenchon",
+     "source": "melenchon-plan-nature-2026-12",
+     "url": "https://melenchon2027.fr/programme/plans-investissement/restauration-nature/",
+     "citation": "l’interdiction immédiate des plus dangereux, à commencer par le glyphosate et les néonicotinoïdes",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "fonds-depollution-pollueurs",
+   "theme": "environnement",
+   "texte": "Créer un fonds national de dépollution financé par les pollueurs",
+   "jouable": true,
+   "ajoutee_le": "2026-12-28",
+   "porteurs": [
+    {
+     "candidat": "melenchon",
+     "source": "melenchon-plan-nature-2026-12",
+     "url": "https://melenchon2027.fr/programme/plans-investissement/restauration-nature/",
+     "citation": "nous créerons un fonds national de dépollution, abondé par les pollueurs historiques et actuels et non par les usager·es",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "loyers-gel-puis-encadrement",
+   "theme": "logement",
+   "texte": "Geler les loyers le temps de mettre en place leur encadrement",
+   "jouable": true,
+   "ajoutee_le": "2026-12-28",
+   "porteurs": [
+    {
+     "candidat": "melenchon",
+     "source": "melenchon-accords-coalition-2026-12",
+     "url": "https://melenchon2027.fr/programme/les-accords-de-coalition/",
+     "citation": "Nous gèlerons les loyers, dans le temps nécessaire au déploiement de l’encadrement des loyers",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "igpn-organisme-independant",
+   "theme": "securite",
+   "texte": "Remplacer l'IGPN et l'IGGN par un organisme de contrôle indépendant",
+   "jouable": true,
+   "ajoutee_le": "2026-12-28",
+   "porteurs": [
+    {
+     "candidat": "melenchon",
+     "source": "melenchon-accords-coalition-2026-12",
+     "url": "https://melenchon2027.fr/programme/les-accords-de-coalition/",
+     "citation": "Nous remplacerons l’Inspection Générale de la Police Nationale (IGPN) et l’Inspection Générale de la Gendarmerie Nationale (IGGN) par un nouvel organisme indépendant rattaché au Défenseur des droits",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "services-publics-15-minutes",
+   "theme": "logement",
+   "texte": "Garantir un accueil physique des services publics à 15 minutes maximum",
+   "jouable": true,
+   "ajoutee_le": "2026-12-28",
+   "porteurs": [
+    {
+     "candidat": "melenchon",
+     "source": "melenchon-accords-coalition-2026-12",
+     "url": "https://melenchon2027.fr/programme/les-accords-de-coalition/",
+     "citation": "doter chaque territoire d’un accueil physique des services publics à 15 minutes maximum en voiture ou en transports en commun",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "kerosene-vols-interieurs-taxe",
+   "theme": "environnement",
+   "texte": "Supprimer les exonérations fiscales sur le carburant des vols intérieurs",
+   "jouable": true,
+   "ajoutee_le": "2026-12-28",
+   "porteurs": [
+    {
+     "candidat": "glucksmann",
+     "source": "glucksmann-revolution-ecologique-site",
+     "url": "https://glucks2027.fr/revolution-ecologique/200-milliards/",
+     "citation": "nous mettrons fin aux exonérations fiscales sur le carburant pour les vols intérieurs",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "livret-a-plafond-double",
+   "theme": "economie",
+   "texte": "Doubler le plafond du livret A et le fusionner avec le livret développement durable",
+   "jouable": true,
+   "ajoutee_le": "2026-12-28",
+   "porteurs": [
+    {
+     "candidat": "glucksmann",
+     "source": "glucksmann-revolution-ecologique-site",
+     "url": "https://glucks2027.fr/revolution-ecologique/200-milliards/",
+     "citation": "le plafond du livret A sera doublé et le livret fusionné avec le Livret de développement durable et solidaire",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "pass-mobilite-jeunes-1-euro",
+   "theme": "logement",
+   "texte": "Créer un pass mobilité à 1 € par jour pour les moins de 25 ans",
+   "jouable": true,
+   "ajoutee_le": "2026-12-28",
+   "porteurs": [
+    {
+     "candidat": "glucksmann",
+     "source": "glucksmann-revolution-ecologique-site",
+     "url": "https://glucks2027.fr/revolution-ecologique/vie-chere/",
+     "citation": "un Pass Mobilité Durable Jeunes à 1 euro par jour pour les jeunes de moins de 25 ans",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "rosatom-fin-partenariats",
+   "theme": "international",
+   "texte": "Mettre fin aux partenariats d'EDF, Framatome et Orano avec le russe Rosatom",
+   "jouable": true,
+   "ajoutee_le": "2026-12-28",
+   "porteurs": [
+    {
+     "candidat": "glucksmann",
+     "source": "glucksmann-revolution-ecologique-site",
+     "url": "https://glucks2027.fr/revolution-ecologique/souverainete/",
+     "citation": "Nous engagerons le retrait d’EDF, de Framatome et d’Orano des partenariats avec Rosatom",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "banque-cofinancement-50pc-logement",
+   "theme": "logement",
+   "texte": "Créer une banque publique finançant jusqu'à 50 % du prix d'achat d'un logement",
+   "jouable": true,
+   "ajoutee_le": "2026-12-28",
+   "porteurs": [
+    {
+     "candidat": "attal",
+     "source": "attal-banque-logement-2026-12",
+     "url": "https://attalpresident.fr/actualites/banque-nationale-logement-bnl-gabriel-attal",
+     "citation": "cette banque publique pourrait financer jusqu'à 50 % du prix d'un logement aux côtés de l'acheteur",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "travail-1er-mai-dimanche-volontaire",
+   "theme": "pouvoir_achat",
+   "texte": "Autoriser le travail le 1er mai et le dimanche, payé plus et sur volontariat",
+   "jouable": true,
+   "ajoutee_le": "2026-12-28",
+   "porteurs": [
+    {
+     "candidat": "attal",
+     "source": "attal-courrier-commercants-2026-12",
+     "url": "https://attalpresident.fr/actualites/commercants-courrier-gabriel-attal-sandra-diniz",
+     "citation": "autoriser le travail le 1er mai et le dimanche avec une rémunération majorée, sur la base du volontariat",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "pharmaciens-antibiotiques-ordonnances",
+   "theme": "sante",
+   "texte": "Permettre aux pharmaciens de prescrire des antibiotiques et renouveler des ordonnances",
+   "jouable": true,
+   "ajoutee_le": "2026-12-28",
+   "porteurs": [
+    {
+     "candidat": "attal",
+     "source": "attal-courrier-pharmaciens-2026-12",
+     "url": "https://attalpresident.fr/actualites/pharmaciens-courrier-gabriel-attal-rousset-amouyel",
+     "citation": "renouveler certaines ordonnances, prescrire des antibiotiques, soigner les maladies courantes sans gravité",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "code-du-travail-remplace-constitution",
+   "theme": "economie",
+   "texte": "Remplacer le Code du travail par un texte court écrit par les partenaires sociaux",
+   "jouable": true,
+   "ajoutee_le": "2026-12-28",
+   "porteurs": [
+    {
+     "candidat": "attal",
+     "source": "attal-programme-mesures",
+     "url": "https://attalpresident.fr/programme/mesures/constitution-du-travail",
+     "citation": "remplacer le Code du travail par une Constitution du travail de quelques pages, dont l'écriture est confiée aux partenaires sociaux",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "donation-petits-enfants-100000",
+   "theme": "economie",
+   "texte": "Permettre à chaque grand-parent de donner 100 000 € sans impôt à chaque petit-enfant",
+   "jouable": true,
+   "ajoutee_le": "2026-12-28",
+   "porteurs": [
+    {
+     "candidat": "attal",
+     "source": "attal-programme-mesures",
+     "url": "https://attalpresident.fr/programme/mesures/faciliter-donations",
+     "citation": "Chaque grand-parent pourra donner jusqu'à 100 000 euros sans impôt à chacun de ses petits-enfants.",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "prix-planchers-agricoles",
+   "theme": "economie",
+   "texte": "Fixer pour le lait, la viande et les céréales des prix planchers liés aux coûts",
+   "jouable": true,
+   "ajoutee_le": "2026-12-28",
+   "porteurs": [
+    {
+     "candidat": "attal",
+     "source": "attal-programme-mesures",
+     "url": "https://attalpresident.fr/programme/mesures/prix-planchers-agricoles",
+     "citation": "Il propose des prix planchers indexés sur les coûts de production dans les filières structurantes du lait, de la viande et des céréales.",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "chomage-8-mois-cotisation",
+   "theme": "pouvoir_achat",
+   "texte": "Exiger au moins 8 mois de cotisation pour ouvrir des droits au chômage",
+   "jouable": true,
+   "ajoutee_le": "2026-12-28",
+   "porteurs": [
+    {
+     "candidat": "attal",
+     "source": "attal-programme-mesures",
+     "url": "https://attalpresident.fr/programme/mesures/reforme-assurance-chomage-cinq-milliards",
+     "citation": "la durée de cotisation minimale ouvrant des droits à 8 mois",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "allocations-familiales-enfant-place",
+   "theme": "education",
+   "texte": "Cesser de verser les allocations familiales aux parents dont l'enfant est placé",
+   "jouable": true,
+   "ajoutee_le": "2026-12-28",
+   "porteurs": [
+    {
+     "candidat": "attal",
+     "source": "attal-programme-mesures",
+     "url": "https://attalpresident.fr/programme/mesures/allocations-familiales-versees-a-l-ase-des-le-placement",
+     "citation": "les allocations ne soient plus versées aux parents dès le placement",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "gouvernement-demission-derive-budgetaire",
+   "theme": "institutions",
+   "texte": "Imposer la démission du gouvernement après trois ans de dérive budgétaire",
+   "jouable": true,
+   "ajoutee_le": "2026-12-28",
+   "porteurs": [
+    {
+     "candidat": "attal",
+     "source": "attal-programme-mesures",
+     "url": "https://attalpresident.fr/programme/mesures/responsabilite-budgetaire-gouvernement",
+     "citation": "un gouvernement qui laisse dériver les comptes trois ans de suite doit démissionner",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "videoprotection-algorithmique-perenniser",
+   "theme": "securite",
+   "texte": "Rendre permanente la vidéosurveillance par algorithme testée pendant les JO de 2024",
+   "jouable": true,
+   "ajoutee_le": "2026-12-28",
+   "porteurs": [
+    {
+     "candidat": "attal",
+     "source": "attal-programme-mesures",
+     "url": "https://attalpresident.fr/programme/mesures/perenniser-videoprotection-algorithmique",
+     "citation": "Pérenniser la vidéoprotection algorithmique testée pendant les Jeux olympiques de Paris.",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "lyceen-pro-contrat-entreprise",
+   "theme": "education",
+   "texte": "Garantir par contrat un emploi ou une alternance à chaque lycéen professionnel",
+   "jouable": true,
+   "ajoutee_le": "2026-12-28",
+   "porteurs": [
+    {
+     "candidat": "attal",
+     "source": "attal-programme-mesures",
+     "url": "https://attalpresident.fr/programme/mesures/contrat-entreprise-lyceen-professionnel",
+     "citation": "Ce contrat lui garantira un emploi après le diplôme ou une alternance à sa diplomation.",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "pma-diagnostic-chromosomique-embryons",
+   "theme": "sante",
+   "texte": "Autoriser en PMA le dépistage des anomalies chromosomiques des embryons",
+   "jouable": true,
+   "ajoutee_le": "2026-12-28",
+   "porteurs": [
+    {
+     "candidat": "attal",
+     "source": "attal-programme-mesures",
+     "url": "https://attalpresident.fr/programme/mesures/diagnostic-preimplantatoire-aneuploidies-dpi-a",
+     "citation": "Gabriel Attal veut autoriser le DPI-A.",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "eaux-usees-10pc-reutilisees",
+   "theme": "environnement",
+   "texte": "Porter de moins de 1 % à 10 % la part des eaux usées réutilisées",
+   "jouable": true,
+   "ajoutee_le": "2026-12-28",
+   "porteurs": [
+    {
+     "candidat": "attal",
+     "source": "attal-programme-mesures",
+     "url": "https://attalpresident.fr/programme/mesures/reutilisation-eaux-usees",
+     "citation": "lever les freins réglementaires à la réutilisation des eaux usées et passer à 10 % d'eaux usées réutilisées",
+     "officiel": true
+    },
+    {
+     "candidat": "philippe",
+     "source": "philippe-adaptation-climatique",
+     "url": "https://www.edouardphilippe.fr/programme/adaptation-climatique",
+     "citation": "réutiliser 10 % des eaux usées traitées pour les usages qui ne demandent pas d’eau potable, contre moins de 1 % aujourd’hui",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "centres-retour-etranger",
+   "theme": "immigration",
+   "texte": "Envoyer les étrangers à expulser dans des « centres de retour » situés à l'étranger",
+   "jouable": true,
+   "ajoutee_le": "2026-12-28",
+   "porteurs": [
+    {
+     "candidat": "philippe",
+     "source": "philippe-immigration",
+     "url": "https://www.edouardphilippe.fr/programme/immigration",
+     "citation": "L’utilisation de « centres de retour » à l’étranger pour éloigner effectivement ceux qui n’ont rien à faire en France.",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "asile-suspension-mayotte-guyane",
+   "theme": "immigration",
+   "texte": "Suspendre pendant cinq ans les nouvelles demandes d'asile à Mayotte et en Guyane",
+   "jouable": true,
+   "ajoutee_le": "2026-12-28",
+   "porteurs": [
+    {
+     "candidat": "philippe",
+     "source": "philippe-outre-mer",
+     "url": "https://www.edouardphilippe.fr/programme/outre-mer",
+     "citation": "La suspension des nouvelles demandes d’asile à Mayotte et en Guyane pendant le quinquennat.",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "parents-droit-de-savoir-antecedents",
+   "theme": "securite",
+   "texte": "Permettre aux parents de faire vérifier par la police le passé d'un adulte",
+   "jouable": true,
+   "ajoutee_le": "2026-12-28",
+   "porteurs": [
+    {
+     "candidat": "philippe",
+     "source": "philippe-protection-de-l-enfance",
+     "url": "https://www.edouardphilippe.fr/programme/protection-de-l-enfance",
+     "citation": "permettra aux parents de demander à la police de vérifier qu’une personne en contact avec leur enfant n’a pas d’antécédents",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "eloignement-adulte-des-plainte-enfant",
+   "theme": "securite",
+   "texte": "Éloigner l'adulte mis en cause dès le dépôt d'une plainte concernant un enfant",
+   "jouable": true,
+   "ajoutee_le": "2026-12-28",
+   "porteurs": [
+    {
+     "candidat": "philippe",
+     "source": "philippe-protection-de-l-enfance",
+     "url": "https://www.edouardphilippe.fr/programme/protection-de-l-enfance",
+     "citation": "toute plainte concernant un enfant déclenchera une mesure de protection immédiate d’éloignement de l’adulte en cause",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "reconnaissance-faciale-ciblee",
+   "theme": "securite",
+   "texte": "Autoriser la reconnaissance faciale contre le narcotrafic et les émeutes",
+   "jouable": true,
+   "ajoutee_le": "2026-12-28",
+   "porteurs": [
+    {
+     "candidat": "philippe",
+     "source": "philippe-securite",
+     "url": "https://www.edouardphilippe.fr/programme/securite",
+     "citation": "Édouard Philippe l’envisage dans le cadre de l’état d’urgence contre le narcotrafic et en cas d’émeutes",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "donations-plafonds-doubles-3-ans",
+   "theme": "economie",
+   "texte": "Doubler pendant trois ans les plafonds de donation aux enfants et petits-enfants",
+   "jouable": true,
+   "ajoutee_le": "2026-12-28",
+   "porteurs": [
+    {
+     "candidat": "philippe",
+     "source": "philippe-famille",
+     "url": "https://www.edouardphilippe.fr/programme/famille",
+     "citation": "doubler les plafonds de donation du vivant aux enfants et aux petits-enfants pendant les trois premières années du quinquennat",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "temps-partiel-parental-80-paye-100",
+   "theme": "pouvoir_achat",
+   "texte": "Payer à 100 % un temps partiel à 80 % pendant deux mois après le congé parental",
+   "jouable": true,
+   "ajoutee_le": "2026-12-28",
+   "porteurs": [
+    {
+     "candidat": "philippe",
+     "source": "philippe-famille",
+     "url": "https://www.edouardphilippe.fr/programme/famille",
+     "citation": "après un congé parental, le parent pourra travailler à 80 % tout en étant payé 100 % pendant deux mois",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "aidants-15-jours-repit",
+   "theme": "sante",
+   "texte": "Garantir 15 jours de répit par an aux proches aidants les plus mobilisés",
+   "jouable": true,
+   "ajoutee_le": "2026-12-28",
+   "porteurs": [
+    {
+     "candidat": "philippe",
+     "source": "philippe-handicap",
+     "url": "https://www.edouardphilippe.fr/programme/handicap",
+     "citation": "créer une garantie nationale de 15 jours de répit par an pour les proches aidants les plus mobilisés",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "commission-debat-public-suppression",
+   "theme": "institutions",
+   "texte": "Supprimer la Commission nationale du débat public",
+   "jouable": true,
+   "ajoutee_le": "2026-12-28",
+   "porteurs": [
+    {
+     "candidat": "philippe",
+     "source": "philippe-entreprises",
+     "url": "https://www.edouardphilippe.fr/programme/entreprises",
+     "citation": "supprimer la Commission nationale du débat public (CNDP)",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "ingenieurs-100000-par-an",
+   "theme": "education",
+   "texte": "Former 100 000 ingénieurs par an, contre 40 000 aujourd'hui",
+   "jouable": true,
+   "ajoutee_le": "2026-12-28",
+   "porteurs": [
+    {
+     "candidat": "philippe",
+     "source": "philippe-intelligence-artificielle",
+     "url": "https://www.edouardphilippe.fr/programme/intelligence-artificielle",
+     "citation": "faire passer le nombre d’ingénieurs formés chaque année de 40 000 à 100 000 en cinq ans",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "stockage-eau-agricole-accelerer",
+   "theme": "environnement",
+   "texte": "Accélérer la création de réserves d'eau pour l'agriculture",
+   "jouable": true,
+   "ajoutee_le": "2026-12-28",
+   "porteurs": [
+    {
+     "candidat": "philippe",
+     "source": "philippe-adaptation-climatique",
+     "url": "https://www.edouardphilippe.fr/programme/adaptation-climatique",
+     "citation": "Édouard Philippe veut accélérer le stockage de l’eau par les agriculteurs",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "fonds-adaptation-climat-2-md",
+   "theme": "environnement",
+   "texte": "Créer un fonds d'adaptation au changement climatique de 2 Md€ par an",
+   "jouable": true,
+   "ajoutee_le": "2026-12-28",
+   "porteurs": [
+    {
+     "candidat": "philippe",
+     "source": "philippe-adaptation-climatique",
+     "url": "https://www.edouardphilippe.fr/programme/adaptation-climatique",
+     "citation": "Un fonds d’adaptation au changement climatique de 2 milliards d’euros par an.",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "bac-brevet-remplaces-certifications",
+   "theme": "education",
+   "texte": "Remplacer le bac et le brevet par des certifications nationales par compétence",
+   "jouable": true,
+   "ajoutee_le": "2026-12-28",
+   "porteurs": [
+    {
+     "candidat": "polony",
+     "source": "polony-livret-ecole",
+     "url": "https://www.npolony.fr/projet/ecole",
+     "citation": "remplacer les examens nationaux (baccalauréat, brevet) par des certifications nationales dans les compétences fondamentales",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "bac-technologique-suppression",
+   "theme": "education",
+   "texte": "Supprimer les filières technologiques du bac et ouvrir leurs matières à tous",
+   "jouable": true,
+   "ajoutee_le": "2026-12-28",
+   "porteurs": [
+    {
+     "candidat": "polony",
+     "source": "polony-livret-ecole",
+     "url": "https://www.npolony.fr/projet/ecole",
+     "citation": "supprimer les voies technologiques du baccalauréat au profit d’une accessibilité de ses disciplines",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "lycee-moins-heures-de-classe",
+   "theme": "education",
+   "texte": "Réduire de 100 à 200 heures par an le temps de classe dans le secondaire",
+   "jouable": true,
+   "ajoutee_le": "2026-12-28",
+   "porteurs": [
+    {
+     "candidat": "polony",
+     "source": "polony-livret-ecole",
+     "url": "https://www.npolony.fr/projet/ecole",
+     "citation": "il faut réduire le temps annuel de classe (de 100 à 200 heures annuelles selon les niveaux)",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "enseignants-100-heures-formation",
+   "theme": "education",
+   "texte": "Former chaque enseignant 100 heures par an, sur son temps de service rémunéré",
+   "jouable": true,
+   "ajoutee_le": "2026-12-28",
+   "porteurs": [
+    {
+     "candidat": "polony",
+     "source": "polony-livret-ecole",
+     "url": "https://www.npolony.fr/projet/ecole",
+     "citation": "une formation continue massive (objectif : 100 heures annuelles), intégrée aux obligations règlementaires de service et rémunérée",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "ecoles-rurales-moratoire-fermetures",
+   "theme": "education",
+   "texte": "Suspendre les fermetures d'écoles dans les territoires ruraux",
+   "jouable": true,
+   "ajoutee_le": "2026-12-28",
+   "porteurs": [
+    {
+     "candidat": "polony",
+     "source": "polony-livret-ecole",
+     "url": "https://www.npolony.fr/projet/ecole",
+     "citation": "décréter un moratoire sur les fermetures d’école dans les territoires ruraux",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "fret-ferroviaire-25pc",
+   "theme": "environnement",
+   "texte": "Faire passer de 9 % à 25 % la part des marchandises transportées par le rail",
+   "jouable": true,
+   "ajoutee_le": "2026-12-28",
+   "porteurs": [
+    {
+     "candidat": "polony",
+     "source": "polony-proposition-train",
+     "url": "https://www.npolony.fr/projet/train",
+     "citation": "Faire passer le rail de 9 à 25 % des marchandises transportées",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "ticpe-flottante",
+   "theme": "pouvoir_achat",
+   "texte": "Faire baisser la taxe sur les carburants quand leur prix monte (taxe flottante)",
+   "jouable": true,
+   "ajoutee_le": "2026-12-28",
+   "porteurs": [
+    {
+     "candidat": "polony",
+     "source": "polony-proposition-carburants",
+     "url": "https://www.npolony.fr/projet/carburants",
+     "citation": "La France pourrait remettre en place une TICPE flottante, comme je le propose depuis des mois.",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "agriculteurs-revenu-minimum-smic",
+   "theme": "pouvoir_achat",
+   "texte": "Garantir au moins le SMIC à tout agriculteur travaillant à temps plein",
+   "jouable": true,
+   "ajoutee_le": "2026-12-28",
+   "porteurs": [
+    {
+     "candidat": "polony",
+     "source": "polony-proposition-paysans",
+     "url": "https://www.npolony.fr/projet/paysans",
+     "citation": "Aucun agriculteur travaillant à temps plein ne doit gagner moins que le SMIC.",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "maisons-de-sante-500",
+   "theme": "sante",
+   "texte": "Créer ou labelliser 500 maisons de santé",
+   "jouable": true,
+   "ajoutee_le": "2026-12-28",
+   "porteurs": [
+    {
+     "candidat": "polony",
+     "source": "polony-proposition-medecin",
+     "url": "https://www.npolony.fr/projet/medecin",
+     "citation": "en créant ou labellisant 500 maisons de santé",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "objets-connectes-sans-serveur",
+   "theme": "economie",
+   "texte": "Obliger les objets connectés à fonctionner sans les serveurs du fabricant",
+   "jouable": true,
+   "ajoutee_le": "2026-12-28",
+   "porteurs": [
+    {
+     "candidat": "polony",
+     "source": "polony-proposition-alexandrie",
+     "url": "https://www.npolony.fr/projet/alexandrie",
+     "citation": "nous imposerons progressivement que leur fonction essentielle puisse fonctionner sans dépendre systématiquement des serveurs du fabricant",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "successions-exoneration-1-million",
+   "theme": "economie",
+   "texte": "Exonérer d'impôt les héritages en ligne directe jusqu'à un million d'euros",
+   "jouable": true,
+   "ajoutee_le": "2026-12-28",
+   "porteurs": [
+    {
+     "candidat": "villepin",
+     "source": "villepin-lcp-heritages-2026-12",
+     "url": "https://lcp.fr/actualites/faut-il-davantage-taxer-les-grandes-fortunes-et-les-heritages-ce-qu-en-pensent-les",
+     "citation": "C’est jusqu’à ce montant que Dominique de Villepin propose d’exonérer les successions en ligne directe.",
+     "officiel": false
+    }
+   ]
+  },
+  {
+   "id": "frais-universite-1000-2500",
+   "theme": "education",
+   "texte": "Porter les frais d'université à environ 1 000 € en licence et 2 500 € en master",
+   "jouable": true,
+   "ajoutee_le": "2026-12-28",
+   "porteurs": [
+    {
+     "candidat": "retailleau",
+     "source": "retailleau-theme-enseignement-superieur",
+     "url": "https://www.avecretailleau.fr/projet/mesure/donner-a-l-universite-les-moyens-de-son-ambition",
+     "citation": "Porter les droits d'inscription à environ 1000 euros en licence et 2500 euros en master pour les résidents français",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "etudiants-etrangers-200000",
+   "theme": "immigration",
+   "texte": "Ramener de 445 000 à 200 000 le nombre d'étudiants étrangers",
+   "jouable": true,
+   "ajoutee_le": "2026-12-28",
+   "porteurs": [
+    {
+     "candidat": "retailleau",
+     "source": "retailleau-theme-enseignement-superieur",
+     "url": "https://www.avecretailleau.fr/projet/mesure/cesser-d-organiser-et-de-financer-des-filieres-d",
+     "citation": "revenir à 200 000 étudiants étrangers",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "etudiants-hors-ue-cout-reel",
+   "theme": "immigration",
+   "texte": "Faire payer aux étudiants non européens le coût réel de leurs études",
+   "jouable": true,
+   "ajoutee_le": "2026-12-28",
+   "porteurs": [
+    {
+     "candidat": "retailleau",
+     "source": "retailleau-theme-enseignement-superieur",
+     "url": "https://www.avecretailleau.fr/projet/mesure/cesser-d-organiser-et-de-financer-des-filieres-d",
+     "citation": "Faire payer aux étudiants hors UE le coût réel de leurs études",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "universite-signes-religieux-interdits",
+   "theme": "education",
+   "texte": "Interdire les signes religieux ostensibles à l'université",
+   "jouable": true,
+   "ajoutee_le": "2026-12-28",
+   "porteurs": [
+    {
+     "candidat": "retailleau",
+     "source": "retailleau-theme-enseignement-superieur",
+     "url": "https://www.avecretailleau.fr/projet/mesure/ancrer-la-republique-dans-les-amphitheatres-assurer-le",
+     "citation": "Étendre à l'université la laïcité de la loi de 2004, interdire les signes religieux ostensibles",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "inspe-suppression",
+   "theme": "education",
+   "texte": "Supprimer les instituts de formation des professeurs (INSPE)",
+   "jouable": true,
+   "ajoutee_le": "2026-12-28",
+   "porteurs": [
+    {
+     "candidat": "retailleau",
+     "source": "retailleau-theme-enseignement-superieur",
+     "url": "https://www.avecretailleau.fr/projet/mesure/supprimer-les-inspe-former-des-maitres-qui-maitrisent-leur",
+     "citation": "Supprimer les INSPE et recruter sur concours disciplinaire dès la licence",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "bourses-etudiants-niveau-rsa",
+   "theme": "education",
+   "texte": "Porter les bourses des étudiants les plus modestes au niveau du RSA",
+   "jouable": true,
+   "ajoutee_le": "2026-12-28",
+   "porteurs": [
+    {
+     "candidat": "retailleau",
+     "source": "retailleau-theme-enseignement-superieur",
+     "url": "https://www.avecretailleau.fr/projet/mesure/recompenser-l-etudiant-qui-s-investit-et-lui-donner-les",
+     "citation": "porter les plus modestes au niveau du RSA, indexer sur l'inflation, exiger assiduité en retour",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "ofb-suppression",
+   "theme": "environnement",
+   "texte": "Supprimer l'Office français de la biodiversité (OFB)",
+   "jouable": true,
+   "ajoutee_le": "2026-12-28",
+   "porteurs": [
+    {
+     "candidat": "retailleau",
+     "source": "retailleau-projet-2027",
+     "url": "https://www.avecretailleau.fr/projet/mesure/supprimer-l-ofb-et-accelerer-les-autorisations-sanitaires",
+     "citation": "Supprimer l'Office français de la biodiversité",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "code-travail-50-principes",
+   "theme": "economie",
+   "texte": "Limiter le Code du travail à 50 principes, le reste relevant d'accords collectifs",
+   "jouable": true,
+   "ajoutee_le": "2026-12-28",
+   "porteurs": [
+    {
+     "candidat": "retailleau",
+     "source": "retailleau-projet-2027",
+     "url": "https://www.avecretailleau.fr/projet/mesure/refonder-le-code-du-travail-sur-50-principes-rendre-le",
+     "citation": "un socle de 50 principes fondamentaux",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "dons-familiaux-150000-moins-30-ans",
+   "theme": "economie",
+   "texte": "Exonérer pendant trois ans les dons familiaux jusqu'à 150 000 € aux moins de 30 ans",
+   "jouable": true,
+   "ajoutee_le": "2026-12-28",
+   "porteurs": [
+    {
+     "candidat": "retailleau",
+     "source": "retailleau-projet-2027",
+     "url": "https://www.avecretailleau.fr/projet/mesure/aider-les-grands-parents-a-aider-leurs-petits-enfants",
+     "citation": "Le don familial sera exonéré jusqu'à 150 000 euros par donateur",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "naturalisation-taxe-1000",
+   "theme": "immigration",
+   "texte": "Porter la taxe de naturalisation de 255 € à 1 000 €",
+   "jouable": true,
+   "ajoutee_le": "2026-12-28",
+   "porteurs": [
+    {
+     "candidat": "retailleau",
+     "source": "retailleau-projet-2027",
+     "url": "https://www.avecretailleau.fr/projet/mesure/faire-payer-aux-etrangers-les-couts-de-la-politique-d",
+     "citation": "Une taxe de 1000 euros sur la naturalisation contre 255 euros aujourd'hui",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "zfe-suppression",
+   "theme": "environnement",
+   "texte": "Supprimer les zones à faibles émissions (ZFE)",
+   "jouable": true,
+   "ajoutee_le": "2026-12-28",
+   "porteurs": [
+    {
+     "candidat": "lisnard",
+     "source": "lisnard-ne-faq",
+     "url": "https://www.unenouvelleenergie.fr/questions/quel-candidat-veut-supprimer-les-zones-a-faibles-emissions-zfe/",
+     "citation": "supprimer les zones à faibles émissions par une loi dès son arrivée au pouvoir",
+     "officiel": true
+    },
+    {
+     "candidat": "dupont-aignan",
+     "source": "dupont-aignan-projet-automobilistes",
+     "url": "https://www.debout-la-france.fr/projet/transport-automobilistes/",
+     "citation": "Acter la suppression définitive des zones à faibles émissions.",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "allocation-sociale-unique-plafonnee",
+   "theme": "pouvoir_achat",
+   "texte": "Regrouper les aides sociales en une allocation unique plafonnée à une part du SMIC",
+   "jouable": true,
+   "ajoutee_le": "2026-12-28",
+   "porteurs": [
+    {
+     "candidat": "lisnard",
+     "source": "lisnard-ne-faq",
+     "url": "https://www.unenouvelleenergie.fr/questions/quel-candidat-veut-regrouper-les-aides-sociales-en-une-allocation-unique/",
+     "citation": "regrouper l’ensemble des aides en une allocation unique plafonnée à un pourcentage du SMIC",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "ecart-temps-plein-assistance-500",
+   "theme": "pouvoir_achat",
+   "texte": "Garantir au moins 500 € d'écart entre un salaire à temps plein et les aides sociales",
+   "jouable": true,
+   "ajoutee_le": "2026-12-28",
+   "porteurs": [
+    {
+     "candidat": "lisnard",
+     "source": "lisnard-ne-faq",
+     "url": "https://www.unenouvelleenergie.fr/questions/quel-candidat-veut-regrouper-les-aides-sociales-en-une-allocation-unique/",
+     "citation": "quelqu’un qui travaille à temps plein gagne au moins 500 euros de plus que quelqu’un qui ne travaille pas",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "degats-mineurs-payes-parents",
+   "theme": "securite",
+   "texte": "Faire payer aux parents les dégâts de leurs enfants, au besoin sur leurs aides",
+   "jouable": true,
+   "ajoutee_le": "2026-12-28",
+   "porteurs": [
+    {
+     "candidat": "lisnard",
+     "source": "lisnard-ne-faq",
+     "url": "https://www.unenouvelleenergie.fr/questions/quel-candidat-veut-rendre-les-parents-responsables-des-delits-de-leurs-enfants/",
+     "citation": "les parents solvables paient ; sinon, la somme est déduite de leurs aides sociales",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "entrees-moins-100000-par-an",
+   "theme": "immigration",
+   "texte": "Limiter l'immigration à moins de 100 000 entrées par an, étudiants compris",
+   "jouable": true,
+   "ajoutee_le": "2026-12-28",
+   "porteurs": [
+    {
+     "candidat": "lisnard",
+     "source": "lisnard-ne-heure-de-verite-2026-12-10",
+     "url": "https://www.unenouvelleenergie.fr/lheure-de-verite-sortir-des-impasses-retrouver-la-maitrise-de-notre-destin/",
+     "citation": "un objectif de moins de 100 000 entrées annuelles, étudiants compris",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "pensions-2200-desindexation",
+   "theme": "pouvoir_achat",
+   "texte": "Désindexer en partie et provisoirement les pensions de plus de 2 200 €",
+   "jouable": true,
+   "ajoutee_le": "2026-12-28",
+   "porteurs": [
+    {
+     "candidat": "lisnard",
+     "source": "lisnard-ne-heure-de-verite-2026-12-10",
+     "url": "https://www.unenouvelleenergie.fr/lheure-de-verite-sortir-des-impasses-retrouver-la-maitrise-de-notre-destin/",
+     "citation": "une désindexation partielle et provisoire des pensions au-dessus de 2 200 euros",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "assurance-maladie-choix-assureur",
+   "theme": "sante",
+   "texte": "Laisser chacun choisir entre l'Assurance maladie et un autre assureur",
+   "jouable": true,
+   "ajoutee_le": "2026-12-28",
+   "porteurs": [
+    {
+     "candidat": "lisnard",
+     "source": "lisnard-ne-heure-de-verite-2026-12-10",
+     "url": "https://www.unenouvelleenergie.fr/lheure-de-verite-sortir-des-impasses-retrouver-la-maitrise-de-notre-destin/",
+     "citation": "la liberté de choix entre le maintien dans le système actuel d’assurance maladie et le recours à un assureur",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "succession-residence-principale-850000",
+   "theme": "economie",
+   "texte": "Exonérer la résidence principale de droits de succession jusqu'à 850 000 €",
+   "jouable": true,
+   "ajoutee_le": "2026-12-28",
+   "porteurs": [
+    {
+     "candidat": "le-pen",
+     "source": "le-pen-lcp-successions-2026-12-21",
+     "url": "https://lcp.fr/actualites/faut-il-davantage-taxer-les-grandes-fortunes-et-les-heritages-ce-qu-en-pensent-les",
+     "citation": "en excluant de l’assiette la résidence principale à hauteur de 850 000 euros",
+     "officiel": false
+    }
+   ]
+  },
+  {
+   "id": "ukraine-otan-refus",
+   "theme": "international",
+   "texte": "S'opposer à l'entrée de l'Ukraine dans l'OTAN",
+   "jouable": true,
+   "ajoutee_le": "2026-12-28",
+   "porteurs": [
+    {
+     "candidat": "le-pen",
+     "source": "le-pen-lcp-ukraine-2026-12-23",
+     "url": "https://lcp.fr/actualites/la-france-doit-elle-continuer-a-aider-l-ukraine-ce-qu-en-pensent-les-candidats-a-la",
+     "citation": "s’oppose à l’adhésion de l’Ukraine à l’Otan",
+     "officiel": false
+    }
+   ]
+  },
+  {
+   "id": "economies-280-md-par-an",
+   "theme": "economie",
+   "texte": "Atteindre progressivement 280 milliards d'euros d'économies publiques par an",
+   "jouable": true,
+   "ajoutee_le": "2026-12-28",
+   "porteurs": [
+    {
+     "candidat": "zemmour",
+     "source": "zemmour-lcp-deficit-2026-12-24",
+     "url": "https://lcp.fr/actualites/faut-il-baisser-d-urgence-le-deficit-ce-qu-en-pensent-les-candidats-a-la-presidentielle",
+     "citation": "Eric Zemmour veut progressivement atteindre 280 milliards d’euros d’économies par an.",
+     "officiel": false
+    }
+   ]
+  },
+  {
+   "id": "permis-a-points-suppression",
+   "theme": "logement",
+   "texte": "Supprimer le permis à points",
+   "jouable": true,
+   "ajoutee_le": "2026-12-28",
+   "porteurs": [
+    {
+     "candidat": "dupont-aignan",
+     "source": "dupont-aignan-projet-automobilistes",
+     "url": "https://www.debout-la-france.fr/projet/transport-automobilistes/",
+     "citation": "Suppression du permis à points",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "peages-suppression-2030",
+   "theme": "logement",
+   "texte": "Supprimer les péages autoroutiers d'ici 2030",
+   "jouable": true,
+   "ajoutee_le": "2026-12-28",
+   "porteurs": [
+    {
+     "candidat": "dupont-aignan",
+     "source": "dupont-aignan-projet-automobilistes",
+     "url": "https://www.debout-la-france.fr/projet/transport-automobilistes/",
+     "citation": "stopper les hausses des péages, les supprimer à l’horizon 2030",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "routes-90-kmh",
+   "theme": "logement",
+   "texte": "Revenir à 90 km/h sur les routes départementales",
+   "jouable": true,
+   "ajoutee_le": "2026-12-28",
+   "porteurs": [
+    {
+     "candidat": "dupont-aignan",
+     "source": "dupont-aignan-projet-automobilistes",
+     "url": "https://www.debout-la-france.fr/projet/transport-automobilistes/",
+     "citation": "Revenir aux 90 km/h sur les routes départementales",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "tva-zero-50-produits",
+   "theme": "pouvoir_achat",
+   "texte": "Supprimer la TVA sur 50 produits de première nécessité",
+   "jouable": true,
+   "ajoutee_le": "2026-12-28",
+   "porteurs": [
+    {
+     "candidat": "dupont-aignan",
+     "source": "dupont-aignan-projet-economie",
+     "url": "https://www.debout-la-france.fr/projet/economie-travail/",
+     "citation": "TVA à zéro sur une liste de 50 produits de première nécessité",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "smic-1600-net-cotisations",
+   "theme": "pouvoir_achat",
+   "texte": "Porter le SMIC à 1 600 € net en baissant les cotisations salariales",
+   "jouable": true,
+   "ajoutee_le": "2026-12-28",
+   "porteurs": [
+    {
+     "candidat": "dupont-aignan",
+     "source": "dupont-aignan-projet-economie",
+     "url": "https://www.debout-la-france.fr/projet/economie-travail/",
+     "citation": "Augmenter le SMIC à 1600 euros net",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "electricite-prix-divise-par-2",
+   "theme": "pouvoir_achat",
+   "texte": "Diviser par deux le prix de l'électricité dès la première année",
+   "jouable": true,
+   "ajoutee_le": "2026-12-28",
+   "porteurs": [
+    {
+     "candidat": "dupont-aignan",
+     "source": "dupont-aignan-projet-economie",
+     "url": "https://www.debout-la-france.fr/projet/economie-travail/",
+     "citation": "Diviser par 2 le prix de l’électricité dès la première année",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "succession-residence-principale-suppression",
+   "theme": "economie",
+   "texte": "Supprimer les droits de succession sur la résidence principale",
+   "jouable": true,
+   "ajoutee_le": "2026-12-28",
+   "porteurs": [
+    {
+     "candidat": "dupont-aignan",
+     "source": "dupont-aignan-projet-logement",
+     "url": "https://www.debout-la-france.fr/projet/logement/",
+     "citation": "Supprimer les droits de succession sur les résidences principales.",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "union-europeenne-sortie",
+   "theme": "international",
+   "texte": "Sortir de l'Union européenne",
+   "jouable": true,
+   "ajoutee_le": "2026-12-28",
+   "porteurs": [
+    {
+     "candidat": "dupont-aignan",
+     "source": "dupont-aignan-projet-democratie",
+     "url": "https://www.debout-la-france.fr/projet/refonder-et-moraliser-notre-democratie/",
+     "citation": "Sortir de l’Union européenne pour rapatrier nos compétences au niveau national",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "septennat-retour",
+   "theme": "institutions",
+   "texte": "Rétablir le septennat présidentiel",
+   "jouable": true,
+   "ajoutee_le": "2026-12-28",
+   "porteurs": [
+    {
+     "candidat": "dupont-aignan",
+     "source": "dupont-aignan-projet-democratie",
+     "url": "https://www.debout-la-france.fr/projet/refonder-et-moraliser-notre-democratie/",
+     "citation": "Revenir au septennat",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "regions-suppression",
+   "theme": "institutions",
+   "texte": "Supprimer les régions",
+   "jouable": true,
+   "ajoutee_le": "2026-12-28",
+   "porteurs": [
+    {
+     "candidat": "dupont-aignan",
+     "source": "dupont-aignan-projet-democratie",
+     "url": "https://www.debout-la-france.fr/projet/refonder-et-moraliser-notre-democratie/",
+     "citation": "Simplifier le mille-feuille territorial en supprimant les régions",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "carte-vitale-participation-vote",
+   "theme": "institutions",
+   "texte": "Conditionner l'activation de la carte Vitale à la participation au vote",
+   "jouable": true,
+   "ajoutee_le": "2026-12-28",
+   "porteurs": [
+    {
+     "candidat": "dupont-aignan",
+     "source": "dupont-aignan-projet-democratie",
+     "url": "https://www.debout-la-france.fr/projet/refonder-et-moraliser-notre-democratie/",
+     "citation": "en conditionnant l’activation de la carte Vitale à la participation au vote",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "euthanasie-suicide-assiste-abolir",
+   "theme": "sante",
+   "texte": "Revenir sur la légalisation de l'euthanasie et du suicide assisté",
+   "jouable": true,
+   "ajoutee_le": "2026-12-28",
+   "porteurs": [
+    {
+     "candidat": "dupont-aignan",
+     "source": "dupont-aignan-projet-sante",
+     "url": "https://www.debout-la-france.fr/projet/sante/",
+     "citation": "Nous sommes opposés à la légalisation de l’euthanasie et du suicide assisté, qui sera abolie soit par le Parlement, soit par les Français.",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "lits-hopital-moratoire-5-ans",
+   "theme": "sante",
+   "texte": "Suspendre pendant cinq ans les fermetures de lits et de services hospitaliers",
+   "jouable": true,
+   "ajoutee_le": "2026-12-28",
+   "porteurs": [
+    {
+     "candidat": "dupont-aignan",
+     "source": "dupont-aignan-projet-sante",
+     "url": "https://www.debout-la-france.fr/projet/sante/",
+     "citation": "Instaurer un moratoire minimal de 5 ans sur les fermetures de lits, de services et d’établissements",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "bourses-medecine-engagement-5-ans",
+   "theme": "sante",
+   "texte": "Créer des bourses de médecine contre cinq ans d'exercice en zone sous-dotée",
+   "jouable": true,
+   "ajoutee_le": "2026-12-28",
+   "porteurs": [
+    {
+     "candidat": "dupont-aignan",
+     "source": "dupont-aignan-projet-sante",
+     "url": "https://www.debout-la-france.fr/projet/sante/",
+     "citation": "en contrepartie d’un engagement d’installation de cinq ans dans une zone sous-dotée",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "service-national-3-mois",
+   "theme": "international",
+   "texte": "Instaurer un service national civique obligatoire de trois mois",
+   "jouable": true,
+   "ajoutee_le": "2026-12-28",
+   "porteurs": [
+    {
+     "candidat": "dupont-aignan",
+     "source": "dupont-aignan-projet-defense",
+     "url": "https://www.debout-la-france.fr/projet/defense/",
+     "citation": "Instaurer un service national civique obligatoire de trois mois",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "signes-religieux-hopitaux-entreprises",
+   "theme": "institutions",
+   "texte": "Interdire les signes religieux à l'université, à l'hôpital et en entreprise",
+   "jouable": true,
+   "ajoutee_le": "2026-12-28",
+   "porteurs": [
+    {
+     "candidat": "dupont-aignan",
+     "source": "dupont-aignan-projet-femmes",
+     "url": "https://www.debout-la-france.fr/projet/combat-pour-les-femmes/",
+     "citation": "Bannir tous les signes d’appartenance religieuse dans les universités, les hôpitaux et les entreprises",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "uniforme-obligatoire-ecole",
+   "theme": "education",
+   "texte": "Rendre l'uniforme obligatoire à l'école",
+   "jouable": true,
+   "ajoutee_le": "2026-12-28",
+   "porteurs": [
+    {
+     "candidat": "dupont-aignan",
+     "source": "dupont-aignan-projet-education",
+     "url": "https://www.debout-la-france.fr/projet/instruction-publique/",
+     "citation": "Uniforme obligatoire",
+     "officiel": true
+    }
+   ]
+  },
+  {
+   "id": "csg-suppression-3000-premiers-euros",
+   "theme": "pouvoir_achat",
+   "texte": "Supprimer la CSG sur les 3 000 premiers euros bruts de chaque salaire",
+   "jouable": true,
+   "ajoutee_le": "2026-12-28",
+   "porteurs": [
+    {
+     "candidat": "attal",
+     "source": "attal-programme-urgences",
+     "url": "https://attalpresident.fr/programme/mesures/droit-au-brut",
+     "citation": "Supprimer la CSG sur les revenus d'activité, sur les 3 000 premiers euros bruts de chaque salaire",
      "officiel": true
     }
    ]

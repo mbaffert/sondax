@@ -223,7 +223,7 @@
   "institut": "OpinionWay",
   "terrain_debut": "2026-12-14",
   "terrain_fin": "2026-12-15",
-  "echantillon": 1032.0,
+  "echantillon": 1001.0,
   "url_source": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10433-pres-iv-opinionway-cnews-15-decembre.pdf",
   "hypotheses": [
    {
@@ -297,7 +297,7 @@
     }
    }
   ],
-  "revid": 242364538,
+  "revid": 242903473,
   "integre_le": "2026-12-16"
  },
  {
@@ -1596,7 +1596,7 @@
   "terrain_debut": "2026-11-25",
   "terrain_fin": "2026-11-26",
   "echantillon": 912.0,
-  "url_source": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10406-pres-barometre-de-l-election-vague-1-opinionway-2-decembre.pdf",
+  "url_source": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10400-pres-iv-vague-5-opinionway-26-novembre.pdf",
   "hypotheses": [
    {
     "tour": 1,
@@ -1722,7 +1722,7 @@
     }
    }
   ],
-  "revid": 242005987,
+  "revid": 242903473,
   "integre_le": "2026-11-26"
  },
  {
@@ -1990,7 +1990,7 @@
   "terrain_debut": "2026-11-12",
   "terrain_fin": "2026-11-17",
   "echantillon": 952.0,
-  "url_source": "http://www.commission-des-sondages.fr/files/notices/2026/novembre/10382-pres-iv-yougov-le-huffpost-19-novembre.pdf",
+  "url_source": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10382-pres-iv-yougov-le-huffpost-19-novembre.pdf",
   "hypotheses": [
    {
     "tour": 1,
@@ -2215,7 +2215,7 @@
     "principale": false
    }
   ],
-  "revid": 242005987,
+  "revid": 242903473,
   "integre_le": "2026-11-18"
  },
  {
@@ -2598,7 +2598,7 @@
   "terrain_debut": "2026-11-10",
   "terrain_fin": "2026-11-12",
   "echantillon": 964.0,
-  "url_source": "http://www.commission-des-sondages.fr/files/notices/2026/novembre/10371-pres-iv-opinionway-cnews-12-novembre.pdf",
+  "url_source": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10371-pres-iv-opinionway-cnews-12-novembre.pdf",
   "hypotheses": [
    {
     "tour": 1,
@@ -2712,7 +2712,7 @@
     "principale": false
    }
   ],
-  "revid": 242005987,
+  "revid": 242903473,
   "integre_le": "2026-11-13"
  },
  {
@@ -3929,11 +3929,11 @@
   "commanditaire": "LCI, Le Figaro et Sud Radio",
   "terrain_debut": "2026-10-17",
   "terrain_fin": "2026-10-19",
-  "echantillon": 1928,
+  "echantillon": 2081.0,
   "url_source": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10327-pres-barometre-election-v7-ifop-20-octobre.pdf",
   "source": "manuel",
   "saisi_le": "2026-10-20",
-  "revid": 242005987,
+  "revid": 242903473,
   "hypotheses": [
    {
     "tour": 1,
@@ -7533,7 +7533,7 @@
   "institut": "Elabe",
   "terrain_debut": "2026-08-26",
   "terrain_fin": "2026-08-28",
-  "echantillon": 1501.0,
+  "echantillon": 1503.0,
   "url_source": "https://www.commission-des-sondages.fr/files/notices/2026/aout/10245-pres-iv-elabe-29-aout.pdf",
   "hypotheses": [
    {
@@ -7773,7 +7773,7 @@
     "principale": false
    }
   ],
-  "revid": 242005987,
+  "revid": 242903473,
   "integre_le": "2026-09-08"
  },
  {
@@ -10714,7 +10714,7 @@
   "institut": "Odoxa",
   "terrain_debut": "2026-03-25",
   "terrain_fin": "2026-03-26",
-  "echantillon": 1299.0,
+  "echantillon": 812.0,
   "url_source": "https://www.odoxa.fr/sondage/spectaculaire-come-back-dedouard-philippe-il-remporterait-aujourdhui-la-presidentielle/",
   "hypotheses": [
    {
@@ -10787,7 +10787,7 @@
     "principale": false
    }
   ],
-  "revid": 240133071,
+  "revid": 242903473,
   "integre_le": "2026-09-08"
  },
  {

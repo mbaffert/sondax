@@ -9329,9 +9329,229 @@
      "lisnard": 2.0
     },
     "principale": false
+   },
+   {
+    "tour": 1,
+    "echantillon": null,
+    "candidats": [
+     "arthaud",
+     "attal",
+     "bardella",
+     "dupont-aignan",
+     "glucksmann",
+     "melenchon",
+     "philippe",
+     "retailleau",
+     "roussel",
+     "tondelier",
+     "zemmour"
+    ],
+    "scores": {
+     "arthaud": 0.5,
+     "melenchon": 13.0,
+     "roussel": 3.0,
+     "tondelier": 2.5,
+     "glucksmann": 9.0,
+     "attal": 8.0,
+     "philippe": 14.0,
+     "retailleau": 8.0,
+     "dupont-aignan": 2.0,
+     "bardella": 36.0,
+     "zemmour": 4.0
+    }
+   },
+   {
+    "tour": 1,
+    "echantillon": null,
+    "candidats": [
+     "arthaud",
+     "bardella",
+     "dupont-aignan",
+     "glucksmann",
+     "melenchon",
+     "philippe",
+     "retailleau",
+     "roussel",
+     "tondelier",
+     "zemmour"
+    ],
+    "scores": {
+     "arthaud": 0.5,
+     "melenchon": 13.0,
+     "roussel": 3.0,
+     "tondelier": 3.5,
+     "glucksmann": 10.0,
+     "philippe": 19.0,
+     "retailleau": 9.0,
+     "dupont-aignan": 2.0,
+     "bardella": 36.0,
+     "zemmour": 4.0
+    }
+   },
+   {
+    "tour": 1,
+    "echantillon": null,
+    "candidats": [
+     "arthaud",
+     "attal",
+     "bardella",
+     "dupont-aignan",
+     "glucksmann",
+     "melenchon",
+     "retailleau",
+     "roussel",
+     "tondelier",
+     "zemmour"
+    ],
+    "scores": {
+     "arthaud": 0.5,
+     "melenchon": 13.0,
+     "roussel": 2.5,
+     "tondelier": 3.5,
+     "glucksmann": 11.0,
+     "attal": 15.0,
+     "retailleau": 11.0,
+     "dupont-aignan": 2.0,
+     "bardella": 37.0,
+     "zemmour": 4.5
+    }
+   },
+   {
+    "tour": 1,
+    "echantillon": null,
+    "candidats": [
+     "arthaud",
+     "dupont-aignan",
+     "glucksmann",
+     "le-pen",
+     "melenchon",
+     "philippe",
+     "retailleau",
+     "roussel",
+     "tondelier",
+     "zemmour"
+    ],
+    "scores": {
+     "arthaud": 1.0,
+     "melenchon": 12.0,
+     "roussel": 3.0,
+     "tondelier": 4.0,
+     "glucksmann": 9.0,
+     "philippe": 20.0,
+     "retailleau": 11.0,
+     "dupont-aignan": 2.0,
+     "le-pen": 32.0,
+     "zemmour": 6.0
+    }
+   },
+   {
+    "tour": 1,
+    "echantillon": null,
+    "candidats": [
+     "arthaud",
+     "attal",
+     "dupont-aignan",
+     "glucksmann",
+     "le-pen",
+     "melenchon",
+     "retailleau",
+     "roussel",
+     "tondelier",
+     "zemmour"
+    ],
+    "scores": {
+     "arthaud": 1.0,
+     "melenchon": 13.0,
+     "roussel": 3.0,
+     "tondelier": 3.0,
+     "glucksmann": 11.0,
+     "attal": 15.0,
+     "retailleau": 14.0,
+     "dupont-aignan": 3.0,
+     "le-pen": 32.0,
+     "zemmour": 5.0
+    }
+   },
+   {
+    "tour": 1,
+    "echantillon": null,
+    "candidats": [
+     "arthaud",
+     "bardella",
+     "dupont-aignan",
+     "hollande",
+     "melenchon",
+     "philippe",
+     "retailleau",
+     "zemmour"
+    ],
+    "scores": {
+     "arthaud": 1.5,
+     "melenchon": 15.0,
+     "hollande": 9.0,
+     "philippe": 21.0,
+     "retailleau": 10.0,
+     "dupont-aignan": 3.0,
+     "bardella": 37.0,
+     "zemmour": 3.5
+    }
+   },
+   {
+    "tour": 1,
+    "echantillon": null,
+    "candidats": [
+     "arthaud",
+     "bardella",
+     "dupont-aignan",
+     "glucksmann",
+     "melenchon",
+     "philippe",
+     "retailleau",
+     "zemmour"
+    ],
+    "scores": {
+     "arthaud": 1.5,
+     "melenchon": 14.0,
+     "glucksmann": 11.0,
+     "philippe": 20.0,
+     "retailleau": 11.0,
+     "dupont-aignan": 2.5,
+     "bardella": 36.0,
+     "zemmour": 4.0
+    }
+   },
+   {
+    "tour": 1,
+    "echantillon": null,
+    "candidats": [
+     "arthaud",
+     "bardella",
+     "dupont-aignan",
+     "glucksmann",
+     "lisnard",
+     "melenchon",
+     "philippe",
+     "retailleau",
+     "roussel",
+     "tondelier",
+     "zemmour"
+    ],
+    "scores": {
+     "arthaud": 1.0,
+     "melenchon": 13.0,
+     "roussel": 2.5,
+     "tondelier": 3.5,
+     "glucksmann": 8.0,
+     "philippe": 19.0,
+     "retailleau": 9.0,
+     "dupont-aignan": 2.5,
+     "bardella": 35.0,
+     "zemmour": 4.5,
+     "lisnard": 2.0
+    }
    }
   ],
-  "revid": 242005987,
+  "revid": 242913578,
   "integre_le": "2026-09-08"
  },
  {
@@ -9424,9 +9644,89 @@
      "zemmour": 4.0
     },
     "principale": false
+   },
+   {
+    "tour": 1,
+    "echantillon": null,
+    "candidats": [
+     "arthaud",
+     "bardella",
+     "dupont-aignan",
+     "glucksmann",
+     "melenchon",
+     "philippe",
+     "retailleau",
+     "zemmour"
+    ],
+    "scores": {
+     "arthaud": 1.0,
+     "melenchon": 16.0,
+     "glucksmann": 16.0,
+     "philippe": 19.0,
+     "retailleau": 9.0,
+     "dupont-aignan": 2.0,
+     "bardella": 34.0,
+     "zemmour": 3.0
+    }
+   },
+   {
+    "tour": 1,
+    "echantillon": null,
+    "candidats": [
+     "arthaud",
+     "bardella",
+     "dupont-aignan",
+     "glucksmann",
+     "melenchon",
+     "philippe",
+     "retailleau",
+     "roussel",
+     "tondelier",
+     "zemmour"
+    ],
+    "scores": {
+     "arthaud": 1.0,
+     "melenchon": 13.0,
+     "roussel": 3.0,
+     "tondelier": 5.0,
+     "glucksmann": 13.0,
+     "philippe": 19.0,
+     "retailleau": 8.0,
+     "dupont-aignan": 2.0,
+     "bardella": 33.0,
+     "zemmour": 3.0
+    }
+   },
+   {
+    "tour": 1,
+    "echantillon": null,
+    "candidats": [
+     "arthaud",
+     "attal",
+     "bardella",
+     "dupont-aignan",
+     "glucksmann",
+     "melenchon",
+     "retailleau",
+     "roussel",
+     "tondelier",
+     "zemmour"
+    ],
+    "scores": {
+     "arthaud": 1.0,
+     "melenchon": 13.0,
+     "roussel": 4.0,
+     "tondelier": 4.0,
+     "glucksmann": 14.0,
+     "attal": 14.0,
+     "retailleau": 9.0,
+     "dupont-aignan": 2.0,
+     "bardella": 35.0,
+     "zemmour": 4.0
+    }
    }
   ],
-  "revid": 242005987,
+  "revid": 242913578,
   "integre_le": "2026-09-08"
  },
  {
@@ -9676,9 +9976,241 @@
      "zemmour": 4.0
     },
     "principale": false
+   },
+   {
+    "tour": 1,
+    "echantillon": null,
+    "candidats": [
+     "arthaud",
+     "attal",
+     "bardella",
+     "dupont-aignan",
+     "glucksmann",
+     "melenchon",
+     "philippe",
+     "retailleau",
+     "roussel",
+     "tondelier",
+     "zemmour"
+    ],
+    "scores": {
+     "arthaud": 1.0,
+     "melenchon": 13.0,
+     "roussel": 3.0,
+     "tondelier": 4.0,
+     "glucksmann": 11.0,
+     "attal": 8.5,
+     "philippe": 13.0,
+     "retailleau": 7.5,
+     "dupont-aignan": 1.5,
+     "bardella": 33.5,
+     "zemmour": 4.0
+    }
+   },
+   {
+    "tour": 1,
+    "echantillon": null,
+    "candidats": [
+     "arthaud",
+     "attal",
+     "dupont-aignan",
+     "glucksmann",
+     "le-pen",
+     "melenchon",
+     "philippe",
+     "retailleau",
+     "roussel",
+     "tondelier",
+     "zemmour"
+    ],
+    "scores": {
+     "arthaud": 1.0,
+     "melenchon": 13.0,
+     "roussel": 3.0,
+     "tondelier": 4.0,
+     "glucksmann": 11.0,
+     "attal": 8.5,
+     "philippe": 14.0,
+     "retailleau": 8.5,
+     "dupont-aignan": 1.5,
+     "le-pen": 31.0,
+     "zemmour": 4.5
+    }
+   },
+   {
+    "tour": 1,
+    "echantillon": null,
+    "candidats": [
+     "arthaud",
+     "attal",
+     "bardella",
+     "dupont-aignan",
+     "hollande",
+     "melenchon",
+     "philippe",
+     "retailleau",
+     "roussel",
+     "tondelier",
+     "zemmour"
+    ],
+    "scores": {
+     "arthaud": 1.0,
+     "melenchon": 13.5,
+     "roussel": 4.0,
+     "tondelier": 4.0,
+     "hollande": 7.0,
+     "attal": 9.5,
+     "philippe": 13.5,
+     "retailleau": 8.0,
+     "dupont-aignan": 1.5,
+     "bardella": 34.0,
+     "zemmour": 4.0
+    }
+   },
+   {
+    "tour": 1,
+    "echantillon": null,
+    "candidats": [
+     "arthaud",
+     "attal",
+     "dupont-aignan",
+     "hollande",
+     "le-pen",
+     "melenchon",
+     "philippe",
+     "retailleau",
+     "roussel",
+     "tondelier",
+     "zemmour"
+    ],
+    "scores": {
+     "arthaud": 1.0,
+     "melenchon": 13.5,
+     "roussel": 4.0,
+     "tondelier": 4.0,
+     "hollande": 7.0,
+     "attal": 9.5,
+     "philippe": 14.5,
+     "retailleau": 8.5,
+     "dupont-aignan": 1.5,
+     "le-pen": 32.0,
+     "zemmour": 4.5
+    }
+   },
+   {
+    "tour": 1,
+    "echantillon": null,
+    "candidats": [
+     "arthaud",
+     "attal",
+     "bardella",
+     "dupont-aignan",
+     "glucksmann",
+     "melenchon",
+     "retailleau",
+     "roussel",
+     "tondelier",
+     "zemmour"
+    ],
+    "scores": {
+     "arthaud": 1.0,
+     "melenchon": 13.0,
+     "roussel": 3.0,
+     "tondelier": 4.0,
+     "glucksmann": 14.0,
+     "attal": 14.5,
+     "retailleau": 10.0,
+     "dupont-aignan": 1.5,
+     "bardella": 35.0,
+     "zemmour": 4.0
+    }
+   },
+   {
+    "tour": 1,
+    "echantillon": null,
+    "candidats": [
+     "arthaud",
+     "bardella",
+     "dupont-aignan",
+     "glucksmann",
+     "melenchon",
+     "philippe",
+     "retailleau",
+     "roussel",
+     "tondelier",
+     "zemmour"
+    ],
+    "scores": {
+     "arthaud": 1.0,
+     "melenchon": 13.0,
+     "roussel": 3.0,
+     "tondelier": 4.0,
+     "glucksmann": 13.0,
+     "philippe": 17.5,
+     "retailleau": 9.0,
+     "dupont-aignan": 1.5,
+     "bardella": 34.0,
+     "zemmour": 4.0
+    }
+   },
+   {
+    "tour": 1,
+    "echantillon": null,
+    "candidats": [
+     "arthaud",
+     "attal",
+     "bardella",
+     "dupont-aignan",
+     "hollande",
+     "melenchon",
+     "retailleau",
+     "roussel",
+     "tondelier",
+     "zemmour"
+    ],
+    "scores": {
+     "arthaud": 1.0,
+     "melenchon": 13.5,
+     "roussel": 3.5,
+     "tondelier": 5.0,
+     "hollande": 8.0,
+     "attal": 17.5,
+     "retailleau": 10.0,
+     "dupont-aignan": 1.5,
+     "bardella": 36.0,
+     "zemmour": 4.0
+    }
+   },
+   {
+    "tour": 1,
+    "echantillon": null,
+    "candidats": [
+     "arthaud",
+     "bardella",
+     "dupont-aignan",
+     "hollande",
+     "melenchon",
+     "philippe",
+     "retailleau",
+     "roussel",
+     "tondelier",
+     "zemmour"
+    ],
+    "scores": {
+     "arthaud": 1.0,
+     "melenchon": 13.5,
+     "roussel": 4.0,
+     "tondelier": 5.0,
+     "hollande": 7.5,
+     "philippe": 19.0,
+     "retailleau": 9.0,
+     "dupont-aignan": 1.5,
+     "bardella": 35.5,
+     "zemmour": 4.0
+    }
    }
   ],
-  "revid": 242005987,
+  "revid": 242913578,
   "integre_le": "2026-09-08"
  },
  {
@@ -10011,9 +10543,321 @@
      "zemmour": 4.0
     },
     "principale": false
+   },
+   {
+    "tour": 1,
+    "echantillon": null,
+    "candidats": [
+     "arthaud",
+     "attal",
+     "bardella",
+     "dupont-aignan",
+     "glucksmann",
+     "melenchon",
+     "philippe",
+     "retailleau",
+     "roussel",
+     "tondelier",
+     "zemmour"
+    ],
+    "scores": {
+     "arthaud": 0.5,
+     "melenchon": 13.0,
+     "roussel": 2.5,
+     "tondelier": 4.0,
+     "glucksmann": 9.0,
+     "attal": 9.0,
+     "philippe": 14.0,
+     "retailleau": 8.0,
+     "dupont-aignan": 2.0,
+     "bardella": 34.0,
+     "zemmour": 4.0
+    }
+   },
+   {
+    "tour": 1,
+    "echantillon": null,
+    "candidats": [
+     "arthaud",
+     "bardella",
+     "dupont-aignan",
+     "glucksmann",
+     "melenchon",
+     "philippe",
+     "retailleau",
+     "roussel",
+     "tondelier",
+     "villepin",
+     "zemmour"
+    ],
+    "scores": {
+     "arthaud": 0.5,
+     "melenchon": 13.0,
+     "roussel": 3.5,
+     "tondelier": 4.0,
+     "glucksmann": 10.0,
+     "philippe": 18.0,
+     "villepin": 2.5,
+     "retailleau": 9.0,
+     "dupont-aignan": 2.0,
+     "bardella": 34.0,
+     "zemmour": 3.5
+    }
+   },
+   {
+    "tour": 1,
+    "echantillon": null,
+    "candidats": [
+     "arthaud",
+     "attal",
+     "bardella",
+     "dupont-aignan",
+     "glucksmann",
+     "melenchon",
+     "retailleau",
+     "roussel",
+     "tondelier",
+     "villepin",
+     "zemmour"
+    ],
+    "scores": {
+     "arthaud": 0.5,
+     "melenchon": 13.0,
+     "roussel": 3.0,
+     "tondelier": 4.0,
+     "glucksmann": 11.0,
+     "attal": 16.0,
+     "villepin": 3.0,
+     "retailleau": 10.0,
+     "dupont-aignan": 2.5,
+     "bardella": 34.0,
+     "zemmour": 3.0
+    }
+   },
+   {
+    "tour": 1,
+    "echantillon": null,
+    "candidats": [
+     "arthaud",
+     "dupont-aignan",
+     "glucksmann",
+     "le-pen",
+     "melenchon",
+     "philippe",
+     "retailleau",
+     "roussel",
+     "tondelier",
+     "villepin",
+     "zemmour"
+    ],
+    "scores": {
+     "arthaud": 0.5,
+     "melenchon": 13.0,
+     "roussel": 3.0,
+     "tondelier": 4.0,
+     "glucksmann": 11.0,
+     "philippe": 19.0,
+     "villepin": 2.0,
+     "retailleau": 9.0,
+     "dupont-aignan": 1.5,
+     "le-pen": 33.0,
+     "zemmour": 4.0
+    }
+   },
+   {
+    "tour": 1,
+    "echantillon": null,
+    "candidats": [
+     "arthaud",
+     "attal",
+     "dupont-aignan",
+     "glucksmann",
+     "le-pen",
+     "melenchon",
+     "retailleau",
+     "roussel",
+     "tondelier",
+     "villepin",
+     "zemmour"
+    ],
+    "scores": {
+     "arthaud": 0.5,
+     "melenchon": 13.0,
+     "roussel": 3.0,
+     "tondelier": 3.5,
+     "glucksmann": 11.5,
+     "attal": 16.0,
+     "villepin": 3.0,
+     "retailleau": 11.5,
+     "dupont-aignan": 2.0,
+     "le-pen": 32.0,
+     "zemmour": 4.0
+    }
+   },
+   {
+    "tour": 1,
+    "echantillon": null,
+    "candidats": [
+     "arthaud",
+     "bardella",
+     "dupont-aignan",
+     "hollande",
+     "melenchon",
+     "philippe",
+     "retailleau",
+     "roussel",
+     "tondelier",
+     "zemmour"
+    ],
+    "scores": {
+     "arthaud": 0.5,
+     "melenchon": 14.0,
+     "roussel": 4.0,
+     "tondelier": 5.0,
+     "hollande": 8.0,
+     "philippe": 20.0,
+     "retailleau": 9.0,
+     "dupont-aignan": 1.5,
+     "bardella": 34.0,
+     "zemmour": 4.0
+    }
+   },
+   {
+    "tour": 1,
+    "echantillon": null,
+    "candidats": [
+     "arthaud",
+     "attal",
+     "bardella",
+     "dupont-aignan",
+     "hollande",
+     "melenchon",
+     "retailleau",
+     "roussel",
+     "tondelier",
+     "zemmour"
+    ],
+    "scores": {
+     "arthaud": 1.0,
+     "melenchon": 13.5,
+     "roussel": 3.5,
+     "tondelier": 5.0,
+     "hollande": 8.0,
+     "attal": 18.5,
+     "retailleau": 10.0,
+     "dupont-aignan": 2.0,
+     "bardella": 35.0,
+     "zemmour": 3.5
+    }
+   },
+   {
+    "tour": 1,
+    "echantillon": null,
+    "candidats": [
+     "arthaud",
+     "bardella",
+     "dupont-aignan",
+     "glucksmann",
+     "melenchon",
+     "philippe",
+     "retailleau",
+     "roussel",
+     "ruffin",
+     "tondelier",
+     "zemmour"
+    ],
+    "scores": {
+     "arthaud": 0.5,
+     "melenchon": 12.5,
+     "roussel": 3.0,
+     "tondelier": 4.0,
+     "glucksmann": 9.0,
+     "philippe": 20.0,
+     "retailleau": 9.0,
+     "dupont-aignan": 2.0,
+     "bardella": 34.0,
+     "zemmour": 3.0,
+     "ruffin": 3.0
+    }
+   },
+   {
+    "tour": 1,
+    "echantillon": null,
+    "candidats": [
+     "arthaud",
+     "bardella",
+     "dupont-aignan",
+     "faure",
+     "melenchon",
+     "philippe",
+     "retailleau",
+     "roussel",
+     "tondelier",
+     "zemmour"
+    ],
+    "scores": {
+     "arthaud": 0.5,
+     "melenchon": 13.5,
+     "roussel": 6.0,
+     "tondelier": 4.0,
+     "faure": 4.0,
+     "philippe": 21.0,
+     "retailleau": 10.0,
+     "dupont-aignan": 2.5,
+     "bardella": 35.0,
+     "zemmour": 3.5
+    }
+   },
+   {
+    "tour": 1,
+    "echantillon": null,
+    "candidats": [
+     "arthaud",
+     "bardella",
+     "dupont-aignan",
+     "hollande",
+     "melenchon",
+     "philippe",
+     "retailleau",
+     "zemmour"
+    ],
+    "scores": {
+     "arthaud": 1.5,
+     "melenchon": 15.0,
+     "hollande": 11.0,
+     "philippe": 22.0,
+     "retailleau": 10.0,
+     "dupont-aignan": 2.5,
+     "bardella": 34.0,
+     "zemmour": 4.0
+    }
+   },
+   {
+    "tour": 1,
+    "echantillon": null,
+    "candidats": [
+     "arthaud",
+     "bardella",
+     "dupont-aignan",
+     "glucksmann",
+     "melenchon",
+     "philippe",
+     "retailleau",
+     "zemmour"
+    ],
+    "scores": {
+     "arthaud": 1.0,
+     "melenchon": 15.0,
+     "glucksmann": 12.0,
+     "philippe": 22.0,
+     "retailleau": 10.0,
+     "dupont-aignan": 3.0,
+     "bardella": 33.0,
+     "zemmour": 4.0
+    }
    }
   ],
-  "revid": 242005987,
+  "revid": 242913578,
   "integre_le": "2026-09-08"
  },
  {
@@ -10248,9 +11092,151 @@
      "bardella": 54.0
     },
     "principale": false
+   },
+   {
+    "tour": 1,
+    "echantillon": null,
+    "candidats": [
+     "arthaud",
+     "bardella",
+     "dupont-aignan",
+     "glucksmann",
+     "melenchon",
+     "philippe",
+     "retailleau",
+     "roussel",
+     "tondelier",
+     "zemmour"
+    ],
+    "scores": {
+     "arthaud": 1.0,
+     "melenchon": 15.0,
+     "roussel": 3.0,
+     "tondelier": 3.0,
+     "glucksmann": 10.0,
+     "philippe": 17.0,
+     "retailleau": 9.0,
+     "dupont-aignan": 2.0,
+     "bardella": 34.0,
+     "zemmour": 6.0
+    }
+   },
+   {
+    "tour": 1,
+    "echantillon": null,
+    "candidats": [
+     "arthaud",
+     "attal",
+     "bardella",
+     "dupont-aignan",
+     "glucksmann",
+     "melenchon",
+     "retailleau",
+     "roussel",
+     "tondelier",
+     "zemmour"
+    ],
+    "scores": {
+     "arthaud": 1.0,
+     "melenchon": 15.0,
+     "roussel": 4.0,
+     "tondelier": 3.0,
+     "glucksmann": 11.0,
+     "attal": 14.0,
+     "retailleau": 10.0,
+     "dupont-aignan": 2.0,
+     "bardella": 34.0,
+     "zemmour": 6.0
+    }
+   },
+   {
+    "tour": 1,
+    "echantillon": null,
+    "candidats": [
+     "arthaud",
+     "dupont-aignan",
+     "glucksmann",
+     "le-pen",
+     "melenchon",
+     "philippe",
+     "retailleau",
+     "roussel",
+     "tondelier",
+     "zemmour"
+    ],
+    "scores": {
+     "arthaud": 1.0,
+     "melenchon": 14.0,
+     "roussel": 3.0,
+     "tondelier": 3.0,
+     "glucksmann": 11.0,
+     "philippe": 19.0,
+     "retailleau": 10.0,
+     "dupont-aignan": 2.0,
+     "le-pen": 31.0,
+     "zemmour": 6.0
+    }
+   },
+   {
+    "tour": 1,
+    "echantillon": null,
+    "candidats": [
+     "arthaud",
+     "attal",
+     "dupont-aignan",
+     "glucksmann",
+     "le-pen",
+     "melenchon",
+     "retailleau",
+     "roussel",
+     "tondelier",
+     "zemmour"
+    ],
+    "scores": {
+     "arthaud": 1.0,
+     "melenchon": 15.0,
+     "roussel": 4.0,
+     "tondelier": 3.0,
+     "glucksmann": 11.0,
+     "attal": 15.0,
+     "retailleau": 11.0,
+     "dupont-aignan": 2.0,
+     "le-pen": 32.0,
+     "zemmour": 6.0
+    }
+   },
+   {
+    "tour": 1,
+    "echantillon": null,
+    "candidats": [
+     "arthaud",
+     "attal",
+     "bardella",
+     "dupont-aignan",
+     "glucksmann",
+     "melenchon",
+     "philippe",
+     "retailleau",
+     "roussel",
+     "tondelier",
+     "zemmour"
+    ],
+    "scores": {
+     "arthaud": 1.0,
+     "melenchon": 14.0,
+     "roussel": 3.0,
+     "tondelier": 3.0,
+     "glucksmann": 10.0,
+     "attal": 9.0,
+     "philippe": 13.0,
+     "retailleau": 8.0,
+     "dupont-aignan": 2.0,
+     "bardella": 32.0,
+     "zemmour": 5.0
+    }
    }
   ],
-  "revid": 242005987,
+  "revid": 242913578,
   "integre_le": "2026-09-08"
  },
  {
@@ -10302,9 +11288,37 @@
      "bardella": 52.0
     },
     "principale": false
+   },
+   {
+    "tour": 1,
+    "echantillon": null,
+    "candidats": [
+     "arthaud",
+     "bardella",
+     "dupont-aignan",
+     "glucksmann",
+     "melenchon",
+     "philippe",
+     "retailleau",
+     "roussel",
+     "tondelier",
+     "zemmour"
+    ],
+    "scores": {
+     "arthaud": 0.5,
+     "melenchon": 16.0,
+     "roussel": 2.5,
+     "tondelier": 4.0,
+     "glucksmann": 11.0,
+     "philippe": 17.0,
+     "retailleau": 9.0,
+     "dupont-aignan": 2.0,
+     "bardella": 32.0,
+     "zemmour": 6.0
+    }
    }
   ],
-  "revid": 240133071,
+  "revid": 242913578,
   "integre_le": "2026-09-08"
  },
  {
@@ -10430,9 +11444,121 @@
      "zemmour": 5.0
     },
     "principale": false
+   },
+   {
+    "tour": 1,
+    "echantillon": null,
+    "candidats": [
+     "arthaud",
+     "bardella",
+     "dupont-aignan",
+     "glucksmann",
+     "melenchon",
+     "philippe",
+     "retailleau",
+     "roussel",
+     "tondelier",
+     "zemmour"
+    ],
+    "scores": {
+     "arthaud": 1.0,
+     "melenchon": 12.0,
+     "roussel": 4.0,
+     "tondelier": 4.0,
+     "glucksmann": 11.0,
+     "philippe": 19.0,
+     "retailleau": 9.0,
+     "dupont-aignan": 1.0,
+     "bardella": 34.0,
+     "zemmour": 5.0
+    }
+   },
+   {
+    "tour": 1,
+    "echantillon": null,
+    "candidats": [
+     "arthaud",
+     "attal",
+     "bardella",
+     "dupont-aignan",
+     "glucksmann",
+     "melenchon",
+     "retailleau",
+     "roussel",
+     "tondelier",
+     "zemmour"
+    ],
+    "scores": {
+     "arthaud": 1.0,
+     "melenchon": 13.0,
+     "roussel": 3.0,
+     "tondelier": 4.0,
+     "glucksmann": 12.0,
+     "attal": 14.0,
+     "retailleau": 12.0,
+     "dupont-aignan": 1.0,
+     "bardella": 35.0,
+     "zemmour": 5.0
+    }
+   },
+   {
+    "tour": 1,
+    "echantillon": null,
+    "candidats": [
+     "arthaud",
+     "dupont-aignan",
+     "glucksmann",
+     "le-pen",
+     "melenchon",
+     "philippe",
+     "retailleau",
+     "roussel",
+     "tondelier",
+     "zemmour"
+    ],
+    "scores": {
+     "arthaud": 1.0,
+     "melenchon": 12.0,
+     "roussel": 4.0,
+     "tondelier": 4.0,
+     "glucksmann": 11.0,
+     "philippe": 19.0,
+     "retailleau": 10.0,
+     "dupont-aignan": 1.0,
+     "le-pen": 32.0,
+     "zemmour": 6.0
+    }
+   },
+   {
+    "tour": 1,
+    "echantillon": null,
+    "candidats": [
+     "arthaud",
+     "attal",
+     "dupont-aignan",
+     "glucksmann",
+     "le-pen",
+     "melenchon",
+     "retailleau",
+     "roussel",
+     "tondelier",
+     "zemmour"
+    ],
+    "scores": {
+     "arthaud": 1.0,
+     "melenchon": 12.0,
+     "roussel": 4.0,
+     "tondelier": 4.0,
+     "glucksmann": 12.0,
+     "attal": 14.0,
+     "retailleau": 13.0,
+     "dupont-aignan": 2.0,
+     "le-pen": 33.0,
+     "zemmour": 5.0
+    }
    }
   ],
-  "revid": 242005987,
+  "revid": 242913578,
   "integre_le": "2026-09-08"
  },
  {
@@ -10704,9 +11830,187 @@
      "bardella": 58.0
     },
     "principale": false
+   },
+   {
+    "tour": 1,
+    "echantillon": null,
+    "candidats": [
+     "arthaud",
+     "bardella",
+     "dupont-aignan",
+     "glucksmann",
+     "melenchon",
+     "philippe",
+     "retailleau",
+     "roussel",
+     "tondelier",
+     "villepin",
+     "zemmour"
+    ],
+    "scores": {
+     "arthaud": 0.5,
+     "melenchon": 10.5,
+     "roussel": 3.0,
+     "tondelier": 4.5,
+     "glucksmann": 10.5,
+     "philippe": 20.5,
+     "villepin": 3.0,
+     "retailleau": 7.0,
+     "dupont-aignan": 2.5,
+     "bardella": 35.0,
+     "zemmour": 3.0
+    }
+   },
+   {
+    "tour": 1,
+    "echantillon": null,
+    "candidats": [
+     "arthaud",
+     "dupont-aignan",
+     "glucksmann",
+     "le-pen",
+     "melenchon",
+     "philippe",
+     "retailleau",
+     "roussel",
+     "tondelier",
+     "villepin",
+     "zemmour"
+    ],
+    "scores": {
+     "arthaud": 0.5,
+     "melenchon": 11.5,
+     "roussel": 3.5,
+     "tondelier": 5.0,
+     "glucksmann": 8.5,
+     "philippe": 22.0,
+     "villepin": 2.5,
+     "retailleau": 8.5,
+     "dupont-aignan": 3.0,
+     "le-pen": 31.5,
+     "zemmour": 3.5
+    }
+   },
+   {
+    "tour": 1,
+    "echantillon": null,
+    "candidats": [
+     "arthaud",
+     "bardella",
+     "dupont-aignan",
+     "faure",
+     "knafo",
+     "melenchon",
+     "philippe",
+     "roussel",
+     "tondelier",
+     "villepin"
+    ],
+    "scores": {
+     "arthaud": 1.0,
+     "melenchon": 12.0,
+     "roussel": 4.0,
+     "tondelier": 4.5,
+     "faure": 4.5,
+     "philippe": 25.5,
+     "villepin": 3.0,
+     "dupont-aignan": 2.5,
+     "bardella": 38.0,
+     "knafo": 5.0
+    }
+   },
+   {
+    "tour": 1,
+    "echantillon": null,
+    "candidats": [
+     "arthaud",
+     "attal",
+     "dupont-aignan",
+     "glucksmann",
+     "knafo",
+     "le-pen",
+     "melenchon",
+     "retailleau",
+     "roussel",
+     "tondelier",
+     "villepin"
+    ],
+    "scores": {
+     "arthaud": 1.0,
+     "melenchon": 12.0,
+     "roussel": 2.5,
+     "tondelier": 4.0,
+     "glucksmann": 12.5,
+     "attal": 11.5,
+     "villepin": 6.0,
+     "retailleau": 10.0,
+     "dupont-aignan": 2.5,
+     "le-pen": 34.0,
+     "knafo": 4.0
+    }
+   },
+   {
+    "tour": 1,
+    "echantillon": null,
+    "candidats": [
+     "arthaud",
+     "bardella",
+     "darmanin",
+     "dupont-aignan",
+     "glucksmann",
+     "knafo",
+     "melenchon",
+     "retailleau",
+     "roussel",
+     "tondelier",
+     "villepin"
+    ],
+    "scores": {
+     "arthaud": 0.5,
+     "melenchon": 13.0,
+     "roussel": 3.0,
+     "tondelier": 5.0,
+     "glucksmann": 12.5,
+     "darmanin": 8.0,
+     "villepin": 5.0,
+     "retailleau": 8.5,
+     "dupont-aignan": 2.5,
+     "bardella": 38.5,
+     "knafo": 3.5
+    }
+   },
+   {
+    "tour": 1,
+    "echantillon": null,
+    "candidats": [
+     "arthaud",
+     "bardella",
+     "dupont-aignan",
+     "glucksmann",
+     "lecornu",
+     "melenchon",
+     "retailleau",
+     "roussel",
+     "ruffin",
+     "villepin",
+     "zemmour"
+    ],
+    "scores": {
+     "arthaud": 1.0,
+     "melenchon": 11.0,
+     "roussel": 3.0,
+     "ruffin": 8.0,
+     "glucksmann": 12.0,
+     "lecornu": 6.5,
+     "villepin": 5.5,
+     "retailleau": 9.5,
+     "dupont-aignan": 2.5,
+     "bardella": 37.5,
+     "zemmour": 3.5
+    }
    }
   ],
-  "revid": 242005987,
+  "revid": 242913578,
   "integre_le": "2026-09-08"
  },
  {
@@ -10714,7 +12018,7 @@
   "institut": "Odoxa",
   "terrain_debut": "2026-03-25",
   "terrain_fin": "2026-03-26",
-  "echantillon": 812.0,
+  "echantillon": 1299.0,
   "url_source": "https://www.odoxa.fr/sondage/spectaculaire-come-back-dedouard-philippe-il-remporterait-aujourdhui-la-presidentielle/",
   "hypotheses": [
    {
@@ -10785,9 +12089,63 @@
      "bardella": 48.0
     },
     "principale": false
+   },
+   {
+    "tour": 1,
+    "echantillon": null,
+    "candidats": [
+     "arthaud",
+     "bardella",
+     "dupont-aignan",
+     "glucksmann",
+     "knafo",
+     "melenchon",
+     "philippe",
+     "retailleau",
+     "roussel",
+     "tondelier"
+    ],
+    "scores": {
+     "arthaud": 1.0,
+     "melenchon": 12.0,
+     "roussel": 2.0,
+     "tondelier": 5.0,
+     "glucksmann": 10.0,
+     "philippe": 21.0,
+     "retailleau": 8.0,
+     "dupont-aignan": 2.0,
+     "bardella": 34.0,
+     "knafo": 5.0
+    }
+   },
+   {
+    "tour": 1,
+    "echantillon": null,
+    "candidats": [
+     "arthaud",
+     "bardella",
+     "dupont-aignan",
+     "glucksmann",
+     "knafo",
+     "melenchon",
+     "philippe",
+     "roussel",
+     "tondelier"
+    ],
+    "scores": {
+     "arthaud": 1.0,
+     "melenchon": 13.0,
+     "roussel": 2.0,
+     "tondelier": 4.0,
+     "glucksmann": 10.0,
+     "philippe": 25.0,
+     "dupont-aignan": 2.0,
+     "bardella": 38.0,
+     "knafo": 5.0
+    }
    }
   ],
-  "revid": 242903473,
+  "revid": 242913578,
   "integre_le": "2026-09-08"
  },
  {
@@ -10931,9 +12289,65 @@
      "zemmour": 5.0
     },
     "principale": false
+   },
+   {
+    "tour": 1,
+    "echantillon": null,
+    "candidats": [
+     "arthaud",
+     "bardella",
+     "dupont-aignan",
+     "glucksmann",
+     "melenchon",
+     "philippe",
+     "retailleau",
+     "roussel",
+     "tondelier",
+     "zemmour"
+    ],
+    "scores": {
+     "arthaud": 1.0,
+     "melenchon": 11.0,
+     "roussel": 3.0,
+     "tondelier": 4.0,
+     "glucksmann": 14.0,
+     "philippe": 18.0,
+     "retailleau": 7.0,
+     "dupont-aignan": 2.0,
+     "bardella": 35.0,
+     "zemmour": 5.0
+    }
+   },
+   {
+    "tour": 1,
+    "echantillon": null,
+    "candidats": [
+     "arthaud",
+     "attal",
+     "bardella",
+     "dupont-aignan",
+     "glucksmann",
+     "melenchon",
+     "retailleau",
+     "roussel",
+     "tondelier",
+     "zemmour"
+    ],
+    "scores": {
+     "arthaud": 1.0,
+     "melenchon": 11.0,
+     "roussel": 3.0,
+     "tondelier": 5.0,
+     "glucksmann": 14.0,
+     "attal": 13.0,
+     "retailleau": 10.0,
+     "dupont-aignan": 2.0,
+     "bardella": 36.0,
+     "zemmour": 5.0
+    }
    }
   ],
-  "revid": 242005987,
+  "revid": 242913578,
   "integre_le": "2026-09-08"
  },
  {
@@ -11241,9 +12655,297 @@
      "zemmour": 4.5
     },
     "principale": false
+   },
+   {
+    "tour": 1,
+    "echantillon": null,
+    "candidats": [
+     "arthaud",
+     "bardella",
+     "dupont-aignan",
+     "glucksmann",
+     "melenchon",
+     "philippe",
+     "retailleau",
+     "roussel",
+     "tondelier",
+     "villepin",
+     "zemmour"
+    ],
+    "scores": {
+     "arthaud": 1.0,
+     "melenchon": 11.0,
+     "roussel": 2.0,
+     "tondelier": 4.0,
+     "glucksmann": 10.0,
+     "philippe": 16.0,
+     "villepin": 3.5,
+     "retailleau": 10.0,
+     "dupont-aignan": 2.5,
+     "bardella": 36.0,
+     "zemmour": 4.0
+    }
+   },
+   {
+    "tour": 1,
+    "echantillon": null,
+    "candidats": [
+     "arthaud",
+     "dupont-aignan",
+     "glucksmann",
+     "le-pen",
+     "melenchon",
+     "philippe",
+     "retailleau",
+     "roussel",
+     "tondelier",
+     "villepin",
+     "zemmour"
+    ],
+    "scores": {
+     "arthaud": 1.0,
+     "melenchon": 10.0,
+     "roussel": 2.0,
+     "tondelier": 4.0,
+     "glucksmann": 11.0,
+     "philippe": 16.0,
+     "villepin": 5.0,
+     "retailleau": 11.0,
+     "dupont-aignan": 2.0,
+     "le-pen": 34.0,
+     "zemmour": 4.0
+    }
+   },
+   {
+    "tour": 1,
+    "echantillon": null,
+    "candidats": [
+     "arthaud",
+     "attal",
+     "bardella",
+     "dupont-aignan",
+     "glucksmann",
+     "melenchon",
+     "retailleau",
+     "roussel",
+     "tondelier",
+     "villepin",
+     "zemmour"
+    ],
+    "scores": {
+     "arthaud": 2.0,
+     "melenchon": 10.0,
+     "roussel": 3.0,
+     "tondelier": 4.0,
+     "glucksmann": 12.0,
+     "attal": 11.0,
+     "villepin": 4.0,
+     "retailleau": 12.0,
+     "dupont-aignan": 2.0,
+     "bardella": 36.0,
+     "zemmour": 4.0
+    }
+   },
+   {
+    "tour": 1,
+    "echantillon": null,
+    "candidats": [
+     "arthaud",
+     "attal",
+     "dupont-aignan",
+     "glucksmann",
+     "le-pen",
+     "melenchon",
+     "retailleau",
+     "roussel",
+     "tondelier",
+     "villepin",
+     "zemmour"
+    ],
+    "scores": {
+     "arthaud": 2.0,
+     "melenchon": 11.0,
+     "roussel": 2.0,
+     "tondelier": 4.5,
+     "glucksmann": 12.0,
+     "attal": 10.0,
+     "villepin": 4.5,
+     "retailleau": 12.0,
+     "dupont-aignan": 3.0,
+     "le-pen": 35.0,
+     "zemmour": 4.0
+    }
+   },
+   {
+    "tour": 1,
+    "echantillon": null,
+    "candidats": [
+     "arthaud",
+     "bardella",
+     "darmanin",
+     "dupont-aignan",
+     "glucksmann",
+     "melenchon",
+     "retailleau",
+     "roussel",
+     "tondelier",
+     "villepin",
+     "zemmour"
+    ],
+    "scores": {
+     "arthaud": 1.5,
+     "melenchon": 10.0,
+     "roussel": 3.0,
+     "tondelier": 4.0,
+     "glucksmann": 13.0,
+     "darmanin": 8.0,
+     "villepin": 5.0,
+     "retailleau": 13.0,
+     "dupont-aignan": 2.5,
+     "bardella": 37.0,
+     "zemmour": 3.0
+    }
+   },
+   {
+    "tour": 1,
+    "echantillon": null,
+    "candidats": [
+     "arthaud",
+     "bardella",
+     "dupont-aignan",
+     "glucksmann",
+     "lecornu",
+     "melenchon",
+     "retailleau",
+     "roussel",
+     "tondelier",
+     "villepin",
+     "zemmour"
+    ],
+    "scores": {
+     "arthaud": 2.0,
+     "melenchon": 10.0,
+     "roussel": 3.0,
+     "tondelier": 4.5,
+     "glucksmann": 13.0,
+     "lecornu": 6.0,
+     "villepin": 5.0,
+     "retailleau": 13.0,
+     "dupont-aignan": 3.0,
+     "bardella": 37.0,
+     "zemmour": 3.5
+    }
+   },
+   {
+    "tour": 1,
+    "echantillon": null,
+    "candidats": [
+     "arthaud",
+     "bardella",
+     "dupont-aignan",
+     "glucksmann",
+     "melenchon",
+     "philippe",
+     "roussel",
+     "tondelier",
+     "zemmour"
+    ],
+    "scores": {
+     "arthaud": 2.0,
+     "melenchon": 12.0,
+     "roussel": 2.5,
+     "tondelier": 4.5,
+     "glucksmann": 11.0,
+     "philippe": 23.0,
+     "dupont-aignan": 3.0,
+     "bardella": 37.0,
+     "zemmour": 5.0
+    }
+   },
+   {
+    "tour": 1,
+    "echantillon": null,
+    "candidats": [
+     "arthaud",
+     "bardella",
+     "dupont-aignan",
+     "glucksmann",
+     "melenchon",
+     "retailleau",
+     "roussel",
+     "tondelier",
+     "zemmour"
+    ],
+    "scores": {
+     "arthaud": 2.0,
+     "melenchon": 12.0,
+     "roussel": 3.0,
+     "tondelier": 5.0,
+     "glucksmann": 16.0,
+     "retailleau": 17.0,
+     "dupont-aignan": 3.0,
+     "bardella": 38.0,
+     "zemmour": 4.0
+    }
+   },
+   {
+    "tour": 1,
+    "echantillon": null,
+    "candidats": [
+     "arthaud",
+     "bardella",
+     "dupont-aignan",
+     "hollande",
+     "melenchon",
+     "philippe",
+     "retailleau",
+     "roussel",
+     "tondelier",
+     "zemmour"
+    ],
+    "scores": {
+     "arthaud": 2.0,
+     "melenchon": 11.0,
+     "roussel": 3.0,
+     "tondelier": 5.0,
+     "hollande": 8.0,
+     "philippe": 18.0,
+     "retailleau": 11.0,
+     "dupont-aignan": 2.0,
+     "bardella": 36.0,
+     "zemmour": 4.0
+    }
+   },
+   {
+    "tour": 1,
+    "echantillon": null,
+    "candidats": [
+     "arthaud",
+     "bardella",
+     "dupont-aignan",
+     "faure",
+     "melenchon",
+     "philippe",
+     "retailleau",
+     "roussel",
+     "tondelier",
+     "zemmour"
+    ],
+    "scores": {
+     "arthaud": 2.0,
+     "melenchon": 11.0,
+     "roussel": 3.0,
+     "tondelier": 5.0,
+     "faure": 5.0,
+     "philippe": 19.0,
+     "retailleau": 11.0,
+     "dupont-aignan": 3.5,
+     "bardella": 36.0,
+     "zemmour": 4.5
+    }
    }
   ],
-  "revid": 242005987,
+  "revid": 242913578,
   "integre_le": "2026-09-08"
  }
 ]

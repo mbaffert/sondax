@@ -2,9 +2,9 @@ name: Réseaux sociaux
 
 # Posts automatiques sur X (@Sondax_Fr) et Bluesky : scripts/reseaux_sociaux.py.
 on:
-  # Chaque lundi vers 9 h (heure de Paris en hiver) : modèle (semaines paires) ou Rétro-Sondax.
+  # Chaque lundi vers 9 h 23 (heure de Paris en hiver ; pas à l'heure pile, où GitHub saute parfois les tâches) : modèle (semaines paires) ou Rétro-Sondax.
   schedule:
-    - cron: '0 8 * * 1'
+    - cron: '23 8 * * 1'
   # Lancé par pages.yml une fois le site déployé après une collecte, avec le commit
   # de main d'avant la collecte : un post par nouveau sondage, et le modèle s'il a bougé.
   workflow_dispatch:

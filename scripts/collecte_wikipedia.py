@@ -9,7 +9,7 @@ Wikipédia est conservé ; seul le champ `retire` (SPEC §3.2) l'exclut des
 calculs et des pages.
 """
 
-import re, json, unicodedata, datetime, pathlib, sys, urllib.request
+import re, json, time, unicodedata, datetime, pathlib, sys, urllib.request, urllib.error
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CANDIDATS_PATH = ROOT / "data" / "candidats.json"
@@ -23,6 +23,10 @@ WIKI_API = ("https://fr.wikipedia.org/w/api.php"
             "?action=parse"
             "&page=Liste_de_sondages_sur_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027"
             "&prop=wikitext|revid&format=json")
+
+# Wikipédia refuse parfois les requêtes venues de GitHub (429, adresses partagées) :
+# secondes d'attente avant chaque nouvel essai, un peu moins de 4 minutes au total.
+ATTENTES_WIKI = (15, 30, 60, 120)
 
 MOIS = {'janvier':1,'février':2,'fevrier':2,'mars':3,'avril':4,'mai':5,'juin':6,
         'juillet':7,'août':8,'aout':8,'septembre':9,'octobre':10,'novembre':11,'décembre':12,'decembre':12}
@@ -304,9 +308,17 @@ def resolve_scores(hypotheses, alias_map):
 
 def fetch_wikitext():
     """Appelle l'API MediaWiki, retourne (wikitext, revid)."""
-    req = urllib.request.Request(WIKI_API, headers={"User-Agent": "sondax/1.0"})
-    with urllib.request.urlopen(req, timeout=60) as resp:
-        data = json.loads(resp.read())
+    req = urllib.request.Request(WIKI_API, headers={"User-Agent": "sondax/1.0 (https://sondax.fr/)"})
+    for attente in (*ATTENTES_WIKI, None):
+        try:
+            with urllib.request.urlopen(req, timeout=60) as resp:
+                data = json.loads(resp.read())
+            break
+        except urllib.error.HTTPError as e:
+            if attente is None or (e.code != 429 and e.code < 500):
+                raise
+            print(f"Wikipédia répond {e.code} : nouvel essai dans {attente} s")
+            time.sleep(attente)
     parse = data["parse"]
     return parse["wikitext"]["*"], parse["revid"]
 
